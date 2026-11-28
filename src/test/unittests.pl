@@ -31,6 +31,7 @@ my @tests = qw(
 	FieldTest
 	NativeClosestWalkableTest
 	XConfTest
+	SettingsInterfaceTest
 );
 if ($^O eq 'MSWin32') {
 	push @tests, qw(HttpReaderTest);
