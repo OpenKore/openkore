@@ -176,6 +176,8 @@ sub start {
 				'--headless succeeds on MSWin32 when env overrides to Console'
 			);
 		}
+
+		done_testing();
 	};
 }
 
