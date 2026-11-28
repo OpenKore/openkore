@@ -4,7 +4,7 @@
 # actions setup-python      https://github.com/actions/setup-python
 # actions setup-perl        https://github.com/marketplace/actions/setup-perl-environment
 # strawberry Perl 5.12.3.0  https://strawberryperl.com/download/5.12.3.0/strawberry-perl-5.12.3.0-portable.zip
-# strawberry Perl 5.32.1.1  https://strawberryperl.com/download/5.32.1.1/strawberry-perl-5.32.1.1-32bit-portable.zip
+# strawberry Perl 5.38.2.1  https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_5382_32bit/strawberry-perl-5.38.2.1-32bit-portable.zip
 # actions upload-artifact   https://github.com/actions/upload-artifact
 # actions download-artifact https://github.com/actions/download-artifact
 # actions cache             https://github.com/actions/cache
@@ -111,8 +111,8 @@ jobs:
         - os: windows-2025
           python: 3.11
           architecture: x86
-          perl: 5.32
-          strawberry_distr: 'https://strawberryperl.com/download/5.32.1.1/strawberry-perl-5.32.1.1-32bit-portable.zip'
+          perl: 5.38
+          strawberry_distr: 'https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_5382_32bit/strawberry-perl-5.38.2.1-32bit-portable.zip'
 
     steps:
     - name: GIT checkout
@@ -120,7 +120,7 @@ jobs:
 
     # setup matrix:
     # - windows-2022 + python 2.7.18 x86 + strawberry perl 5.12 x86 + strawberry g++ x86
-    # - windows-2025 + python 3.11   x86 + strawberry perl 5.32 x86 + strawberry g++ x86
+    # - windows-2025 + python 3.11   x86 + strawberry perl 5.38 x86 + strawberry g++ x86
 
     ########################
     # preparing Windows OS #
@@ -300,7 +300,7 @@ jobs:
 
         - os: windows-2025
           architecture: x86
-          perl: 5.32
+          perl: 5.38
 
     steps:
     - name: GIT checkout
