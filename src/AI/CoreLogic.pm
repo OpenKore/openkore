@@ -1329,22 +1329,19 @@ sub processTransferItems {
 			redo;
 		}
 
+		my $amount = min( $item->{amount}, $row->{amount} || $item->{amount} );
 		#verify if we can carry the amount of item
 		#if you're sending to storage, doesn't need to check weight
 		#if there is no information about weight, there's no point in check
-		if ($row->{target} ne 'storage' && $item->weight() && $config{itemsCheckWeight}) {
-			my $freeWeight;
-			if ($row->{target} eq 'inventory') {
-				$freeWeight = int ($char->{weight_max} - $char->{weight});
-			} else { #if target not inventory, then is cart!
-				$freeWeight = int ($char->cart->{weight_max} - $char->cart->{weight});
-			}
-			my $weightNeeded = min( $item->{amount}, $row->{amount} || $item->{amount} ) * ($item->weight()/10);
-
-			if ($weightNeeded > $freeWeight) {
-				#need to low down the amount
-				$row->{amount} = $freeWeight / ( $item->weight()/10 );
-				warning TF("Amount of %s is more than you can carry, getting the maximum possible (%d)\n", $row->{item}, $row->{amount});
+		if ($row->{target} ne 'storage' && $config{itemsCheckWeight} && (my $itemWeight = $item->weight())) {
+			my $carrier = $row->{target} eq 'inventory' ? $char : $target;
+			if ($carrier->{weight_max} && defined $carrier->{weight}) {
+				my $freeWeight = int($carrier->{weight_max} - $carrier->{weight});
+				if ($amount * ($itemWeight / 10) > $freeWeight) {
+					$amount = max(0, int($freeWeight / ($itemWeight / 10)));
+					warning TF("Amount of %s is more than you can carry, getting the maximum possible (%d)\n", $row->{item}, $amount);
+					redo unless $amount;
+				}
 			}
 		}
 
@@ -1356,7 +1353,7 @@ sub processTransferItems {
 		my $target_item = $target->getByName( $row->{item}->{name} );
 		my $stack_limit = $target->item_max_stack( $row->{item}->{nameID} );
 
-		my $amount = min($stack_limit, min( $item->{amount}, $row->{amount} || $item->{amount} ));
+		$amount = min($stack_limit, $amount);
 		if ( $stack_limit - $amount < 0 || $target_item->{amount} - $stack_limit == 0) {
 			error TF("Unable to add %s to %s. You can't stack over %s of this item\n", $item->name, $row->{target}, $stack_limit);
 			redo;
