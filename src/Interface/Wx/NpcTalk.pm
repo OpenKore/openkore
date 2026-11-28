@@ -40,7 +40,8 @@ sub new {
 	$self->{hintLabel} = new Wx::StaticText ($self, wxID_ANY, '');
 	$vsizer->Add ($self->{hintLabel}, 0, wxGROW | wxALL, 4);
 	
-	$self->{listResponses} = new Wx::ListBox ($self, wxID_ANY);
+	$self->{listResponses} = new Wx::ListBox ($self, wxID_ANY,
+		wxDefaultPosition, wxDefaultSize, [], wxLB_HSCROLL);
 	$self->{listResponses}->Show (0);
 	EVT_LISTBOX ($self, $self->{listResponses}->GetId, sub { $self->{value} = $self->{listResponses}->GetSelection; });
 	EVT_LISTBOX_DCLICK ($self, $self->{listResponses}->GetId, sub { $self->_onOk; });
@@ -243,8 +244,7 @@ sub npcContinue {
 sub npcResponses {
 	my ($self, $responses) = @_;
 	
-	$self->{listResponses}->Clear;
-	$self->{listResponses}->Append ($_) foreach $responses;
+	$self->{listResponses}->Set ($responses);
 	
 	$self->_onAction ('responses', T('Choose a response'));
 }
