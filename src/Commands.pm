@@ -2519,10 +2519,9 @@ sub cmdDrop {
 		return;
 	}
 	my (undef, $args) = @_;
-	my ($arg1) = $args =~ /^(\d+[\d,-]*)/;
-	my ($arg2) = $args =~ /^[\d,-]+ (\d+)$/;
+	my ($arg1, $arg2) = ($args // '') =~ /\A(\d+(?:-\d+)?(?:,+\d+(?:-\d+)?)*,*)(?:\h+(\d+))?\h*\z/;
 
-	if ($arg1 eq "") {
+	if (!defined $arg1) {
 		error T("Syntax Error in function 'drop' (Drop Inventory Item)\n" .
 			"Usage: drop <inventory_item_list> [<amount>]\n");
 	} else {
