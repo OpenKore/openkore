@@ -1805,29 +1805,26 @@ sub processAutoStorage {
 						$item{amount_get} = ($item{storage}{amount} >= $item{amount_needed})? $item{amount_needed} : $item{storage}{amount};
 					}
 
+					if (my $last = $args->{getAuto_lastWithdrawal}) {
+						my ($index, $lastItem, $lastAmount) = @$last;
+						$args->{retry} = 0 if $index != $args->{index} || $lastItem->{amount} < $lastAmount;
+					}
+
 					# Try at most 3 times to get the item
 					if (($item{amount_get} > 0) && ($args->{retry} < 3)) {
-
+						my $amount = min($item{amount_get}, $storeItem->{amount});
 						my $batchSize = $config{"getAuto_$args->{index}"."_batchSize"};
 
 						if ($batchSize && $batchSize < $item{amount_get}) {
-
-							my $remaining = $item{amount_get} - $batchSize;
-							$item{amount_get} = $batchSize;
-
-							# Last loop attempted to get batchSize of item and succeeded
-							if ($args->{getAuto_batchSize_remaining} && $args->{getAuto_batchSize_remaining} != $remaining) {
-								$args->{retry} = 0;
-							}
-
-							$args->{getAuto_batchSize_remaining} = $remaining;
-
-							message TF("Attempt to get %s (batchSize) x %s from storage, retry: %s, remaining %s\n", $item{amount_get}, $item{name}, $ai_seq_args[0]{retry}, $args->{getAuto_batchSize_remaining}), "storage", 1;
+							$amount = min($amount, $batchSize);
+							my $remaining = $item{amount_get} - $amount;
+							message TF("Attempt to get %s (batchSize) x %s from storage, retry: %s, remaining %s\n", $amount, $item{name}, $ai_seq_args[0]{retry}, $remaining), "storage", 1;
 						} else {
-							message TF("Attempt to get %s x %s from storage, retry: %s\n", $item{amount_get}, $item{name}, $ai_seq_args[0]{retry}), "storage", 1;
+							message TF("Attempt to get %s x %s from storage, retry: %s\n", $amount, $item{name}, $ai_seq_args[0]{retry}), "storage", 1;
 						}
 
-						$messageSender->sendStorageGet($storeItem->{ID}, $item{amount_get});
+						$args->{getAuto_lastWithdrawal} = [$args->{index}, $storeItem, $storeItem->{amount}];
+						$messageSender->sendStorageGet($storeItem->{ID}, $amount);
 						$timeout{ai_storageAuto}{time} = time;
 						$args->{retry}++;
 						return;
@@ -1864,7 +1861,7 @@ sub processAutoStorage {
 					# We got the item, or we tried 3 times to get it, but failed.
 					# Increment index and process the next item.
 					$args->{index}++;
-					$args->{getAuto_batchSize_remaining} = 0;
+					delete $args->{getAuto_lastWithdrawal};
 					$args->{retry} = 0;
 				}
 				Misc::checkValidity("AutoStorage part 4");
