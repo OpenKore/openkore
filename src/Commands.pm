@@ -3926,6 +3926,7 @@ sub cmdInventory {
 	}
 
 	if ($arg1 eq "" || $arg1 eq "eq" || $arg1 eq "neq" || $arg1 eq "u" || $arg1 eq "nu") {
+		my %willSell = map { $_->{binID} => 1 } _currentSellList();
 		my @useable;
 		my @equipment;
 		my @uequipment;
@@ -3963,7 +3964,7 @@ sub cmdInventory {
 			# Translation Comment: List of equipment items worn by character
 			$msg .= T("-- Equipment (Equipped) --\n");
 			foreach my $item (@equipment) {
-				$sell = defined(findIndex(\@sellList, "binID", $item->{binID})) ? T("Will be sold") : "";
+				$sell = $willSell{$item->{binID}} ? T("Will be sold") : "";
 				$display = sprintf("%-3d [%-6d] %s -- %s", $item->{binID}, $item->{nameID}, $item->{name}, $item->{equipped});
 				$msg .= sprintf("%-57s %s\n", $display, $sell);
 			}
@@ -3973,7 +3974,7 @@ sub cmdInventory {
 			# Translation Comment: List of equipment items NOT worn
 			$msg .= T("-- Equipment (Not Equipped) --\n");
 			foreach my $item (@uequipment) {
-				$sell = defined(findIndex(\@sellList, "binID", $item->{binID})) ? T("Will be sold") : "";
+				$sell = $willSell{$item->{binID}} ? T("Will be sold") : "";
 				$display = sprintf("%-3d [%-6d]  %s (%s)", $item->{binID}, $item->{nameID}, $item->{name}, $item->{type});
 				$display .= " x $item->{amount}" if $item->{amount} > 1;
 				$display .= $item->{identified};
@@ -3991,7 +3992,7 @@ sub cmdInventory {
 				$display = $item->{name};
 				$display .= " x $item->{amount}";
 				# Translation Comment: Tell if the item is marked to be sold
-				$sell = defined(findIndex(\@sellList, "binID", $index)) ? T("Will be sold") : "";
+				$sell = $willSell{$index} ? T("Will be sold") : "";
 				$msg .= swrite(
 					"@<<< @<<<<<<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<",
 					[$index, $nameID, $display, $sell]);
@@ -4007,7 +4008,7 @@ sub cmdInventory {
 				my $nameID = "[".$item->{nameID}."]";
 				$display = $item->{name};
 				$display .= " x $item->{amount}";
-				$sell = defined(findIndex(\@sellList, "binID", $index)) ? T("Will be sold") : "";
+				$sell = $willSell{$index} ? T("Will be sold") : "";
 				$msg .= swrite(
 					"@<<< @<<<<<<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<",
 					[$index, $nameID, $display, $sell]);
@@ -5293,6 +5294,13 @@ sub cmdRespawn {
 	}
 }
 
+sub _currentSellList {
+	return grep {
+		my $item = $char->inventory->getByID($_->{ID});
+		$item && (!$_->{item} || $item == $_->{item});
+	} @sellList;
+}
+
 sub cmdSell {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -5304,12 +5312,13 @@ sub cmdSell {
 		$messageSender->sendNPCBuySellList($talk{ID}, 1);
 
 	} elsif ($args[0] eq "list") {
-		if (@sellList == 0) {
+		my @items = _currentSellList();
+		if (@items == 0) {
 			message T("Your sell list is empty.\n"), "info";
 		} else {
 			my $msg = center(T(" Sell List "), 41, '-') ."\n".
 				T("#   Item                           Amount\n");
-			foreach my $item (@sellList) {
+			foreach my $item (@items) {
 				$msg .= sprintf("%-3d %-30s %d\n", $item->{binID}, $item->{name}, $item->{amount});
 			}
 			$msg .= ('-'x41) . "\n";
@@ -5317,6 +5326,9 @@ sub cmdSell {
 		}
 
 	} elsif ($args[0] eq "done") {
+		my $queued = @sellList;
+		@sellList = _currentSellList();
+		warning T("Skipped sell list entries whose inventory items changed.\n") if @sellList < $queued;
 		completeNpcSell(\@sellList);
 	} elsif ($args[0] eq "cancel") {
 		@sellList = ();
@@ -5333,6 +5345,7 @@ sub cmdSell {
 	} else {
 		my @items = Actor::Item::getMultiple($args[0]);
 		if (@items > 0) {
+			@sellList = _currentSellList();
 			foreach my $item (@items) {
 				my %obj;
 
@@ -5343,6 +5356,7 @@ sub cmdSell {
 				next if ($item->{equipped});
 
 				$obj{name} = $item->nameString();
+				$obj{item} = $item;
 				$obj{ID} = $item->{ID};
 				$obj{binID} = $item->{binID};
 				if (!$args[1] || $args[1] > $item->{amount}) {
