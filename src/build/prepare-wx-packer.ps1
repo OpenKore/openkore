@@ -9,6 +9,47 @@ if (-not (Test-Path -LiteralPath $buildPath -PathType Leaf)) {
     throw "Build script not found: $buildPath"
 }
 
+function Invoke-QuietProbe {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$FilePath,
+        [string[]]$ArgumentList = @()
+    )
+    $prevErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $global:LASTEXITCODE = 0
+        $output = & $FilePath @ArgumentList 2>$null
+        return [pscustomobject]@{
+            ExitCode = $LASTEXITCODE
+            Output   = (@($output) -join "`n").Trim()
+        }
+    } finally {
+        $ErrorActionPreference = $prevErrorAction
+    }
+}
+
+function Invoke-StreamedCommand {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$FilePath,
+        [string[]]$ArgumentList = @(),
+        [Parameter(Mandatory = $true)]
+        [string]$FailureMessage
+    )
+    $prevErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $global:LASTEXITCODE = 0
+        & $FilePath @ArgumentList
+        if ($LASTEXITCODE -ne 0) {
+            throw $FailureMessage
+        }
+    } finally {
+        $ErrorActionPreference = $prevErrorAction
+    }
+}
+
 function Add-PerlCandidatesFromRoot {
     param(
         [System.Collections.Generic.List[string]]$List,
@@ -95,13 +136,10 @@ function Find-PerlExecutable {
     }
 
     foreach ($candidate in $unique) {
-        $is32Bit = $false
-        $parVersion = $null
-        & $candidate -MConfig -e 'exit($Config{ptrsize} == 4 ? 0 : 1)' 2>$null
-        if ($LASTEXITCODE -eq 0) { $is32Bit = $true }
-        if ($is32Bit) {
-            $parVersion = (& $candidate -MPAR::Packer -e 'print $PAR::Packer::VERSION' 2>$null)
-            if ($LASTEXITCODE -eq 0 -and $parVersion -eq '1.064') {
+        $archProbe = Invoke-QuietProbe -FilePath $candidate -ArgumentList @('-MConfig', '-e', 'exit($Config{ptrsize} == 4 ? 0 : 1)')
+        if ($archProbe.ExitCode -eq 0) {
+            $parProbe = Invoke-QuietProbe -FilePath $candidate -ArgumentList @('-MPAR::Packer', '-e', 'print $PAR::Packer::VERSION')
+            if ($parProbe.ExitCode -eq 0 -and $parProbe.Output -eq '1.064') {
                 return $candidate
             }
         }
@@ -116,14 +154,14 @@ function Find-LocalParPackerArchive {
     $relArchive = 'authors\id\R\RS\RSCHUPP\PAR-Packer-1.064.tar.gz'
     $searchDirs = [System.Collections.Generic.List[string]]::new()
 
-    $keepSourceWhere = (& $PerlExe -e 'eval { require CPAN::Config; print $CPAN::Config->{keep_source_where} if defined $CPAN::Config->{keep_source_where}; }' 2>$null)
-    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($keepSourceWhere)) {
-        [void]$searchDirs.Add($keepSourceWhere.Trim())
+    $keepProbe = Invoke-QuietProbe -FilePath $PerlExe -ArgumentList @('-e', 'eval { require CPAN::Config; print $CPAN::Config->{keep_source_where} if defined $CPAN::Config->{keep_source_where}; }')
+    if ($keepProbe.ExitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($keepProbe.Output)) {
+        [void]$searchDirs.Add($keepProbe.Output)
     }
 
-    $perlPrefix = (& $PerlExe -MConfig -e 'print $Config{prefix}' 2>$null)
-    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($perlPrefix)) {
-        $distRoot = Split-Path -Parent $perlPrefix.Trim()
+    $prefixProbe = Invoke-QuietProbe -FilePath $PerlExe -ArgumentList @('-MConfig', '-e', 'print $Config{prefix}')
+    if ($prefixProbe.ExitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($prefixProbe.Output)) {
+        $distRoot = Split-Path -Parent $prefixProbe.Output
         if ($distRoot) {
             [void]$searchDirs.Add((Join-Path $distRoot 'cpan\sources'))
         }
@@ -162,6 +200,8 @@ $null = New-Item -ItemType Directory -Path $directory
 $previousPath = $env:PATH
 $previousPerl5Lib = $env:PERL5LIB
 $previousLoaderReady = $env:OPENKORE_WX_LOADER_READY
+$previousPerlBadLang = $env:PERL_BADLANG
+$env:PERL_BADLANG = '0'
 
 try {
     $perlExe = Find-PerlExecutable
@@ -183,10 +223,10 @@ try {
         $env:PATH = ($extraPaths -join ';') + ';' + $previousPath
     }
 
-    & $perlExe -MConfig -e 'exit($Config{ptrsize} == 4 ? 0 : 1)'
-    if ($LASTEXITCODE -ne 0) { throw "32-bit Perl is required (found: $perlExe)" }
-    $version = & $perlExe -MPAR::Packer -e 'print $PAR::Packer::VERSION'
-    if ($LASTEXITCODE -ne 0 -or $version -ne '1.064') { throw "PAR::Packer 1.064 is required (perl: $perlExe)" }
+    $archCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MConfig', '-e', 'exit($Config{ptrsize} == 4 ? 0 : 1)')
+    if ($archCheck.ExitCode -ne 0) { throw "32-bit Perl is required (found: $perlExe)" }
+    $parCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MPAR::Packer', '-e', 'print $PAR::Packer::VERSION')
+    if ($parCheck.ExitCode -ne 0 -or $parCheck.Output -ne '1.064') { throw "PAR::Packer 1.064 is required (perl: $perlExe)" }
 
     $archive = Join-Path $directory 'PAR-Packer-1.064.tar.gz'
     $localCache = Find-LocalParPackerArchive -PerlExe $perlExe
@@ -202,8 +242,7 @@ try {
     try { $hash = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($stream))).Replace('-', '') } finally { $stream.Dispose() }
     if ($hash -ne '0FC063E448E34F7CB5C69C6BE5B2258F7150187B33140DEDABD53A2C34CA3CBA') { throw 'Unexpected PAR::Packer archive hash' }
 
-    & tar.exe -xzf $archive -C $directory
-    if ($LASTEXITCODE -ne 0) { throw 'Cannot extract PAR::Packer source' }
+    Invoke-StreamedCommand -FilePath 'tar.exe' -ArgumentList @('-xzf', $archive, '-C', $directory) -FailureMessage 'Cannot extract PAR::Packer source'
 
     $source = Join-Path $directory 'PAR-Packer-1.064'
     $boot = Join-Path $source 'myldr\boot.c'
@@ -251,10 +290,8 @@ try {
 
     Push-Location $source
     try {
-        & $perlExe Makefile.PL
-        if ($LASTEXITCODE -ne 0) { throw 'PAR::Packer configuration failed' }
-        & gmake
-        if ($LASTEXITCODE -ne 0) { throw 'PAR::Packer build failed' }
+        Invoke-StreamedCommand -FilePath $perlExe -ArgumentList @('Makefile.PL') -FailureMessage 'PAR::Packer configuration failed'
+        Invoke-StreamedCommand -FilePath 'gmake' -FailureMessage 'PAR::Packer build failed'
     } finally { Pop-Location }
 
     $overlay = Join-Path $directory 'overlay'
@@ -267,13 +304,13 @@ try {
 
     Push-Location $repo
     try {
-        & cmd.exe /d /c $buildPath
-        if ($LASTEXITCODE -ne 0) { throw "$BuildScript failed" }
+        Invoke-StreamedCommand -FilePath 'cmd.exe' -ArgumentList @('/d', '/c', $buildPath) -FailureMessage "$BuildScript failed"
     } finally { Pop-Location }
 } finally {
     $env:PATH = $previousPath
     $env:PERL5LIB = $previousPerl5Lib
     $env:OPENKORE_WX_LOADER_READY = $previousLoaderReady
+    if ($null -eq $previousPerlBadLang) { Remove-Item Env:PERL_BADLANG -ErrorAction SilentlyContinue } else { $env:PERL_BADLANG = $previousPerlBadLang }
     $target = [IO.Path]::GetFullPath($directory)
     if (-not $target.StartsWith($temp, [StringComparison]::OrdinalIgnoreCase) -or $target -eq $temp) { throw 'Invalid temporary directory' }
     if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
