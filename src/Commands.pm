@@ -8120,7 +8120,7 @@ sub cmdRodex {
 				}
 			}
 
-		} else {
+		} elsif ($arg2 eq "") {
 			$arg2 = $rodexList->{current_read} if ($rodexList->{current_read});
 		}
 
@@ -8165,7 +8165,7 @@ sub cmdRodex {
 				}
 			}
 
-		} else {
+		} elsif ($arg2 eq "") {
 			$arg2 = $rodexList->{current_read} if ($rodexList->{current_read});
 		}
 
