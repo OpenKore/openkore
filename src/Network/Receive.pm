@@ -11213,11 +11213,14 @@ sub card_merge_list {
 	my ($len) = unpack("x2 v", $msg);
 
 	undef @cardMergeItemsID;
+	$char->{cardMerge}{candidates} = {};
 	my $index;
 	for (my $i = 4; $i < $len; $i += 2) {
 		$index = unpack("a2", substr($msg, $i, 2));
-		my $item = $char->inventory->getByID($index);
+		my $item = $char->inventory->getByID($index) or next;
 		binAdd(\@cardMergeItemsID, $item->{binID});
+		$char->{cardMerge}{candidates}{$item->{binID}} = $item;
+		Scalar::Util::weaken($char->{cardMerge}{candidates}{$item->{binID}});
 	}
 
 	Commands::run('card mergelist');
@@ -11267,6 +11270,7 @@ sub card_merge_status {
 
 	undef @cardMergeItemsID;
 	undef $cardMergeIndex;
+	delete $char->{cardMerge};
 }
 
 sub combo_delay {
