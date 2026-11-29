@@ -6903,6 +6903,7 @@ sub guild_members_list {
 		$messageSender->sendGetCharacterName($guild{member}[$index]{charID}) if ($args->{switch} eq "0AA5");
 		$index++;
 	}
+	$guild{conMember} = grep { $_->{online} } @{$guild{member}};
 }
 
 # Reply to invite request (ZC_ACK_REQ_JOIN_GUILD).
@@ -7030,6 +7031,7 @@ sub guild_member_online_status {
 			} else {
 				message TF("Guild member %s logged out.\n", $guildMember->{name}), "guildchat";
 			}
+			$guild{conMember} = grep { $_->{online} } @{$guild{member}};
 			last;
 		}
 	}
