@@ -763,6 +763,9 @@ sub new {
 		'0B3F' => ['rodex_add_item', 'C a2 v V C3 a16 a25 v C V C2', [qw(fail ID amount nameID type identified broken cards options weight favorite type_equip upgrade grade)]], # 64: modern attachment ACK
 		'0B40' => ['vending_start', 'v a4 a*', [qw(len accountID itemList)]],
 		'0B41' => ['inventory_item_added', 'a2 v V C2 a16 V C2 a4 v a25 C v C2', [qw(ID amount nameID identified broken cards type_equip type fail expire unknown options favorite viewID upgrade grade)]],
+		($rpackets{'0B42'} && $rpackets{'0B42'}{length} == 62
+			? ('0B42' => ['deal_add_other', 'V C l< C2 a16 a25 x6 C2', [qw(nameID type amount identified broken cards options upgrade grade)]])
+			: ()),
 		'0B44' => ['storage_item_added', 'a2 V V C3 a16 a25 C2', [qw(ID amount nameID type identified broken cards options upgrade grade)]],
 		'0B45' => ['cart_item_added', 'a2 V V C3 a16 a25 C2', [qw(ID amount nameID type identified broken cards options upgrade grade)]],
 		'0B47' => ['char_emblem_update', 'a4 a4', [qw(guildID emblemID accountID)]], # 14 TODO

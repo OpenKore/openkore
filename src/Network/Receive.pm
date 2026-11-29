@@ -6221,6 +6221,7 @@ sub chat_removed {
 
 sub deal_add_other {
 	my ($self, $args) = @_;
+	return if $args->{amount} < 0;
 
 	if ($args->{nameID} > 0) {
 		my $item = $currentDeal{other}{ $args->{nameID} } ||= {};
