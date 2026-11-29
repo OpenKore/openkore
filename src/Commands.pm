@@ -1402,7 +1402,9 @@ sub cmdBingBing {
 
 sub cmdBank {
 	my (undef, $args) = @_;
-	my ($command, $zeny) = parseArgs( $args );
+	my ($command, $zeny, @extra) = parseArgs($args);
+	my $valid_amount = !@extra && defined($zeny) && $zeny =~ /\A[0-9]+\z/
+		&& $zeny > 0 && $zeny <= 0x7FFFFFFF;
 
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -1414,7 +1416,7 @@ sub cmdBank {
 	} elsif ( ( $command eq "deposit" || $command eq "withdraw" ) && !$bankingopened ) {
 		error T("Bank: You have to open bank before try to use the commands.\n");
 	} elsif ( $command eq "deposit" ) {
-		if( $zeny =~ /\d+/ ) {
+		if ($valid_amount) {
 			if( $zeny <= $char->{zeny} ) {
 				$messageSender->sendBankingDeposit($accountID, $zeny);
 			} else {
@@ -1425,7 +1427,7 @@ sub cmdBank {
 				"bank deposit <amount>\n");
 		}
 	} elsif ( $command eq "withdraw" ) {
-		if( $zeny =~ /\d+/ ) {
+		if ($valid_amount) {
 			$messageSender->sendBankingWithdraw($accountID, $zeny);
 		} else {
 			error T("Syntax Error in function 'bank' (Banking)\n" .
