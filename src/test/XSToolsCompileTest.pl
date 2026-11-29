@@ -118,101 +118,104 @@ if ($^O eq 'MSWin32') {
 	};
 	require XSTools;
 
+	my $win_dll_path = 'src/auto/XSTools/XSTools.dll';
+	my $win_dll_re   = quotemeta($win_dll_path);
+
 	my @win_cases = (
 		{
 			name     => 'Windows Perl version mismatch (PE pre-check)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: DLL imports perl538.dll, but this Perl requires perl512.dll\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: DLL imports perl538.dll, but this Perl requires perl512.dll\n",
 			os_err   => 0,
 			category => 'perl_version_mismatch',
 			pattern  => qr/was built for perl538\.dll, which does not match this Perl interpreter \(perl512\.dll\)/,
 		},
 		{
 			name     => 'Windows architecture mismatch (PE pre-check)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: incompatible DLL architecture (64-bit (x64) DLL for 32-bit (x86) Perl)\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: incompatible DLL architecture (64-bit (x64) DLL for 32-bit (x86) Perl)\n",
 			os_err   => 0,
 			category => 'arch_mismatch',
 			pattern  => qr/is a 64-bit \(x64\) DLL and cannot be loaded by this 32-bit \(x86\) Perl interpreter/,
 		},
 		{
 			name     => 'Windows missing loadable object',
-			err      => "Can't locate loadable object for module XSTools in \@INC (\@INC contains: C:/openkore/src) at src/XSTools.pm line 1.\n",
+			err      => "Can't locate loadable object for module XSTools in \@INC (\@INC contains: src) at src/XSTools.pm line 1.\n",
 			os_err   => 6,
 			category => 'missing_library',
 			pattern  => qr/XSTools\.dll is not found/,
 		},
 		{
 			name     => 'Windows missing dependency DLL (localized via osError 126)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:Nao foi possivel encontrar o modulo especificado at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:Nao foi possivel encontrar o modulo especificado at DynaLoader.pm line 206.\n",
 			os_err   => 126,
 			category => 'missing_dependency',
-			pattern  => qr/C:\/openkore\/XSTools\.dll.*dependency DLL.*Windows error 126/s,
+			pattern  => qr/$win_dll_re.*dependency DLL.*Windows error 126/s,
 		},
 		{
 			name     => 'Windows missing dependency DLL (English text fallback)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:The specified module could not be found at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:The specified module could not be found at DynaLoader.pm line 206.\n",
 			os_err   => 0,
 			category => 'missing_dependency',
 			pattern  => qr/dependency DLL.*Windows error 126/s,
 		},
 		{
 			name     => 'Windows missing file/path during load (osError 2)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:File not found at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:File not found at DynaLoader.pm line 206.\n",
 			os_err   => 2,
 			category => 'missing_dependency_file',
 			pattern  => qr/required file or path was not found \(Windows error 2\)/,
 		},
 		{
 			name     => 'Windows ABI / procedure mismatch (osError 127)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:Procedimento nao encontrado at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:Procedimento nao encontrado at DynaLoader.pm line 206.\n",
 			os_err   => 127,
 			category => 'abi_mismatch',
 			pattern  => qr/expected procedure could not be resolved \(Windows error 127\)/,
 		},
 		{
 			name     => 'Windows architecture mismatch / corrupt DLL (osError 193)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:%1 nao e um aplicativo Win32 valido at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:%1 nao e um aplicativo Win32 valido at DynaLoader.pm line 206.\n",
 			os_err   => 193,
 			category => 'invalid_binary',
 			pattern  => qr/not a valid Windows DLL for this Perl architecture \(Windows error 193\)/,
 		},
 		{
 			name     => 'Windows access denied (osError 5)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:Acesso negado at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:Acesso negado at DynaLoader.pm line 206.\n",
 			os_err   => 5,
 			category => 'access_denied',
-			pattern  => qr/Access to XSTools\.dll \(C:\/openkore\/XSTools\.dll\) was denied \(Windows error 5\)/,
+			pattern  => qr/Access to XSTools\.dll \($win_dll_re\) was denied \(Windows error 5\)/,
 		},
 		{
 			name     => 'Windows sharing violation (osError 32)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:Sharing violation at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:Sharing violation at DynaLoader.pm line 206.\n",
 			os_err   => 32,
 			category => 'sharing_violation',
 			pattern  => qr/locked by another process \(Windows error 32\)/,
 		},
 		{
 			name     => 'Windows DllMain failure (osError 1114)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:DLL init failed at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:DLL init failed at DynaLoader.pm line 206.\n",
 			os_err   => 1114,
 			category => 'dll_init_failed',
 			pattern  => qr/failed during DLL initialization \(Windows error 1114\)/,
 		},
 		{
 			name     => 'Windows side-by-side failure (osError 14001)',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:SxS failed at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:SxS failed at DynaLoader.pm line 206.\n",
 			os_err   => 14001,
 			category => 'sxs_config_error',
 			pattern  => qr/side-by-side runtime configuration \(Windows error 14001\)/,
 		},
 		{
 			name     => 'Windows unmapped dl_load_file error does not report missing file',
-			err      => "Can't load 'C:/openkore/XSTools.dll' for module XSTools: load_file:Unexpected error at DynaLoader.pm line 206.\n",
+			err      => "Can't load '$win_dll_path' for module XSTools: load_file:Unexpected error at DynaLoader.pm line 206.\n",
 			os_err   => 999,
 			category => 'load_failed',
-			pattern  => qr/C:\/openkore\/XSTools\.dll.*was found, but failed to load \(Windows error 999\)/,
+			pattern  => qr/$win_dll_re.*was found, but failed to load \(Windows error 999\)/,
 		},
 		{
 			name     => 'Windows missing boot_XSTools symbol',
-			err      => "Can't find 'boot_XSTools' symbol in C:/openkore/XSTools.dll\n",
+			err      => "Can't find 'boot_XSTools' symbol in $win_dll_path\n",
 			os_err   => 0,
 			category => 'missing_symbol',
 			pattern  => qr/does not export 'boot_XSTools'/,
@@ -251,7 +254,7 @@ if ($^O eq 'MSWin32') {
 		},
 		{
 			name        => 'macOS missing runtime dependency skips rebuild',
-			err         => "Can't load 'src/auto/XSTools/XSTools.bundle' for module XSTools: dlopen(src/auto/XSTools/XSTools.bundle, 0x0001): Library not loaded: /opt/homebrew/opt/readline/lib/libreadline.8.dylib\n",
+			err         => "Can't load 'src/auto/XSTools/XSTools.bundle' for module XSTools: dlopen(src/auto/XSTools/XSTools.bundle, 0x0001): Library not loaded: lib/libreadline.8.dylib\n",
 			category    => 'missing_dependency',
 			can_rebuild => 0,
 		},
@@ -335,7 +338,7 @@ my $real_xs_load = \&XSLoader::load;
 	my $module = $_[0] || caller;
 	if ($module eq 'XSTools') {
 		$^E = 126;
-		die "Can't load 'C:/fake/XSTools.dll' for module XSTools: load_file:Nao foi possivel encontrar o modulo especificado at DynaLoader.pm line 206.\n";
+		die "Can't load 'fake/XSTools.dll' for module XSTools: load_file:Nao foi possivel encontrar o modulo especificado at DynaLoader.pm line 206.\n";
 	}
 	goto &$real_xs_load;
 };
@@ -351,7 +354,7 @@ PERL
 	open my $dfh_out, '<', $dep_err_out or die "Cannot read mock-dep-dll output: $!";
 	my $dep_output = do { local $/; <$dfh_out> };
 	close $dfh_out;
-	like($dep_output, qr/C:\/fake\/XSTools\.dll.*dependency DLL could not be loaded \(Windows error 126\)/s, 'missing dependency maps to Windows error 126');
+	like($dep_output, qr/fake\/XSTools\.dll.*dependency DLL could not be loaded \(Windows error 126\)/s, 'missing dependency maps to Windows error 126');
 	unlike($dep_output, qr/XSTools\.dll is not found/, 'missing dependency does not misreport missing file');
 	like($dep_output, qr/Press ENTER to exit\./, 'Windows load failure prints exit prompt before pausing');
 
