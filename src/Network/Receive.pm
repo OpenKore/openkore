@@ -8367,6 +8367,10 @@ sub npc_market_purchase_result {
 
 sub deal_add_you {
 	my ($self, $args) = @_;
+	my $id = unpack('v', $args->{ID});
+	my $pending = $id && $currentDeal{pendingItemAmounts} && $currentDeal{pendingItemAmounts}{$args->{ID}};
+	my $amount = $pending && shift @$pending;
+	delete $currentDeal{pendingItemAmounts}{$args->{ID}} if $pending && !@$pending;
 
 	if ($args->{fail} == 1) {
 		error T("That person is overweight; you cannot trade.\n"), "deal";
@@ -8381,25 +8385,23 @@ sub deal_add_you {
 		return;
 	}
 
-	my $id = unpack('v',$args->{ID});
-
 	if ($id == 0) {
 		message "You added Zeny to Deal (suposedly $currentDeal{'you_zeny'} z).\n";
 		return;
 	}
 
-	return unless ($id > 0);
-
-	my $item = $char->inventory->getByID($args->{ID});
+	my $item = $char->inventory->getByID($args->{ID}) or return;
 	$args->{item} = $item;
-	# FIXME: quickly add two items => lastItemAmount is lost => inventory corruption; see also Misc::dealAddItem
-	# FIXME: what will be in case of two items with the same nameID?
-	# TODO: no info about items is stored
-	$currentDeal{you_items}++;
-	$currentDeal{you}{$item->{nameID}}{amount} += $currentDeal{lastItemAmount};
-	$currentDeal{you}{$item->{nameID}}{nameID} = $item->{nameID};
-	message TF("You added Item to Deal: %s x %s\n", $item->{name}, $currentDeal{lastItemAmount}), "deal";
-	inventoryItemRemoved($item->{binID}, $currentDeal{lastItemAmount});
+	if ($amount) {
+		$amount = min($amount, $item->{amount});
+		# FIXME: what will be in case of two items with the same nameID?
+		# TODO: no info about items is stored
+		$currentDeal{you_items}++;
+		$currentDeal{you}{$item->{nameID}}{amount} += $amount;
+		$currentDeal{you}{$item->{nameID}}{nameID} = $item->{nameID};
+		message TF("You added Item to Deal: %s x %s\n", $item->{name}, $amount), "deal";
+		inventoryItemRemoved($item->{binID}, $amount);
+	}
 	Plugins::callHook('deal_you_added', {
 		id => $id,
 		item => $item
