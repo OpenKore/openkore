@@ -1009,6 +1009,8 @@ sub processSkillUse {
 			} elsif (timeOut($args->{minCastTime})) {
 				if ($args->{skill_use_last} != $char->{skills}{$args->{skillHandle}}{time_used}) {
 					AI::dequeue();
+					my $monster = defined $args->{usesMonsterID} && $monstersList->getByID($args->{usesMonsterID});
+					$monster->{skillUses}{$args->{skillHandle}}++ if $monster;
 					${$args->{ret}} = 'ok' if ($args->{ret});
 
 				} elsif ($char->{cast_cancelled} > $char->{time_cast}) {
@@ -3319,6 +3321,7 @@ sub processMonsterSkillUse {
 					# FIXME: $skill->getOwner (homun, merc) instead of $char?
 					my $target = $config{"${prefix}_isSelfSkill"} ? $char : $monster;
 					ai_skillUse2($skill, $lvl, $maxCastTime, $minCastTime, $target, $prefix);
+					AI::args()->{usesMonsterID} = $monsterID if (AI::action() eq 'skill_use');
 					$ai_v{$prefix . "_time"} = time;
 					$ai_v{$prefix . "_target_time"}{$monsterID} = time;
 					last;
