@@ -116,7 +116,7 @@ sub new {
 		'0151' => ['guild_emblem_request', 'a4', [qw(guildID)]],
 		'0159' => ['guild_leave', 'a4 a4 a4 Z40', [qw(guildID accountID charID reason)]],
 		'015B' => ['guild_kick', 'a4 a4 a4 Z40', [qw(guildID accountID charID reason)]],
-		'015D' => ['guild_break', 'a4', [qw(guildName)]],
+		'015D' => ['guild_break', 'Z40', [qw(guildName)]],
 		'0165' => ['guild_create', 'a4 Z24', [qw(charID guildName)]],
 		'0168' => ['guild_join_request', 'a4 a4 a4', [qw(ID accountID charID)]],
 		'016B' => ['guild_join', 'a4 V', [qw(ID flag)]],
