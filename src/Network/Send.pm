@@ -33,7 +33,7 @@ use Digest::MD5;
 use Math::BigInt;
 
 # TODO: remove 'use Globals' from here, instead pass vars on
-use Globals qw(%ai_v %config $bytesSent %packetDescriptions $enc_val1 $enc_val2 $char $masterServer $syncSync $accountID %timeout %talk $skillExchangeItem $net $rodexList $rodexWrite %universalCatalog %rpackets $mergeItemList $repairList %cashShop $refineUI);
+use Globals qw(%ai_v %config $bytesSent %packetDescriptions $enc_val1 $enc_val2 $char $masterServer $syncSync $accountID %currentDeal %timeout %talk $skillExchangeItem $net $rodexList $rodexWrite %universalCatalog %rpackets $mergeItemList $repairList %cashShop $refineUI);
 
 use I18N qw(bytesToString stringToBytes);
 use Utils qw(existsInList getHex getTickCount getCoordString makeCoordsDir);
@@ -262,6 +262,14 @@ sub sendToServer {
 			$refineUI->{pending} = 1;
 		} elsif ($messageID eq '0AA4' && length($msg) == 2) {
 			undef $refineUI;
+		}
+	}
+
+	if (%currentDeal && $self->{packet_list}{$messageID} && $self->{packet_list}{$messageID}[0] eq 'deal_item_add') {
+		my ($ID, $amount) = unpack('x2 a2 V', $msg);
+		if ($amount && $ID ne pack('v', 0)) {
+			my $item = $char->inventory->getByID($ID);
+			push @{$currentDeal{pendingItemAmounts}{$ID}}, $amount if $item && $amount <= $item->{amount};
 		}
 	}
 

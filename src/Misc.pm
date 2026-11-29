@@ -2299,7 +2299,6 @@ sub dealAddItem {
 	my ($item, $amount) = @_;
 
 	$messageSender->sendDealAddItem($item->{ID}, $amount);
-	$currentDeal{lastItemAmount} = $amount;
 }
 
 ##
