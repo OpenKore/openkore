@@ -2245,7 +2245,13 @@ sub cmdConf {
 		$pat =~ s/\*/.*/gso;
 		my @keys = grep {/$pat/i} sort keys %config;
 		error TF( "Config variables matching %s do not exist\n", $arg1 ) if !@keys;
-		message TF( "Config '%s' is %s\n", $_, defined $config{$_} ? $config{$_} : 'not set' ), "info" foreach @keys;
+		foreach my $key (@keys) {
+			if ($key =~ /password/i) {
+				message TF("Config '%s' is not displayed\n", $key), "info";
+			} else {
+				message TF("Config '%s' is %s\n", $key, defined $config{$key} ? $config{$key} : 'not set'), "info";
+			}
+		}
 
 	} elsif (!exists $config{$arg1} && !$force) {
 		error TF("Config variable %s doesn't exist\n", $arg1);
