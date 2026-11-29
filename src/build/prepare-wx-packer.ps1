@@ -1,0 +1,280 @@
+param(
+    [string]$BuildScript = 'PAR_compile_wx.bat'
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
+$buildPath = Join-Path $PSScriptRoot $BuildScript
+if (-not (Test-Path -LiteralPath $buildPath -PathType Leaf)) {
+    throw "Build script not found: $buildPath"
+}
+
+function Add-PerlCandidatesFromRoot {
+    param(
+        [System.Collections.Generic.List[string]]$List,
+        [string]$Root
+    )
+    if ([string]::IsNullOrWhiteSpace($Root)) { return }
+    $Root = $Root.Trim('"')
+    foreach ($rel in @('perl.exe', 'bin\perl.exe', 'perl\bin\perl.exe')) {
+        $candidate = Join-Path $Root $rel
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            [void]$List.Add([IO.Path]::GetFullPath($candidate))
+        }
+    }
+}
+
+function Find-PerlExecutable {
+    $candidates = [System.Collections.Generic.List[string]]::new()
+
+    if ($env:OPENKORE_PERL) {
+        Add-PerlCandidatesFromRoot -List $candidates -Root $env:OPENKORE_PERL
+    }
+
+    foreach ($cmd in @(Get-Command perl.exe -All -ErrorAction SilentlyContinue)) {
+        if ($cmd.Source -and (Test-Path -LiteralPath $cmd.Source -PathType Leaf)) {
+            [void]$candidates.Add([IO.Path]::GetFullPath($cmd.Source))
+        }
+    }
+
+    foreach ($regPath in @(
+        'HKLM:\SOFTWARE\Perl',
+        'HKLM:\SOFTWARE\WOW6432Node\Perl',
+        'HKCU:\SOFTWARE\Perl'
+    )) {
+        if (Test-Path -LiteralPath $regPath) {
+            $props = Get-ItemProperty -LiteralPath $regPath -ErrorAction SilentlyContinue
+            if ($props) {
+                foreach ($name in @('(default)', 'BinDir', 'InstallDir')) {
+                    $val = $props.$name
+                    if ($val -is [string]) { Add-PerlCandidatesFromRoot -List $candidates -Root $val }
+                }
+            }
+        }
+    }
+
+    foreach ($uninstallRoot in @(
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )) {
+        foreach ($entry in @(Get-ItemProperty -Path $uninstallRoot -ErrorAction SilentlyContinue)) {
+            if ($entry.DisplayName -and $entry.DisplayName -match 'Strawberry|Perl' -and $entry.InstallLocation) {
+                Add-PerlCandidatesFromRoot -List $candidates -Root $entry.InstallLocation
+            }
+        }
+    }
+
+    $searchRoots = [System.Collections.Generic.List[string]]::new()
+    foreach ($drive in @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' })) {
+        foreach ($sub in @('Strawberry', 'StrawberryPerl', 'Perl')) {
+            [void]$searchRoots.Add((Join-Path $drive.RootDirectory.FullName $sub))
+        }
+    }
+    $programBases = [System.Collections.Generic.List[string]]::new()
+    if ($env:ProgramFiles) { [void]$programBases.Add($env:ProgramFiles) }
+    if (${env:ProgramFiles(x86)}) { [void]$programBases.Add(${env:ProgramFiles(x86)}) }
+    if ($env:LOCALAPPDATA) { [void]$programBases.Add((Join-Path $env:LOCALAPPDATA 'Programs')) }
+    foreach ($base in $programBases) {
+        foreach ($sub in @('Strawberry', 'StrawberryPerl', 'Perl')) {
+            [void]$searchRoots.Add((Join-Path $base $sub))
+        }
+    }
+    foreach ($root in $searchRoots) {
+        Add-PerlCandidatesFromRoot -List $candidates -Root $root
+    }
+
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $unique = [System.Collections.Generic.List[string]]::new()
+    foreach ($c in $candidates) {
+        if ($seen.Add($c)) { [void]$unique.Add($c) }
+    }
+
+    if ($unique.Count -eq 0) {
+        throw 'Perl executable not found. Install 32-bit Perl with PAR::Packer 1.064 or set OPENKORE_PERL.'
+    }
+
+    foreach ($candidate in $unique) {
+        $is32Bit = $false
+        $parVersion = $null
+        & $candidate -MConfig -e 'exit($Config{ptrsize} == 4 ? 0 : 1)' 2>$null
+        if ($LASTEXITCODE -eq 0) { $is32Bit = $true }
+        if ($is32Bit) {
+            $parVersion = (& $candidate -MPAR::Packer -e 'print $PAR::Packer::VERSION' 2>$null)
+            if ($LASTEXITCODE -eq 0 -and $parVersion -eq '1.064') {
+                return $candidate
+            }
+        }
+    }
+
+    return $unique[0]
+}
+
+function Find-LocalParPackerArchive {
+    param([string]$PerlExe)
+
+    $relArchive = 'authors\id\R\RS\RSCHUPP\PAR-Packer-1.064.tar.gz'
+    $searchDirs = [System.Collections.Generic.List[string]]::new()
+
+    $keepSourceWhere = (& $PerlExe -e 'eval { require CPAN::Config; print $CPAN::Config->{keep_source_where} if defined $CPAN::Config->{keep_source_where}; }' 2>$null)
+    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($keepSourceWhere)) {
+        [void]$searchDirs.Add($keepSourceWhere.Trim())
+    }
+
+    $perlPrefix = (& $PerlExe -MConfig -e 'print $Config{prefix}' 2>$null)
+    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($perlPrefix)) {
+        $distRoot = Split-Path -Parent $perlPrefix.Trim()
+        if ($distRoot) {
+            [void]$searchDirs.Add((Join-Path $distRoot 'cpan\sources'))
+        }
+    }
+
+    $perlBin = Split-Path -Parent $PerlExe
+    $perlDir = Split-Path -Parent $perlBin
+    if ($perlDir) {
+        $distFromExe = Split-Path -Parent $perlDir
+        if ($distFromExe) {
+            [void]$searchDirs.Add((Join-Path $distFromExe 'cpan\sources'))
+        }
+    }
+
+    if ($env:USERPROFILE) {
+        [void]$searchDirs.Add((Join-Path $env:USERPROFILE '.cpan\sources'))
+    }
+    if ($env:HOME) {
+        [void]$searchDirs.Add((Join-Path $env:HOME '.cpan\sources'))
+    }
+
+    foreach ($dir in $searchDirs) {
+        $candidate = Join-Path $dir $relArchive
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            return $candidate
+        }
+    }
+    return $null
+}
+
+$temp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+$directory = Join-Path $temp ('openkore-wx-packer-' + [Guid]::NewGuid().ToString('N'))
+if (Test-Path -LiteralPath $directory) { throw 'Temporary directory already exists' }
+$null = New-Item -ItemType Directory -Path $directory
+
+$previousPath = $env:PATH
+$previousPerl5Lib = $env:PERL5LIB
+$previousLoaderReady = $env:OPENKORE_WX_LOADER_READY
+
+try {
+    $perlExe = Find-PerlExecutable
+    $perlBin = Split-Path -Parent $perlExe
+    $perlDir = Split-Path -Parent $perlBin
+    $distRoot = if ($perlDir) { Split-Path -Parent $perlDir } else { $null }
+
+    $extraPaths = [System.Collections.Generic.List[string]]::new()
+    foreach ($dir in @(
+        $perlBin,
+        $(if ($perlDir) { Join-Path $perlDir 'site\bin' }),
+        $(if ($distRoot) { Join-Path $distRoot 'c\bin' })
+    )) {
+        if ($dir -and (Test-Path -LiteralPath $dir -PathType Container)) {
+            [void]$extraPaths.Add($dir)
+        }
+    }
+    if ($extraPaths.Count -gt 0) {
+        $env:PATH = ($extraPaths -join ';') + ';' + $previousPath
+    }
+
+    & $perlExe -MConfig -e 'exit($Config{ptrsize} == 4 ? 0 : 1)'
+    if ($LASTEXITCODE -ne 0) { throw "32-bit Perl is required (found: $perlExe)" }
+    $version = & $perlExe -MPAR::Packer -e 'print $PAR::Packer::VERSION'
+    if ($LASTEXITCODE -ne 0 -or $version -ne '1.064') { throw "PAR::Packer 1.064 is required (perl: $perlExe)" }
+
+    $archive = Join-Path $directory 'PAR-Packer-1.064.tar.gz'
+    $localCache = Find-LocalParPackerArchive -PerlExe $perlExe
+    if ($env:OPENKORE_PAR_PACKER_ARCHIVE) {
+        Copy-Item -LiteralPath $env:OPENKORE_PAR_PACKER_ARCHIVE -Destination $archive
+    } elseif ($localCache) {
+        Copy-Item -LiteralPath $localCache -Destination $archive
+    } else {
+        Invoke-WebRequest -Uri 'https://cpan.metacpan.org/authors/id/R/RS/RSCHUPP/PAR-Packer-1.064.tar.gz' -OutFile $archive -UseBasicParsing
+    }
+
+    $stream = [IO.File]::OpenRead($archive)
+    try { $hash = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($stream))).Replace('-', '') } finally { $stream.Dispose() }
+    if ($hash -ne '0FC063E448E34F7CB5C69C6BE5B2258F7150187B33140DEDABD53A2C34CA3CBA') { throw 'Unexpected PAR::Packer archive hash' }
+
+    & tar.exe -xzf $archive -C $directory
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot extract PAR::Packer source' }
+
+    $source = Join-Path $directory 'PAR-Packer-1.064'
+    $boot = Join-Path $source 'myldr\boot.c'
+    $text = [IO.File]::ReadAllText($boot)
+    $old = '    rc = _wspawnvp(P_WAIT, w_my_perl, (const wchar_t* const*)w_argv);'
+    $replacement = @'
+    {
+        intptr_t child = _wspawnvp(P_NOWAIT, w_my_perl, (const wchar_t* const*)w_argv);
+        rc = -1;
+        if (child != -1) {
+            DWORD child_pid = GetProcessId((HANDLE) child);
+            DWORD initial[64], *clients = initial, capacity = 64;
+            BOOL observed = FALSE;
+            while (child_pid && WaitForSingleObject((HANDLE) child, 25) == WAIT_TIMEOUT) {
+                DWORD count = GetConsoleProcessList(clients, capacity), i;
+                BOOL attached = FALSE;
+                if (!count) break;
+                if (count > capacity) {
+                    DWORD *larger = (DWORD *)malloc(count * sizeof(DWORD));
+                    if (!larger) break;
+                    if (clients != initial) free(clients);
+                    clients = larger;
+                    capacity = count;
+                    continue;
+                }
+                for (i = 0; i < count; ++i)
+                    if (clients[i] == child_pid) attached = TRUE;
+                if (attached) observed = TRUE;
+                else if (observed) {
+                    FreeConsole();
+                    break;
+                }
+            }
+            if (clients != initial) free(clients);
+            if (WaitForSingleObject((HANDLE) child, INFINITE) == WAIT_OBJECT_0) {
+                DWORD code;
+                if (GetExitCodeProcess((HANDLE) child, &code)) rc = (int) code;
+            }
+            CloseHandle((HANDLE) child);
+        }
+    }
+'@
+    if ($text.Split(@($old), [StringSplitOptions]::None).Count -ne 2) { throw 'Unexpected PAR::Packer source' }
+    [IO.File]::WriteAllText($boot, $text.Replace($old, $replacement), [Text.Encoding]::ASCII)
+
+    Push-Location $source
+    try {
+        & $perlExe Makefile.PL
+        if ($LASTEXITCODE -ne 0) { throw 'PAR::Packer configuration failed' }
+        & gmake
+        if ($LASTEXITCODE -ne 0) { throw 'PAR::Packer build failed' }
+    } finally { Pop-Location }
+
+    $overlay = Join-Path $directory 'overlay'
+    $static = Join-Path $overlay 'PAR\StrippedPARL'
+    New-Item -ItemType Directory -Path $static -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $source 'myldr\Static.pm') -Destination $static
+
+    $env:PERL5LIB = if ($previousPerl5Lib) { "$overlay;$previousPerl5Lib" } else { $overlay }
+    $env:OPENKORE_WX_LOADER_READY = '1'
+
+    Push-Location $repo
+    try {
+        & cmd.exe /d /c $buildPath
+        if ($LASTEXITCODE -ne 0) { throw "$BuildScript failed" }
+    } finally { Pop-Location }
+} finally {
+    $env:PATH = $previousPath
+    $env:PERL5LIB = $previousPerl5Lib
+    $env:OPENKORE_WX_LOADER_READY = $previousLoaderReady
+    $target = [IO.Path]::GetFullPath($directory)
+    if (-not $target.StartsWith($temp, [StringComparison]::OrdinalIgnoreCase) -or $target -eq $temp) { throw 'Invalid temporary directory' }
+    if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
+}
