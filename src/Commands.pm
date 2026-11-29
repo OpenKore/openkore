@@ -54,6 +54,8 @@ undef %completions;
 
 sub initHandlers {
 	register(
+		['consoleopen', T("Open the Windows console window."), \&cmdConsoleWindow],
+		['consoleclose', T("Close the Windows console window and suppress rendering."), \&cmdConsoleWindow],
 		['a', [
 			T("Attack a monster."),
 			[ T("<monster #>"), T("attack the specified monster") ],
@@ -1679,10 +1681,10 @@ sub cmdCart {
 		message T("Trying to released the cart...\n");
 
 	} elsif ($arg1 eq "change") {
-		if ($arg2 =~ m/^[1-5]$/) {
+		if ($arg2 =~ m/^(?:[1-9]|13)$/) {
 			$messageSender->sendChangeCart($arg2);
 		} else {
-			error T("Usage: cart change <1-5>\n");
+			error T("Usage: cart change <1-9|13>\n");
 		}
 
 	} else {
@@ -2517,10 +2519,9 @@ sub cmdDrop {
 		return;
 	}
 	my (undef, $args) = @_;
-	my ($arg1) = $args =~ /^(\d+[\d,-]*)/;
-	my ($arg2) = $args =~ /^[\d,-]+ (\d+)$/;
+	my ($arg1, $arg2) = ($args // '') =~ /\A(\d+(?:-\d+)?(?:,+\d+(?:-\d+)?)*,*)(?:\h+(\d+))?\h*\z/;
 
-	if ($arg1 eq "") {
+	if (!defined $arg1) {
 		error T("Syntax Error in function 'drop' (Drop Inventory Item)\n" .
 			"Usage: drop <inventory_item_list> [<amount>]\n");
 	} else {
@@ -3228,7 +3229,7 @@ sub cmdSlave {
 				return;
 			}
 			my $skill = new Skill(idn => $args[2]);
-			if (!$skill->getIDN() || !$char->{skills}{$skill->getHandle()}) {
+			if (!$skill->getIDN() || !$slave->{skills}{$skill->getHandle()}) {
 				error TF("Error in function '%s skills add' (Add Skill Point)\n" .
 					"Skill %s does not exist.\n", $cmd, $args[2]);
 			} elsif ($slave->{points_skill} < 1) {
@@ -3525,6 +3526,17 @@ sub cmdGmremove {
 	$messageSender->sendGMRemove($args);
 }
 
+sub cmdConsoleWindow {
+	my ($command) = @_;
+	my $method = $command eq 'consoleopen' ? 'openConsole' : 'closeConsole';
+	if (!$interface->can($method)) {
+		error T("Console window commands require the Windows Console interface.\n");
+		return;
+	}
+	$interface->$method();
+	message($command eq 'consoleopen' ? T("Console opened.\n") : T("Console closed.\n"));
+}
+
 sub cmdGuild {
 	my (undef, $args) = @_;
 	my ($arg1, $arg2) = split(' ', $args, 2);
@@ -3627,7 +3639,11 @@ sub cmdGuild {
 			return;
 		}
 
-		$messageSender->sendGuildJoin($incomingGuild{ID}, $arg2);
+		if ($incomingGuild{Type} == 2) {
+			$messageSender->sendGuildAlly($incomingGuild{ID}, $arg2);
+		} else {
+			$messageSender->sendGuildJoin($incomingGuild{ID}, $arg2);
+		}
 		undef %incomingGuild;
 		if ($arg2) {
 			message T("You accepted the guild join request.\n"), "success";
@@ -3910,6 +3926,7 @@ sub cmdInventory {
 	}
 
 	if ($arg1 eq "" || $arg1 eq "eq" || $arg1 eq "neq" || $arg1 eq "u" || $arg1 eq "nu") {
+		my %willSell = map { $_->{binID} => 1 } _currentSellList();
 		my @useable;
 		my @equipment;
 		my @uequipment;
@@ -3947,7 +3964,7 @@ sub cmdInventory {
 			# Translation Comment: List of equipment items worn by character
 			$msg .= T("-- Equipment (Equipped) --\n");
 			foreach my $item (@equipment) {
-				$sell = defined(findIndex(\@sellList, "binID", $item->{binID})) ? T("Will be sold") : "";
+				$sell = $willSell{$item->{binID}} ? T("Will be sold") : "";
 				$display = sprintf("%-3d [%-6d] %s -- %s", $item->{binID}, $item->{nameID}, $item->{name}, $item->{equipped});
 				$msg .= sprintf("%-57s %s\n", $display, $sell);
 			}
@@ -3957,7 +3974,7 @@ sub cmdInventory {
 			# Translation Comment: List of equipment items NOT worn
 			$msg .= T("-- Equipment (Not Equipped) --\n");
 			foreach my $item (@uequipment) {
-				$sell = defined(findIndex(\@sellList, "binID", $item->{binID})) ? T("Will be sold") : "";
+				$sell = $willSell{$item->{binID}} ? T("Will be sold") : "";
 				$display = sprintf("%-3d [%-6d]  %s (%s)", $item->{binID}, $item->{nameID}, $item->{name}, $item->{type});
 				$display .= " x $item->{amount}" if $item->{amount} > 1;
 				$display .= $item->{identified};
@@ -3975,7 +3992,7 @@ sub cmdInventory {
 				$display = $item->{name};
 				$display .= " x $item->{amount}";
 				# Translation Comment: Tell if the item is marked to be sold
-				$sell = defined(findIndex(\@sellList, "binID", $index)) ? T("Will be sold") : "";
+				$sell = $willSell{$index} ? T("Will be sold") : "";
 				$msg .= swrite(
 					"@<<< @<<<<<<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<",
 					[$index, $nameID, $display, $sell]);
@@ -3991,7 +4008,7 @@ sub cmdInventory {
 				my $nameID = "[".$item->{nameID}."]";
 				$display = $item->{name};
 				$display .= " x $item->{amount}";
-				$sell = defined(findIndex(\@sellList, "binID", $index)) ? T("Will be sold") : "";
+				$sell = $willSell{$index} ? T("Will be sold") : "";
 				$msg .= swrite(
 					"@<<< @<<<<<<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<",
 					[$index, $nameID, $display, $sell]);
@@ -4646,7 +4663,7 @@ sub cmdPet {
 				"Egg: %s could not be found.\n", $args[1]);
 		}
 
-	} elsif ((!%pet||!$pet{hungry}) && defined $args[0]) {
+	} elsif (!defined $pet{hungry} && defined $args[0]) {
 		error T("Error in function 'pet' (Pet Management)\n" .
 			"You don't have a pet.\n");
 
@@ -5142,6 +5159,7 @@ sub cmdReload {
 			error T("No map to load a field for.\n");
 			return;
 		}
+		Field::clearFileCache();
 		my $newField = eval { new Field(name => $map) };
 		if (my $e = caught('FileNotFoundException', 'IOException')) {
 			error TF("Cannot load field %s: %s\n", $map, $e);
@@ -5175,15 +5193,16 @@ sub cmdReloadCode2 {
 }
 
 sub cmdRelog {
-	my (undef, $arg) = @_;
+	my $arg = $_[1] // '';
+	$arg =~ s/\A\s+|\s+\z//g;
 	#stay offline if arg is 0
-	if (defined $arg && $arg == 0) {
+	if ($arg =~ /\A0+\z/) {
 		offlineMode();
-	} elsif (!$arg || $arg =~ /^\d+$/) {
+	} elsif ($arg eq '' || $arg =~ /\A[0-9]+\z/) {
 		@cmdQueueList = ();
 		$cmdQueue = 0;
 		relog($arg);
-	} elsif ($arg =~ /^\d+\.\.\d+$/) {
+	} elsif ($arg =~ /\A[0-9]+\.\.[0-9]+\z/) {
 		# range support
 		my @numbers = split(/\.\./, $arg);
 		if ($numbers[0] > $numbers[1]) {
@@ -5275,6 +5294,13 @@ sub cmdRespawn {
 	}
 }
 
+sub _currentSellList {
+	return grep {
+		my $item = $char->inventory->getByID($_->{ID});
+		$item && (!$_->{item} || $item == $_->{item});
+	} @sellList;
+}
+
 sub cmdSell {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -5286,12 +5312,13 @@ sub cmdSell {
 		$messageSender->sendNPCBuySellList($talk{ID}, 1);
 
 	} elsif ($args[0] eq "list") {
-		if (@sellList == 0) {
+		my @items = _currentSellList();
+		if (@items == 0) {
 			message T("Your sell list is empty.\n"), "info";
 		} else {
 			my $msg = center(T(" Sell List "), 41, '-') ."\n".
 				T("#   Item                           Amount\n");
-			foreach my $item (@sellList) {
+			foreach my $item (@items) {
 				$msg .= sprintf("%-3d %-30s %d\n", $item->{binID}, $item->{name}, $item->{amount});
 			}
 			$msg .= ('-'x41) . "\n";
@@ -5299,6 +5326,9 @@ sub cmdSell {
 		}
 
 	} elsif ($args[0] eq "done") {
+		my $queued = @sellList;
+		@sellList = _currentSellList();
+		warning T("Skipped sell list entries whose inventory items changed.\n") if @sellList < $queued;
 		completeNpcSell(\@sellList);
 	} elsif ($args[0] eq "cancel") {
 		@sellList = ();
@@ -5315,6 +5345,7 @@ sub cmdSell {
 	} else {
 		my @items = Actor::Item::getMultiple($args[0]);
 		if (@items > 0) {
+			@sellList = _currentSellList();
 			foreach my $item (@items) {
 				my %obj;
 
@@ -5325,6 +5356,7 @@ sub cmdSell {
 				next if ($item->{equipped});
 
 				$obj{name} = $item->nameString();
+				$obj{item} = $item;
 				$obj{ID} = $item->{ID};
 				$obj{binID} = $item->{binID};
 				if (!$args[1] || $args[1] > $item->{amount}) {
@@ -6329,7 +6361,7 @@ sub cmdUnequip {
 			}
 		}
 		for my $e (@equipment) {
-			my $item = Actor::Item::get($e->{name}, undef, 0);
+			my $item = $char->inventory->get($e->{binID});
 			$item->unequip();
 		}
 		return;
@@ -7303,7 +7335,7 @@ sub cmdQuest {
 				my $msg = center (' ' . ($quests_lut{$args[1]}{title} || T('Quest Info')) . ' ', 79, '-') . "\n";
 				$msg .= "$quests_lut{$args[1]}{summary}\n" if $quests_lut{$args[1]}{summary};
 				$msg .= TF("Objective: %s\n", $quests_lut{$args[1]}{objective}) if $quests_lut{$args[1]}{objective};
-				$msg .= $quests_lut{$args[1]}{active} ? T("active") : T("inactive") . "\n";
+				$msg .= ($questList->{$args[1]} && $questList->{$args[1]}{active} ? T("active") : T("inactive")) . "\n";
 				message $msg;
 			} else {
 				message T("Unknown quest\n"), "info";
@@ -7958,8 +7990,8 @@ sub cmdRodex {
 
 		my ($index, $amount) = parseArgs($arg2);
 		$amount = defined $amount ? $amount : 1;
-		my $rodex_item = $rodexWrite->{items}->get($index);
 		my $item = $char->inventory->get($index);
+		my $rodex_item = $item && $rodexWrite->{items}->getByID($item->{ID});
 
 		if (!$item) {
 			error TF("Error in function 'rodex add' (Add item to rodex mail)\n" .
@@ -8103,7 +8135,7 @@ sub cmdRodex {
 				}
 			}
 
-		} else {
+		} elsif ($arg2 eq "") {
 			$arg2 = $rodexList->{current_read} if ($rodexList->{current_read});
 		}
 
@@ -8148,7 +8180,7 @@ sub cmdRodex {
 				}
 			}
 
-		} else {
+		} elsif ($arg2 eq "") {
 			$arg2 = $rodexList->{current_read} if ($rodexList->{current_read});
 		}
 

@@ -117,6 +117,8 @@ sub iterate {
 	$char->processTask("route", onError => sub {
 		my ($task, $error) = @_;
 		AI::Attack::note_approach_route_failure($task, $error);
+		$ai_v{lockMap_routeFailed} = { time => time, map => $field->baseName, lockMap => $config{lockMap} }
+			if $task->{isToLockMap} && $task->isa('Task::MapRoute') && $error->{code} == Task::MapRoute::CANNOT_CALCULATE_ROUTE();
 		if (!($task->isa('Task::MapRoute') && $error->{code} == Task::MapRoute::TOO_MUCH_TIME())
 		 && !($task->isa('Task::Route') && $error->{code} == Task::Route::TOO_MUCH_TIME())) {
 			error("$error->{message}\n");
@@ -946,6 +948,14 @@ sub processSkillUse {
 
 			# Use skill if we haven't done so yet
 			} elsif (!$args->{skill_used}) {
+				if (!($char->{permitSkill} && $char->{permitSkill}->getHandle() eq $args->{skillHandle})
+				  && grep { $char->{statuses}{$_} && $char->{statuses}{$_}{tick} } 'EFST_POSTDELAY', "$args->{skillHandle}_DELAY") {
+					if (timeOut($args->{giveup})) {
+						AI::dequeue();
+						${$args->{ret}} = 'timeout' if ($args->{ret});
+					}
+					last SKILL_USE;
+				}
 				if ($char->{last_skill_used_is_continuous}) {
 					message T("Stoping rolling\n");
 					$messageSender->sendStopSkillUse($char->{last_continuous_skill_used});
@@ -1319,22 +1329,19 @@ sub processTransferItems {
 			redo;
 		}
 
+		my $amount = min( $item->{amount}, $row->{amount} || $item->{amount} );
 		#verify if we can carry the amount of item
 		#if you're sending to storage, doesn't need to check weight
 		#if there is no information about weight, there's no point in check
-		if ($row->{target} ne 'storage' && $item->weight() && $config{itemsCheckWeight}) {
-			my $freeWeight;
-			if ($row->{target} eq 'inventory') {
-				$freeWeight = int ($char->{weight_max} - $char->{weight});
-			} else { #if target not inventory, then is cart!
-				$freeWeight = int ($char->cart->{weight_max} - $char->cart->{weight});
-			}
-			my $weightNeeded = min( $item->{amount}, $row->{amount} || $item->{amount} ) * ($item->weight()/10);
-
-			if ($weightNeeded > $freeWeight) {
-				#need to low down the amount
-				$row->{amount} = $freeWeight / ( $item->weight()/10 );
-				warning TF("Amount of %s is more than you can carry, getting the maximum possible (%d)\n", $row->{item}, $row->{amount});
+		if ($row->{target} ne 'storage' && $config{itemsCheckWeight} && (my $itemWeight = $item->weight())) {
+			my $carrier = $row->{target} eq 'inventory' ? $char : $target;
+			if ($carrier->{weight_max} && defined $carrier->{weight}) {
+				my $freeWeight = int($carrier->{weight_max} - $carrier->{weight});
+				if ($amount * ($itemWeight / 10) > $freeWeight) {
+					$amount = max(0, int($freeWeight / ($itemWeight / 10)));
+					warning TF("Amount of %s is more than you can carry, getting the maximum possible (%d)\n", $row->{item}, $amount);
+					redo unless $amount;
+				}
 			}
 		}
 
@@ -1346,7 +1353,7 @@ sub processTransferItems {
 		my $target_item = $target->getByName( $row->{item}->{name} );
 		my $stack_limit = $target->item_max_stack( $row->{item}->{nameID} );
 
-		my $amount = min($stack_limit, min( $item->{amount}, $row->{amount} || $item->{amount} ));
+		$amount = min($stack_limit, $amount);
 		if ( $stack_limit - $amount < 0 || $target_item->{amount} - $stack_limit == 0) {
 			error TF("Unable to add %s to %s. You can't stack over %s of this item\n", $item->name, $row->{target}, $stack_limit);
 			redo;
@@ -1410,12 +1417,14 @@ sub processAutoMakeArrow {
 			next if (!$item);
 			if ($arrowcraft_items{lc($item->{name})}) {
 				$messageSender->sendArrowCraft($item->{nameID});
+				$char->{selected_craft} = 1;
 				debug "Making item\n", "ai_makeItem";
 				$nMake++;
 				last;
 			}
 		}
 		$messageSender->sendArrowCraft(-1) if ($nMake == 0 && $max > 0);
+		undef @arrowCraftID;
 		if ($nMake == 0 && !$useArrowCraft){
 			for my $item (@{$char->inventory}) {
 				if ($arrowcraft_items{lc($item->{name})}) {
@@ -1793,29 +1802,26 @@ sub processAutoStorage {
 						$item{amount_get} = ($item{storage}{amount} >= $item{amount_needed})? $item{amount_needed} : $item{storage}{amount};
 					}
 
+					if (my $last = $args->{getAuto_lastWithdrawal}) {
+						my ($index, $lastItem, $lastAmount) = @$last;
+						$args->{retry} = 0 if $index != $args->{index} || $lastItem->{amount} < $lastAmount;
+					}
+
 					# Try at most 3 times to get the item
 					if (($item{amount_get} > 0) && ($args->{retry} < 3)) {
-
+						my $amount = min($item{amount_get}, $storeItem->{amount});
 						my $batchSize = $config{"getAuto_$args->{index}"."_batchSize"};
 
 						if ($batchSize && $batchSize < $item{amount_get}) {
-
-							my $remaining = $item{amount_get} - $batchSize;
-							$item{amount_get} = $batchSize;
-
-							# Last loop attempted to get batchSize of item and succeeded
-							if ($args->{getAuto_batchSize_remaining} && $args->{getAuto_batchSize_remaining} != $remaining) {
-								$args->{retry} = 0;
-							}
-
-							$args->{getAuto_batchSize_remaining} = $remaining;
-
-							message TF("Attempt to get %s (batchSize) x %s from storage, retry: %s, remaining %s\n", $item{amount_get}, $item{name}, $ai_seq_args[0]{retry}, $args->{getAuto_batchSize_remaining}), "storage", 1;
+							$amount = min($amount, $batchSize);
+							my $remaining = $item{amount_get} - $amount;
+							message TF("Attempt to get %s (batchSize) x %s from storage, retry: %s, remaining %s\n", $amount, $item{name}, $ai_seq_args[0]{retry}, $remaining), "storage", 1;
 						} else {
-							message TF("Attempt to get %s x %s from storage, retry: %s\n", $item{amount_get}, $item{name}, $ai_seq_args[0]{retry}), "storage", 1;
+							message TF("Attempt to get %s x %s from storage, retry: %s\n", $amount, $item{name}, $ai_seq_args[0]{retry}), "storage", 1;
 						}
 
-						$messageSender->sendStorageGet($storeItem->{ID}, $item{amount_get});
+						$args->{getAuto_lastWithdrawal} = [$args->{index}, $storeItem, $storeItem->{amount}];
+						$messageSender->sendStorageGet($storeItem->{ID}, $amount);
 						$timeout{ai_storageAuto}{time} = time;
 						$args->{retry}++;
 						return;
@@ -1852,7 +1858,7 @@ sub processAutoStorage {
 					# We got the item, or we tried 3 times to get it, but failed.
 					# Increment index and process the next item.
 					$args->{index}++;
-					$args->{getAuto_batchSize_remaining} = 0;
+					delete $args->{getAuto_lastWithdrawal};
 					$args->{retry} = 0;
 				}
 				Misc::checkValidity("AutoStorage part 4");
@@ -2405,6 +2411,9 @@ sub processLockMap {
 			my %args;
 			Plugins::callHook('AI/lockMap', \%args);
 			unless ($args{'return'}) {
+				my $failed = $ai_v{lockMap_routeFailed};
+				return if $failed && $failed->{map} eq $field->baseName && $failed->{lockMap} eq $config{lockMap}
+					&& !timeOut($failed->{time}, $timeout{ai_lockMap_retry}{timeout} || 10);
 				my ($cell, $i);
 				if ($config{'lockMap_x'} || $config{'lockMap_y'}) {
 					eval {
@@ -3071,6 +3080,13 @@ sub processAutoItemUse {
 ##### AUTO-SKILL USE #####
 sub processAutoSkillUse {
 	my ($slave) = @_;
+	# Slave and player checks use independent clocks; zero means no throttling.
+	if (($timeout{ai_selfSkill_check}{timeout} // 0) > 0) {
+		my $check = $slave ? ($slave->{ai_selfSkill_check} ||= {}) : $timeout{ai_selfSkill_check};
+		$check->{timeout} = $timeout{ai_selfSkill_check}{timeout} if $slave;
+		return unless timeOut($check);
+		$check->{time} = time;
+	}
 	return if ($char->{muted});
 	if (!$slave) {
 		my $routeIndex = AI::findAction("route");
@@ -3111,7 +3127,7 @@ sub processAutoSkillUse {
 				$smartHeal_lv = $i;
 				$sp_req = 10 + ($i * 3);
 				if ($config{useSelf_skill_smartHeal} == 2) {
-					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * (1 + $meditatioBonus) + ($char->{'attack_magic_min'});
+					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * $meditatioBonus + ($char->{'attack_magic_min'});
 				} else {
 					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * $meditatioBonus;
 				}
@@ -3142,6 +3158,13 @@ sub processAutoSkillUse {
 ##### PARTY-SKILL USE #####
 sub processPartySkillUse {
 	my ($slave) = @_;
+	# Slave and player checks use independent clocks; zero means no throttling.
+	if (($timeout{ai_partySkill_check}{timeout} // 0) > 0) {
+		my $check = $slave ? ($slave->{ai_partySkill_check} ||= {}) : $timeout{ai_partySkill_check};
+		$check->{timeout} = $timeout{ai_partySkill_check}{timeout} if $slave;
+		return unless timeOut($check);
+		$check->{time} = time;
+	}
 	return if ($char->{muted});
 	if ($slave ? ($slave->isIdle() || $slave->is(qw(route move follow attack))) : (AI::isIdle() || AI::is(qw(route mapRoute follow sitAuto take items_gather items_take attack move)))) {
 		my $realMyPos = calcPosFromPathfinding($field, $slave || $char);
@@ -3241,7 +3264,7 @@ sub processPartySkillUse {
 				$smartHeal_lv = $i;
 				$sp_req = 10 + ($i * 3);
 				if ($config{useSelf_skill_smartHeal} == 2) {
-					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * (1 + $modifier) + ($char->{'attack_magic_min'});
+					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * $modifier + ($char->{'attack_magic_min'});
 				} else {
 					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * $modifier;
 				}
@@ -3254,7 +3277,7 @@ sub processPartySkillUse {
 			$party_skill{lvl} = $smartHeal_lv;
 		}
 		if (defined $party_skill{targetID}) {
-			debug qq~Party Skill used ($party_skill{target}) Skills Used: $config{$party_skill{prefix}} (lvl $party_skill{lvl})\n~, "skill";
+			debug qq~Party Skill used ($party_skill{target}) Skills Used: $config{$party_skill{prefix}} (lvl $party_skill{lvl})\n~, "skill" if Log::debugEnabled("skill");
 			ai_skillUse2(
 				$party_skill{skillObject},
 				$party_skill{lvl},
@@ -3269,6 +3292,11 @@ sub processPartySkillUse {
 
 ##### MONSTER SKILL USE #####
 sub processMonsterSkillUse {
+	# Zero disables this optional scan interval and preserves stock scheduling.
+	if (($timeout{ai_monsterSkill_check}{timeout} // 0) > 0) {
+		return unless timeOut($timeout{ai_monsterSkill_check});
+		$timeout{ai_monsterSkill_check}{time} = time;
+	}
 	return if ($char->{muted});
 	if (AI::isIdle() || AI::is(qw(route mapRoute follow sitAuto take items_gather items_take attack move))) {
 		for (my $i = 0; exists $config{"monsterSkill_$i"}; $i++) {
@@ -3370,7 +3398,7 @@ sub processAutoAttack {
 
 	return if (AI::inQueue("attack"));
 	
-	if (AI::isIdle() || AI::is(qw/route follow sitAuto take items_gather items_take/)
+	if ((AI::isIdle() || AI::is(qw/route follow sitAuto take items_gather items_take/))
 	     # Don't auto-attack monsters while taking loot, and itemsTake/GatherAuto >= 2
 	  && !($config{'itemsTakeAuto'} >= 2 && AI::inQueue("take", "items_take"))
 	  && !($config{'itemsGatherAuto'} >= 2 && AI::inQueue("take", "items_gather"))
@@ -3689,7 +3717,11 @@ sub processItemsGather {
 
 ##### AUTO-TELEPORT #####
 sub processAutoTeleport {
-	return if (AI::inQueue("teleport", "NPC"));
+	return if (AI::inQueue("NPC"));
+	if (defined(my $index = AI::findAction('teleport'))) {
+		my $task = AI::args($index);
+		return unless UNIVERSAL::isa($task, 'Task::Teleport::Random') && !$task->{flee};
+	}
 
 	my $safe = 0;
 
@@ -3754,7 +3786,7 @@ sub processAutoTeleport {
 	) {
 		message T("Teleporting due to insufficient HP/SP or too many aggressives\n"), "teleport";
 		$ai_v{temp}{clear_aiQueue} = 1;
-		ai_useTeleport(1);
+		ai_useTeleport(1, flee => 1);
 		$timeout{ai_teleport_hp}{time} = time;
 		return;
 	}
@@ -3769,7 +3801,7 @@ sub processAutoTeleport {
 			if ($teleAuto == 1 && !$char->{dead}) {
 				message TF("Teleporting to avoid %s\n", $monsters{$_}{name}), "teleport";
 				$ai_v{temp}{clear_aiQueue} = 1;
-				ai_useTeleport(1);
+				ai_useTeleport(1, flee => 1);
 				$timeout{ai_teleport_away}{time} = time;
 				return;
 			} elsif ($teleAuto < 0 && !$char->{dead}) {
@@ -3780,7 +3812,7 @@ sub processAutoTeleport {
 					if ($field->canMove($realMyPos, $pos)) {
 						message TF("Teleporting due to monster being too close %s\n", $monsters{$_}{name}), "teleport";
 						$ai_v{temp}{clear_aiQueue} = 1;
-						ai_useTeleport(1);
+						ai_useTeleport(1, flee => 1);
 						$timeout{ai_teleport_away}{time} = time;
 						return;
 					}
@@ -4174,6 +4206,11 @@ sub processRepairAuto {
             $name = itemNameSimple($repairListItem->{nameID});
             if (existsInList($config{'repairAuto_list'}, $name) || !$config{'repairAuto_list'}) {
                 $messageSender->sendRepairItem($repairListItem);
+                if (defined(my $repairIndex = AI::findAction("repairAuto"))) {
+                    my $args = AI::args($repairIndex);
+                    $args->{waitingForList} = 0;
+                    $args->{repairing} = 1;
+                }
                 $timeout{ai_repair}{time} = time;
                 return;
             }
@@ -4195,8 +4232,8 @@ sub processSendIgnoreAll {
 }
 
 sub processFeed {
-	if ($config{pet_autoFeed} && timeOut($timeout{ai_petFeed}) && %pet && $pet{hungry} && ($pet{hungry} <= $config{pet_hunger} || $pet{hungry} <= $config{pet_return})) {
-		if ($pet{hungry} <= $config{pet_return} && %pet && $pet{hungry}) {
+	if ($config{pet_autoFeed} && timeOut($timeout{ai_petFeed}) && defined $pet{hungry} && ($pet{hungry} <= $config{pet_hunger} || $pet{hungry} <= $config{pet_return})) {
+		if ($pet{hungry} <= $config{pet_return}) {
 			message TF("Pet hunger reaches the return value.\n");
 			$messageSender->sendPetMenu(3);
 			undef %pet; # todo: instead undef %pet when the actor (our pet) dissapears, this is safer (xkore)

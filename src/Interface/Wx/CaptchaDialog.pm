@@ -11,7 +11,7 @@
 package Interface::Wx::CaptchaDialog;
 
 use strict;
-use List::Util qw(min);
+use List::Util qw(min max);
 use Interface::Wx::Utils qw(wxFilePath);
 use Wx ':everything';
 use Wx::Event qw(EVT_TEXT_ENTER EVT_BUTTON);
@@ -45,13 +45,16 @@ sub _buildGUI {
 	
 	my $bitmap = new Wx::Bitmap (new Wx::Image (wxFilePath($imageFile), wxBITMAP_TYPE_ANY));
 	my $viewport = new Wx::ScrolledWindow ($self, wxID_ANY);
-	$viewport->SetScrollRate (8, 8);
+	$viewport->SetScrollRate (8, 8) if $bitmap->IsOk;
 	my $imageSizer = new Wx::BoxSizer (wxVERTICAL);
 	$imageSizer->Add (new Wx::StaticBitmap ($viewport, wxID_ANY, $bitmap), 0);
 	$viewport->SetSizer ($imageSizer);
 
-	my $displayIndex = $self->GetParent ? Wx::Display::GetFromWindow($self->GetParent) : 0;
-	my $area = Wx::Display->new($displayIndex == wxNOT_FOUND ? 0 : $displayIndex)->GetClientArea;
+	my $area = Wx::GetClientDisplayRect();
+	if ($self->GetParent && Wx::Display->can('GetFromWindow')) {
+		my $displayIndex = Wx::Display::GetFromWindow($self->GetParent);
+		$area = Wx::Display->new($displayIndex)->GetClientArea if $displayIndex >= 0;
+	}
 	$viewport->SetMinSize ([min($bitmap->GetWidth, int($area->GetWidth * 0.75)),
 		min($bitmap->GetHeight, int($area->GetHeight * 0.75))]);
 	$sizer->Add ($viewport, 1, wxALL | wxGROW, 8);
@@ -77,6 +80,10 @@ sub _buildGUI {
 
 	$self->SetSizerAndFit($sizer);
 	$viewport->FitInside;
+	my $size = $self->GetSize;
+	my $position = $self->GetPosition;
+	$self->Move(max($area->GetX, min($position->x, $area->GetRight - $size->GetWidth + 1)),
+		max($area->GetY, min($position->y, $area->GetBottom - $size->GetHeight + 1)));
 	$self->{text} = $text;
 	$text->SetFocus;
 }

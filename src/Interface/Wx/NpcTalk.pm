@@ -331,8 +331,7 @@ sub npcContinue {
 sub npcResponses {
 	my ($self, $responses) = @_;
 	
-	$self->{listResponses}->Clear;
-	$self->{listResponses}->Append ($_) foreach $responses;
+	$self->{listResponses}->Set ($responses);
 	
 	$self->_onAction ('responses', T('Choose a response'));
 }

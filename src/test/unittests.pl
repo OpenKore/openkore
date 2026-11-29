@@ -26,9 +26,10 @@ my @tests = qw(
 	PluginsHookTest
 	FileParsersTest
 	DynamicPortalGroupsTest
-	NetworkTest
+	NetworkTest RodexCoreTest
 	QuestReceiveTest
 	FieldTest
+	NativeClosestWalkableTest
 	XConfTest
 );
 if ($^O eq 'MSWin32') {

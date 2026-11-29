@@ -535,6 +535,7 @@ use constant {
 	CONFIG_CALL => 1,
 	CONFIG_PET_AUTOFEED => 2,
 	CONFIG_HOMUNCULUS_AUTOFEED => 3,
+	CONFIG_DISABLE_SHOWCOSTUMES => 5,
 };
 
 #expand_inventory_result
@@ -921,6 +922,9 @@ sub received_characters {
 			$character = new Actor::You;
 		}
 
+		# The character object can be reused across logins. Rodex quota
+		# observations are scoped to the game session, not the object lifetime.
+		delete $character->{rodex};
 		@{$character}{@{$char_info->{keys}}} = unpack($char_info->{types}, substr($args->{charInfo}, $i, $masterServer->{charBlockSize}));
 		$character->{exp64BasePending} = exists $temporary_character->{exp_2};
 		$character->{exp64JobPending} = exists $temporary_character->{exp_job_2};
@@ -1334,7 +1338,7 @@ sub map_loaded {
 		# Request for Guild Information
 		$messageSender->sendGuildRequestInfo(0) unless (grep { $masterServer->{serverType} eq $_ } qw(twRO ROla)); # some servers does not send this packet
 
-		$messageSender->sendRequestCashItemsList() if (grep { $masterServer->{serverType} eq $_ } qw(bRO idRO_Renewal twRO ROla)); # tested at bRO 2013.11.30, request for cashitemslist
+		$messageSender->sendRequestCashItemsList() if ((grep { $masterServer->{serverType} eq $_ } qw(bRO idRO_Renewal twRO ROla)) || ($masterServer->{serverType} =~ /^kRO_/ && exists $rpackets{'08C9'})); # tested at bRO 2013.11.30, request for cashitemslist
 		$messageSender->sendCashShopOpen() if ($config{whenInGame_requestCashPoints});
 
 		# request to unfreeze char - alisonrag
@@ -1749,7 +1753,7 @@ sub stat_info {
 		return;
 	}
 
-	my $value = $args->{switch} eq '0ACB' ? _signedExp64($args->{val}, $args->{val2}) : $args->{val};
+	my $value = ($args->{switch} eq '0ACB' || $args->{switch} eq '0BA5') ? _signedExp64($args->{val}, $args->{val2}) : $args->{val};
 
 	if ($actor->isa('Actor::You')) {
 		if ($args->{type} == VAR_EXP && delete $actor->{exp64BasePending} && $args->{switch} eq '0ACB') {
@@ -1789,51 +1793,51 @@ sub stats_added {
 	} else {
 		if ($args->{type} == VAR_STR) {
 			$char->{str} = $args->{val};
-			debug "Strength: $args->{val}\n", "parseMsg";
+			debug "Strength: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_AGI) {
 			$char->{agi} = $args->{val};
-			debug "Agility: $args->{val}\n", "parseMsg";
+			debug "Agility: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_VIT) {
 			$char->{vit} = $args->{val};
-			debug "Vitality: $args->{val}\n", "parseMsg";
+			debug "Vitality: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_INT) {
 			$char->{int} = $args->{val};
-			debug "Intelligence: $args->{val}\n", "parseMsg";
+			debug "Intelligence: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_DEX) {
 			$char->{dex} = $args->{val};
-			debug "Dexterity: $args->{val}\n", "parseMsg";
+			debug "Dexterity: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_LUK) {
 			$char->{luk} = $args->{val};
-			debug "Luck: $args->{val}\n", "parseMsg";
+			debug "Luck: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_SP_POW) {
 			$char->{pow} = $args->{val};
-			debug "Power: $args->{val}\n", "parseMsg";
+			debug "Power: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_SP_STA) {
 			$char->{sta} = $args->{val};
-			debug "Stamina: $args->{val}\n", "parseMsg";
+			debug "Stamina: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_SP_WIS) {
 			$char->{wis} = $args->{val};
-			debug "Wisdom: $args->{val}\n", "parseMsg";
+			debug "Wisdom: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_SP_SPL) {
 			$char->{spl} = $args->{val};
-			debug "Spell: $args->{val}\n", "parseMsg";
+			debug "Spell: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_SP_CON) {
 			$char->{con} = $args->{val};
-			debug "Concentration: $args->{val}\n", "parseMsg";
+			debug "Concentration: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} elsif ($args->{type} == VAR_SP_CRT) {
 			$char->{crt} = $args->{val};
-			debug "Creative: $args->{val}\n", "parseMsg";
+			debug "Creative: $args->{val}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 
 		} else {
 			error "$args->{type}: $args->{val}\n", "parseMsg";
@@ -1906,27 +1910,27 @@ sub stat_info2 {
 	if ($type == VAR_STR) {
 		$char->{str} = $val;
 		$char->{str_bonus} = $val2;
-		debug "Strength: $val + $val2\n", "parseMsg";
+		debug "Strength: $val + $val2\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} elsif ($type == VAR_AGI) {
 		$char->{agi} = $val;
 		$char->{agi_bonus} = $val2;
-		debug "Agility: $val + $val2\n", "parseMsg";
+		debug "Agility: $val + $val2\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} elsif ($type == VAR_VIT) {
 		$char->{vit} = $val;
 		$char->{vit_bonus} = $val2;
-		debug "Vitality: $val + $val2\n", "parseMsg";
+		debug "Vitality: $val + $val2\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} elsif ($type == VAR_INT) {
 		$char->{int} = $val;
 		$char->{int_bonus} = $val2;
-		debug "Intelligence: $val + $val2\n", "parseMsg";
+		debug "Intelligence: $val + $val2\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} elsif ($type == VAR_DEX) {
 		$char->{dex} = $val;
 		$char->{dex_bonus} = $val2;
-		debug "Dexterity: $val + $val2\n", "parseMsg";
+		debug "Dexterity: $val + $val2\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} elsif ($type == VAR_LUK) {
 		$char->{luk} = $val;
 		$char->{luk_bonus} = $val2;
-		debug "Luck: $val + $val2\n", "parseMsg";
+		debug "Luck: $val + $val2\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} elsif ($type >= VAR_SP_POW && $type <= VAR_SP_CRT) {
 		my $stat = (qw(pow sta wis spl con crt))[$type - VAR_SP_POW];
 		$char->{$stat} = $val;
@@ -2373,23 +2377,23 @@ typedef enum <unnamed-tag> {
 			Plugins::callHook('portal_exist', {portal => $actor});
 
 		} elsif ($actor->isa('Actor::Monster')) {
-			debug sprintf("Monster Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1;
+			debug sprintf("Monster Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1 if Log::debugEnabled("parseMsg_presence", 1);
 			Plugins::callHook('monster_exist', {monster => $actor});
 
 		} elsif ($actor->isa('Actor::Pet')) {
-			debug sprintf("Pet Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1;
+			debug sprintf("Pet Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1 if Log::debugEnabled("parseMsg_presence", 1);
 			Plugins::callHook('pet_exist', {pet => $actor});
 
 		} elsif ($actor->isa('Actor::Slave')) {
-			debug sprintf("Slave Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1;
+			debug sprintf("Slave Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1 if Log::debugEnabled("parseMsg_presence", 1);
 			Plugins::callHook('slave_exist', {slave => $actor});
 
 		} elsif ($actor->isa('Actor::Elemental')) {
-			debug sprintf("Elemental Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1;
+			debug sprintf("Elemental Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1 if Log::debugEnabled("parseMsg_presence", 1);
 			Plugins::callHook('elemental_exist', {elemental => $actor});
 
 		} else {
-			debug sprintf("Unknown Actor Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1;
+			debug sprintf("Unknown Actor Exists: %s (%d)\n", $actor->name, $actor->{binID}), "parseMsg_presence", 1 if Log::debugEnabled("parseMsg_presence", 1);
 			Plugins::callHook('unknown_exist', {unknown => $actor});
 		}
 
@@ -2415,7 +2419,7 @@ typedef enum <unnamed-tag> {
 
 			Plugins::callHook('player_connected', {player => $actor});
 		} else {
-			debug "Unknown Connected: $args->{type} - \n", "parseMsg";
+			debug "Unknown Connected: $args->{type} - \n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('unknown_connected', {unknown => $actor});
 		}
 
@@ -2441,59 +2445,59 @@ typedef enum <unnamed-tag> {
 		$actor->{look}{head} = 0;
 
 		if ($actor->isa('Actor::Player')) {
-			debug "Player Moved: " . $actor->name . " ($actor->{binID}) Level $actor->{lv} $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}} - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Player Moved: " . $actor->name . " ($actor->{binID}) Level $actor->{lv} $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}} - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('player_moved', $actor);
 		} elsif ($actor->isa('Actor::Monster')) {
-			debug "Monster Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Monster Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('monster_moved', $actor);
 		} elsif ($actor->isa('Actor::Pet')) {
-			debug "Pet Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Pet Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('pet_moved', $actor);
 		} elsif ($actor->isa('Actor::Slave')) {
-			debug "Slave Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Slave Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('slave_moved', $actor);
 		} elsif ($actor->isa('Actor::Portal')) {
 			# This can never happen of course.
-			debug "Portal Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Portal Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('portal_moved', $actor);
 		} elsif ($actor->isa('Actor::NPC')) {
 			# Neither can this.
-			debug "NPC Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "NPC Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('npc_moved', $actor);
 		} elsif ($actor->isa('Actor::Elemental')) {
-			debug "Elemental Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Elemental Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('pet_moved', $actor);
 		} else {
-			debug "Unknown Actor Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg";
+			debug "Unknown Actor Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('unknown_moved', $actor);
 		}
 
 	} elsif ($args->{switch} eq "007C") {
 		# Actor Spawned
 		if ($actor->isa('Actor::Player')) {
-			debug "Player Spawned: " . $actor->nameIdx . " $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}}\n", "parseMsg";
+			debug "Player Spawned: " . $actor->nameIdx . " $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('player_spawned', {player => $actor});
 		} elsif ($actor->isa('Actor::Monster')) {
-			debug "Monster Spawned: " . $actor->nameIdx . "\n", "parseMsg";
+			debug "Monster Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('monster_spawned', {monster => $actor});
 		} elsif ($actor->isa('Actor::Pet')) {
-			debug "Pet Spawned: " . $actor->nameIdx . "\n", "parseMsg";
+			debug "Pet Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('pet_spawned', {pet => $actor});
 		} elsif ($actor->isa('Actor::Slave')) {
-			debug "Slave Spawned: " . $actor->nameIdx . " $jobs_lut{$actor->{jobID}}\n", "parseMsg";
+			debug "Slave Spawned: " . $actor->nameIdx . " $jobs_lut{$actor->{jobID}}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('slave_spawned', {slave => $actor});
 		} elsif ($actor->isa('Actor::Portal')) {
 			# Can this happen?
-			debug "Portal Spawned: " . $actor->nameIdx . "\n", "parseMsg";
+			debug "Portal Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('portal_spawned', {portal => $actor});
 		} elsif ($actor->isa('Actor::Elemental')) {
-			debug "Elemental Spawned: " . $actor->nameIdx . "\n", "parseMsg";
+			debug "Elemental Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('elemental_spawned', {elemental => $actor});
 		} elsif ($actor->isa('NPC')) {
-			debug "NPC Spawned: " . $actor->nameIdx . "\n", "parseMsg";
+			debug "NPC Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('npc_spawned', {npc => $actor});
 		} else {
-			debug "Unknown Spawned: " . $actor->nameIdx . "\n", "parseMsg";
+			debug "Unknown Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 			Plugins::callHook('unknown_spawned', {unknown => $actor});
 		}
 	}
@@ -2531,11 +2535,11 @@ sub actor_died_or_disappeared {
 	} elsif (defined $monstersList->getByID($ID)) {
 		my $monster = $monstersList->getByID($ID);
 		if ($args->{type} == 0) {
-			debug "Monster Disappeared: " . $monster->name . " ($monster->{binID})\n", "parseMsg_presence";
+			debug "Monster Disappeared: " . $monster->name . " ($monster->{binID})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 			$monster->{disappeared} = 1;
 
 		} elsif ($args->{type} == 1) {
-			debug "Monster Died: " . $monster->name . " ($monster->{binID})\n", "parseMsg_damage";
+			debug "Monster Died: " . $monster->name . " ($monster->{binID})\n", "parseMsg_damage" if Log::debugEnabled("parseMsg_damage", undef);
 			$monster->{dead} = 1;
 			countMonsterKill($monster) if $monster->{lastDamageFromSelfOrSlave};
 			$self->{_last_killed_monster_nameID} = $monster->{nameID};
@@ -2551,11 +2555,11 @@ sub actor_died_or_disappeared {
 			}
 
 		} elsif ($args->{type} == 2) { # What's this?
-			debug "Monster Disappeared: " . $monster->name . " ($monster->{binID})\n", "parseMsg_presence";
+			debug "Monster Disappeared: " . $monster->name . " ($monster->{binID})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 			$monster->{disappeared} = 1;
 
 		} elsif ($args->{type} == 3) {
-			debug "Monster Teleported: " . $monster->name . " ($monster->{binID})\n", "parseMsg_presence";
+			debug "Monster Teleported: " . $monster->name . " ($monster->{binID})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 			$monster->{teleported} = 1;
 		}
 
@@ -2572,16 +2576,16 @@ sub actor_died_or_disappeared {
 			$player->{dead_time} = time;
 		} else {
 			if ($args->{type} == 0) {
-				debug "Player Disappeared: " . $player->name . " ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}} ($player->{pos_to}{x}, $player->{pos_to}{y})\n", "parseMsg_presence";
+				debug "Player Disappeared: " . $player->name . " ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}} ($player->{pos_to}{x}, $player->{pos_to}{y})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$player->{disappeared} = 1;
 			} elsif ($args->{type} == 2) {
-				debug "Player Disconnected: ".$player->name." ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}} ($player->{pos_to}{x}, $player->{pos_to}{y})\n", "parseMsg_presence";
+				debug "Player Disconnected: ".$player->name." ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}} ($player->{pos_to}{x}, $player->{pos_to}{y})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$player->{disconnected} = 1;
 			} elsif ($args->{type} == 3) {
-				debug "Player Teleported: ".$player->name." ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}} ($player->{pos_to}{x}, $player->{pos_to}{y})\n", "parseMsg_presence";
+				debug "Player Teleported: ".$player->name." ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}} ($player->{pos_to}{x}, $player->{pos_to}{y})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$player->{teleported} = 1;
 			} else {
-				debug "Player Disappeared in an unknown way: ".$player->name." ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}}\n", "parseMsg_presence";
+				debug "Player Disappeared in an unknown way: ".$player->name." ($player->{binID}) $sex_lut{$player->{sex}} $jobs_lut{$player->{jobID}}\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$player->{disappeared} = 1;
 			}
 
@@ -2604,16 +2608,16 @@ sub actor_died_or_disappeared {
 
 	} elsif ($players_old{$ID}) {
 		if ($args->{type} == 2) {
-			debug "Player Disconnected: " . $players_old{$ID}->name . "\n", "parseMsg_presence";
+			debug "Player Disconnected: " . $players_old{$ID}->name . "\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 			$players_old{$ID}{disconnected} = 1;
 		} elsif ($args->{type} == 3) {
-			debug "Player Teleported: " . $players_old{$ID}->name . "\n", "parseMsg_presence";
+			debug "Player Teleported: " . $players_old{$ID}->name . "\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 			$players_old{$ID}{teleported} = 1;
 		}
 
 	} elsif (defined $portalsList->getByID($ID)) {
 		my $portal = $portalsList->getByID($ID);
-		debug "Portal Disappeared: " . $portal->name . " ($portal->{binID})\n", "parseMsg";
+		debug "Portal Disappeared: " . $portal->name . " ($portal->{binID})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 		$portal->{disappeared} = 1;
 		$portal->{gone_time} = time;
 		$portals_old{$ID} = $portal->deepCopy();
@@ -2622,7 +2626,7 @@ sub actor_died_or_disappeared {
 
 	} elsif (defined $npcsList->getByID($ID)) {
 		my $npc = $npcsList->getByID($ID);
-		debug "NPC Disappeared: " . $npc->name . " ($npc->{nameID})\n", "parseMsg";
+		debug "NPC Disappeared: " . $npc->name . " ($npc->{nameID})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 		$npc->{disappeared} = 1;
 		$npc->{gone_time} = time;
 		$npcs_old{$ID} = $npc->deepCopy();
@@ -2631,7 +2635,7 @@ sub actor_died_or_disappeared {
 
 	} elsif (defined $petsList->getByID($ID)) {
 		my $pet = $petsList->getByID($ID);
-		debug "Pet Disappeared: " . $pet->name . " ($pet->{binID})\n", "parseMsg";
+		debug "Pet Disappeared: " . $pet->name . " ($pet->{binID})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 		$pet->{disappeared} = 1;
 		$pet->{gone_time} = time;
 		Plugins::callHook('pet_disappeared', {pet => $pet});
@@ -2652,16 +2656,16 @@ sub actor_died_or_disappeared {
 			}
 		} else {
 			if ($args->{type} == 0) {
-				debug "Slave Disappeared: " . $slave->name . " ($slave->{binID}) $slave->{actorType} ($slave->{pos_to}{x}, $slave->{pos_to}{y})\n", "parseMsg_presence";
+				debug "Slave Disappeared: " . $slave->name . " ($slave->{binID}) $slave->{actorType} ($slave->{pos_to}{x}, $slave->{pos_to}{y})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$slave->{disappeared} = 1;
 			} elsif ($args->{type} == 2) {
-				debug "Slave Disconnected: ".$slave->name." ($slave->{binID}) $slave->{actorType} ($slave->{pos_to}{x}, $slave->{pos_to}{y})\n", "parseMsg_presence";
+				debug "Slave Disconnected: ".$slave->name." ($slave->{binID}) $slave->{actorType} ($slave->{pos_to}{x}, $slave->{pos_to}{y})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$slave->{disconnected} = 1;
 			} elsif ($args->{type} == 3) {
-				debug "Slave Teleported: ".$slave->name." ($slave->{binID}) $slave->{actorType} ($slave->{pos_to}{x}, $slave->{pos_to}{y})\n", "parseMsg_presence";
+				debug "Slave Teleported: ".$slave->name." ($slave->{binID}) $slave->{actorType} ($slave->{pos_to}{x}, $slave->{pos_to}{y})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$slave->{teleported} = 1;
 			} else {
-				debug "Slave Disappeared in an unknown way: ".$slave->name." ($slave->{binID}) $slave->{actorType}\n", "parseMsg_presence";
+				debug "Slave Disappeared in an unknown way: ".$slave->name." ($slave->{binID}) $slave->{actorType}\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 				$slave->{disappeared} = 1;
 			}
 
@@ -2677,7 +2681,7 @@ sub actor_died_or_disappeared {
 			message "Elemental Disappeared: " .$elemental->{name}. " ($elemental->{binID}) $elemental->{actorType} ($elemental->{pos_to}{x}, $elemental->{pos_to}{y})\n", "parseMsg_presence";
 			$elemental->{disappeared} = 1;
 		} else {
-			debug "Elemental Disappeared in an unknown way: ".$elemental->{name}." ($elemental->{binID}) $elemental->{actorType}\n", "parseMsg_presence";
+			debug "Elemental Disappeared in an unknown way: ".$elemental->{name}." ($elemental->{binID}) $elemental->{actorType}\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 			$elemental->{disappeared} = 1;
 		}
 
@@ -2691,7 +2695,7 @@ sub actor_died_or_disappeared {
 		$elementalsList->remove($elemental);
 
 	} else {
-		debug "Unknown Disappeared: ".getHex($ID)."\n", "parseMsg";
+		debug "Unknown Disappeared: ".getHex($ID)."\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	}
 }
 
@@ -2699,13 +2703,13 @@ sub actor_action {
 	my ($self,$args) = @_;
 	return unless changeToInGameState();
 
-	$args->{damage} = intToSignedShort($args->{damage});
+	$args->{damage} = $args->{switch} eq '008A' ? intToSignedShort($args->{damage}) : intToSignedInt($args->{damage});
 	if ($args->{type} == ACTION_ITEMPICKUP) {
 		# Take item
 		my $source = Actor::get($args->{sourceID});
 		my $verb = $source->verb('pick up', 'picks up');
 		my $target = getActorName($args->{targetID});
-		debug "$source $verb $target\n", 'parseMsg_presence';
+		debug "$source $verb $target\n", 'parseMsg_presence' if Log::debugEnabled('parseMsg_presence', undef);
 
 		my $item = $itemsList->getByID($args->{targetID});
 		$item->{takenBy} = $args->{sourceID} if ($item);
@@ -2766,11 +2770,11 @@ sub actor_action {
 			$dmgdisplay .= "!" if ($args->{type} == ACTION_ATTACK_LUCKY); # lucky dodge
 		} else {
 			$dmgdisplay = $args->{div} > 1
-				? sprintf '%d*%d', $args->{damage} / $args->{div}, $args->{div}
-				: $args->{damage}
+				? Misc::formatDamage(int($args->{damage} / $args->{div})) . "*$args->{div}"
+				: Misc::formatDamage($args->{damage})
 			;
 			$dmgdisplay .= "!" if ($args->{type} == ACTION_ATTACK_CRITICAL); # critical hit
-			$dmgdisplay .= " + $args->{dual_wield_damage}" if $args->{dual_wield_damage};
+			$dmgdisplay .= " + " . Misc::formatDamage($args->{dual_wield_damage}) if $args->{dual_wield_damage};
 		}
 
 		Misc::checkValidity("actor_action (attack 1)");
@@ -2828,7 +2832,7 @@ sub actor_action {
 			message("$status $msg");
 
 		} else {
-			debug("$msg", 'parseMsg_damage');
+			debug("$msg", 'parseMsg_damage') if Log::debugEnabled('parseMsg_damage', undef);
 		}
 
 		Misc::checkValidity("actor_action (attack 6)");
@@ -2840,7 +2844,7 @@ sub actor_info {
 	return unless changeToInGameState();
 	my $name = bytesToString($args->{name});
 	$name =~ s/^\s+|\s+$//g;
-	debug "Received object info: $name\n", "parseMsg_presence/name", 2;
+	debug "Received object info: $name\n", "parseMsg_presence/name", 2 if Log::debugEnabled("parseMsg_presence/name", 2);
 	my $player = $playersList->getByID($args->{ID});
 	if ($player) {
 		# 0095: This packet tells us the names of players who aren't in a guild.
@@ -2863,7 +2867,7 @@ sub actor_info {
 
 	my $monster = $monstersList->getByID($args->{ID});
 	if ($monster) {
-		debug "Monster Info: $name ($monster->{binID})\n", "parseMsg", 2;
+		debug "Monster Info: $name ($monster->{binID})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 		$monster->{name_given} = $name;
 		$monster->{info} = 1;
 		if ($monsters_lut{$monster->{nameID}} eq "") {
@@ -2880,7 +2884,7 @@ sub actor_info {
 		$npc->{info} = 1;
 		if ($config{debug} >= 2) {
 			my $binID = binFind(\@npcsID, $args->{ID});
-			debug "NPC Info: $npc->{name} ($binID)\n", "parseMsg", 2;
+			debug "NPC Info: $npc->{name} ($binID)\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 		}
 
 		my $location = $field ? $field->baseName . " $npc->{pos}{x} $npc->{pos}{y}" : '';
@@ -2898,7 +2902,7 @@ sub actor_info {
 		$pet->{info} = 1;
 		if ($config{debug} >= 2) {
 			my $binID = binFind(\@petsID, $args->{ID});
-			debug "Pet Info: $pet->{name_given} ($binID)\n", "parseMsg", 2;
+			debug "Pet Info: $pet->{name_given} ($binID)\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 		}
 		Plugins::callHook('petNameUpdate', {pet => $pet});
 	}
@@ -2909,7 +2913,7 @@ sub actor_info {
 		$slave->setName($name);
 		$slave->{info} = 1;
 		my $binID = binFind(\@slavesID, $args->{ID});
-		debug "Slave Info: $name ($binID)\n", "parseMsg_presence", 2;
+		debug "Slave Info: $name ($binID)\n", "parseMsg_presence", 2 if Log::debugEnabled("parseMsg_presence", 2);
 		updatePlayerNameCache($slave);
 		Plugins::callHook('slaveNameUpdate', {slave => $slave});
 	}
@@ -2921,7 +2925,7 @@ sub actor_info {
 		$elemental->{info} = 1;
 		if ($config{debug} >= 2) {
 			my $binID = binFind(\@elementalsID, $args->{ID});
-			debug "elemental Info: $elemental->{name_given} ($binID)\n", "parseMsg", 2;
+			debug "elemental Info: $elemental->{name_given} ($binID)\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 		}
 		Plugins::callHook('elementalNameUpdate', {elemental => $elemental});
 	}
@@ -3260,7 +3264,7 @@ sub npc_image {
 	if ($args->{type} == 2) {
 		message TF("NPC image: %s\n", $args->{npc_image}), 'npc';
 	} elsif ($args->{type} == 255) {
-		debug "Hide NPC image: $args->{npc_image}\n", "parseMsg";
+		debug "Hide NPC image: $args->{npc_image}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	} else {
 		message TF("NPC image: %s (unknown type %s)\n", $args->{npc_image}, $args->{type}), 'npc';
 	}
@@ -3497,6 +3501,12 @@ sub misc_config_reply {
 		} else {
 			message T("Homunculus automatic feeding is OFF. (Ragexe Client Feature)\n");
 		}
+	} elsif ( $args->{type} == CONFIG_DISABLE_SHOWCOSTUMES ) {
+		if ($args->{flag}) {
+			message T("Costumes are now hidden.\n");
+		} else {
+			message T("Costumes are now shown.\n");
+		}
 	} else {
 		message TF("Unknown Config Type: %s, Flag: %s\n", $args->{type}, $args->{flag});
 	}
@@ -3518,7 +3528,7 @@ sub show_script {
 	my $message = bytesToString($args->{message});
 	if (defined $npcsList->getByID($ID)) {
 		my $npc = $npcsList->getByID($ID);
-		debug $npc->name . " ($npc->{nameID}): $message\n", 'parseMsg';
+		debug $npc->name . " ($npc->{nameID}): $message\n", 'parseMsg' if Log::debugEnabled('parseMsg', undef);
 		Plugins::callHook('show_script', {
 			ID => $ID,
 			message => $message
@@ -3876,6 +3886,8 @@ sub inventory_item_added {
 	} elsif ($fail == 6) {
 		message T("Can't loot item...wait...\n"), "drop";
 	} elsif ($fail == 2) {
+		message T("Cannot pickup item (overweight)\n"), "drop";
+	} elsif ($fail == 4) {
 		message T("Cannot pickup item (inventory full)\n"), "drop";
 	} elsif ($fail == 1) {
 		message T("Cannot pickup item (you're Frozen?)\n"), "drop";
@@ -4040,9 +4052,9 @@ sub shop_sold_long {
 sub vending_start {
 	my ($self, $args) = @_;
 
-	my $modern_self_shop = $args->{switch} eq '0B40' && !$self->{vender_items_list_item_pack_self};
-	my $item_pack = $self->{vender_items_list_item_pack_self}
-		|| ($modern_self_shop ? 'V v2 C V C C a8 a25 C C' : undef)
+	my $modern_self_shop = $args->{switch} eq '0B40';
+	my $item_pack = $modern_self_shop ? 'V v2 C V C C a16 a25 C C'
+		: $self->{vender_items_list_item_pack_self}
 		|| $self->{vender_items_list_item_pack}
 		|| 'V v2 C v C3 a8';
 	my @item_keys = $modern_self_shop
@@ -4085,8 +4097,12 @@ sub vender_items_list {
 	$venderCID = $args->{venderCID};
 
 	my $expireDate = 0;
-    my @item_keys = @{ $self->{vender_items_list_item_keys} || [ qw( price amount ID type nameID identified broken upgrade cards options location sprite_id ) ] };
-	my $item_pack = $self->{vender_items_list_item_pack} || 'V v2 C v C3 a8';
+	my $modern_list = $args->{switch} eq '0B3D';
+	my @item_keys = $modern_list
+		? qw(price amount ID type nameID identified broken cards options location sprite_id upgrade grade)
+		: @{ $self->{vender_items_list_item_keys} || [ qw( price amount ID type nameID identified broken upgrade cards options location sprite_id ) ] };
+	my $item_pack = $modern_list ? 'V v2 C V C2 a16 a25 V v C2'
+		: $self->{vender_items_list_item_pack} || 'V v2 C v C3 a8';
 	my $item_len = length pack $item_pack;
 	my $item_list_len = length $args->{itemList};
 
@@ -4221,7 +4237,7 @@ sub monster_hp_info {
 		$monster->{hp_percent} = $monster->{hp} * 100 / $monster->{hp_max};
 		$monster->{hp_lastUpdateTime} = time;
 
-		debug TF("Monster %s has hp %s/%s (%s%)\n", $monster->name, $monster->{hp}, $monster->{hp_max}, $monster->{hp} * 100 / $monster->{hp_max}), "parseMsg_damage";
+		debug TF("Monster %s has hp %s/%s (%s%)\n", $monster->name, $monster->{hp}, $monster->{hp_max}, $monster->{hp} * 100 / $monster->{hp_max}), "parseMsg_damage" if Log::debugEnabled("parseMsg_damage", undef);
 	}
 }
 
@@ -4233,7 +4249,7 @@ sub monster_hp_info_tiny {
 	if ($monster) {
 		$monster->{hp_percent} = $args->{hp} * 5;
 
-		debug TF("Monster %s has about %d%% hp left\n", $monster->name, $monster->{hp_percent}), "parseMsg_damage";
+		debug TF("Monster %s has about %d%% hp left\n", $monster->name, $monster->{hp_percent}), "parseMsg_damage" if Log::debugEnabled("parseMsg_damage", undef);
 	}
 }
 
@@ -4374,6 +4390,23 @@ sub actor_status_active {
 	$args->{skillName} = defined $statusName{$status} ? $statusName{$status} : $status;
 #	($args->{actor} = Actor::get($ID))->setStatus($status, 1, $tick == 9999 ? undef : $tick, $args->{unknown1}); # need test for '08FF'
 	($args->{actor} = Actor::get($ID))->setStatus($status, $flag, $tick == 9999 ? undef : $tick);
+
+	# EFST_DAILYSENDMAILCNT (824): rAthena sends the number of mails sent
+	# in status val2, exposed as unknown2 by 043F/08FF/0983/0984.
+	# This is character state, not BotController/plugin state. The actual
+	# daily limit is a server setting and is not transmitted here.
+	if ($type == 824 && $char && defined $ID && defined $accountID && $ID eq $accountID) {
+		my $rodex = $char->{rodex} ||= {};
+		if (!$flag) {
+			delete @{$rodex}{qw(dailySentCount dailyCountObservedAt)};
+		} elsif (defined $unknown2 && $unknown2 =~ /\A[0-9]+\z/) {
+			# A smaller server counter indicates a new daily counting period.
+			$rodex->{dailyQuotaExceeded} = 0
+				if defined $rodex->{dailySentCount} && $unknown2 < $rodex->{dailySentCount};
+			$rodex->{dailySentCount} = 0 + $unknown2;
+			$rodex->{dailyCountObservedAt} = time;
+		}
+	}
 
 	# Rolling Cutter counters.
 	if ($type == 0x153) {
@@ -4696,6 +4729,9 @@ sub sprite_change {
 			$player->{jobID} = $value1;
 			message TF("%s changed Job to: %s\n", $player, $jobs_lut{$value1}), "parseMsg_statuslook";
 		}
+
+	} elsif ($type == 1) {
+		$player->{hair_style} = $value1;
 
 	} elsif ($type == 2) {
 		if ($value1 ne $player->{weapon}) {
@@ -5544,7 +5580,7 @@ sub cart_item_removed {
 sub cart_info {
 	my ($self, $args) = @_;
 	$char->cart->info($args);
-	debug "[cart_info] received.\n", "parseMsg";
+	debug "[cart_info] received.\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 }
 
 sub cart_add_failed {
@@ -5861,7 +5897,7 @@ sub character_moves {
 	return unless changeToInGameState();
 	makeCoordsFromTo($char->{pos}, $char->{pos_to}, $args->{coords});
 	my $dist = blockDistance($char->{pos}, $char->{pos_to});
-	debug "You're moving from ($char->{pos}{x}, $char->{pos}{y}) to ($char->{pos_to}{x}, $char->{pos_to}{y}) - distance $dist\n", "parseMsg_move";
+	debug "You're moving from ($char->{pos}{x}, $char->{pos}{y}) to ($char->{pos_to}{x}, $char->{pos_to}{y}) - distance $dist\n", "parseMsg_move" if Log::debugEnabled("parseMsg_move", undef);
 
 	$char->{time_move} = time;
 	$char->{time_move_calc} = 0;
@@ -5934,7 +5970,7 @@ sub whisper_list {
 
 	my @whisperList = unpack 'x4' . (' Z24' x (($args->{RAW_MSG_SIZE}-4)/24)), $args->{RAW_MSG};
 
-	debug "whisper_list: @whisperList\n", "parseMsg";
+	debug "whisper_list: @whisperList\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 }
 
 # Inform client whether chatroom creation was successful or not (ZC_ACK_CREATE_CHATROOM).
@@ -6046,15 +6082,15 @@ sub chat_join_result {
 		message T("Can't join Chat Room - Incorrect Password\n");
 	} elsif ($args->{type} == 2) {
 		message T("Can't join Chat Room - You're Kicked\n");
-	} elsif ($args->{type} == 2) {
+	} elsif ($args->{type} == 3) {
 		message T("Joined Chat Room\n");
-	} elsif ($args->{type} == 2) {
+	} elsif ($args->{type} == 4) {
 		message T("Can't join Chat Room - No Enough Zeny\n"); # ??
-	} elsif ($args->{type} == 2) {
+	} elsif ($args->{type} == 5) {
 		message T("Can't join Chat Room - You're Low Level\n");
-	} elsif ($args->{type} == 2) {
+	} elsif ($args->{type} == 6) {
 		message T("Can't join Chat Room - You're High Level\n");
-	} elsif ($args->{type} == 2) {
+	} elsif ($args->{type} == 7) {
 		message T("Can't join Chat Room - You're Unsuitable Job Class\n");
 	} else {
 		message TF("Can't join Chat Room - Unknown Reason (%s)\n", $args->{type});
@@ -6185,6 +6221,7 @@ sub chat_removed {
 
 sub deal_add_other {
 	my ($self, $args) = @_;
+	return if $args->{amount} < 0;
 
 	if ($args->{nameID} > 0) {
 		my $item = $currentDeal{other}{ $args->{nameID} } ||= {};
@@ -6210,11 +6247,13 @@ sub deal_begin {
 	if ($args->{type} == 0) {
 		error T("That person is too far from you to trade.\n"), "deal";
 		Plugins::callHook('error_deal', {type => $args->{type}});
+		undef %incomingDeal;
 		undef %outgoingDeal;
 
 	} elsif ($args->{type} == 2) {
 		error T("That person is in another deal.\n"), "deal";
 		Plugins::callHook('error_deal', {type => $args->{type}});
+		undef %incomingDeal;
 		undef %outgoingDeal;
 
 	} elsif ($args->{type} == 3) {
@@ -6245,11 +6284,13 @@ sub deal_begin {
 	} elsif ($args->{type} == 5) {
 		error T("That person is opening storage.\n"), "deal";
 		Plugins::callHook('error_deal', {type =>$args->{type}});
+		undef %incomingDeal;
 		undef %outgoingDeal;
 
 	} else {
 		error TF("Deal request failed (unknown error %s).\n", $args->{type}), "deal";
 		Plugins::callHook('error_deal', {type =>$args->{type}});
+		undef %incomingDeal;
 		undef %outgoingDeal;
 
 	}
@@ -7509,7 +7550,7 @@ sub item_disappeared {
 			}
 		}
 
-		debug "Item Disappeared: $item->{name} ($item->{binID})\n", "parseMsg_presence";
+		debug "Item Disappeared: $item->{name} ($item->{binID})\n", "parseMsg_presence" if Log::debugEnabled("parseMsg_presence", undef);
 		my $ID = $args->{ID};
 		$items_old{$ID}              = $item->deepCopy();
 		$items_old{$ID}{disappeared} = 1;
@@ -8040,7 +8081,7 @@ sub npc_store_info {
 			price  => int($item->{price}),
 		};
 
-		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2;
+		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 	}
 
 	update_npc_shop_cache($npc_id, \@shop_items);
@@ -8089,7 +8130,7 @@ sub npc_sell_list {
 sub npc_clear_dialog {
 	my ($self, $args) = @_;
 	my $ID = $args->{ID};
-	debug "The dialogue with the NPC " .getHex($ID) ." was closed.\n", "parseMsg";
+	debug "The dialogue with the NPC " .getHex($ID) ." was closed.\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 }
 
 # Notification about the result of a purchase attempt from an NPC shop (ZC_PC_PURCHASE_RESULT).
@@ -8232,7 +8273,7 @@ sub npc_market_info {
 
 		$storeList->add($item);
 
-		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2;
+		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 	}
 
 	return if !$storeList->size;
@@ -8261,7 +8302,7 @@ sub npc_market_info {
 sub npc_market_purchase_result {
 	my ($self, $args) = @_;
 
-	debug "Npc market purchase result: " .$args->{result}. "\n", "parseMsg", 2;
+	debug "Npc market purchase result: " .$args->{result}. "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 	if ( $args->{result} == MARKET_BUY_RESULT_ERROR) {
 		error T("Error while trying to buy in a Market Store.\n"), "info";
 	} elsif ( $args->{result} == MARKET_BUY_RESULT_SUCCESS) {
@@ -8309,7 +8350,7 @@ sub npc_market_purchase_result {
 
 		$storeList->add($item);
 
-		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2;
+		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 	}
 
 	return if !$storeList->size;
@@ -8327,6 +8368,10 @@ sub npc_market_purchase_result {
 
 sub deal_add_you {
 	my ($self, $args) = @_;
+	my $id = unpack('v', $args->{ID});
+	my $pending = $id && $currentDeal{pendingItemAmounts} && $currentDeal{pendingItemAmounts}{$args->{ID}};
+	my $amount = $pending && shift @$pending;
+	delete $currentDeal{pendingItemAmounts}{$args->{ID}} if $pending && !@$pending;
 
 	if ($args->{fail} == 1) {
 		error T("That person is overweight; you cannot trade.\n"), "deal";
@@ -8341,25 +8386,23 @@ sub deal_add_you {
 		return;
 	}
 
-	my $id = unpack('v',$args->{ID});
-
 	if ($id == 0) {
 		message "You added Zeny to Deal (suposedly $currentDeal{'you_zeny'} z).\n";
 		return;
 	}
 
-	return unless ($id > 0);
-
-	my $item = $char->inventory->getByID($args->{ID});
+	my $item = $char->inventory->getByID($args->{ID}) or return;
 	$args->{item} = $item;
-	# FIXME: quickly add two items => lastItemAmount is lost => inventory corruption; see also Misc::dealAddItem
-	# FIXME: what will be in case of two items with the same nameID?
-	# TODO: no info about items is stored
-	$currentDeal{you_items}++;
-	$currentDeal{you}{$item->{nameID}}{amount} += $currentDeal{lastItemAmount};
-	$currentDeal{you}{$item->{nameID}}{nameID} = $item->{nameID};
-	message TF("You added Item to Deal: %s x %s\n", $item->{name}, $currentDeal{lastItemAmount}), "deal";
-	inventoryItemRemoved($item->{binID}, $currentDeal{lastItemAmount});
+	if ($amount) {
+		$amount = min($amount, $item->{amount});
+		# FIXME: what will be in case of two items with the same nameID?
+		# TODO: no info about items is stored
+		$currentDeal{you_items}++;
+		$currentDeal{you}{$item->{nameID}}{amount} += $amount;
+		$currentDeal{you}{$item->{nameID}}{nameID} = $item->{nameID};
+		message TF("You added Item to Deal: %s x %s\n", $item->{name}, $amount), "deal";
+		inventoryItemRemoved($item->{binID}, $amount);
+	}
 	Plugins::callHook('deal_you_added', {
 		id => $id,
 		item => $item
@@ -8657,7 +8700,7 @@ sub received_character_ID_and_Map {
 
 sub received_sync {
 	return unless changeToInGameState();
-	debug "Received Sync\n", 'parseMsg', 2;
+	debug "Received Sync\n", 'parseMsg', 2 if Log::debugEnabled('parseMsg', 2);
 	$timeout{'play'}{'time'} = time;
 }
 
@@ -8668,7 +8711,7 @@ sub actor_look_at {
 	my $actor = Actor::get($args->{ID});
 	$actor->{look}{head} = $args->{head};
 	$actor->{look}{body} = $args->{body};
-	debug $actor->nameString . " looks at $args->{body}, $args->{head}\n", "parseMsg";
+	debug $actor->nameString . " looks at $args->{body}, $args->{head}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 }
 
 # Visually moves(slides) a character to x,y. If the target cell
@@ -8694,11 +8737,11 @@ sub actor_movement_interrupted {
 	}
 
 	if ($actor->isa('Actor::You')) {
-		debug "Your movement was interrupted, your coordinates: $coords{x}, $coords{y}\n", "parseMsg_move";
+		debug "Your movement was interrupted, your coordinates: $coords{x}, $coords{y}\n", "parseMsg_move" if Log::debugEnabled("parseMsg_move", undef);
 		AI::clear("move");
 
 	} elsif ($actor) {
-		debug TF("[%s] Movement interrupted, coordinates: %s %s\n", $actor, $coords{x}, $coords{y}), "parseMsg_move";
+		debug TF("[%s] Movement interrupted, coordinates: %s %s\n", $actor, $coords{x}, $coords{y}), "parseMsg_move" if Log::debugEnabled("parseMsg_move", undef);
 	}
 }
 
@@ -8950,13 +8993,13 @@ sub party_location {
 		if ($args->{x} >= 65535 || $args->{y} >= 65535) {
 			delete $char->{party}{users}{$ID}{pos}{x};
 			delete $char->{party}{users}{$ID}{pos}{y};
-			debug "Party member location unavailable: $char->{party}{users}{$ID}{name} - $args->{x}, $args->{y}\n", "parseMsg", 2;
+			debug "Party member location unavailable: $char->{party}{users}{$ID}{name} - $args->{x}, $args->{y}\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			return;
 		}
 
 		$char->{party}{users}{$ID}{pos}{x} = $args->{x};
 		$char->{party}{users}{$ID}{pos}{y} = $args->{y};
-		debug "Party member location: $char->{party}{users}{$ID}{name} - $args->{x}, $args->{y}\n", "parseMsg", 2;
+		debug "Party member location: $char->{party}{users}{$ID}{name} - $args->{x}, $args->{y}\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 	}
 }
 sub party_organize_result {
@@ -9031,7 +9074,7 @@ sub party_users_info {
 		$char->{party}{itemPickup} = $item_pickup;
 		$char->{party}{itemDivision} = $item_share;
 	} elsif ($tail_len != 0) {
-		debug "Unexpected trailing data in party_users_info: $tail_len bytes\n", "parseMsg";
+		debug "Unexpected trailing data in party_users_info: $tail_len bytes\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 	}
 
 	for (my $i = 0; $i < $members_len; $i += $player_info_len) {
@@ -9180,6 +9223,7 @@ sub rodex_mail_list {
 
 sub rodex_read_mail {
 	my ( $self, $args ) = @_;
+	return unless $rodexList && exists $rodexList->{mails}{$args->{mailID1}};
 
 	my $msg = $args->{RAW_MSG};
 	my $msg_size = $args->{RAW_MSG_SIZE};
@@ -9203,7 +9247,11 @@ sub rodex_read_mail {
 		3 => T('Unset'),
 	);
 
-	my $item_pack = $self->{rodex_read_mail_item_pack} || 'v2 C3 a8 a4 C a4 a25';
+	# Modern 0B63 attachments carry 32-bit item IDs, sixteen card bytes,
+	# and refinement/grade at the end of each record.
+	my $modern = $args->{switch} eq '0B63';
+	my $item_pack = $modern ? 'v V C2 a16 V C v2 a25 C2'
+		: ($self->{rodex_read_mail_item_pack} || 'v2 C3 a8 a4 C a4 a25');
 	my $item_len = length pack $item_pack;
 
 	my $mail_len;
@@ -9222,16 +9270,18 @@ sub rodex_read_mail {
 	my $index = 0;
 	for (my $i = ($header_len + $args->{text_len}); $i < $args->{RAW_MSG_SIZE}; $i += $item_len) {
 		my $item;
-		($item->{amount},
-		$item->{nameID},
-		$item->{identified},
-		$item->{broken},
-		$item->{upgrade},
-		$item->{cards},
-		$item->{unknow1},
-		$item->{type},
-		$item->{unknow2},
-		$item->{options}) = unpack($item_pack, substr($msg, $i, $item_len));
+		if ($modern) {
+			($item->{amount}, $item->{nameID}, $item->{identified},
+			 $item->{broken}, $item->{cards}, $item->{type_equip},
+			 $item->{type}, $item->{viewID}, $item->{bindOnEquip},
+			 $item->{options}, $item->{upgrade}, $item->{grade}) =
+				unpack($item_pack, substr($msg, $i, $item_len));
+		} else {
+			($item->{amount}, $item->{nameID}, $item->{identified},
+			 $item->{broken}, $item->{upgrade}, $item->{cards},
+			 $item->{unknow1}, $item->{type}, $item->{unknow2},
+			 $item->{options}) = unpack($item_pack, substr($msg, $i, $item_len));
+		}
 
 		$item->{name} = itemName($item);
 
@@ -9266,6 +9316,7 @@ sub rodex_read_mail {
 
 sub unread_rodex {
 	my ( $self, $args ) = @_;
+	return unless $args->{show};
 	message T("You have new unread rodex mails.\n");
 	Plugins::callHook('rodex_unread_mail');
 }
@@ -9381,12 +9432,20 @@ sub rodex_write_result {
 	my ( $self, $args ) = @_;
 
 	if ($args->{fail}) {
-		error T("You failed to send the rodex mail.\n");
+		if ($args->{fail} == 2) { # rAthena WRITE_MAIL_FAILED_CNT
+			$char->{rodex}{dailyQuotaExceeded} = 1 if $char;
+			$char->{rodex}{dailyQuotaRejectedAt} = time if $char;
+			error T("The daily Rodex mail send limit has been reached.\n");
+		} else {
+			error T("You failed to send the rodex mail.\n");
+		}
 		return;
 	}
 
+	# A successful server ACK is authoritative, including after a day rollover.
+	$char->{rodex}{dailyQuotaExceeded} = 0 if $char && $char->{rodex};
 	message T("Your rodex mail was sent with success.\n");
-	undef $rodexWrite;
+	$messageSender->rodex_cancel_write_mail();
 }
 
 sub rodex_get_zeny {
@@ -10025,7 +10084,7 @@ sub skill_update {
 		level2 => $args->{lv2},
 	});
 
-	debug "Skill $name: $lv\n", "parseMsg";
+	debug "Skill $name: $lv\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
 }
 
 #TODO !
@@ -10322,7 +10381,7 @@ sub open_buying_store_item_list {
 	my $msg = $args->{RAW_MSG};
 	my $msg_size = $args->{RAW_MSG_SIZE};
 	my $headerlen = 12;
-	my $unpack = $self->{open_buying_store_items_list_pack} || 'V v C v';
+	my $unpack = $self->{buying_store_items_list_pack} || 'V v C v';
 	my $len = length pack $unpack;
 
 	undef @selfBuyerItemList;
@@ -10638,7 +10697,8 @@ sub cash_dealer {
 
 	# Parse item_list => ['V2 C v', [qw(price price_discount type nameid)]]
 	$cashList->clear;
-	@{$args->{items}} = map { my %item; @item{qw(price price_discount type nameid)} = unpack 'V2 C v', $_; \%item } unpack '(a11)*', $args->{item_list};
+	my $pack = $self->{cash_dealer_item_pack} || 'V2 C v';
+	@{$args->{items}} = map { my %item; @item{qw(price price_discount type nameid)} = unpack $pack, $_; \%item } unpack '(a' . length(pack $pack) . ')*', $args->{item_list};
 
 	# Just keep cash_points and kafra_points locally not as $char->{cashpoint}, $cashShop{points}->{cash}, $cashShop{points}->{kafra}
 	# private servers can add custom currency that may overwrite the cash & points from cash shop
@@ -10653,7 +10713,7 @@ sub cash_dealer {
 		$item->{name} = itemName($item);
 		$cashList->add($item);
 
-		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2;
+		debug "Item added to Store: $item->{name} - $item->{price}z\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 		message(swrite(
 			"@<<< @<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<< @>>>>>>>p",
 			[$item->{ID}, $item->{name}, $itemTypes_lut{$item->{type}}, $curr_item->{price_discount}]),
@@ -10808,7 +10868,7 @@ sub arrowcraft_list {
 
 	my $msg = $args->{RAW_MSG};
 	my $msg_size = $args->{RAW_MSG_SIZE};
-	$char->{selected_craft} = 0;
+	$char->{selected_craft} = $msg_size > 4 ? 0 : 1;
 
 	undef @arrowCraftID;
 	for (my $i = 4; $i < $msg_size; $i += 2) {
@@ -11186,17 +11246,19 @@ sub card_merge_status {
 		# FIXME: this is unoptimized
 		use bytes;
 		no encoding 'utf8';
+		my $card_unpack = $masterServer->{itemListType} ? "V" : "v";
+		my $card_len = length pack $card_unpack;
 		my $newcards = '';
 		my $addedcard;
 		for (my $i = 0; $i < 4; $i++) {
-			my $cardData = substr($item->{cards}, $i * 2, 2);
-			if (unpack("v", $cardData)) {
+			my $cardData = substr($item->{cards}, $i * $card_len, $card_len);
+			if (unpack($card_unpack, $cardData)) {
 				$newcards .= $cardData;
 			} elsif (!$addedcard) {
-				$newcards .= pack("v", $card->{nameID});
+				$newcards .= pack($card_unpack, $card->{nameID});
 				$addedcard = 1;
 			} else {
-				$newcards .= pack("v", 0);
+				$newcards .= pack($card_unpack, 0);
 			}
 		}
 		$item->{cards} = $newcards;
@@ -11355,7 +11417,9 @@ sub equip_switch_log {
 	for (my $i = 0; $i < length($args->{log}); $i+= 6) {
 		my ($index, $position) = unpack('a2 V', substr($args->{log}, $i, 6));
 		my $item = $char->inventory->getByID($index);
-		$char->{eqswitch}{$equipSlot_lut{$position}} = $item;
+		foreach my $slot (grep { $_ & $position } keys %equipSlot_lut) {
+			$char->{eqswitch}{$equipSlot_lut{$slot}} = $item;
+		}
 	}
 }
 
@@ -11817,7 +11881,7 @@ sub monster_ranged_attack {
 
 	$char->{movetoattack_pos} = {%coords2};
 	$char->{movetoattack_time} = time;
-	debug "Received Failed to attack target - you: $coords2{x},$coords2{y} - monster: $coords1{x},$coords1{y} - range $range\n", "parseMsg_move";
+	debug "Received Failed to attack target - you: $coords2{x},$coords2{y} - monster: $coords1{x},$coords1{y} - range $range\n", "parseMsg_move" if Log::debugEnabled("parseMsg_move", undef);
 
 	Plugins::callHook('monster_ranged_attack', {ID => $ID});
 }
@@ -11925,56 +11989,38 @@ sub pvp_rank {
 sub repair_list {
 	my ($self, $args) = @_;
 	undef $repairList;
+	my ($format, @fields) = $args->{switch} eq '0B65'
+		? ('v V a16 C2', qw(index nameID cards upgrade grade))
+		: ('v2 C a8', qw(index nameID upgrade cards));
+	my $size = length pack $format;
+	my $payload = substr($args->{RAW_MSG}, 4);
+	if (length($payload) % $size) {
+		warning TF("Ignoring repair list packet (%s): %d bytes is not a multiple of %d\n", $args->{switch}, length($payload), $size);
+		return;
+	}
+
+	my (@items, @inventory);
 	my $myself = 1;
-	my $msg1 = center(T(" Repair List "), 80, '-') ."\n".
-			T("   # Short name                     Full name\n");
-	my $msg2;
-	for (my $i = 4; $i < $args->{RAW_MSG_SIZE}; $i += 13) {
+	for (my $offset = 0; $offset < length($payload); $offset += $size) {
 		my $repairItem = {};
-		($repairItem->{index},
-		$repairItem->{nameID},
-		$repairItem->{upgrade},
-		$repairItem->{cards},
-		) = unpack('v2 C a8', substr($args->{RAW_MSG}, $i, 13));
-		my $ID = $repairItem->{index} + 2;
-		$ID = pack("v", $ID);
-		my $item = $char->inventory->getByID($ID);
-		$repairItem->{name} = $item->{name};
-
-		#dirty hack - if the item ID does not match, then we repair other people's items
-		if ($repairItem->{nameID} ne $item->{nameID}) {
-			debug "Received 'Repair list' belongs to another player\n", 1;
-			$myself = 0;
-			last;
-		}
-
-		$repairList->[$item->{binID}] = $repairItem;
-		my $shortName = itemNameSimple($repairItem->{nameID});
-		$msg2 .= sprintf("%4d %-30s %s\n", $item->{binID}, $shortName, $item->{name});
+		@{$repairItem}{@fields} = unpack($format, substr($payload, $offset, $size));
+		my $item = $char->inventory->getByID(pack('v', $repairItem->{index} + 2));
+		$myself = 0 if !$item || $item->{nameID} != $repairItem->{nameID};
+		push @items, $repairItem;
+		push @inventory, $item;
 	}
 
-	if (!$myself) {
-		# then we repair other people's items
-		# we need to rebuild the entire array
-		undef $repairList;
-		undef $msg2;
-		for (my $i = 4; $i < $args->{RAW_MSG_SIZE}; $i += 13) {
-			my $repairItem = {};
-			($repairItem->{index},
-			$repairItem->{nameID},
-			$repairItem->{upgrade},
-			$repairItem->{cards},
-			) = unpack('v2 C a8', substr($args->{RAW_MSG}, $i, 13));
-			my $shortName = itemNameSimple($repairItem->{nameID});
-			my $fullName = itemName($repairItem);
-			$repairItem->{name} = $fullName;
-
-			$repairList->[$repairItem->{index}] = $repairItem;
-			$msg2 .= sprintf("%4d %-30s %s\n", $repairItem->{index}, $shortName, $fullName);
-		}
+	my $msg = center(T(" Repair List "), 80, '-') ."\n".
+			T("   # Short name                     Full name\n");
+	for my $i (0 .. $#items) {
+		my $repairItem = $items[$i];
+		my $index = $myself ? $inventory[$i]{binID} : $repairItem->{index};
+		$repairItem->{name} = $myself ? $inventory[$i]{name} : itemName($repairItem);
+		$repairList->[$index] = $repairItem;
+		$msg .= sprintf("%4d %-30s %s\n", $index, itemNameSimple($repairItem->{nameID}), $repairItem->{name});
 	}
-	$msg2 .= ('-'x80) . "\n";
-	message $msg1.$msg2, "list";
+	$msg .= ('-'x80) . "\n";
+	message $msg, "list";
 }
 
 # Notifies the client about the result of a item repair request (ZC_ACK_ITEMREPAIR).
@@ -11986,14 +12032,14 @@ sub repair_list {
 #     1 = Item repair failure.
 sub repair_result {
 	my ($self, $args) = @_;
-
 	my $index = $args->{index} - 2;
-	my $item = $char->inventory->getByID($index);
+	my ($item) = grep { $_ && $_->{index} == $index } @{$repairList || []};
+	$item ||= $char->inventory->getByID(pack('v', $args->{index}));
 
 	if ($args->{flag}) {
-		message TF("Repair of %s failed.\n", $repairList->[$index]->{name});
+		message($item ? TF("Repair of %s failed.\n", $item->{name}) : T("Item repair failed.\n"));
 	} else {
-		message TF("Successfully repaired '%s'.\n", $repairList->[$index]->{name});
+		message($item ? TF("Successfully repaired '%s'.\n", $item->{name}) : T("Successfully repaired an item.\n"));
 	}
 	undef $repairList;
 }
@@ -12277,6 +12323,10 @@ sub unequip_item {
 
 	return unless changeToInGameState();
 	my $item = $char->inventory->getByID($args->{ID});
+	if ($args->{switch} eq '00AC' ? !$args->{success} : $args->{success}) {
+		message TF("You can't unequip %s (%d)\n", $item->{name}, $item->{binID});
+		return;
+	}
 	delete $item->{equipped};
 
 	if ($args->{type} == 10 || $args->{type} == 32768) {
@@ -12762,9 +12812,10 @@ sub roulette_window {
 sub roulette_info {
 	my ($self, $args) = @_;
 
+	my $modern = length($args->{roulette_info}) == 42 * 12;
 	my $item_info = {
-			len => 8, # or 12
-			types => 'v4', # or v2 V2
+			len => $modern ? 12 : 8,
+			types => $modern ? 'v2 V v' : 'v4',
 			keys => [qw(level column item_id amount)],
 		};
 
@@ -12824,7 +12875,7 @@ sub load_confirm {
 }
 
 # Inventory Expansion Result
-# 0B18 <Result>W
+# 0B17 <Result>B
 # result:
 #    EXPAND_INVENTORY_RESULT_SUCCESS    = 0x0
 #    EXPAND_INVENTORY_RESULT_FAILED     = 0x1
@@ -12848,6 +12899,11 @@ sub inventory_expansion_result {
 	} else {
 		message TF("Unknown result in inventory expansion (%s).\n", $args->{result}),"info";
 	}
+}
+
+sub inventory_expansion_info {
+	my ($self, $args) = @_;
+	debug "Inventory expansion: $args->{expansionSize} extra slots\n", "parseMsg";
 }
 
 sub item_preview {

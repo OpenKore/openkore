@@ -28,13 +28,12 @@ use Data::Dumper;
 use Compress::Zlib;
 use base qw(Exporter);
 use utf8;
-use Math::Trig;
 
 use Globals;
 use Log qw(message warning error debug);
 use Plugins;
 use FileParsers;
-use Settings;
+use Settings qw(%sys);
 use Utils;
 use Utils::Assert;
 use Skill;
@@ -385,9 +384,9 @@ sub applyDynamicPortalStates {
 				my $enabled = _dynamicPortalSelectionMatches($selection, $destID) ? 1 : 0;
 				$portals_lut{$source}{dest}{$destID}{enabled} = $enabled;
 				if ($enabled) {
-					debug "Dynamic portal enabled for group $group->{config_key}: $source -> $destID\n", "route", 1;
+					debug "Dynamic portal enabled for group $group->{config_key}: $source -> $destID\n", "route", 1 if Log::debugEnabled('route', 1);
 				} elsif (!$enabled) {
-					debug "Dynamic portal disabled for group $group->{config_key}: $source -> $destID\n", "route", 2;
+					debug "Dynamic portal disabled for group $group->{config_key}: $source -> $destID\n", "route", 2 if Log::debugEnabled('route', 2);
 				}
 				$matched ||= $enabled;
 			}
@@ -2300,7 +2299,6 @@ sub dealAddItem {
 	my ($item, $amount) = @_;
 
 	$messageSender->sendDealAddItem($item->{ID}, $amount);
-	$currentDeal{lastItemAmount} = $amount;
 }
 
 ##
@@ -3600,7 +3598,7 @@ sub meetingPosition {
 
 	if (defined $best_spot) {
 		debug "[meetingPosition] Best spot is $best_spot->{x} $best_spot->{y}, mob will be at $best_targetPosInStep->{x} $best_targetPosInStep->{y}, dist $best_dist_to_target, it will take $best_time seconds to get there.\n", "ai_attack", 1;
-		debug "[meetingPosition] Solution: ". join(' >> ', map { "$_->{x} $_->{y}" } @{$best_solution}) ."\n", "ai_attack", 3;
+		debug "[meetingPosition] Solution: ". join(' >> ', map { "$_->{x} $_->{y}" } @{$best_solution}) ."\n", "ai_attack", 3 if Log::debugEnabled('ai_attack', 3);
 		return $best_spot;
 	}
 
@@ -4319,7 +4317,7 @@ sub updateDamageTables {
 					$player->sendAttackStop;
 					$player->dequeue;
 				}
-				ai_useTeleport(1) if ($teleport);
+				ai_useTeleport(1, flee => 1) if ($teleport);
 			}
 		}
 
@@ -4837,6 +4835,14 @@ sub isSafeActorQuery {
 #######################################
 #######################################
 
+sub formatDamage {
+	my ($damage) = @_;
+	return $damage unless $sys{abbreviateDamage};
+	return sprintf('%.1fM', $damage / 1_000_000) if abs($damage) >= 999_950;
+	return sprintf('%.1fK', $damage / 1_000) if abs($damage) >= 1_000;
+	return $damage;
+}
+
 ##
 # String attack_string(Actor source, Actor target, int damage, int delay)
 #
@@ -4878,7 +4884,7 @@ sub skillUse_string {
 		($level != 65535 && $level != 4294967295) ? ' ' . TF("(Lv: %s)", $level) : '',
 		T('on'),
 		$target->nameString($source),
-		($damage != -30000) ? ' ' . TF("(Dmg: %s)", $damage || T('Miss')) : '',
+		($damage != -30000) ? ' ' . TF("(Dmg: %s)", formatDamage($damage) || T('Miss')) : '',
 		($delay) ? ' ' . TF("(Delay: %sms)", $delay) : '');
 }
 
@@ -5252,13 +5258,13 @@ sub compilePortals {
 	# Calculate LOS values from each spawn point per map to other portals on same map
 	foreach my $map (sort keys %mapSpawns) {
 		($map, undef) = Field::nameToBaseName(undef, $map); # Hack to clean up InstanceID
-		message TF("Processing map %s...\n", $map), "system" unless $checkOnly;
 		foreach my $spawn (keys %{$mapSpawns{$map}}) {
 			foreach my $portal (keys %{$mapPortals{$map}}) {
 				next if $spawn eq $portal;
 				next if $portals_los{$spawn}{$portal} ne '';
 				return 1 if $checkOnly;
 				if ((!$field || $field->baseName ne $map) && !$missingMap{$map}) {
+					message TF("Processing map %s...\n", $map), "system";
 					eval {
 						$field = new Field(name => $map);
 					};

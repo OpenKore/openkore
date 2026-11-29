@@ -22,6 +22,7 @@ sub new {
 	my %packets = (
 		'0064' => ['token_login', 'V Z24 Z24 C', [qw(version username password master_version)]], # 55
 		'0ACF' => ['master_login', 'a4 Z25 a32 a5', [qw(game_code username password flag)]],
+		'018E' => ['make_item_request', 'V4', [qw(nameID material_nameID1 material_nameID2 material_nameID3)]],
 	);
 
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
@@ -43,6 +44,7 @@ sub new {
 	$self->{buy_bulk_buyer_size_unpack} = "a2 V v";
 
 	$self->{send_buy_bulk_pack} = "v V";
+	$self->{cash_dealer_buy_item_pack} = "v V";
 	$self->{send_sell_buy_complete} = 1;
 
 	return $self;
