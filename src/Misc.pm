@@ -3953,7 +3953,7 @@ sub setSkillUseTimer {
 	}
 
 	# increment monsterSkill maxUses counter
-	if (defined $targetID) {
+	if (defined $targetID && $skill->getOwnerType != Skill::OWNER_CHAR) {
 		my $actor = Actor::get($targetID);
 		$actor->{skillUses}{$skill->getHandle()}++;
 	}
