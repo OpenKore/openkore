@@ -6949,6 +6949,21 @@ sub guild_location {
 	}
 }
 
+sub clearOwnGuildOnDeparture {
+	my ($args, $name) = @_;
+	return unless $char;
+
+	my $own = defined($args->{charID})
+		? defined($charID) && $args->{charID} eq $charID
+		: defined($name) && $name ne '' && $name eq $char->{name};
+	return unless $own;
+
+	delete $char->{guild};
+	delete $char->{guildID};
+	undef %guild;
+	return 1;
+}
+
 # Notifies clients of a guild of a leaving member (ZC_ACK_LEAVE_GUILD).
 # 015A <char name>.24B <reason>.40B
 # 0A83
@@ -6968,6 +6983,7 @@ sub guild_leave {
 		}
 	}
 
+	$name = $char->{name} if clearOwnGuildOnDeparture($args, $name);
 	message	TF("%s has left the guild.\n" .
 		"Reason: %s\n", $name, bytesToString($args->{message})), "guildchat";
 }
@@ -6992,6 +7008,7 @@ sub guild_expulsion {
 		}
 	}
 
+	$name = $char->{name} if clearOwnGuildOnDeparture($args, $name);
 	message TF("%s has been removed from the guild.\n" .
 		"Reason: %s\n", $name, bytesToString($args->{message})), "guildchat";
 }
