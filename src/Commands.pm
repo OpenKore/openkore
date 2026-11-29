@@ -1533,6 +1533,14 @@ sub cmdBuy {
 	completeNpcBuy(\@bulkitemlist);
 }
 
+sub cardMergeCandidate {
+	my ($index) = @_;
+	my $candidate = $char->{cardMerge}{candidates}{$index} or return;
+	my $item = $char->inventory->get($index) or return;
+	return $item if refaddr($item) == refaddr($candidate);
+	return;
+}
+
 sub cmdCard {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -1550,6 +1558,7 @@ sub cmdCard {
 		} elsif ($cardMergeIndex ne "") {
 			undef $cardMergeIndex;
 			undef @cardMergeItemsID;
+			delete $char->{cardMerge};
 			$messageSender->sendCardMerge(-1, -1);
 			message T("Cancelling card merge.\n");
 		} else {
@@ -1557,14 +1566,13 @@ sub cmdCard {
 				"You are not currently in a card merge session.\n");
 		}
 	} elsif ($arg1 eq "mergelist") {
-		# FIXME: if your items change order or are used, this list will be wrong
-		if (@cardMergeItemsID) {
+		my @candidates = grep { defined $_ } map { cardMergeCandidate($_) } @cardMergeItemsID;
+		if (@candidates) {
 			my $msg = center(T(" Card Merge Candidates "), 50, '-') ."\n";
-			foreach my $card (@cardMergeItemsID) {
-				next if $card eq "" || !$char->inventory->get($card);
+			foreach my $item (@candidates) {
 				$msg .= swrite(
 					"@<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
-					[$card, $char->inventory->get($card)]);
+					[$item->{binID}, $item]);
 			}
 			$msg .= ('-'x50) . "\n";
 			message $msg, "list";
@@ -1574,18 +1582,16 @@ sub cmdCard {
 		}
 	} elsif ($arg1 eq "merge") {
 		if ($arg2 =~ /^\d+$/) {
-			my $found = binFind(\@cardMergeItemsID, $arg2);
-			if (defined $found) {
-				$messageSender->sendCardMerge($char->inventory->get($cardMergeIndex)->{ID},
-					$char->inventory->get($arg2)->{ID});
+			my $selected = $char->{cardMerge}{card};
+			my $card = $selected && $char->inventory->getByID($selected->{ID});
+			if (!$card || refaddr($card) != refaddr($selected)) {
+				error T("Error in function 'card merge' (Finalize card merging onto item)\n" .
+					"You are not currently in a card merge session.\n");
+			} elsif (my $item = cardMergeCandidate($arg2)) {
+				$messageSender->sendCardMerge($card->{ID}, $item->{ID});
 			} else {
-				if ($cardMergeIndex ne "") {
-					error TF("Error in function 'card merge' (Finalize card merging onto item)\n" .
-						"There is no item %s in the card mergelist.\n", $arg2);
-				} else {
-					error T("Error in function 'card merge' (Finalize card merging onto item)\n" .
-						"You are not currently in a card merge session.\n");
-				}
+				error TF("Error in function 'card merge' (Finalize card merging onto item)\n" .
+					"There is no item %s in the card mergelist.\n", $arg2);
 			}
 		} else {
 			error T("Syntax Error in function 'card merge' (Finalize card merging onto item)\n" .
@@ -1594,12 +1600,13 @@ sub cmdCard {
 		}
 	} elsif ($arg1 eq "use") {
 		if ($arg2 =~ /^\d+$/) {
-			if ($char->inventory->get($arg2)) {
+			if (my $card = $char->inventory->get($arg2)) {
 				undef @cardMergeItemsID;
 				$cardMergeIndex = $arg2;
-				$messageSender->sendCardMergeRequest($char->inventory->get($cardMergeIndex)->{ID});
-				message TF("Sending merge list request for %s...\n",
-					$char->inventory->get($cardMergeIndex)->{name});
+				$char->{cardMerge} = { card => $card };
+				weaken($char->{cardMerge}{card});
+				$messageSender->sendCardMergeRequest($card->{ID});
+				message TF("Sending merge list request for %s...\n", $card->{name});
 			} else {
 				error TF("Error in function 'card use' (Request list of items for merging with card)\n" .
 					"Card %s does not exist.\n", $arg2);
