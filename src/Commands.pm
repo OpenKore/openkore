@@ -5192,15 +5192,16 @@ sub cmdReloadCode2 {
 }
 
 sub cmdRelog {
-	my (undef, $arg) = @_;
+	my $arg = $_[1] // '';
+	$arg =~ s/\A\s+|\s+\z//g;
 	#stay offline if arg is 0
-	if (defined $arg && $arg == 0) {
+	if ($arg =~ /\A0+\z/) {
 		offlineMode();
-	} elsif (!$arg || $arg =~ /^\d+$/) {
+	} elsif ($arg eq '' || $arg =~ /\A[0-9]+\z/) {
 		@cmdQueueList = ();
 		$cmdQueue = 0;
 		relog($arg);
-	} elsif ($arg =~ /^\d+\.\.\d+$/) {
+	} elsif ($arg =~ /\A[0-9]+\.\.[0-9]+\z/) {
 		# range support
 		my @numbers = split(/\.\./, $arg);
 		if ($numbers[0] > $numbers[1]) {
