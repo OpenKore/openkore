@@ -8,6 +8,9 @@ use File::Spec;
 use File::Temp qw(tempdir);
 use Test::More;
 
+our $PREV_DIE;
+BEGIN { $PREV_DIE = $SIG{__DIE__}; }
+
 use ErrorHandler;
 use Globals;
 use Settings;
@@ -23,6 +26,20 @@ use Settings;
 	sub errorDialog {
 		my ($self, $msg) = @_;
 		push @{ $self->{errors} }, $msg;
+	}
+}
+
+{
+	package ErrorHandlerTest::DirGuard;
+
+	sub new {
+		my ($class, $dir) = @_;
+		return bless { dir => $dir }, $class;
+	}
+
+	sub DESTROY {
+		my ($self) = @_;
+		chdir $self->{dir} if defined $self->{dir};
 	}
 }
 
@@ -53,9 +70,21 @@ sub _run_under_simulated_par {
 sub start {
 	my $orig_cwd = getcwd();
 
+	# Isolate shared globals leaked by earlier test modules (e.g. TeleportFallbackTest).
+	# Exporter aliases scalar refs (*ErrorHandler::net = \$Globals::net), so localize
+	# ErrorHandler's imported symbols as well as Globals'.
+	local $ErrorHandler::net;
+	local $ErrorHandler::bus;
+	local $Globals::net;
+	local $Globals::bus;
+	local @Globals::ai_seq;
+	local $Globals::conState;
+	local @Plugins::plugins;
+
 	# 1. Non-PAR eval vs top-level (must not be wrapped in subtest/eval so $^S == 0).
 	{
 		my $tempdir = tempdir(CLEANUP => 1);
+		my $guard = ErrorHandlerTest::DirGuard->new($orig_cwd);
 		chdir $tempdir or die "Failed to chdir to $tempdir: $!";
 
 		local %ENV = %ENV;
@@ -75,13 +104,12 @@ sub start {
 		ok(-e File::Spec->catfile($tempdir, 'errors.txt'), 'non-PAR: writes errors.txt at top level');
 		is(scalar @{ $iface->{errors} }, 1, 'non-PAR: shows errorDialog once at top level');
 		ok($ErrorHandler::handled, 'non-PAR: marks handled after top-level error');
-
-		chdir $orig_cwd or die "Failed to restore cwd to $orig_cwd: $!";
 	}
 
 	# 2. Simulated PAR do 'main' stack.
 	{
 		my $tempdir = tempdir(CLEANUP => 1);
+		my $guard = ErrorHandlerTest::DirGuard->new($orig_cwd);
 		chdir $tempdir or die "Failed to chdir to $tempdir: $!";
 
 		local %ENV = %ENV;
@@ -114,8 +142,6 @@ END_PAR
 		# Simulate PAR::_run_member re-throwing $@ at $^S == 0.
 		ErrorHandler::errorHandler("simulated crash\n");
 		is(scalar @{ $iface->{errors} }, 1, 'PAR: does not re-trigger errorDialog on PAR re-die');
-
-		chdir $orig_cwd or die "Failed to restore cwd to $orig_cwd: $!";
 	}
 
 	# 3. Launcher check on MSWin32.
@@ -151,6 +177,7 @@ END_STUB
 		like($out, qr/^S=0$/m, 'start.pl runs __start outside do $file ($^S == 0)');
 	}
 
+	$SIG{__DIE__} = $PREV_DIE;
 	done_testing();
 }
 
