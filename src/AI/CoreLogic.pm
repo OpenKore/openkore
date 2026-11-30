@@ -3121,17 +3121,17 @@ sub processAutoSkillUse {
 		if ($config{useSelf_skill_smartHeal} && $self_skill{ID} eq "AL_HEAL" && !$config{$self_skill{prefix}."_noSmartHeal"}) {
 			my $smartHeal_lv = 1;
 			my $hp_diff = $char->{hp_max} - $char->{hp};
-			my $meditatioBonus = 1;
-			$meditatioBonus = 1 + int(($char->{skills}{HP_MEDITATIO}{lv} * 2) / 100) if ($char->{skills}{HP_MEDITATIO});
+			my $meditatioBonus = 0;
+			$meditatioBonus = $char->{skills}{HP_MEDITATIO}{lv} * 2 if ($char->{skills}{HP_MEDITATIO});
 			for (my $i = 1; $i <= $char->{skills}{$self_skill{ID}}{lv}; $i++) {
 				my ($sp_req, $amount);
 
 				$smartHeal_lv = $i;
 				$sp_req = 10 + ($i * 3);
 				if ($config{useSelf_skill_smartHeal} == 2) {
-					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * $meditatioBonus + ($char->{'attack_magic_min'});
+					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * (100 + $meditatioBonus) / 100 + ($char->{'attack_magic_min'});
 				} else {
-					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * $meditatioBonus;
+					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * (100 + $meditatioBonus) / 100;
 				}
 				if ($char->{sp} < $sp_req) {
 					$smartHeal_lv--;
@@ -3246,14 +3246,15 @@ sub processPartySkillUse {
 		if ($config{useSelf_skill_smartHeal} && $party_skill{ID} eq "AL_HEAL" && !$config{$party_skill{prefix}."_noSmartHeal"}) {
 			my $smartHeal_lv = 1;
 			my $hp_diff;
-			my $modifier = 1 + int(($char->{skills}{HP_MEDITATIO}{lv} * 2) / 100);
+			my $meditatioBonus = $char->{skills}{HP_MEDITATIO}{lv} * 2;
+			my $isMercenary;
 
 			if ($char->{party}{joined} && $char->{party}{users}{$party_skill{targetID}} && $char->{party}{users}{$party_skill{targetID}}{hp}) {
 				$hp_diff = $char->{party}{users}{$party_skill{targetID}}{hp_max} - $char->{party}{users}{$party_skill{targetID}}{hp};
 
 			} elsif ($char->has_mercenary && $party_skill{targetID} eq $char->{mercenary}{ID} && $char->{mercenary}{hp} && $char->{mercenary}{hp_max}) {
 				$hp_diff = $char->{mercenary}{hp_max} - $char->{mercenary}{hp};
-				$modifier /= 2;
+				$isMercenary = 1;
 
 			} else {
 				if ($players{$party_skill{targetID}}) {
@@ -3266,9 +3267,12 @@ sub processPartySkillUse {
 				$smartHeal_lv = $i;
 				$sp_req = 10 + ($i * 3);
 				if ($config{useSelf_skill_smartHeal} == 2) {
-					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * $modifier + ($char->{'attack_magic_min'});
+					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10);
+					$amount = int($amount / 2) if $isMercenary;
+					$amount = $amount * (100 + $meditatioBonus) / 100 + $char->{'attack_magic_min'};
 				} else {
-					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * $modifier;
+					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * (100 + $meditatioBonus) / 100;
+					$amount = int($amount / 2) if $isMercenary;
 				}
 				if ($char->{sp} < $sp_req) {
 					$smartHeal_lv--;
