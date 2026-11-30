@@ -12,6 +12,7 @@ our $PREV_DIE;
 BEGIN { $PREV_DIE = $SIG{__DIE__}; }
 
 use ErrorHandler;
+$SIG{__DIE__} = $PREV_DIE;
 use Globals;
 use Settings;
 
@@ -148,14 +149,18 @@ END_PAR
 	if ($^O eq 'MSWin32') {
 		my $tempdir = tempdir(CLEANUP => 1);
 		my $stub = File::Spec->catfile($tempdir, 'stub_kore.pl');
+		my $out_file = File::Spec->catfile($tempdir, 'launcher_out.txt');
 		open my $fh, '>:utf8', $stub or die "Failed to write $stub: $!";
 		print {$fh} <<'END_STUB';
 package main;
 sub __start {
-	print "INTERPRETER=$ENV{INTERPRETER}\n";
-	print "S=$^S\n";
+	my ($out_path) = @ARGV;
+	open my $ofh, '>:utf8', $out_path or die "Failed to write $out_path: $!";
+	print {$ofh} "INTERPRETER=$ENV{INTERPRETER}\n";
+	print {$ofh} "S=$^S\n";
+	close $ofh;
 }
-__start() unless defined $ENV{INTERPRETER};
+__start(@ARGV) unless defined $ENV{INTERPRETER};
 1;
 END_STUB
 		close $fh;
@@ -167,17 +172,13 @@ END_STUB
 
 		my $start_pl = File::Spec->catfile($orig_cwd, '..', '..', 'start.pl');
 		$start_pl = File::Spec->catfile($orig_cwd, 'start.pl') unless -f $start_pl;
-		open my $cmd_fh, '-|', $^X, $start_pl, '!', $stub
-			or die "Failed to run start.pl: $!";
-		local $/;
-		my $out = <$cmd_fh>;
-		close $cmd_fh;
-		is($?, 0, 'start.pl exited cleanly');
+		my $rc = system($^X, $start_pl, '!', $stub, $out_file);
+		is($rc, 0, 'start.pl exited cleanly');
+		my $out = -f $out_file ? _slurp($out_file) : '';
 		like($out, qr/^INTERPRETER=C:\\bots\\wxstart\.exe$/m, 'start.pl sets INTERPRETER to PAR_PROGNAME');
 		like($out, qr/^S=0$/m, 'start.pl runs __start outside do $file ($^S == 0)');
 	}
 
-	$SIG{__DIE__} = $PREV_DIE;
 	done_testing();
 }
 
