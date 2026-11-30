@@ -178,8 +178,6 @@ END_STUB
 		like($out, qr/^INTERPRETER=C:\\bots\\wxstart\.exe$/m, 'start.pl sets INTERPRETER to PAR_PROGNAME');
 		like($out, qr/^S=0$/m, 'start.pl runs __start outside do $file ($^S == 0)');
 	}
-
-	done_testing();
 }
 
 1;
