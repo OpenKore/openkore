@@ -2925,6 +2925,7 @@ sub cmdFriend {
 		my $msg = center(T(" Friends "), 36, '-') ."\n".
 			T("#   Name                      Online\n");
 		for (my $i = 0; $i < @friendsID; $i++) {
+			next if !defined $friendsID[$i];
 			$msg .= swrite(
 				"@<  @<<<<<<<<<<<<<<<<<<<<<<<  @",
 				[$i + 1, $friends{$i}{'name'}, $friends{$i}{'online'}? 'X':'']);
@@ -2960,7 +2961,7 @@ sub cmdFriend {
 		}
 
 	} elsif ($arg1 eq "remove") {
-		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID) {
+		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID || !defined $friendsID[$arg2 - 1]) {
 			error TF("Friend #%s does not exist\n", $arg2);
 		} else {
 			$arg2--;
@@ -2987,7 +2988,7 @@ sub cmdFriend {
 		}
 
 	} elsif ($arg1 eq "pm") {
-		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID) {
+		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID || !defined $friendsID[$arg2 - 1]) {
 			error TF("Friend #%s does not exist\n", $arg2);
 		} else {
 			$arg2--;
