@@ -103,6 +103,9 @@ if (0) {
 	require Math::Complex;
 	# include http request libs - https://github.com/rathena/rathena/pull/5731
 	require LWP::UserAgent;
+	require LWP::Protocol::https;
+	require IO::Socket::SSL;
+	require Mozilla::CA;
 	require HTTP::Request;
 	require HTTP::Request::Common;
 	require HTTP::Cookies;

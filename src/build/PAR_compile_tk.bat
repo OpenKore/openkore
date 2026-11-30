@@ -1,7 +1,7 @@
 @echo off
 if not defined OPENKORE_WX_LOADER_READY goto :prepare
 cd /d "%~dp0\..\.."
-pp -lib src -o tkstart.exe start.pl -g --module Tk --module Tk:: --module Win32::API
+pp -lib src -M LWP::Protocol::https -M IO::Socket::SSL -M Net::SSLeay -M Mozilla::CA %OPENKORE_PAR_SSL_LIBS% -o tkstart.exe start.pl -g --module Tk --module Tk:: --module Win32::API
 exit /b %errorlevel%
 
 :prepare

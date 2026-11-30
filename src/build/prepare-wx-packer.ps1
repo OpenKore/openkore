@@ -192,6 +192,195 @@ function Find-LocalParPackerArchive {
     return $null
 }
 
+function Find-PerlLibrarySearchDirs {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$PerlExe,
+        [string]$PerlBin,
+        [string]$PerlDir,
+        [string]$DistRoot
+    )
+
+    $candidates = [System.Collections.Generic.List[string]]::new()
+    foreach ($dir in @(
+        $(if ($DistRoot) { Join-Path $DistRoot 'c\bin' }),
+        $(if ($PerlDir) { Join-Path $PerlDir 'c\bin' }),
+        $PerlBin,
+        $(if ($PerlDir) { Join-Path $PerlDir 'site\bin' })
+    )) {
+        if ($dir) { [void]$candidates.Add($dir) }
+    }
+
+    $libpthProbe = Invoke-QuietProbe -FilePath $PerlExe -ArgumentList @('-MConfig', '-e', 'print $Config{libpth} if defined $Config{libpth}')
+    if ($libpthProbe.ExitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($libpthProbe.Output)) {
+        foreach ($entry in ($libpthProbe.Output -split '\s+')) {
+            if ([string]::IsNullOrWhiteSpace($entry)) { continue }
+            $trimmed = $entry.Trim('"')
+            $parent = Split-Path -Parent $trimmed
+            if ($parent) {
+                [void]$candidates.Add((Join-Path $parent 'bin'))
+            }
+        }
+    }
+
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $dirs = [System.Collections.Generic.List[string]]::new()
+    foreach ($dir in $candidates) {
+        if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+        $full = [IO.Path]::GetFullPath($dir)
+        if ($seen.Add($full)) { [void]$dirs.Add($full) }
+    }
+    return ,$dirs
+}
+
+function Find-DllInSearchDirs {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$DllName,
+        [Parameter(Mandatory = $true)]
+        [System.Collections.Generic.List[string]]$SearchDirs
+    )
+
+    foreach ($dir in $SearchDirs) {
+        $candidate = Join-Path $dir $DllName
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            return [IO.Path]::GetFullPath($candidate)
+        }
+    }
+    return $null
+}
+
+function Find-ObjdumpExecutable {
+    param(
+        [Parameter(Mandatory = $true)]
+        [System.Collections.Generic.List[string]]$SearchDirs
+    )
+
+    foreach ($dir in $SearchDirs) {
+        $candidate = Join-Path $dir 'objdump.exe'
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            return [IO.Path]::GetFullPath($candidate)
+        }
+    }
+    $cmd = Get-Command objdump.exe -ErrorAction SilentlyContinue
+    if ($cmd -and $cmd.Source -and (Test-Path -LiteralPath $cmd.Source -PathType Leaf)) {
+        return [IO.Path]::GetFullPath($cmd.Source)
+    }
+    return $null
+}
+
+function Get-PeImportedDllNames {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ObjdumpExe,
+        [Parameter(Mandatory = $true)]
+        [string]$BinaryPath
+    )
+
+    $probe = Invoke-QuietProbe -FilePath $ObjdumpExe -ArgumentList @('-p', $BinaryPath)
+    if ($probe.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($probe.Output)) {
+        return @()
+    }
+    $names = [System.Collections.Generic.List[string]]::new()
+    foreach ($line in ($probe.Output -split "`r?`n")) {
+        if ($line -match '^\s*DLL Name:\s*(\S+)\s*$') {
+            [void]$names.Add($Matches[1])
+        }
+    }
+    return $names.ToArray()
+}
+
+function Find-SslLinkLibraries {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$PerlExe,
+        [Parameter(Mandatory = $true)]
+        [System.Collections.Generic.List[string]]$SearchDirs
+    )
+
+    $incProbe = Invoke-QuietProbe -FilePath $PerlExe -ArgumentList @(
+        '-e',
+        'print join chr(10), @INC'
+    )
+    $ssleayDll = $null
+    if ($incProbe.ExitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($incProbe.Output)) {
+        foreach ($incDir in ($incProbe.Output -split "`r?`n")) {
+            if ([string]::IsNullOrWhiteSpace($incDir)) { continue }
+            foreach ($rel in @('auto\Net\SSLeay\SSLeay.xs.dll', 'auto\Net\SSLeay\SSLeay.dll')) {
+                $candidate = Join-Path $incDir $rel
+                if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+                    $ssleayDll = [IO.Path]::GetFullPath($candidate)
+                    break
+                }
+            }
+            if ($ssleayDll) { break }
+        }
+    }
+
+    $objdumpExe = Find-ObjdumpExecutable -SearchDirs $SearchDirs
+    $resolved = [System.Collections.Generic.List[string]]::new()
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+
+    if ($ssleayDll -and $objdumpExe) {
+        $queue = [System.Collections.Generic.Queue[string]]::new()
+        $visited = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        $queue.Enqueue($ssleayDll)
+        [void]$visited.Add($ssleayDll)
+
+        while ($queue.Count -gt 0) {
+            $current = $queue.Dequeue()
+            foreach ($dllName in (Get-PeImportedDllNames -ObjdumpExe $objdumpExe -BinaryPath $current)) {
+                if ($dllName -match '^perl\d*\.dll$') { continue }
+                $isRoot = ($current -eq $ssleayDll)
+                if ($isRoot -and $dllName -notmatch '^(libcrypto|libssl|libeay32|ssleay32)') { continue }
+
+                $dllPath = Find-DllInSearchDirs -DllName $dllName -SearchDirs $SearchDirs
+                if (-not $dllPath) { continue }
+
+                if ($seen.Add($dllPath)) {
+                    [void]$resolved.Add($dllPath)
+                }
+                if ($visited.Add($dllPath)) {
+                    $queue.Enqueue($dllPath)
+                }
+            }
+        }
+    }
+
+    if ($resolved.Count -eq 0) {
+        foreach ($dir in $SearchDirs) {
+            $crypto = @(Get-ChildItem -LiteralPath $dir -Filter 'libcrypto*.dll' -File -ErrorAction SilentlyContinue)
+            if ($crypto.Count -eq 0) {
+                $crypto = @(Get-ChildItem -LiteralPath $dir -Filter 'libeay32*.dll' -File -ErrorAction SilentlyContinue)
+            }
+            $ssl = @(Get-ChildItem -LiteralPath $dir -Filter 'libssl*.dll' -File -ErrorAction SilentlyContinue)
+            if ($ssl.Count -eq 0) {
+                $ssl = @(Get-ChildItem -LiteralPath $dir -Filter 'ssleay32*.dll' -File -ErrorAction SilentlyContinue)
+            }
+            if ($crypto.Count -gt 0 -and $ssl.Count -gt 0) {
+                foreach ($f in @($crypto + $ssl)) {
+                    $full = [IO.Path]::GetFullPath($f.FullName)
+                    if ($seen.Add($full)) { [void]$resolved.Add($full) }
+                }
+                break
+            }
+        }
+    }
+
+    $hasCrypto = $false
+    $hasSsl = $false
+    foreach ($path in $resolved) {
+        $leaf = [IO.Path]::GetFileName($path)
+        if ($leaf -match '^(libcrypto|libeay32)') { $hasCrypto = $true }
+        if ($leaf -match '^(libssl|ssleay32)') { $hasSsl = $true }
+    }
+    if (-not $hasCrypto -or -not $hasSsl) {
+        throw "OpenSSL DLLs (libcrypto/libssl) not found for Perl ($PerlExe). Searched: $($SearchDirs -join '; ')"
+    }
+
+    return ,$resolved
+}
+
 $temp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
 $directory = Join-Path $temp ('openkore-wx-packer-' + [Guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $directory) { throw 'Temporary directory already exists' }
@@ -201,6 +390,7 @@ $previousPath = $env:PATH
 $previousPerl5Lib = $env:PERL5LIB
 $previousLoaderReady = $env:OPENKORE_WX_LOADER_READY
 $previousPerlBadLang = $env:PERL_BADLANG
+$previousParSslLibs = $env:OPENKORE_PAR_SSL_LIBS
 $env:PERL_BADLANG = '0'
 
 try {
@@ -227,6 +417,10 @@ try {
     if ($archCheck.ExitCode -ne 0) { throw "32-bit Perl is required (found: $perlExe)" }
     $parCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MPAR::Packer', '-e', 'print $PAR::Packer::VERSION')
     if ($parCheck.ExitCode -ne 0 -or $parCheck.Output -ne '1.064') { throw "PAR::Packer 1.064 is required (perl: $perlExe)" }
+
+    $dllSearchDirs = Find-PerlLibrarySearchDirs -PerlExe $perlExe -PerlBin $perlBin -PerlDir $perlDir -DistRoot $distRoot
+    $sslDlls = Find-SslLinkLibraries -PerlExe $perlExe -SearchDirs $dllSearchDirs
+    $env:OPENKORE_PAR_SSL_LIBS = (@($sslDlls | ForEach-Object { "-l `"$_`"" }) -join ' ')
 
     $archive = Join-Path $directory 'PAR-Packer-1.064.tar.gz'
     $localCache = Find-LocalParPackerArchive -PerlExe $perlExe
@@ -311,6 +505,7 @@ try {
     $env:PERL5LIB = $previousPerl5Lib
     $env:OPENKORE_WX_LOADER_READY = $previousLoaderReady
     if ($null -eq $previousPerlBadLang) { Remove-Item Env:PERL_BADLANG -ErrorAction SilentlyContinue } else { $env:PERL_BADLANG = $previousPerlBadLang }
+    if ($null -eq $previousParSslLibs) { Remove-Item Env:OPENKORE_PAR_SSL_LIBS -ErrorAction SilentlyContinue } else { $env:OPENKORE_PAR_SSL_LIBS = $previousParSslLibs }
     $target = [IO.Path]::GetFullPath($directory)
     if (-not $target.StartsWith($temp, [StringComparison]::OrdinalIgnoreCase) -or $target -eq $temp) { throw 'Invalid temporary directory' }
     if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
