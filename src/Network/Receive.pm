@@ -6234,8 +6234,8 @@ sub deal_add_other {
 		$item->{options} = $args->{options};
 		$item->{name} = itemName($item);
 		message TF("%s added Item to Deal: %s x %s\n", $currentDeal{name}, $item->{name}, $args->{amount}), "deal";
-	} elsif ($args->{amount} > 0) {
-		$currentDeal{other_zeny} += $args->{amount};
+	} else {
+		$currentDeal{other_zeny} = $args->{amount};
 		my $amount = formatNumber($args->{amount});
 		message TF("%s added %s z to Deal\n", $currentDeal{name}, $amount), "deal";
 	}
