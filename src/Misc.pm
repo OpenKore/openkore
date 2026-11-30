@@ -5533,6 +5533,14 @@ sub getEquippedItemSlot {
 	return $char->{equipment}{$slot};
 }
 
+sub skillOnCooldown {
+	my ($skill) = @_;
+	my $handle = $skill->getHandle or return 0;
+	my $cooldown = $char->{statuses}{$handle . '_DELAY'};
+	return 0 unless ($cooldown && $cooldown->{tick});
+	return !($char->{permitSkill} && $char->{permitSkill}->getHandle eq $handle);
+}
+
 sub checkSelfCondition {
 	my ($prefix, $ai_state) = @_;
 	return 0 if (!$prefix);
@@ -5710,6 +5718,7 @@ sub checkSelfCondition {
 	# check skill use SP if this is a 'use skill' condition
 	if ($prefix =~ /skill|attackComboSlot/i) {
 		my $skill = Skill->new(auto => $config{$prefix});
+		return 0 if ($prefix !~ /^attackSkillSlot_/ && skillOnCooldown($skill));
 		if ($char->checkSkillOwnership ($skill)) {
 			return 0 unless ($char->getSkillLevel($skill)
 							|| $config{$prefix."_equip_leftAccessory"}
