@@ -766,6 +766,7 @@ sub main {
 			$args->{attackMethod}{maxDistance} = 1;
 		}
 
+		my ($skillSlot, $cooldownSlot);
 		$i = 0;
 		while (exists $config{"attackSkillSlot_$i"} && !$char->{muted}) {
 			next unless (defined $config{"attackSkillSlot_$i"});
@@ -784,13 +785,23 @@ sub main {
 			next unless ((!$config{"attackSkillSlot_$i"."_previousDamage"} || inRange($target->{dmgTo}, $config{"attackSkillSlot_$i"."_previousDamage"})));
 			next unless (checkMonsterCondition("attackSkillSlot_${i}_target", $target));
 
-			$args->{attackMethod}{type} = "skill";
-			$args->{attackMethod}{skillSlot} = $i;
-			$args->{attackMethod}{distance} = $config{"attackSkillSlot_$i"."_dist"};
-			$args->{attackMethod}{maxDistance} = $config{"attackSkillSlot_$i"."_maxDist"} || $config{"attackSkillSlot_$i"."_dist"};
+			if (Misc::skillOnCooldown($skill)) {
+				$cooldownSlot = $i unless (defined $cooldownSlot);
+				next;
+			}
+
+			$skillSlot = $i;
 			last;
 		} continue {
 			$i++;
+		}
+
+		$skillSlot = $cooldownSlot if (!defined $skillSlot && !$args->{attackMethod}{type});
+		if (defined $skillSlot) {
+			$args->{attackMethod}{type} = "skill";
+			$args->{attackMethod}{skillSlot} = $skillSlot;
+			$args->{attackMethod}{distance} = $config{"attackSkillSlot_${skillSlot}_dist"};
+			$args->{attackMethod}{maxDistance} = $config{"attackSkillSlot_${skillSlot}_maxDist"} || $config{"attackSkillSlot_${skillSlot}_dist"};
 		}
 	}
 
