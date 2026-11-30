@@ -5126,7 +5126,7 @@ sub cmdPrivateMessage {
 		return;
 
 	} elsif ($user =~ /^\d+$/) {
-		if ($user - 1 >= @privMsgUsers) {
+		if ($user < 1 || $user - 1 >= @privMsgUsers) {
 			error TF("Error in function 'pm' (Private Message)\n" .
 				"Quick look-up %s does not exist\n", $user);
 		} elsif (!@privMsgUsers) {
