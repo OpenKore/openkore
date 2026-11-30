@@ -6985,7 +6985,7 @@ sub cmdWeight {
 
 	$itemWeight ||= 1;
 
-	if ($itemWeight !~ /^\d+(\.\d+)?$/) {
+	if ($itemWeight !~ /^\d+(\.\d+)?$/ || $itemWeight <= 0) {
 		error T("Syntax error in function 'weight' (Inventory Weight Info)\n" .
 			"Usage: weight [item weight]\n");
 		return;
