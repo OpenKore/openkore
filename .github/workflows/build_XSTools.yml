@@ -132,14 +132,29 @@ jobs:
       uses: actions/cache@v6
       with:
         path: .ci-tools/python27
-        key: ${{ runner.os }}-python-${{ matrix.python }}-local
+        key: ${{ runner.os }}-python-${{ matrix.python }}-local-v2
 
     - name: (Windows 2022) Replace python to ${{ matrix.python }} ${{ matrix.architecture }}
       if: matrix.os == 'windows-2022'
       run: |
         $pythonDir = [IO.Path]::GetFullPath((Join-Path (Get-Location).Path '.ci-tools\python27'))
-        if ( "${{ steps.cache-python2.outputs.cache-hit }}" -ne "true" ) {
-          echo "::warning ::cache '${{ runner.os }}-python-${{ matrix.python }}-local' was NOT found, download the Python2"
+        $pythonExe = Join-Path $pythonDir 'python.exe'
+        $pythonDll = Join-Path $pythonDir 'python27.dll'
+        $needsInstall = ("${{ steps.cache-python2.outputs.cache-hit }}" -ne "true")
+        if (-not $needsInstall) {
+          if (-not (Test-Path -LiteralPath $pythonExe -PathType Leaf) -or -not (Test-Path -LiteralPath $pythonDll -PathType Leaf)) {
+            echo "::warning ::cached Python 2.7 at '$pythonDir' is incomplete, reinstalling"
+            $needsInstall = $true
+          } else {
+            & $pythonExe -V
+            if ($LASTEXITCODE -ne 0) {
+              echo "::warning ::cached Python 2.7 failed to run (exit code $LASTEXITCODE), reinstalling"
+              $needsInstall = $true
+            }
+          }
+        }
+        if ($needsInstall) {
+          echo "::warning ::cache '${{ runner.os }}-python-${{ matrix.python }}-local-v2' was NOT usable, download the Python2"
           echo "== python version check:"
           if ( Get-Command python -ErrorAction SilentlyContinue ) {
             python -V
@@ -164,15 +179,29 @@ jobs:
             throw "msiexec failed with exit code $($proc.ExitCode)"
           }
           Remove-Item -LiteralPath $msiPath -Force -ErrorAction SilentlyContinue
-        } else {
-          foreach ($cmd in @(Get-Command python.exe -All -ErrorAction SilentlyContinue)) {
-            if ($cmd.Source) {
-              $full = [IO.Path]::GetFullPath($cmd.Source)
-              if (-not $full.StartsWith($pythonDir + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -and $full -notmatch '\\WindowsApps\\') {
-                Remove-Item -LiteralPath $full -Force -ErrorAction SilentlyContinue
+          if (-not (Test-Path -LiteralPath $pythonDll -PathType Leaf)) {
+            foreach ($sysDll in @((Join-Path $env:WINDIR 'SysWOW64\python27.dll'), (Join-Path $env:WINDIR 'System32\python27.dll'))) {
+              if (Test-Path -LiteralPath $sysDll -PathType Leaf) {
+                Copy-Item -LiteralPath $sysDll -Destination $pythonDll -Force
+                break
               }
             }
           }
+        }
+        foreach ($cmd in @(Get-Command python.exe -All -ErrorAction SilentlyContinue)) {
+          if ($cmd.Source) {
+            $full = [IO.Path]::GetFullPath($cmd.Source)
+            if (-not $full.StartsWith($pythonDir + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -and $full -notmatch '\\WindowsApps\\') {
+              Remove-Item -LiteralPath $full -Force -ErrorAction SilentlyContinue
+            }
+          }
+        }
+        if (-not (Test-Path -LiteralPath $pythonExe -PathType Leaf)) {
+          throw "Expected Python 2.7 executable was not found at $pythonExe"
+        }
+        & $pythonExe -V
+        if ($LASTEXITCODE -ne 0) {
+          throw "Installed Python 2.7 at $pythonExe failed to run with exit code $LASTEXITCODE"
         }
         echo "== add the path to python27 to the PATH variable"
         $pythonDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
@@ -259,18 +288,23 @@ jobs:
       run: |
         echo "== python version check (should be '${{ matrix.python }}'):"
         python -V
+        if ($LASTEXITCODE -ne 0) { throw "python -V failed with exit code $LASTEXITCODE" }
         echo "======================"
         echo "== perl version check (should be '${{ matrix.perl }}'):"
         perl --version
+        if ($LASTEXITCODE -ne 0) { throw "perl --version failed with exit code $LASTEXITCODE" }
         echo "======================"
         echo "== Time::HiRes module:"
         perl -e "use Time::HiRes;"
+        if ($LASTEXITCODE -ne 0) { throw "perl Time::HiRes check failed with exit code $LASTEXITCODE" }
         echo "========================="
         echo "== Compress::Zlib module:"
         perl -e "use Compress::Zlib;"
+        if ($LASTEXITCODE -ne 0) { throw "perl Compress::Zlib check failed with exit code $LASTEXITCODE" }
         echo "====================="
         echo "== g++ version check:"
         g++ --version
+        if ($LASTEXITCODE -ne 0) { throw "g++ --version failed with exit code $LASTEXITCODE" }
 
     ####################
     # building XSTools #
@@ -284,6 +318,7 @@ jobs:
           ARCHITECTURE: ${{ matrix.architecture }}
       run: |
         gmake all
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         echo "================================================================="
         echo "DONE:"
         dir src\auto\XSTools\ | findstr "dll"

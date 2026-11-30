@@ -53,7 +53,7 @@ define run_scons_cmd_explicit
 endef
 
 define run_scons_cmd_auto
-	@for %%C in (python python3) do @(%%C -c "$(PY_COMPAT_CHECK)" >nul 2>&1 && (%%C $(SCONS) $(1) && exit 0 || (>&2 echo Compilation failed. Please read https://openkore.com/wiki/How_to_run_OpenKore for help.& exit 1))) & >&2 echo No compatible Python interpreter found. Install Python 2.7 or Python 3.5+ and set SCONS_PYTHON=/path/to/python if needed.& exit 127
+	@(for %%C in (python python3) do @(%%C -c "$(PY_COMPAT_CHECK)" >nul 2>&1 && (%%C $(SCONS) $(1) && exit 0 || (>&2 echo Compilation failed. Please read https://openkore.com/wiki/How_to_run_OpenKore for help.& exit 1)))) & >&2 echo No compatible Python interpreter found. Install Python 2.7 or Python 3.5+ and set SCONS_PYTHON=/path/to/python if needed.& exit 127
 endef
 
 define run_scons
