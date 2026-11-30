@@ -2993,7 +2993,7 @@ sub cmdFriend {
 		} else {
 			$arg2--;
 			if (binFind(\@privMsgUsers, $friends{$arg2}{'name'}) eq "") {
-				message TF("Friend %s has been added to the PM list as %s\n", $friends{$arg2}{'name'}, @privMsgUsers);
+				message TF("Friend %s has been added to the PM list as %s\n", $friends{$arg2}{'name'}, scalar(@privMsgUsers) + 1);
 				$privMsgUsers[@privMsgUsers] = $friends{$arg2}{'name'};
 			} else {
 				message TF("Friend %s is already in the PM list\n", $friends{$arg2}{'name'});
