@@ -102,8 +102,10 @@ if (0) {
 }
 
 
-if ($PerlApp::TOOL eq "PerlApp" || $ENV{PAR_PROGNAME}) {
-    # ok
+if ($PerlApp::TOOL eq "PerlApp") {
+	$ENV{INTERPRETER} = PerlApp::exe();
+} elsif ($ENV{PAR_PROGNAME}) {
+	$ENV{INTERPRETER} = $ENV{PAR_PROGNAME};
 } else {
 	print "Do not run start.pl directly! If you're using Perl then run openkore.pl instead!\n";
 	<STDIN>;
