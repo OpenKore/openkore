@@ -7400,7 +7400,13 @@ sub ignore_all_result {
 sub ignore_player_result {
 	my ($self, $args) = @_;
 	if ($args->{type} == 0) {
-		message T("Player ignored\n");
+		if ($args->{error} == 0) {
+			message T("Player ignored\n");
+		} elsif ($args->{error} == 2) {
+			error T("Cannot ignore player: ignore list is full.\n");
+		} else {
+			error TF("Failed to ignore player (error %s).\n", $args->{error});
+		}
 	} elsif ($args->{type} == 1) {
 		if ($args->{error} == 0) {
 			message T("Player unignored\n");
