@@ -1929,7 +1929,7 @@ sub cmdCash {
 			return;
 		}
 
-		for (my $i = 0; $i < scalar @{$cashShop{list}}; ++$i) {
+		for (my $i = 0; $i < scalar @{$cashShop{list} || []}; ++$i) {
 			foreach my $item_in_tab (@{$cashShop{list}[$i]}) {
 				if ($item_in_tab->{item_id} == $item) {
 					if ($item_in_tab->{price} * $amount > $cashShop{points}->{cash} + $kafra_points) {
