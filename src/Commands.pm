@@ -4513,11 +4513,14 @@ sub cmdParty {
 		}
 
 		if ($arg1 eq "request") {
-			if ($arg2 =~ /\D/ || $args =~ /".*"/) {
+			if ($arg2 eq "") {
+				error T("Syntax Error in function 'party request' (Request to Join Party)\n" .
+					"Usage: party request <player>\n");
+			} elsif ($arg2 =~ /\D/ || $args =~ /".*"/) {
 				message TF("Requesting player %s to join your party.\n", $arg2);
 				$messageSender->sendPartyJoinRequestByName($arg2);
 			} else {
-				if ($playersID[$arg2] eq "") {
+				if ($arg2 >= @playersID || $playersID[$arg2] eq "") {
 					error TF("Error in function 'party request' (Request to Join Party)\n" .
 						"Can't request to join party - player %s does not exist.\n", $arg2);
 				} else {
