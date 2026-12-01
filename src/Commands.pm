@@ -3823,30 +3823,46 @@ sub helpIndent {
 	message $message, "list";
 }
 
+sub identifyCandidate {
+	my ($index) = @_;
+	my $binID = $identifyID[$index];
+	return if $binID eq '';
+	my $candidate = $char->{identifyItems}{$binID} or return;
+	my $item = $char->inventory->get($binID) or return;
+	return $item if refaddr($item) == refaddr($candidate);
+	return;
+}
+
 sub cmdIdentify {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
 		return;
 	}
 	my (undef, $arg1) = @_;
+	my @candidates = map { scalar identifyCandidate($_) } 0 .. $#identifyID;
+	if (@identifyID && !grep { $_ } @candidates) {
+		$messageSender->sendIdentify(pack('v', 0xFFFF));
+		undef @identifyID;
+		delete $char->{identifyItems};
+	}
 	if ($arg1 eq "" && @identifyID) {
 		my $msg = center(T(" Identify List "), 50, '-') ."\n";
 		for (my $i = 0; $i < @identifyID; $i++) {
-			next if ($identifyID[$i] eq "");
+			my $item = $candidates[$i] or next;
 			$msg .= swrite(
 				"@<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
-				[$i, $char->inventory->get($identifyID[$i])->{name}]);
+				[$i, $item->{name}]);
 		}
 		$msg .= ('-'x50) . "\n";
 		message $msg, "list";
 	} elsif (!@identifyID) {
 		error T("The identify list is empty, please use the identify skill or a magnifier first.\n");
 	} elsif ($arg1 =~ /^\d+$/) {
-		if ($identifyID[$arg1] eq "") {
+		if (my $item = $candidates[$arg1]) {
+			$messageSender->sendIdentify($item->{ID});
+		} else {
 			error TF("Error in function 'identify' (Identify Item)\n" .
 				"Identify Item %s does not exist\n", $arg1);
-		} else {
-			$messageSender->sendIdentify($char->inventory->get($identifyID[$arg1])->{ID});
 		}
 
 	} else {

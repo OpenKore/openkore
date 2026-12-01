@@ -7354,10 +7354,13 @@ sub identify_list {
 	my $msg_size = $args->{RAW_MSG_SIZE};
 
 	undef @identifyID;
+	$char->{identifyItems} = {};
 	for (my $i = 4; $i < $msg_size; $i += 2) {
 		my $index = unpack("a2", substr($msg, $i, 2));
-		my $item = $char->inventory->getByID($index);
+		my $item = $char->inventory->getByID($index) or next;
 		binAdd(\@identifyID, $item->{binID});
+		$char->{identifyItems}{$item->{binID}} = $item;
+		Scalar::Util::weaken($char->{identifyItems}{$item->{binID}});
 	}
 
 	my $num = @identifyID;
@@ -7377,6 +7380,7 @@ sub identify {
 		message T("Item Appraisal has failed.\n");
 	}
 	undef @identifyID;
+	delete $char->{identifyItems};
 }
 
 # TODO: store this state
