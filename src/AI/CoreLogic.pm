@@ -2631,7 +2631,14 @@ sub start_follow {
 		return 1;
 	}
 
-	$char->move(@{$master_pos_to}{qw(x y)});
+	my $move_to = $master_pos_to;
+	if ($route_args{distFromGoal}) {
+		my ($stop) = grep { blockDistance($_, $master_pos_to) <= $route_args{distFromGoal} } @{get_solution($field, $char->{pos_to}, $master_pos_to)};
+		$move_to = $stop if $stop;
+	}
+	return 1 if ($move_to->{x} == $char->{pos_to}{x} && $move_to->{y} == $char->{pos_to}{y});
+
+	$char->move(@{$move_to}{qw(x y)});
 	if (AI::action() eq 'move' && AI::args()) {
 		AI::args()->{isFollow} = 1;
 		AI::args()->{masterLastMap} = $master_map if defined $master_map && $master_map ne '';
