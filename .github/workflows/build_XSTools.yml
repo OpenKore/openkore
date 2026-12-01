@@ -342,9 +342,9 @@ jobs:
   # start the second job #
   ########################
 
-  test_Windows_PerlApp:
+  test_Windows_launchers:
 
-    name: PerlApp launchers ${{ matrix.os }}
+    name: Windows launchers ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -357,14 +357,14 @@ jobs:
     - name: GIT checkout
       uses: actions/checkout@v7
 
-    # These are the checked-in PerlApp binaries and their checked-in distribution
+    # These are the checked-in PAR/launcher binaries and their checked-in distribution
     # DLLs. Keep them separate from the ABI-specific DLLs built by the Perl matrix.
-    - name: Test distributed Windows PerlApp launchers
+    - name: Test distributed Windows launchers
       shell: pwsh
       run: |
         ./src/test/test_windows_launchers.ps1 `
-          -Executables @('start.exe', 'wxstart.exe', 'tkstart.exe', 'vxstart.exe', 'winguistart.exe') `
-          -GuiExecutables @('vxstart.exe', 'winguistart.exe')
+          -Executables @('openkore.exe') `
+          -PoseidonExecutables @('start-poseidon.exe')
 
   make_Windows_test:
 
