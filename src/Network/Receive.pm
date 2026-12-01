@@ -1339,7 +1339,10 @@ sub map_loaded {
 		$messageSender->sendGuildRequestInfo(0) unless (grep { $masterServer->{serverType} eq $_ } qw(twRO ROla)); # some servers does not send this packet
 
 		$messageSender->sendRequestCashItemsList() if ((grep { $masterServer->{serverType} eq $_ } qw(bRO idRO_Renewal twRO ROla)) || ($masterServer->{serverType} =~ /^kRO_/ && exists $rpackets{'08C9'})); # tested at bRO 2013.11.30, request for cashitemslist
-		$messageSender->sendCashShopOpen() if ($config{whenInGame_requestCashPoints});
+		if ($config{whenInGame_requestCashPoints}) {
+			$messageSender->sendCashShopOpen();
+			$messageSender->sendCashShopClose();
+		}
 
 		# request to unfreeze char - alisonrag
 		$messageSender->sendBlockingPlayerCancel() if $masterServer->{blockingPlayerCancel}  || $self->{blockingPlayerCancel};
@@ -4508,6 +4511,7 @@ sub area_spell_multiple2 {
 	my $msg = "";
 	my $binID;
 	my ($ID, $sourceID, $x, $y, $type, $range, $isVisible);
+	my @units;
 	for (my $i = 0; $i < $len; $i += 18) {
 		$msg = substr($spellInfo, $i, 18);
 		($ID, $sourceID, $x, $y, $type, $range, $isVisible) = unpack('a4 a4 v2 V C2', $msg);
@@ -4533,17 +4537,19 @@ sub area_spell_multiple2 {
 			message TF("%s opened Warp Portal on (%d, %d)\n", getActorName($sourceID), $x, $y), "skill";
 		}
 		debug "Area effect ".getSpellName($type)." ($binID) from ".getActorName($sourceID)." appeared on ($x, $y), isVisible = $isVisible, range = $range\n", "skill", 2;
+
+		push @units, {
+			ID => $ID,
+			sourceID => $sourceID,
+			x => $x,
+			y => $y,
+			type => $type,
+			isVisible => $isVisible,
+			range => $range
+		};
 	}
 
-	Plugins::callHook('packet_areaSpell', {
-		ID => $ID,
-		sourceID => $sourceID,
-		x => $x,
-		y => $y,
-		type => $type,
-		isVisible => $isVisible,
-		range => $range
-	});
+	Plugins::callHook('packet_areaSpell', $_) for @units;
 }
 
 #09CA
@@ -4556,6 +4562,7 @@ sub area_spell_multiple3 {
 	my $msg = "";
 	my $binID;
 	my ($ID, $sourceID, $x, $y, $type, $range, $isVisible, $lvl);
+	my @units;
 	for (my $i = 0; $i < $len; $i += 19) {
 		$msg = substr($spellInfo, $i, 19);
 		($ID, $sourceID, $x, $y, $type, $range, $isVisible, $lvl) = unpack('a4 a4 v2 V C3', $msg);
@@ -4582,18 +4589,20 @@ sub area_spell_multiple3 {
 			message TF("%s opened Warp Portal on (%d, %d)\n", getActorName($sourceID), $x, $y), "skill";
 		}
 		debug "Area effect ".getSpellName($type)." ($binID) from ".getActorName($sourceID)." appeared on ($x, $y), isVisible = $isVisible, range = $range, lvl = $lvl\n", "skill", 2;
+
+		push @units, {
+			ID => $ID,
+			sourceID => $sourceID,
+			x => $x,
+			y => $y,
+			type => $type,
+			isVisible => $isVisible,
+			range => $range,
+			lvl => $lvl
+		};
 	}
 
-	Plugins::callHook('packet_areaSpell', {
-		ID => $ID,
-		sourceID => $sourceID,
-		x => $x,
-		y => $y,
-		type => $type,
-		isVisible => $isVisible,
-		range => $range,
-		lvl => $lvl
-	});
+	Plugins::callHook('packet_areaSpell', $_) for @units;
 }
 
 sub sync_request_ex {
@@ -4703,11 +4712,12 @@ sub cash_shop_buy_result {
 	if ($args->{result} > 0) {
 		error TF("Error while buying %s from cash shop. Error code: %d (%s)\n", itemNameSimple($args->{item_id}), $args->{result}, $result{$args->{result}});
 	} else {
-		message TF("Bought %s from cash shop. Current CASH: %d\n", itemNameSimple($args->{item_id}), formatNumber($args->{updated_points})), "success";
+		message TF("Bought %s from cash shop. Current CASH: %s\n", itemNameSimple($args->{item_id}), formatNumber($args->{updated_points})), "success";
 		$cashShop{points}->{cash} = $args->{updated_points};
+		$cashShop{points}->{kafra} = $args->{kafra_points} if defined $args->{kafra_points};
 	}
 
-	debug sprintf("Got result ID [%d] while buying %s from CASH Shop. Current CASH: %d \n", $args->{result}, itemNameSimple($args->{item_id}), formatNumber($args->{updated_points}));
+	debug sprintf("Got result ID [%d] while buying %s from CASH Shop. Current CASH: %s \n", $args->{result}, itemNameSimple($args->{item_id}), formatNumber($args->{updated_points}));
 
 }
 
@@ -6221,6 +6231,7 @@ sub chat_removed {
 
 sub deal_add_other {
 	my ($self, $args) = @_;
+	return if $args->{amount} < 0;
 
 	if ($args->{nameID} > 0) {
 		my $item = $currentDeal{other}{ $args->{nameID} } ||= {};
@@ -6233,8 +6244,8 @@ sub deal_add_other {
 		$item->{options} = $args->{options};
 		$item->{name} = itemName($item);
 		message TF("%s added Item to Deal: %s x %s\n", $currentDeal{name}, $item->{name}, $args->{amount}), "deal";
-	} elsif ($args->{amount} > 0) {
-		$currentDeal{other_zeny} += $args->{amount};
+	} else {
+		$currentDeal{other_zeny} = $args->{amount};
 		my $amount = formatNumber($args->{amount});
 		message TF("%s added %s z to Deal\n", $currentDeal{name}, $amount), "deal";
 	}
@@ -6902,6 +6913,7 @@ sub guild_members_list {
 		$messageSender->sendGetCharacterName($guild{member}[$index]{charID}) if ($args->{switch} eq "0AA5");
 		$index++;
 	}
+	$guild{conMember} = grep { $_->{online} } @{$guild{member}};
 }
 
 # Reply to invite request (ZC_ACK_REQ_JOIN_GUILD).
@@ -6948,6 +6960,21 @@ sub guild_location {
 	}
 }
 
+sub clearOwnGuildOnDeparture {
+	my ($args, $name) = @_;
+	return unless $char;
+
+	my $own = defined($args->{charID})
+		? defined($charID) && $args->{charID} eq $charID
+		: defined($name) && $name ne '' && $name eq $char->{name};
+	return unless $own;
+
+	delete $char->{guild};
+	delete $char->{guildID};
+	undef %guild;
+	return 1;
+}
+
 # Notifies clients of a guild of a leaving member (ZC_ACK_LEAVE_GUILD).
 # 015A <char name>.24B <reason>.40B
 # 0A83
@@ -6967,6 +6994,7 @@ sub guild_leave {
 		}
 	}
 
+	$name = $char->{name} if clearOwnGuildOnDeparture($args, $name);
 	message	TF("%s has left the guild.\n" .
 		"Reason: %s\n", $name, bytesToString($args->{message})), "guildchat";
 }
@@ -6991,6 +7019,7 @@ sub guild_expulsion {
 		}
 	}
 
+	$name = $char->{name} if clearOwnGuildOnDeparture($args, $name);
 	message TF("%s has been removed from the guild.\n" .
 		"Reason: %s\n", $name, bytesToString($args->{message})), "guildchat";
 }
@@ -7012,6 +7041,7 @@ sub guild_member_online_status {
 			} else {
 				message TF("Guild member %s logged out.\n", $guildMember->{name}), "guildchat";
 			}
+			$guild{conMember} = grep { $_->{online} } @{$guild{member}};
 			last;
 		}
 	}
@@ -7331,10 +7361,13 @@ sub identify_list {
 	my $msg_size = $args->{RAW_MSG_SIZE};
 
 	undef @identifyID;
+	$char->{identifyItems} = {};
 	for (my $i = 4; $i < $msg_size; $i += 2) {
 		my $index = unpack("a2", substr($msg, $i, 2));
-		my $item = $char->inventory->getByID($index);
+		my $item = $char->inventory->getByID($index) or next;
 		binAdd(\@identifyID, $item->{binID});
+		$char->{identifyItems}{$item->{binID}} = $item;
+		Scalar::Util::weaken($char->{identifyItems}{$item->{binID}});
 	}
 
 	my $num = @identifyID;
@@ -7354,6 +7387,7 @@ sub identify {
 		message T("Item Appraisal has failed.\n");
 	}
 	undef @identifyID;
+	delete $char->{identifyItems};
 }
 
 # TODO: store this state
@@ -7373,7 +7407,13 @@ sub ignore_all_result {
 sub ignore_player_result {
 	my ($self, $args) = @_;
 	if ($args->{type} == 0) {
-		message T("Player ignored\n");
+		if ($args->{error} == 0) {
+			message T("Player ignored\n");
+		} elsif ($args->{error} == 2) {
+			error T("Cannot ignore player: ignore list is full.\n");
+		} else {
+			error TF("Failed to ignore player (error %s).\n", $args->{error});
+		}
 	} elsif ($args->{type} == 1) {
 		if ($args->{error} == 0) {
 			message T("Player unignored\n");
@@ -8367,6 +8407,10 @@ sub npc_market_purchase_result {
 
 sub deal_add_you {
 	my ($self, $args) = @_;
+	my $id = unpack('v', $args->{ID});
+	my $pending = $id && $currentDeal{pendingItemAmounts} && $currentDeal{pendingItemAmounts}{$args->{ID}};
+	my $amount = $pending && shift @$pending;
+	delete $currentDeal{pendingItemAmounts}{$args->{ID}} if $pending && !@$pending;
 
 	if ($args->{fail} == 1) {
 		error T("That person is overweight; you cannot trade.\n"), "deal";
@@ -8381,25 +8425,23 @@ sub deal_add_you {
 		return;
 	}
 
-	my $id = unpack('v',$args->{ID});
-
 	if ($id == 0) {
 		message "You added Zeny to Deal (suposedly $currentDeal{'you_zeny'} z).\n";
 		return;
 	}
 
-	return unless ($id > 0);
-
-	my $item = $char->inventory->getByID($args->{ID});
+	my $item = $char->inventory->getByID($args->{ID}) or return;
 	$args->{item} = $item;
-	# FIXME: quickly add two items => lastItemAmount is lost => inventory corruption; see also Misc::dealAddItem
-	# FIXME: what will be in case of two items with the same nameID?
-	# TODO: no info about items is stored
-	$currentDeal{you_items}++;
-	$currentDeal{you}{$item->{nameID}}{amount} += $currentDeal{lastItemAmount};
-	$currentDeal{you}{$item->{nameID}}{nameID} = $item->{nameID};
-	message TF("You added Item to Deal: %s x %s\n", $item->{name}, $currentDeal{lastItemAmount}), "deal";
-	inventoryItemRemoved($item->{binID}, $currentDeal{lastItemAmount});
+	if ($amount) {
+		$amount = min($amount, $item->{amount});
+		# FIXME: what will be in case of two items with the same nameID?
+		# TODO: no info about items is stored
+		$currentDeal{you_items}++;
+		$currentDeal{you}{$item->{nameID}}{amount} += $amount;
+		$currentDeal{you}{$item->{nameID}}{nameID} = $item->{nameID};
+		message TF("You added Item to Deal: %s x %s\n", $item->{name}, $amount), "deal";
+		inventoryItemRemoved($item->{binID}, $amount);
+	}
 	Plugins::callHook('deal_you_added', {
 		id => $id,
 		item => $item
@@ -11210,11 +11252,14 @@ sub card_merge_list {
 	my ($len) = unpack("x2 v", $msg);
 
 	undef @cardMergeItemsID;
+	$char->{cardMerge}{candidates} = {};
 	my $index;
 	for (my $i = 4; $i < $len; $i += 2) {
 		$index = unpack("a2", substr($msg, $i, 2));
-		my $item = $char->inventory->getByID($index);
+		my $item = $char->inventory->getByID($index) or next;
 		binAdd(\@cardMergeItemsID, $item->{binID});
+		$char->{cardMerge}{candidates}{$item->{binID}} = $item;
+		Scalar::Util::weaken($char->{cardMerge}{candidates}{$item->{binID}});
 	}
 
 	Commands::run('card mergelist');
@@ -11264,6 +11309,7 @@ sub card_merge_status {
 
 	undef @cardMergeItemsID;
 	undef $cardMergeIndex;
+	delete $char->{cardMerge};
 }
 
 sub combo_delay {

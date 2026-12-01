@@ -1205,8 +1205,9 @@ sub cmdArrowCraft {
 				"You don't have Arrow Making Skill.\n");
 		}
 	} elsif ($command eq "forceuse") {
-		my $item = $char->inventory->get($arg1);
-		if ($item) {
+		my $item = defined $arg1 && $arg1 =~ /\A[0-9]+\z/
+			? $char->inventory->get($arg1) : undef;
+		if ($item && $item->{binID} == $arg1) {
 			$messageSender->sendArrowCraft($item->{nameID});
 			$char->{selected_craft} = 1;
 		} else {
@@ -1214,7 +1215,7 @@ sub cmdArrowCraft {
 				"You don't have item %s in your inventory.\n", $arg1);
 		}
 	} else {
-		if ($arrowCraftID[$command] ne "") {
+		if ($command =~ /\A[0-9]+\z/ && $command < @arrowCraftID && $arrowCraftID[$command] ne "") {
 			$messageSender->sendArrowCraft($char->inventory->get($arrowCraftID[$command])->{nameID});
 			$char->{selected_craft} = 1;
 		} else {
@@ -1256,7 +1257,7 @@ sub cmdPoison {
 				"You don't have Poisonous Weapon Skill.\n");
 		}
 	} else {
-		if ($arrowCraftID[$command] ne "") {
+		if ($command =~ /\A[0-9]+\z/ && $command < @arrowCraftID && $arrowCraftID[$command] ne "") {
 			$messageSender->sendArrowCraft($char->inventory->get($arrowCraftID[$command])->{nameID});
 			$char->{selected_craft} = 1;
 		} else {
@@ -1402,7 +1403,9 @@ sub cmdBingBing {
 
 sub cmdBank {
 	my (undef, $args) = @_;
-	my ($command, $zeny) = parseArgs( $args );
+	my ($command, $zeny, @extra) = parseArgs($args);
+	my $valid_amount = !@extra && defined($zeny) && $zeny =~ /\A[0-9]+\z/
+		&& $zeny > 0 && $zeny <= 0x7FFFFFFF;
 
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -1414,7 +1417,7 @@ sub cmdBank {
 	} elsif ( ( $command eq "deposit" || $command eq "withdraw" ) && !$bankingopened ) {
 		error T("Bank: You have to open bank before try to use the commands.\n");
 	} elsif ( $command eq "deposit" ) {
-		if( $zeny =~ /\d+/ ) {
+		if ($valid_amount) {
 			if( $zeny <= $char->{zeny} ) {
 				$messageSender->sendBankingDeposit($accountID, $zeny);
 			} else {
@@ -1425,7 +1428,7 @@ sub cmdBank {
 				"bank deposit <amount>\n");
 		}
 	} elsif ( $command eq "withdraw" ) {
-		if( $zeny =~ /\d+/ ) {
+		if ($valid_amount) {
 			$messageSender->sendBankingWithdraw($accountID, $zeny);
 		} else {
 			error T("Syntax Error in function 'bank' (Banking)\n" .
@@ -1533,6 +1536,14 @@ sub cmdBuy {
 	completeNpcBuy(\@bulkitemlist);
 }
 
+sub cardMergeCandidate {
+	my ($index) = @_;
+	my $candidate = $char->{cardMerge}{candidates}{$index} or return;
+	my $item = $char->inventory->get($index) or return;
+	return $item if refaddr($item) == refaddr($candidate);
+	return;
+}
+
 sub cmdCard {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -1550,6 +1561,7 @@ sub cmdCard {
 		} elsif ($cardMergeIndex ne "") {
 			undef $cardMergeIndex;
 			undef @cardMergeItemsID;
+			delete $char->{cardMerge};
 			$messageSender->sendCardMerge(-1, -1);
 			message T("Cancelling card merge.\n");
 		} else {
@@ -1557,14 +1569,13 @@ sub cmdCard {
 				"You are not currently in a card merge session.\n");
 		}
 	} elsif ($arg1 eq "mergelist") {
-		# FIXME: if your items change order or are used, this list will be wrong
-		if (@cardMergeItemsID) {
+		my @candidates = grep { defined $_ } map { cardMergeCandidate($_) } @cardMergeItemsID;
+		if (@candidates) {
 			my $msg = center(T(" Card Merge Candidates "), 50, '-') ."\n";
-			foreach my $card (@cardMergeItemsID) {
-				next if $card eq "" || !$char->inventory->get($card);
+			foreach my $item (@candidates) {
 				$msg .= swrite(
 					"@<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
-					[$card, $char->inventory->get($card)]);
+					[$item->{binID}, $item]);
 			}
 			$msg .= ('-'x50) . "\n";
 			message $msg, "list";
@@ -1574,18 +1585,16 @@ sub cmdCard {
 		}
 	} elsif ($arg1 eq "merge") {
 		if ($arg2 =~ /^\d+$/) {
-			my $found = binFind(\@cardMergeItemsID, $arg2);
-			if (defined $found) {
-				$messageSender->sendCardMerge($char->inventory->get($cardMergeIndex)->{ID},
-					$char->inventory->get($arg2)->{ID});
+			my $selected = $char->{cardMerge}{card};
+			my $card = $selected && $char->inventory->getByID($selected->{ID});
+			if (!$card || refaddr($card) != refaddr($selected)) {
+				error T("Error in function 'card merge' (Finalize card merging onto item)\n" .
+					"You are not currently in a card merge session.\n");
+			} elsif (my $item = cardMergeCandidate($arg2)) {
+				$messageSender->sendCardMerge($card->{ID}, $item->{ID});
 			} else {
-				if ($cardMergeIndex ne "") {
-					error TF("Error in function 'card merge' (Finalize card merging onto item)\n" .
-						"There is no item %s in the card mergelist.\n", $arg2);
-				} else {
-					error T("Error in function 'card merge' (Finalize card merging onto item)\n" .
-						"You are not currently in a card merge session.\n");
-				}
+				error TF("Error in function 'card merge' (Finalize card merging onto item)\n" .
+					"There is no item %s in the card mergelist.\n", $arg2);
 			}
 		} else {
 			error T("Syntax Error in function 'card merge' (Finalize card merging onto item)\n" .
@@ -1594,12 +1603,13 @@ sub cmdCard {
 		}
 	} elsif ($arg1 eq "use") {
 		if ($arg2 =~ /^\d+$/) {
-			if ($char->inventory->get($arg2)) {
+			if (my $card = $char->inventory->get($arg2)) {
 				undef @cardMergeItemsID;
 				$cardMergeIndex = $arg2;
-				$messageSender->sendCardMergeRequest($char->inventory->get($cardMergeIndex)->{ID});
-				message TF("Sending merge list request for %s...\n",
-					$char->inventory->get($cardMergeIndex)->{name});
+				$char->{cardMerge} = { card => $card };
+				weaken($char->{cardMerge}{card});
+				$messageSender->sendCardMergeRequest($card->{ID});
+				message TF("Sending merge list request for %s...\n", $card->{name});
 			} else {
 				error TF("Error in function 'card use' (Request list of items for merging with card)\n" .
 					"Card %s does not exist.\n", $arg2);
@@ -1920,7 +1930,7 @@ sub cmdCash {
 			return;
 		}
 
-		for (my $i = 0; $i < scalar @{$cashShop{list}}; ++$i) {
+		for (my $i = 0; $i < scalar @{$cashShop{list} || []}; ++$i) {
 			foreach my $item_in_tab (@{$cashShop{list}[$i]}) {
 				if ($item_in_tab->{item_id} == $item) {
 					if ($item_in_tab->{price} * $amount > $cashShop{points}->{cash} + $kafra_points) {
@@ -2236,7 +2246,13 @@ sub cmdConf {
 		$pat =~ s/\*/.*/gso;
 		my @keys = grep {/$pat/i} sort keys %config;
 		error TF( "Config variables matching %s do not exist\n", $arg1 ) if !@keys;
-		message TF( "Config '%s' is %s\n", $_, defined $config{$_} ? $config{$_} : 'not set' ), "info" foreach @keys;
+		foreach my $key (@keys) {
+			if ($key =~ /password/i) {
+				message TF("Config '%s' is not displayed\n", $key), "info";
+			} else {
+				message TF("Config '%s' is %s\n", $key, defined $config{$key} ? $config{$key} : 'not set'), "info";
+			}
+		}
 
 	} elsif (!exists $config{$arg1} && !$force) {
 		error TF("Config variable %s doesn't exist\n", $arg1);
@@ -2519,10 +2535,9 @@ sub cmdDrop {
 		return;
 	}
 	my (undef, $args) = @_;
-	my ($arg1) = $args =~ /^(\d+[\d,-]*)/;
-	my ($arg2) = $args =~ /^[\d,-]+ (\d+)$/;
+	my ($arg1, $arg2) = ($args // '') =~ /\A(\d+(?:-\d+)?(?:,+\d+(?:-\d+)?)*,*)(?:\h+(\d+))?\h*\z/;
 
-	if ($arg1 eq "") {
+	if (!defined $arg1) {
 		error T("Syntax Error in function 'drop' (Drop Inventory Item)\n" .
 			"Usage: drop <inventory_item_list> [<amount>]\n");
 	} else {
@@ -2911,6 +2926,7 @@ sub cmdFriend {
 		my $msg = center(T(" Friends "), 36, '-') ."\n".
 			T("#   Name                      Online\n");
 		for (my $i = 0; $i < @friendsID; $i++) {
+			next if !defined $friendsID[$i];
 			$msg .= swrite(
 				"@<  @<<<<<<<<<<<<<<<<<<<<<<<  @",
 				[$i + 1, $friends{$i}{'name'}, $friends{$i}{'online'}? 'X':'']);
@@ -2946,7 +2962,7 @@ sub cmdFriend {
 		}
 
 	} elsif ($arg1 eq "remove") {
-		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID) {
+		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID || !defined $friendsID[$arg2 - 1]) {
 			error TF("Friend #%s does not exist\n", $arg2);
 		} else {
 			$arg2--;
@@ -2973,12 +2989,12 @@ sub cmdFriend {
 		}
 
 	} elsif ($arg1 eq "pm") {
-		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID) {
+		if ($arg2 !~ /^\d+$/ || $arg2 < 1 || $arg2 > @friendsID || !defined $friendsID[$arg2 - 1]) {
 			error TF("Friend #%s does not exist\n", $arg2);
 		} else {
 			$arg2--;
 			if (binFind(\@privMsgUsers, $friends{$arg2}{'name'}) eq "") {
-				message TF("Friend %s has been added to the PM list as %s\n", $friends{$arg2}{'name'}, @privMsgUsers);
+				message TF("Friend %s has been added to the PM list as %s\n", $friends{$arg2}{'name'}, scalar(@privMsgUsers) + 1);
 				$privMsgUsers[@privMsgUsers] = $friends{$arg2}{'name'};
 			} else {
 				message TF("Friend %s is already in the PM list\n", $friends{$arg2}{'name'});
@@ -3808,30 +3824,46 @@ sub helpIndent {
 	message $message, "list";
 }
 
+sub identifyCandidate {
+	my ($index) = @_;
+	my $binID = $identifyID[$index];
+	return if $binID eq '';
+	my $candidate = $char->{identifyItems}{$binID} or return;
+	my $item = $char->inventory->get($binID) or return;
+	return $item if refaddr($item) == refaddr($candidate);
+	return;
+}
+
 sub cmdIdentify {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
 		return;
 	}
 	my (undef, $arg1) = @_;
+	my @candidates = map { scalar identifyCandidate($_) } 0 .. $#identifyID;
+	if (@identifyID && !grep { $_ } @candidates) {
+		$messageSender->sendIdentify(pack('v', 0xFFFF));
+		undef @identifyID;
+		delete $char->{identifyItems};
+	}
 	if ($arg1 eq "" && @identifyID) {
 		my $msg = center(T(" Identify List "), 50, '-') ."\n";
 		for (my $i = 0; $i < @identifyID; $i++) {
-			next if ($identifyID[$i] eq "");
+			my $item = $candidates[$i] or next;
 			$msg .= swrite(
 				"@<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
-				[$i, $char->inventory->get($identifyID[$i])->{name}]);
+				[$i, $item->{name}]);
 		}
 		$msg .= ('-'x50) . "\n";
 		message $msg, "list";
 	} elsif (!@identifyID) {
 		error T("The identify list is empty, please use the identify skill or a magnifier first.\n");
 	} elsif ($arg1 =~ /^\d+$/) {
-		if ($identifyID[$arg1] eq "") {
+		if (my $item = $candidates[$arg1]) {
+			$messageSender->sendIdentify($item->{ID});
+		} else {
 			error TF("Error in function 'identify' (Identify Item)\n" .
 				"Identify Item %s does not exist\n", $arg1);
-		} else {
-			$messageSender->sendIdentify($char->inventory->get($identifyID[$arg1])->{ID});
 		}
 
 	} else {
@@ -3927,6 +3959,7 @@ sub cmdInventory {
 	}
 
 	if ($arg1 eq "" || $arg1 eq "eq" || $arg1 eq "neq" || $arg1 eq "u" || $arg1 eq "nu") {
+		my %willSell = map { $_->{binID} => 1 } _currentSellList();
 		my @useable;
 		my @equipment;
 		my @uequipment;
@@ -3964,7 +3997,7 @@ sub cmdInventory {
 			# Translation Comment: List of equipment items worn by character
 			$msg .= T("-- Equipment (Equipped) --\n");
 			foreach my $item (@equipment) {
-				$sell = defined(findIndex(\@sellList, "binID", $item->{binID})) ? T("Will be sold") : "";
+				$sell = $willSell{$item->{binID}} ? T("Will be sold") : "";
 				$display = sprintf("%-3d [%-6d] %s -- %s", $item->{binID}, $item->{nameID}, $item->{name}, $item->{equipped});
 				$msg .= sprintf("%-57s %s\n", $display, $sell);
 			}
@@ -3974,7 +4007,7 @@ sub cmdInventory {
 			# Translation Comment: List of equipment items NOT worn
 			$msg .= T("-- Equipment (Not Equipped) --\n");
 			foreach my $item (@uequipment) {
-				$sell = defined(findIndex(\@sellList, "binID", $item->{binID})) ? T("Will be sold") : "";
+				$sell = $willSell{$item->{binID}} ? T("Will be sold") : "";
 				$display = sprintf("%-3d [%-6d]  %s (%s)", $item->{binID}, $item->{nameID}, $item->{name}, $item->{type});
 				$display .= " x $item->{amount}" if $item->{amount} > 1;
 				$display .= $item->{identified};
@@ -3992,7 +4025,7 @@ sub cmdInventory {
 				$display = $item->{name};
 				$display .= " x $item->{amount}";
 				# Translation Comment: Tell if the item is marked to be sold
-				$sell = defined(findIndex(\@sellList, "binID", $index)) ? T("Will be sold") : "";
+				$sell = $willSell{$index} ? T("Will be sold") : "";
 				$msg .= swrite(
 					"@<<< @<<<<<<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<",
 					[$index, $nameID, $display, $sell]);
@@ -4008,7 +4041,7 @@ sub cmdInventory {
 				my $nameID = "[".$item->{nameID}."]";
 				$display = $item->{name};
 				$display .= " x $item->{amount}";
-				$sell = defined(findIndex(\@sellList, "binID", $index)) ? T("Will be sold") : "";
+				$sell = $willSell{$index} ? T("Will be sold") : "";
 				$msg .= swrite(
 					"@<<< @<<<<<<<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @<<<<<<<<<<<<",
 					[$index, $nameID, $display, $sell]);
@@ -4497,11 +4530,18 @@ sub cmdParty {
 		}
 
 		if ($arg1 eq "request") {
-			if ($arg2 =~ /\D/ || $args =~ /".*"/) {
+			my $quoted = defined $arg2 && $arg2 =~ /\A(["']).*\1\z/s;
+			my ($target, @extra) = $quoted ? parseArgs($arg2) : ();
+			$quoted = 0 if @extra;
+			$arg2 = $target if $quoted;
+			if ($arg2 eq "") {
+				error T("Syntax Error in function 'party request' (Request to Join Party)\n" .
+					"Usage: party request <player>\n");
+			} elsif ($arg2 =~ /\D/ || $quoted) {
 				message TF("Requesting player %s to join your party.\n", $arg2);
 				$messageSender->sendPartyJoinRequestByName($arg2);
 			} else {
-				if ($playersID[$arg2] eq "") {
+				if ($arg2 >= @playersID || $playersID[$arg2] eq "") {
 					error TF("Error in function 'party request' (Request to Join Party)\n" .
 						"Can't request to join party - player %s does not exist.\n", $arg2);
 				} else {
@@ -5110,8 +5150,8 @@ sub cmdPrivateMessage {
 			"Usage: pm (username) (message)\n       pm (<#>) (message)\n");
 		return;
 
-	} elsif ($user =~ /^\d+$/) {
-		if ($user - 1 >= @privMsgUsers) {
+	} elsif ($args =~ /^ *\d+ /) {
+		if ($user < 1 || $user - 1 >= @privMsgUsers) {
 			error TF("Error in function 'pm' (Private Message)\n" .
 				"Quick look-up %s does not exist\n", $user);
 		} elsif (!@privMsgUsers) {
@@ -5193,15 +5233,16 @@ sub cmdReloadCode2 {
 }
 
 sub cmdRelog {
-	my (undef, $arg) = @_;
+	my $arg = $_[1] // '';
+	$arg =~ s/\A\s+|\s+\z//g;
 	#stay offline if arg is 0
-	if (defined $arg && $arg == 0) {
+	if ($arg =~ /\A0+\z/) {
 		offlineMode();
-	} elsif (!$arg || $arg =~ /^\d+$/) {
+	} elsif ($arg eq '' || $arg =~ /\A[0-9]+\z/) {
 		@cmdQueueList = ();
 		$cmdQueue = 0;
 		relog($arg);
-	} elsif ($arg =~ /^\d+\.\.\d+$/) {
+	} elsif ($arg =~ /\A[0-9]+\.\.[0-9]+\z/) {
 		# range support
 		my @numbers = split(/\.\./, $arg);
 		if ($numbers[0] > $numbers[1]) {
@@ -5293,6 +5334,13 @@ sub cmdRespawn {
 	}
 }
 
+sub _currentSellList {
+	return grep {
+		my $item = $char->inventory->getByID($_->{ID});
+		$item && (!$_->{item} || $item == $_->{item});
+	} @sellList;
+}
+
 sub cmdSell {
 	if (!$net || $net->getState() != Network::IN_GAME) {
 		error TF("You must be logged in the game to use this command '%s'\n", shift);
@@ -5304,12 +5352,13 @@ sub cmdSell {
 		$messageSender->sendNPCBuySellList($talk{ID}, 1);
 
 	} elsif ($args[0] eq "list") {
-		if (@sellList == 0) {
+		my @items = _currentSellList();
+		if (@items == 0) {
 			message T("Your sell list is empty.\n"), "info";
 		} else {
 			my $msg = center(T(" Sell List "), 41, '-') ."\n".
 				T("#   Item                           Amount\n");
-			foreach my $item (@sellList) {
+			foreach my $item (@items) {
 				$msg .= sprintf("%-3d %-30s %d\n", $item->{binID}, $item->{name}, $item->{amount});
 			}
 			$msg .= ('-'x41) . "\n";
@@ -5317,6 +5366,9 @@ sub cmdSell {
 		}
 
 	} elsif ($args[0] eq "done") {
+		my $queued = @sellList;
+		@sellList = _currentSellList();
+		warning T("Skipped sell list entries whose inventory items changed.\n") if @sellList < $queued;
 		completeNpcSell(\@sellList);
 	} elsif ($args[0] eq "cancel") {
 		@sellList = ();
@@ -5333,6 +5385,7 @@ sub cmdSell {
 	} else {
 		my @items = Actor::Item::getMultiple($args[0]);
 		if (@items > 0) {
+			@sellList = _currentSellList();
 			foreach my $item (@items) {
 				my %obj;
 
@@ -5343,6 +5396,7 @@ sub cmdSell {
 				next if ($item->{equipped});
 
 				$obj{name} = $item->nameString();
+				$obj{item} = $item;
 				$obj{ID} = $item->{ID};
 				$obj{binID} = $item->{binID};
 				if (!$args[1] || $args[1] > $item->{amount}) {
@@ -6955,7 +7009,7 @@ sub cmdWeight {
 
 	$itemWeight ||= 1;
 
-	if ($itemWeight !~ /^\d+(\.\d+)?$/) {
+	if ($itemWeight !~ /^\d+(\.\d+)?$/ || $itemWeight <= 0) {
 		error T("Syntax error in function 'weight' (Inventory Weight Info)\n" .
 			"Usage: weight [item weight]\n");
 		return;
@@ -8121,7 +8175,7 @@ sub cmdRodex {
 				}
 			}
 
-		} else {
+		} elsif ($arg2 eq "") {
 			$arg2 = $rodexList->{current_read} if ($rodexList->{current_read});
 		}
 
@@ -8166,7 +8220,7 @@ sub cmdRodex {
 				}
 			}
 
-		} else {
+		} elsif ($arg2 eq "") {
 			$arg2 = $rodexList->{current_read} if ($rodexList->{current_read});
 		}
 

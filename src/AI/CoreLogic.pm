@@ -1009,6 +1009,8 @@ sub processSkillUse {
 			} elsif (timeOut($args->{minCastTime})) {
 				if ($args->{skill_use_last} != $char->{skills}{$args->{skillHandle}}{time_used}) {
 					AI::dequeue();
+					my $monster = defined $args->{usesMonsterID} && $monstersList->getByID($args->{usesMonsterID});
+					$monster->{skillUses}{$args->{skillHandle}}++ if $monster;
 					${$args->{ret}} = 'ok' if ($args->{ret});
 
 				} elsif ($char->{cast_cancelled} > $char->{time_cast}) {
@@ -1329,22 +1331,19 @@ sub processTransferItems {
 			redo;
 		}
 
+		my $amount = min( $item->{amount}, $row->{amount} || $item->{amount} );
 		#verify if we can carry the amount of item
 		#if you're sending to storage, doesn't need to check weight
 		#if there is no information about weight, there's no point in check
-		if ($row->{target} ne 'storage' && $item->weight() && $config{itemsCheckWeight}) {
-			my $freeWeight;
-			if ($row->{target} eq 'inventory') {
-				$freeWeight = int ($char->{weight_max} - $char->{weight});
-			} else { #if target not inventory, then is cart!
-				$freeWeight = int ($char->cart->{weight_max} - $char->cart->{weight});
-			}
-			my $weightNeeded = min( $item->{amount}, $row->{amount} || $item->{amount} ) * ($item->weight()/10);
-
-			if ($weightNeeded > $freeWeight) {
-				#need to low down the amount
-				$row->{amount} = $freeWeight / ( $item->weight()/10 );
-				warning TF("Amount of %s is more than you can carry, getting the maximum possible (%d)\n", $row->{item}, $row->{amount});
+		if ($row->{target} ne 'storage' && $config{itemsCheckWeight} && (my $itemWeight = $item->weight())) {
+			my $carrier = $row->{target} eq 'inventory' ? $char : $target;
+			if ($carrier->{weight_max} && defined $carrier->{weight}) {
+				my $freeWeight = int($carrier->{weight_max} - $carrier->{weight});
+				if ($amount * ($itemWeight / 10) > $freeWeight) {
+					$amount = max(0, int($freeWeight / ($itemWeight / 10)));
+					warning TF("Amount of %s is more than you can carry, getting the maximum possible (%d)\n", $row->{item}, $amount);
+					redo unless $amount;
+				}
 			}
 		}
 
@@ -1356,7 +1355,7 @@ sub processTransferItems {
 		my $target_item = $target->getByName( $row->{item}->{name} );
 		my $stack_limit = $target->item_max_stack( $row->{item}->{nameID} );
 
-		my $amount = min($stack_limit, min( $item->{amount}, $row->{amount} || $item->{amount} ));
+		$amount = min($stack_limit, $amount);
 		if ( $stack_limit - $amount < 0 || $target_item->{amount} - $stack_limit == 0) {
 			error TF("Unable to add %s to %s. You can't stack over %s of this item\n", $item->name, $row->{target}, $stack_limit);
 			redo;
@@ -1805,29 +1804,26 @@ sub processAutoStorage {
 						$item{amount_get} = ($item{storage}{amount} >= $item{amount_needed})? $item{amount_needed} : $item{storage}{amount};
 					}
 
+					if (my $last = $args->{getAuto_lastWithdrawal}) {
+						my ($index, $lastItem, $lastAmount) = @$last;
+						$args->{retry} = 0 if $index != $args->{index} || $lastItem->{amount} < $lastAmount;
+					}
+
 					# Try at most 3 times to get the item
 					if (($item{amount_get} > 0) && ($args->{retry} < 3)) {
-
+						my $amount = min($item{amount_get}, $storeItem->{amount});
 						my $batchSize = $config{"getAuto_$args->{index}"."_batchSize"};
 
 						if ($batchSize && $batchSize < $item{amount_get}) {
-
-							my $remaining = $item{amount_get} - $batchSize;
-							$item{amount_get} = $batchSize;
-
-							# Last loop attempted to get batchSize of item and succeeded
-							if ($args->{getAuto_batchSize_remaining} && $args->{getAuto_batchSize_remaining} != $remaining) {
-								$args->{retry} = 0;
-							}
-
-							$args->{getAuto_batchSize_remaining} = $remaining;
-
-							message TF("Attempt to get %s (batchSize) x %s from storage, retry: %s, remaining %s\n", $item{amount_get}, $item{name}, $ai_seq_args[0]{retry}, $args->{getAuto_batchSize_remaining}), "storage", 1;
+							$amount = min($amount, $batchSize);
+							my $remaining = $item{amount_get} - $amount;
+							message TF("Attempt to get %s (batchSize) x %s from storage, retry: %s, remaining %s\n", $amount, $item{name}, $ai_seq_args[0]{retry}, $remaining), "storage", 1;
 						} else {
-							message TF("Attempt to get %s x %s from storage, retry: %s\n", $item{amount_get}, $item{name}, $ai_seq_args[0]{retry}), "storage", 1;
+							message TF("Attempt to get %s x %s from storage, retry: %s\n", $amount, $item{name}, $ai_seq_args[0]{retry}), "storage", 1;
 						}
 
-						$messageSender->sendStorageGet($storeItem->{ID}, $item{amount_get});
+						$args->{getAuto_lastWithdrawal} = [$args->{index}, $storeItem, $storeItem->{amount}];
+						$messageSender->sendStorageGet($storeItem->{ID}, $amount);
 						$timeout{ai_storageAuto}{time} = time;
 						$args->{retry}++;
 						return;
@@ -1864,7 +1860,7 @@ sub processAutoStorage {
 					# We got the item, or we tried 3 times to get it, but failed.
 					# Increment index and process the next item.
 					$args->{index}++;
-					$args->{getAuto_batchSize_remaining} = 0;
+					delete $args->{getAuto_lastWithdrawal};
 					$args->{retry} = 0;
 				}
 				Misc::checkValidity("AutoStorage part 4");
@@ -3125,17 +3121,17 @@ sub processAutoSkillUse {
 		if ($config{useSelf_skill_smartHeal} && $self_skill{ID} eq "AL_HEAL" && !$config{$self_skill{prefix}."_noSmartHeal"}) {
 			my $smartHeal_lv = 1;
 			my $hp_diff = $char->{hp_max} - $char->{hp};
-			my $meditatioBonus = 1;
-			$meditatioBonus = 1 + int(($char->{skills}{HP_MEDITATIO}{lv} * 2) / 100) if ($char->{skills}{HP_MEDITATIO});
+			my $meditatioBonus = 0;
+			$meditatioBonus = $char->{skills}{HP_MEDITATIO}{lv} * 2 if ($char->{skills}{HP_MEDITATIO});
 			for (my $i = 1; $i <= $char->{skills}{$self_skill{ID}}{lv}; $i++) {
 				my ($sp_req, $amount);
 
 				$smartHeal_lv = $i;
 				$sp_req = 10 + ($i * 3);
 				if ($config{useSelf_skill_smartHeal} == 2) {
-					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * $meditatioBonus + ($char->{'attack_magic_min'});
+					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * (100 + $meditatioBonus) / 100 + ($char->{'attack_magic_min'});
 				} else {
-					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * $meditatioBonus;
+					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * (100 + $meditatioBonus) / 100;
 				}
 				if ($char->{sp} < $sp_req) {
 					$smartHeal_lv--;
@@ -3250,14 +3246,15 @@ sub processPartySkillUse {
 		if ($config{useSelf_skill_smartHeal} && $party_skill{ID} eq "AL_HEAL" && !$config{$party_skill{prefix}."_noSmartHeal"}) {
 			my $smartHeal_lv = 1;
 			my $hp_diff;
-			my $modifier = 1 + int(($char->{skills}{HP_MEDITATIO}{lv} * 2) / 100);
+			my $meditatioBonus = $char->{skills}{HP_MEDITATIO}{lv} * 2;
+			my $isMercenary;
 
 			if ($char->{party}{joined} && $char->{party}{users}{$party_skill{targetID}} && $char->{party}{users}{$party_skill{targetID}}{hp}) {
 				$hp_diff = $char->{party}{users}{$party_skill{targetID}}{hp_max} - $char->{party}{users}{$party_skill{targetID}}{hp};
 
 			} elsif ($char->has_mercenary && $party_skill{targetID} eq $char->{mercenary}{ID} && $char->{mercenary}{hp} && $char->{mercenary}{hp_max}) {
 				$hp_diff = $char->{mercenary}{hp_max} - $char->{mercenary}{hp};
-				$modifier /= 2;
+				$isMercenary = 1;
 
 			} else {
 				if ($players{$party_skill{targetID}}) {
@@ -3270,9 +3267,12 @@ sub processPartySkillUse {
 				$smartHeal_lv = $i;
 				$sp_req = 10 + ($i * 3);
 				if ($config{useSelf_skill_smartHeal} == 2) {
-					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10) * $modifier + ($char->{'attack_magic_min'});
+					$amount = (int(($char->{lv} + $char->{int} + $char->{'int_bonus'}) / 5) * 30) * ($i / 10);
+					$amount = int($amount / 2) if $isMercenary;
+					$amount = $amount * (100 + $meditatioBonus) / 100 + $char->{'attack_magic_min'};
 				} else {
-					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * $modifier;
+					$amount = (int(($char->{lv} + $char->{int}) / 8) * (4 + $i * 8)) * (100 + $meditatioBonus) / 100;
+					$amount = int($amount / 2) if $isMercenary;
 				}
 				if ($char->{sp} < $sp_req) {
 					$smartHeal_lv--;
@@ -3325,6 +3325,7 @@ sub processMonsterSkillUse {
 					# FIXME: $skill->getOwner (homun, merc) instead of $char?
 					my $target = $config{"${prefix}_isSelfSkill"} ? $char : $monster;
 					ai_skillUse2($skill, $lvl, $maxCastTime, $minCastTime, $target, $prefix);
+					AI::args()->{usesMonsterID} = $monsterID if (AI::action() eq 'skill_use');
 					$ai_v{$prefix . "_time"} = time;
 					$ai_v{$prefix . "_target_time"}{$monsterID} = time;
 					last;
