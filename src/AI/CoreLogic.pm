@@ -4317,7 +4317,7 @@ sub processPartyShareAuto {
 		if (
 			   ($config{partyAutoShare} || $config{partyAutoShareItem} || $config{partyAutoShareItemDiv})
 			&& $char->{party}{joined}
-			&& ($char->{party}{share} ne $config{partyAutoShare} || $char->{party}{itemPickup} ne $config{partyAutoShareItem} || $char->{party}{itemDivision} ne $config{partyAutoShareItemDiv})
+			&& ($char->{party}{share} != $config{partyAutoShare} || $char->{party}{itemPickup} != $config{partyAutoShareItem} || $char->{party}{itemDivision} != $config{partyAutoShareItemDiv})
 		) {
 			$messageSender->sendPartyOption($config{partyAutoShare}, $config{partyAutoShareItem}, $config{partyAutoShareItemDiv});
 			$char->{party}{shareTimes}++;
