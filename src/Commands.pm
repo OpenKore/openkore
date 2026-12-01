@@ -4530,10 +4530,14 @@ sub cmdParty {
 		}
 
 		if ($arg1 eq "request") {
+			my $quoted = defined $arg2 && $arg2 =~ /\A(["']).*\1\z/s;
+			my ($target, @extra) = $quoted ? parseArgs($arg2) : ();
+			$quoted = 0 if @extra;
+			$arg2 = $target if $quoted;
 			if ($arg2 eq "") {
 				error T("Syntax Error in function 'party request' (Request to Join Party)\n" .
 					"Usage: party request <player>\n");
-			} elsif ($arg2 =~ /\D/ || $args =~ /".*"/) {
+			} elsif ($arg2 =~ /\D/ || $quoted) {
 				message TF("Requesting player %s to join your party.\n", $arg2);
 				$messageSender->sendPartyJoinRequestByName($arg2);
 			} else {
