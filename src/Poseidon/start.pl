@@ -29,7 +29,7 @@ use FindBin;
 if ($^O ne 'MSWin32') {
 	# We are not on Windows, so tell the user about it
 	print "\nThis file is meant to be compiled by PerlApp or PAR.\n";
-	print "To run kore, execute openkore.pl instead.\n\n";
+	print "To run poseidon, execute src/Poseidon/poseidon.pl instead.\n\n";
 	exit 1;
 }
 
@@ -45,18 +45,16 @@ foreach (@INC) {
 push @INC, "." if (!$hasCurrentDir);
 
 if (0) {
-	# Force PerlApp to include the following modules
+	# Force PerlApp / PAR::Packer to include core/site modules required by Poseidon
 	require base;
 	require bytes;
 	require lib;
 	require integer;
 	require warnings;
-	require UNIVERSAL;
 	require Exporter;
 	require Fcntl;
 	require Carp;
 	require Text::Wrap;
-	require Text::ParseWords;
 	require Text::Balanced;
 	require Time::HiRes;
 	require IO::Socket::INET;
@@ -64,41 +62,17 @@ if (0) {
 	require Digest::MD5;
 	require SelfLoader;
 	require Data::Dumper;
+	require Scalar::Util;
 	require Win32;
-	require Win32::Console;
-	require Win32::Process;
-	require XSTools;
 	require Encode;
-	require Encode::KR;
-	require Encode::TW;
-	require Encode::JP;
-	require Encode::CN;
 	require encoding;
 	require Storable;
 	require Compress::Zlib;
 	require List::Util;
+	require File::Glob;
 	require File::Path;
 	require Math::BigInt;
 	require Math::BigInt::Calc;
-	require Math::BigInt::CalcEmu;
-	require Math::BigInt::FastCalc;
-	require Math::BigInt::Trace;
-	require Math::BigFloat;
-	require Math::BigFloat::Trace;
-	require Math::BigRat;
-	require Math::Complex;
-	# new Perl 5.12 and more
-	require "unicore/lib/Perl/SpacePer.pl";
-	require "unicore/lib/Perl/Word.pl";
-	require "unicore/lib/Nt/De.pl";
-	require "unicore/lib/Gc/Cc.pl";
-	require "unicore/lib/Blk/ASCII.pl";
-	# Old Perl 5.10 and less
-	# require "unicore/lib/gc_sc/SpacePer.pl";
-	# require "unicore/lib/gc_sc/Word.pl";
-	# require "unicore/lib/gc_sc/Digit.pl";
-	# require "unicore/lib/gc_sc/Cntrl.pl";
-	# require "unicore/lib/gc_sc/ASCII.pl";
 }
 
 
@@ -107,12 +81,12 @@ if ($PerlApp::TOOL eq "PerlApp") {
 } elsif ($ENV{PAR_PROGNAME}) {
 	$ENV{INTERPRETER} = $ENV{PAR_PROGNAME};
 } else {
-	print "Do not run start.pl directly! If you're using Perl then run openkore.pl instead!\n";
+	print "Do not run start.pl directly! If you're using Perl then run poseidon.pl instead!\n";
 	<STDIN>;
 	exit 1;
 }
 
-my $file = "./src/Poseidon/poseidon.pl";
+my $file = (-e "./src/Poseidon/poseidon.pl") ? "./src/Poseidon/poseidon.pl" : "./poseidon.pl";
 $0 = $file;
 FindBin::again();
 
