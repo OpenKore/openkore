@@ -1205,8 +1205,9 @@ sub cmdArrowCraft {
 				"You don't have Arrow Making Skill.\n");
 		}
 	} elsif ($command eq "forceuse") {
-		my $item = $char->inventory->get($arg1);
-		if ($item) {
+		my $item = defined $arg1 && $arg1 =~ /\A[0-9]+\z/
+			? $char->inventory->get($arg1) : undef;
+		if ($item && $item->{binID} == $arg1) {
 			$messageSender->sendArrowCraft($item->{nameID});
 			$char->{selected_craft} = 1;
 		} else {
@@ -1214,7 +1215,7 @@ sub cmdArrowCraft {
 				"You don't have item %s in your inventory.\n", $arg1);
 		}
 	} else {
-		if ($arrowCraftID[$command] ne "") {
+		if ($command =~ /\A[0-9]+\z/ && $command < @arrowCraftID && $arrowCraftID[$command] ne "") {
 			$messageSender->sendArrowCraft($char->inventory->get($arrowCraftID[$command])->{nameID});
 			$char->{selected_craft} = 1;
 		} else {
@@ -1256,7 +1257,7 @@ sub cmdPoison {
 				"You don't have Poisonous Weapon Skill.\n");
 		}
 	} else {
-		if ($arrowCraftID[$command] ne "") {
+		if ($command =~ /\A[0-9]+\z/ && $command < @arrowCraftID && $arrowCraftID[$command] ne "") {
 			$messageSender->sendArrowCraft($char->inventory->get($arrowCraftID[$command])->{nameID});
 			$char->{selected_craft} = 1;
 		} else {
