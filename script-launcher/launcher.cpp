@@ -21,14 +21,15 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "launcher.h"
 #include "core.h"
 #include "utils.h"
 
 using namespace std;
 
-static const char script[MAX_SCRIPT_LENGTH] = DEFAULT_SCRIPT_VALUE;
-static const char searchDirs[MAX_SEARCH_DIRS_LENGTH] = INVALID_SEARCH_DIRS_VALUE;
+static volatile char script[MAX_SCRIPT_LENGTH] = DEFAULT_SCRIPT_VALUE;
+static volatile char searchDirs[MAX_SEARCH_DIRS_LENGTH] = INVALID_SEARCH_DIRS_VALUE;
 
 int
 main(int argc, char *argv[])
@@ -50,7 +51,10 @@ main(int argc, char *argv[])
 		vector<char *> args;
 
 		args.push_back(activePerl);
-		args.push_back(const_cast<char *>(script));
+		args.push_back((char *)script);
+		for (int i = 1; i < argc; i++) {
+			args.push_back(argv[i]);
+		}
 		result = execAndWait(args);
 		free(activePerl);
 		done = true;
@@ -60,15 +64,18 @@ main(int argc, char *argv[])
 		char *launcher;
 		vector<char *> dirs;
 
-		split(searchDirs, ';', dirs);
+		split((const char *)searchDirs, ';', dirs);
 		dirs.push_back(strdup("."));
 		launcher = findLauncher(dirs);
 		if (launcher != NULL) {
 			vector<char *> args;
 
 			args.push_back(launcher);
-			args.push_back("!");
-			args.push_back(const_cast<char *>(script));
+			args.push_back((char *)"!");
+			args.push_back((char *)script);
+			for (int i = 1; i < argc; i++) {
+				args.push_back(argv[i]);
+			}
 			result = execAndWait(args);
 			free(launcher);
 			done = true;
