@@ -27,7 +27,7 @@ my @tests = qw(
 	FileParsersTest
 	DynamicPortalGroupsTest
 	NetworkTest RodexCoreTest
-	QuestReceiveTest
+	QuestReceiveTest AreaSpellReceiveTest
 	FieldTest
 	NativeClosestWalkableTest
 	XConfTest
