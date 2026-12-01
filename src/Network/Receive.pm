@@ -4708,6 +4708,7 @@ sub cash_shop_buy_result {
 	} else {
 		message TF("Bought %s from cash shop. Current CASH: %s\n", itemNameSimple($args->{item_id}), formatNumber($args->{updated_points})), "success";
 		$cashShop{points}->{cash} = $args->{updated_points};
+		$cashShop{points}->{kafra} = $args->{kafra_points} if defined $args->{kafra_points};
 	}
 
 	debug sprintf("Got result ID [%d] while buying %s from CASH Shop. Current CASH: %s \n", $args->{result}, itemNameSimple($args->{item_id}), formatNumber($args->{updated_points}));
