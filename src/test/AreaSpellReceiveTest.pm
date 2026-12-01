@@ -34,6 +34,7 @@ sub start {
 			observe($receiver, $hasLevel ? $captured : frame($opcode, @records), \@expected, 'two records');
 			observe($receiver, frame($opcode, $records[0]), [$expected[0]], 'one record');
 			observe($receiver, frame($opcode), [], 'empty batch');
+			done_testing();
 		};
 	}
 	%spells = %savedSpells;
