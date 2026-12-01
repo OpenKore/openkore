@@ -4511,6 +4511,7 @@ sub area_spell_multiple2 {
 	my $msg = "";
 	my $binID;
 	my ($ID, $sourceID, $x, $y, $type, $range, $isVisible);
+	my @units;
 	for (my $i = 0; $i < $len; $i += 18) {
 		$msg = substr($spellInfo, $i, 18);
 		($ID, $sourceID, $x, $y, $type, $range, $isVisible) = unpack('a4 a4 v2 V C2', $msg);
@@ -4536,17 +4537,19 @@ sub area_spell_multiple2 {
 			message TF("%s opened Warp Portal on (%d, %d)\n", getActorName($sourceID), $x, $y), "skill";
 		}
 		debug "Area effect ".getSpellName($type)." ($binID) from ".getActorName($sourceID)." appeared on ($x, $y), isVisible = $isVisible, range = $range\n", "skill", 2;
+
+		push @units, {
+			ID => $ID,
+			sourceID => $sourceID,
+			x => $x,
+			y => $y,
+			type => $type,
+			isVisible => $isVisible,
+			range => $range
+		};
 	}
 
-	Plugins::callHook('packet_areaSpell', {
-		ID => $ID,
-		sourceID => $sourceID,
-		x => $x,
-		y => $y,
-		type => $type,
-		isVisible => $isVisible,
-		range => $range
-	});
+	Plugins::callHook('packet_areaSpell', $_) for @units;
 }
 
 #09CA
@@ -4559,6 +4562,7 @@ sub area_spell_multiple3 {
 	my $msg = "";
 	my $binID;
 	my ($ID, $sourceID, $x, $y, $type, $range, $isVisible, $lvl);
+	my @units;
 	for (my $i = 0; $i < $len; $i += 19) {
 		$msg = substr($spellInfo, $i, 19);
 		($ID, $sourceID, $x, $y, $type, $range, $isVisible, $lvl) = unpack('a4 a4 v2 V C3', $msg);
@@ -4585,18 +4589,20 @@ sub area_spell_multiple3 {
 			message TF("%s opened Warp Portal on (%d, %d)\n", getActorName($sourceID), $x, $y), "skill";
 		}
 		debug "Area effect ".getSpellName($type)." ($binID) from ".getActorName($sourceID)." appeared on ($x, $y), isVisible = $isVisible, range = $range, lvl = $lvl\n", "skill", 2;
+
+		push @units, {
+			ID => $ID,
+			sourceID => $sourceID,
+			x => $x,
+			y => $y,
+			type => $type,
+			isVisible => $isVisible,
+			range => $range,
+			lvl => $lvl
+		};
 	}
 
-	Plugins::callHook('packet_areaSpell', {
-		ID => $ID,
-		sourceID => $sourceID,
-		x => $x,
-		y => $y,
-		type => $type,
-		isVisible => $isVisible,
-		range => $range,
-		lvl => $lvl
-	});
+	Plugins::callHook('packet_areaSpell', $_) for @units;
 }
 
 sub sync_request_ex {
