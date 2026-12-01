@@ -1,5 +1,6 @@
 param(
-    [string]$BuildScript = 'PAR_compile_wx.bat'
+    [string]$BuildScript = 'PAR_compile_wx.bat',
+    [string]$IconPath = (Join-Path $PSScriptRoot 'openkore.ico')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -8,6 +9,37 @@ $buildPath = Join-Path $PSScriptRoot $BuildScript
 if (-not (Test-Path -LiteralPath $buildPath -PathType Leaf)) {
     throw "Build script not found: $buildPath"
 }
+
+function Resolve-IconPath {
+    param(
+        [string]$IconPath,
+        [Parameter(Mandatory = $true)]
+        [string]$RepoRoot
+    )
+
+    if ([string]::IsNullOrWhiteSpace($IconPath)) {
+        return $null
+    }
+
+    $candidates = [System.Collections.Generic.List[string]]::new()
+    if ([IO.Path]::IsPathRooted($IconPath)) {
+        [void]$candidates.Add($IconPath)
+    } else {
+        [void]$candidates.Add((Join-Path (Get-Location).Path $IconPath))
+        [void]$candidates.Add((Join-Path $RepoRoot $IconPath))
+        [void]$candidates.Add((Join-Path $PSScriptRoot $IconPath))
+    }
+
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            return [IO.Path]::GetFullPath($candidate)
+        }
+    }
+
+    throw "Icon file not found: $IconPath"
+}
+
+$resolvedIconPath = Resolve-IconPath -IconPath $IconPath -RepoRoot $repo
 
 function Invoke-QuietProbe {
     param(
@@ -482,6 +514,14 @@ try {
     if ($text.Split(@($old), [StringSplitOptions]::None).Count -ne 2) { throw 'Unexpected PAR::Packer source' }
     [IO.File]::WriteAllText($boot, $text.Replace($old, $replacement), [Text.Encoding]::ASCII)
 
+    if ($resolvedIconPath) {
+        $targetIcon = Join-Path $source 'myldr\winres\pp.ico'
+        if (-not (Test-Path -LiteralPath $targetIcon -PathType Leaf)) {
+            throw "Expected PAR::Packer icon resource not found: $targetIcon"
+        }
+        Copy-Item -LiteralPath $resolvedIconPath -Destination $targetIcon -Force
+    }
+
     Push-Location $source
     try {
         Invoke-StreamedCommand -FilePath $perlExe -ArgumentList @('Makefile.PL') -FailureMessage 'PAR::Packer configuration failed'
@@ -492,6 +532,10 @@ try {
     $static = Join-Path $overlay 'PAR\StrippedPARL'
     New-Item -ItemType Directory -Path $static -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $source 'myldr\Static.pm') -Destination $static
+    $dynamicPm = Join-Path $source 'myldr\Dynamic.pm'
+    if (Test-Path -LiteralPath $dynamicPm -PathType Leaf) {
+        Copy-Item -LiteralPath $dynamicPm -Destination $static
+    }
 
     $env:PERL5LIB = if ($previousPerl5Lib) { "$overlay;$previousPerl5Lib" } else { $overlay }
     $env:OPENKORE_WX_LOADER_READY = '1'

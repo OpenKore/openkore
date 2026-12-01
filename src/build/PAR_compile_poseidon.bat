@@ -5,7 +5,7 @@ pp -lib src -M LWP::Protocol::https -M IO::Socket::SSL -M Net::SSLeay -M Mozilla
 exit /b %errorlevel%
 
 :prepare
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0prepare-wx-packer.ps1" -BuildScript "%~nx0"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0prepare-wx-packer.ps1" -BuildScript "%~nx0" -IconPath "%~dp0openkore.ico"
 set "OPENKORE_WX_BUILD_RC=%errorlevel%"
 if not defined OPENKORE_WX_NO_PAUSE pause
 exit /b %OPENKORE_WX_BUILD_RC%
