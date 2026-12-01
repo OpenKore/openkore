@@ -1289,7 +1289,7 @@ sub processTransferItems {
 	return if AI::action() ne 'transferItems';
 	return if !timeOut( AI::args() );
 
-	{
+	TRANSFER: {
 		my $row = shift @{ AI::args()->{items} };
 		last if !$row;
 		redo if !$row->{source} || !$row->{target} || !$row->{item};
@@ -1320,7 +1320,7 @@ sub processTransferItems {
 			next if $list->isReady;
 			#name can be storage, inventory or cart
 			error TF( "Your %s is not available. Unable to transfer item '%s'.\n", $name, $row->{item} );
-			redo;
+			redo TRANSFER;
 		}
 
 		# Verify that the item is still in the source list and has not changed.
