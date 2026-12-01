@@ -1,2 +1,4 @@
 README.TXT
 enum.pm
+LWP.pm
+URI.pm
