@@ -1339,7 +1339,10 @@ sub map_loaded {
 		$messageSender->sendGuildRequestInfo(0) unless (grep { $masterServer->{serverType} eq $_ } qw(twRO ROla)); # some servers does not send this packet
 
 		$messageSender->sendRequestCashItemsList() if ((grep { $masterServer->{serverType} eq $_ } qw(bRO idRO_Renewal twRO ROla)) || ($masterServer->{serverType} =~ /^kRO_/ && exists $rpackets{'08C9'})); # tested at bRO 2013.11.30, request for cashitemslist
-		$messageSender->sendCashShopOpen() if ($config{whenInGame_requestCashPoints});
+		if ($config{whenInGame_requestCashPoints}) {
+			$messageSender->sendCashShopOpen();
+			$messageSender->sendCashShopClose();
+		}
 
 		# request to unfreeze char - alisonrag
 		$messageSender->sendBlockingPlayerCancel() if $masterServer->{blockingPlayerCancel}  || $self->{blockingPlayerCancel};
@@ -4703,11 +4706,12 @@ sub cash_shop_buy_result {
 	if ($args->{result} > 0) {
 		error TF("Error while buying %s from cash shop. Error code: %d (%s)\n", itemNameSimple($args->{item_id}), $args->{result}, $result{$args->{result}});
 	} else {
-		message TF("Bought %s from cash shop. Current CASH: %d\n", itemNameSimple($args->{item_id}), formatNumber($args->{updated_points})), "success";
+		message TF("Bought %s from cash shop. Current CASH: %s\n", itemNameSimple($args->{item_id}), formatNumber($args->{updated_points})), "success";
 		$cashShop{points}->{cash} = $args->{updated_points};
+		$cashShop{points}->{kafra} = $args->{kafra_points} if defined $args->{kafra_points};
 	}
 
-	debug sprintf("Got result ID [%d] while buying %s from CASH Shop. Current CASH: %d \n", $args->{result}, itemNameSimple($args->{item_id}), formatNumber($args->{updated_points}));
+	debug sprintf("Got result ID [%d] while buying %s from CASH Shop. Current CASH: %s \n", $args->{result}, itemNameSimple($args->{item_id}), formatNumber($args->{updated_points}));
 
 }
 
@@ -6234,8 +6238,8 @@ sub deal_add_other {
 		$item->{options} = $args->{options};
 		$item->{name} = itemName($item);
 		message TF("%s added Item to Deal: %s x %s\n", $currentDeal{name}, $item->{name}, $args->{amount}), "deal";
-	} elsif ($args->{amount} > 0) {
-		$currentDeal{other_zeny} += $args->{amount};
+	} else {
+		$currentDeal{other_zeny} = $args->{amount};
 		my $amount = formatNumber($args->{amount});
 		message TF("%s added %s z to Deal\n", $currentDeal{name}, $amount), "deal";
 	}
@@ -6903,6 +6907,7 @@ sub guild_members_list {
 		$messageSender->sendGetCharacterName($guild{member}[$index]{charID}) if ($args->{switch} eq "0AA5");
 		$index++;
 	}
+	$guild{conMember} = grep { $_->{online} } @{$guild{member}};
 }
 
 # Reply to invite request (ZC_ACK_REQ_JOIN_GUILD).
@@ -6949,6 +6954,21 @@ sub guild_location {
 	}
 }
 
+sub clearOwnGuildOnDeparture {
+	my ($args, $name) = @_;
+	return unless $char;
+
+	my $own = defined($args->{charID})
+		? defined($charID) && $args->{charID} eq $charID
+		: defined($name) && $name ne '' && $name eq $char->{name};
+	return unless $own;
+
+	delete $char->{guild};
+	delete $char->{guildID};
+	undef %guild;
+	return 1;
+}
+
 # Notifies clients of a guild of a leaving member (ZC_ACK_LEAVE_GUILD).
 # 015A <char name>.24B <reason>.40B
 # 0A83
@@ -6968,6 +6988,7 @@ sub guild_leave {
 		}
 	}
 
+	$name = $char->{name} if clearOwnGuildOnDeparture($args, $name);
 	message	TF("%s has left the guild.\n" .
 		"Reason: %s\n", $name, bytesToString($args->{message})), "guildchat";
 }
@@ -6992,6 +7013,7 @@ sub guild_expulsion {
 		}
 	}
 
+	$name = $char->{name} if clearOwnGuildOnDeparture($args, $name);
 	message TF("%s has been removed from the guild.\n" .
 		"Reason: %s\n", $name, bytesToString($args->{message})), "guildchat";
 }
@@ -7013,6 +7035,7 @@ sub guild_member_online_status {
 			} else {
 				message TF("Guild member %s logged out.\n", $guildMember->{name}), "guildchat";
 			}
+			$guild{conMember} = grep { $_->{online} } @{$guild{member}};
 			last;
 		}
 	}
@@ -7332,10 +7355,13 @@ sub identify_list {
 	my $msg_size = $args->{RAW_MSG_SIZE};
 
 	undef @identifyID;
+	$char->{identifyItems} = {};
 	for (my $i = 4; $i < $msg_size; $i += 2) {
 		my $index = unpack("a2", substr($msg, $i, 2));
-		my $item = $char->inventory->getByID($index);
+		my $item = $char->inventory->getByID($index) or next;
 		binAdd(\@identifyID, $item->{binID});
+		$char->{identifyItems}{$item->{binID}} = $item;
+		Scalar::Util::weaken($char->{identifyItems}{$item->{binID}});
 	}
 
 	my $num = @identifyID;
@@ -7355,6 +7381,7 @@ sub identify {
 		message T("Item Appraisal has failed.\n");
 	}
 	undef @identifyID;
+	delete $char->{identifyItems};
 }
 
 # TODO: store this state
@@ -7374,7 +7401,13 @@ sub ignore_all_result {
 sub ignore_player_result {
 	my ($self, $args) = @_;
 	if ($args->{type} == 0) {
-		message T("Player ignored\n");
+		if ($args->{error} == 0) {
+			message T("Player ignored\n");
+		} elsif ($args->{error} == 2) {
+			error T("Cannot ignore player: ignore list is full.\n");
+		} else {
+			error TF("Failed to ignore player (error %s).\n", $args->{error});
+		}
 	} elsif ($args->{type} == 1) {
 		if ($args->{error} == 0) {
 			message T("Player unignored\n");
@@ -11213,11 +11246,14 @@ sub card_merge_list {
 	my ($len) = unpack("x2 v", $msg);
 
 	undef @cardMergeItemsID;
+	$char->{cardMerge}{candidates} = {};
 	my $index;
 	for (my $i = 4; $i < $len; $i += 2) {
 		$index = unpack("a2", substr($msg, $i, 2));
-		my $item = $char->inventory->getByID($index);
+		my $item = $char->inventory->getByID($index) or next;
 		binAdd(\@cardMergeItemsID, $item->{binID});
+		$char->{cardMerge}{candidates}{$item->{binID}} = $item;
+		Scalar::Util::weaken($char->{cardMerge}{candidates}{$item->{binID}});
 	}
 
 	Commands::run('card mergelist');
@@ -11267,6 +11303,7 @@ sub card_merge_status {
 
 	undef @cardMergeItemsID;
 	undef $cardMergeIndex;
+	delete $char->{cardMerge};
 }
 
 sub combo_delay {

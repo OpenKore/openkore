@@ -707,6 +707,13 @@ sub processSkillUse {
 
 			# Use skill if we haven't done so yet
 			} elsif (!$args->{skill_used}) {
+				if ($char->{statuses}{"$args->{skillHandle}_DELAY"} && $char->{statuses}{"$args->{skillHandle}_DELAY"}{tick}) {
+					if (timeOut($args->{giveup})) {
+						$slave->dequeue;
+						${$args->{ret}} = 'timeout' if ($args->{ret});
+					}
+					last SKILL_USE;
+				}
 				#if ($slave->{last_skill_used_is_continuous}) {
 				#	message T("Stoping rolling\n");
 				#	$messageSender->sendStopSkillUse($slave->{last_continuous_skill_used});
