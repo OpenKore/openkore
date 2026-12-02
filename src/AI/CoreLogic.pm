@@ -2531,7 +2531,7 @@ sub processRandomWalk {
 
 		require Task::Route;
 		my $cell;
-		for (1..20) {
+		for (1..($config{route_randomWalk_maxTries} || 10)) {
 			$cell = get_lockMap_cell();
 			last if !defined $cell || $config{route_randomWalk} != 2 || Task::Route->getRoute(undef, $field, $char->{pos_to}, $cell, 0);
 		}
