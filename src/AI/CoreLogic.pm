@@ -2529,7 +2529,12 @@ sub processRandomWalk {
 		Plugins::callHook('ai_processRandomWalk' => \%plugin_args);
 		return if ($plugin_args{return});
 
-		my $cell = get_lockMap_cell();
+		require Task::Route;
+		my $cell;
+		for (1..20) {
+			$cell = get_lockMap_cell();
+			last if !defined $cell || $config{route_randomWalk} != 2 || Task::Route->getRoute(undef, $field, $char->{pos_to}, $cell, 0);
+		}
 
 		if (!defined $cell) {
 			error T("Invalid coordinates specified for randomWalk (coordinates are unwalkable); randomWalk disabled\n");
