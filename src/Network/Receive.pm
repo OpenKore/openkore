@@ -7390,7 +7390,6 @@ sub identify {
 	delete $char->{identifyItems};
 }
 
-# TODO: store this state
 sub ignore_all_result {
 	my ($self, $args) = @_;
 	if ($args->{type} == 0) {
@@ -7398,6 +7397,7 @@ sub ignore_all_result {
 		message T("All Players ignored\n");
 	} elsif ($args->{type} == 1) {
 		if ($args->{error} == 0) {
+			$ignored_all = 0;
 			message T("All players unignored\n");
 		}
 	}
