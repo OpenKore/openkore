@@ -272,7 +272,10 @@ sub scanConfigAndCheck {
 			if ($config{"${prefix}_$slot"} eq "[NONE]") {
 				$count++ if ($char->{equipment} && $char->{equipment}{$slot});
 			} else {
-				my $item = Actor::Item::get($config{"${prefix}_$slot"}, undef, 1);
+				my $eqName = $config{"${prefix}_$slot"};
+				my $item = $eqName =~ /^\d{3,}$/
+					? $char->inventory->getByNameID($eqName, 1)
+					: Actor::Item::get($eqName, undef, 1);
 				$count++ if ($item && $char->{equipment} && (!$char->{equipment}{$slot} || $char->{equipment}{$slot}{name} ne $item->{name}));
 			}
 		}
