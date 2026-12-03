@@ -8201,10 +8201,11 @@ sub buy_result {
 	} else {
 		error TF("Buy failed (failure code %s).\n", $args->{fail});
 	}
-	if (AI::is("buyAuto") && !($char && $char->{barterShop})) {
-		AI::args()->{recv_buy_packet} = 1;
-		AI::args()->{recv_buy_packet_overweight} = 1 if $args->{fail} == 2;
-		delete AI::args()->{weight_recovery} if $args->{fail} == 0;
+	my $buyAutoIndex = AI::findAction("buyAuto");
+	if (defined $buyAutoIndex && exists AI::args($buyAutoIndex)->{sentBuyPacket_time} && !($char && $char->{barterShop})) {
+		AI::args($buyAutoIndex)->{recv_buy_packet} = 1;
+		AI::args($buyAutoIndex)->{recv_buy_packet_overweight} = 1 if $args->{fail} == 2;
+		delete AI::args($buyAutoIndex)->{weight_recovery} if $args->{fail} == 0;
 	}
 	Plugins::callHook('buy_result', {fail => $args->{fail}});
 }
@@ -8358,8 +8359,9 @@ sub npc_market_purchase_result {
 		error TF("Error while trying to buy in a Market Store (Unknown). (%s)\n", $args->{result}), "info";
 	}
 
-	if (AI::is("buyAuto")) {
-		AI::args()->{recv_buy_packet} = 1;
+	my $buyAutoIndex = AI::findAction("buyAuto");
+	if (defined $buyAutoIndex && exists AI::args($buyAutoIndex)->{sentBuyPacket_time}) {
+		AI::args($buyAutoIndex)->{recv_buy_packet} = 1;
 	}
 
 	return if $args->{switch} eq '0B4E';
