@@ -6121,7 +6121,11 @@ sub chat_modified {
 
 	my ($ownerID, $chat_ID, $limit, $public, $num_users) = @{$args}{qw(ownerID ID limit public num_users)};
 	my $ID;
-	if ($ownerID eq $accountID) {
+	if ($currentChatRoom ne "" && ($currentChatRoom eq $chat_ID
+		|| ($currentChatRoom eq $accountID && $chatRooms{$currentChatRoom}
+			&& $chatRooms{$currentChatRoom}{ownerID} eq $ownerID))) {
+		$ID = $currentChatRoom;
+	} elsif ($ownerID eq $accountID) {
 		$ID = $accountID;
 	} else {
 		$ID = $chat_ID;
