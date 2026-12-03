@@ -2351,6 +2351,7 @@ sub processAutoCart {
 		if (timeOut($AI::Timeouts::autoCart, $timeout) && $char->cartActive) {
 			my @addItems;
 			my @getItems;
+			my %invAmounts;
 			my $max;
 
 			if ($char->cart->{weight_max} && $char->cart->{weight} < $char->cart->{weight_max}) {
@@ -2373,13 +2374,9 @@ sub processAutoCart {
 				my $control = items_control($cartItem->{name}, $cartItem->{nameID});
 				next unless ($control->{cart_get});
 
-				my $invItem = $char->inventory->getByName($cartItem->{name});
-				my $amount;
-				if (!$invItem) {
-					$amount = $control->{keep};
-				} elsif ($invItem->{amount} < $control->{keep}) {
-					$amount = $control->{keep} - $invItem->{amount};
-				}
+				my $name = lc $cartItem->{name};
+				$invAmounts{$name} = $char->inventory->sumByName($name) unless exists $invAmounts{$name};
+				my $amount = $control->{keep} - $invAmounts{$name};
 				if ($amount > $cartItem->{amount}) {
 					$amount = $cartItem->{amount};
 				}
@@ -2388,6 +2385,7 @@ sub processAutoCart {
 					$obj{index} = $cartItem->{binID};
 					$obj{amount} = $amount;
 					push @getItems, \%obj;
+					$invAmounts{$name} += $amount;
 					debug "Scheduling $cartItem->{name} ($cartItem->{ID}) x $obj{amount} for getting from cart\n", "ai_autoCart";
 				}
 			}
