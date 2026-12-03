@@ -6133,6 +6133,7 @@ sub chat_modified {
 	$chat{limit} = $limit;
 	$chat{public} = $public;
 	$chat{num_users} = $num_users;
+	$chat{users} = {%{$chatRooms{$ID}{users}}} if $chatRooms{$ID} && $chatRooms{$ID}{users};
 
 	Plugins::callHook('chat_modified', {
 		ID => $ID,
