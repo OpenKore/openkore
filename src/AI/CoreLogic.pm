@@ -3647,8 +3647,10 @@ sub processItemsAutoGather {
 		my $bestItem;
 		my $smallestDist;
 		my $myPos = calcPosFromPathfinding($field, $char);
-		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} || 6;
-		my $minPortalDist = $config{itemsGatherAutoMinPortalDistance} || 5;
+		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} // '';
+		$minPlayerDist = 6 if $minPlayerDist eq '';
+		my $minPortalDist = $config{itemsGatherAutoMinPortalDistance} // '';
+		$minPortalDist = 5 if $minPortalDist eq '';
 
 		foreach (@itemsID) {
 			next unless $_;
@@ -3692,7 +3694,8 @@ sub processItemsGather {
 
 	} elsif (AI::action() eq "items_gather") {
 		my $ID = AI::args()->{ID};
-		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} || 6;
+		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} // '';
+		$minPlayerDist = 6 if $minPlayerDist eq '';
 
 		if (positionNearPlayer($items{$ID}{pos}, $minPlayerDist)) {
 			message TF("Failed to gather %s (%s) : No looting! (player near)\n", $items{$ID}{name}, $items{$ID}{binID}), undef, 1;
