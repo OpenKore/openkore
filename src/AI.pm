@@ -247,6 +247,7 @@ sub ai_drop {
 	} else {
 		# Dropping multiple items; queue an AI sequence
 		$seq{items} = \@{$r_items};
+		$seq{selectedItems} = [map { $char->inventory->get($_) } @{$r_items}];
 		$seq{max} = $max;
 		$seq{timeout} = 1;
 		AI::queue("drop", \%seq);

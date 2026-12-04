@@ -22,6 +22,7 @@ use Time::HiRes qw(time);
 use Carp::Assert;
 use IO::Socket;
 use Text::ParseWords;
+use Scalar::Util qw(refaddr);
 use utf8;
 
 use Globals;
@@ -519,7 +520,10 @@ sub processDrop {
 		my $item = AI::args()->{'items'}[0];
 		my $amount = AI::args()->{max};
 
-		drop($item, $amount);
+		my $selectedItems = AI::args()->{selectedItems};
+		my $current = $selectedItems && $selectedItems->[0] && $char->inventory->get($item);
+		drop($item, $amount) if !$selectedItems || ($current && refaddr($current) == refaddr($selectedItems->[0]));
+		shift @{$selectedItems} if $selectedItems;
 		shift @{AI::args()->{items}};
 		AI::args()->{time} = time;
 		AI::dequeue() if (@{AI::args()->{'items'}} <= 0);
