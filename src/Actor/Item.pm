@@ -200,13 +200,21 @@ sub getMultiple {
 sub bulkEquip {
 	my $list = $_[0];
 	return unless $list && %{$list};
-	my ($item, $rightHand, $rightAccessory);
-	foreach (keys %{$list}) {
+	my ($item, $rightAccessory);
+	my @accessories = grep { exists $list->{$_} } qw(rightAccessory leftAccessory);
+	foreach ((grep { $list->{$_} eq '[NONE]' } @accessories),
+		(grep { $list->{$_} ne '[NONE]' } @accessories),
+		grep { $_ ne 'rightAccessory' && $_ ne 'leftAccessory' } keys %{$list}) {
 		error "Wrong Itemslot specified: $_\n",'Actor::Item' if (!exists $equipSlot_rlut{$_});
 
 		my $skipIndex;
-		$skipIndex = $rightHand if ($_ eq 'leftHand');
 		$skipIndex = $rightAccessory if ($_ eq 'leftAccessory');
+		if ($_ eq 'rightAccessory' && exists $list->{leftAccessory} && $char->{equipment} && $char->{equipment}{leftAccessory}) {
+			my $otherItem = $char->{equipment}{leftAccessory};
+			my $otherName = $list->{leftAccessory};
+			$skipIndex = $otherItem->{binID} if $otherName =~ /^\d{3,}$/
+				? $otherItem->{nameID} == $otherName : lc($otherItem->{name}) eq lc($otherName);
+		}
 
 		if ($list->{$_} eq "[NONE]") {
 			next unless ($char->{equipment} && $char->{equipment}{$_});
@@ -214,18 +222,17 @@ sub bulkEquip {
 		} else {
 			my $eqName = $list->{$_};
 
-			if ($eqName =~ /^\d{3,}$/) {
-				$item = $char->inventory->getByNameID($eqName, 1);
-			} else {
-				$item = $char->inventory->getByName($eqName, 1);
-			}
+			my $byID = $eqName =~ /^\d{3,}$/;
+			$item = $char->inventory->getByCondition(sub {
+				$_[0]->{identified} && (!defined $skipIndex || $_[0]->{binID} != $skipIndex)
+					&& ($byID ? $_[0]->{nameID} == $eqName : lc($_[0]->{name}) eq lc($eqName))
+			});
+			next unless $item && $char->{equipment};
+			$item = $char->{equipment}{$_} if $char->{equipment}{$_} && $char->{equipment}{$_}{name} eq $item->{name};
 
-			next unless ($item && $item->{identified} && $char->{equipment} && (!$char->{equipment}{$_} || $char->{equipment}{$_}{name} ne $item->{name}));
-
-			$item->equipInSlot($_);
-
-			$rightHand = $item->{binID} if ($_ eq 'rightHand');
 			$rightAccessory = $item->{binID} if ($_ eq 'rightAccessory');
+			next if $char->{equipment}{$_} && $char->{equipment}{$_}{name} eq $item->{name};
+			$item->equipInSlot($_);
 		}
 	}
 }
