@@ -536,7 +536,8 @@ sub unequipFromSlot {
 		return 1;
 	}
 	# return if no Item is equiped in this slot or if the item name does not match the given one
-	if (!$char->{equipment}{$slot} || $char->{equipment}{$slot}{name} ne $self->{name}) {
+	my $equipped = $char->{equipment} && $char->{equipment}{$slot};
+	if (!$equipped || $equipped->{name} ne $self->{name} || $equipped->{ID} ne $self->{ID}) {
 		error TF("No such equipped Inventory Item: %s in slot: %s\n", $self->{name}, $slot);
 		return 1;
 	}
