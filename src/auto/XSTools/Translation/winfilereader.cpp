@@ -4,30 +4,44 @@
 
 WinFileReader::WinFileReader (const char *filename)
 {
-	OFSTRUCT buf;
-
 	hFile = INVALID_HANDLE_VALUE;
 	hMapFile = NULL;
+	size = 0;
 	addr = NULL;
-	buf.cBytes = sizeof (OFSTRUCT);
+
+	if (filename == NULL || filename[0] == '\0')
+		return;
+
 	hFile = CreateFile (filename, GENERIC_READ, FILE_SHARE_READ,
 		NULL, OPEN_EXISTING, 0, NULL);
 	if (hFile == INVALID_HANDLE_VALUE)
-		throw 0;
+		return;
 
 	size = GetFileSize (hFile, NULL);
+	if (size == INVALID_FILE_SIZE || size == 0) {
+		CloseHandle (hFile);
+		hFile = INVALID_HANDLE_VALUE;
+		size = 0;
+		return;
+	}
+
 	hMapFile = CreateFileMapping (hFile, NULL, PAGE_READONLY,
 				      0, size, NULL);
 	if (hMapFile == NULL) {
 		CloseHandle (hFile);
-		throw 1;
+		hFile = INVALID_HANDLE_VALUE;
+		size = 0;
+		return;
 	}
 
 	addr = (char *) MapViewOfFile (hMapFile, FILE_MAP_READ, 0, 0, size);
 	if (addr == NULL) {
 		CloseHandle (hMapFile);
 		CloseHandle (hFile);
-		throw 2;
+		hMapFile = NULL;
+		hFile = INVALID_HANDLE_VALUE;
+		size = 0;
+		return;
 	}
 }
 
@@ -39,6 +53,12 @@ WinFileReader::~WinFileReader ()
 		CloseHandle (hMapFile);
 	if (hFile != INVALID_HANDLE_VALUE)
 		CloseHandle (hFile);
+}
+
+bool
+WinFileReader::isValid () const
+{
+	return addr != NULL;
 }
 
 unsigned int

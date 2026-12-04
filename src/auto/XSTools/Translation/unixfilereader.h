@@ -14,6 +14,7 @@ private:
 public:
 	UnixFileReader (const char *filename);
 	~UnixFileReader ();
+	bool isValid () const;
 	unsigned int getSize ();
 	unsigned int readInt (unsigned int offset);
 	const char  *readStr (unsigned int offset);

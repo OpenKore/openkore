@@ -17,8 +17,14 @@ _load(file)
 INIT:
 	Translator *translator;
 CODE:
+	if (!file || !file[0])
+		XSRETURN_UNDEF;
 	try {
 		translator = new Translator (file);
+		if (!translator->isValid ()) {
+			delete translator;
+			XSRETURN_UNDEF;
+		}
 		XSRETURN_IV ((IV) translator);
 	} catch (...) {
 		XSRETURN_UNDEF;
@@ -28,7 +34,8 @@ void
 _unload(translator)
 	IV translator
 CODE:
-	delete (Translator *) translator;
+	if (translator != 0)
+		delete (Translator *) translator;
 
 void
 _translate(translator, message)

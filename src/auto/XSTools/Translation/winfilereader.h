@@ -13,6 +13,7 @@ private:
 public:
 	WinFileReader (const char *filename);
 	~WinFileReader ();
+	bool isValid () const;
 	unsigned int getSize ();
 	unsigned int readInt (unsigned int offset);
 	const char  *readStr (unsigned int offset);
