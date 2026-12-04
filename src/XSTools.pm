@@ -229,28 +229,50 @@ sub _printLoadError {
 }
 
 sub _findCandidateWin32Library {
+	my ($moduleFile) = @_;
+	return undef if defined(&XSTools::bootstrap) || !defined(&DynaLoader::dl_load_file);
+
 	my $dlext = $DynaLoader::dl_dlext || 'dll';
+
+	# Mirror XSLoader::load('XSTools') direct-path resolution relative to the
+	# loaded XSTools.pm before falling back to DynaLoader::bootstrap(@INC).
+	my $modlibname = defined $moduleFile ? $moduleFile : __FILE__;
+	$modlibname =~ s,[\\/][^\\/]+$,,;
+	my $canUseDirect = ($modlibname =~ m{^(?:[A-Za-z]:)?[\\/]}) ? 1 : 0;
+	if (!$canUseDirect) {
+		foreach my $inc (@INC) {
+			next if !defined $inc || ref $inc;
+			if ($inc eq $modlibname) {
+				$canUseDirect = 1;
+				last;
+			}
+		}
+	}
+	if ($canUseDirect) {
+		my $directFile = "$modlibname/auto/XSTools/XSTools.$dlext";
+		my $directBs   = "$modlibname/auto/XSTools/XSTools.bs";
+		return $directFile if -f $directFile && !-s $directBs;
+	}
+
 	my @autoDirs;
 	foreach my $inc (@INC) {
 		next if !defined $inc || ref $inc;
 		my $dir = "$inc/auto/XSTools";
 		next unless -d $dir;
 		my $try = "$dir/XSTools.$dlext";
-		return $try if -f $try;
+		if ($DynaLoader::do_expand) {
+			my $expanded = DynaLoader::dl_expandspec($try);
+			return $expanded if defined $expanded;
+		} elsif (-f $try) {
+			return $try;
+		}
 		push @autoDirs, $dir;
 	}
 
-	my @names = ("XSTools.$dlext");
-	push @names, 'XSTools.dll' unless $dlext eq 'dll';
-	push @names, 'libXSTools.dll';
-	foreach my $dir (@autoDirs, @INC) {
-		next if !defined $dir || ref $dir || !-d $dir;
-		foreach my $name (@names) {
-			my $try = "$dir/$name";
-			return $try if -f $try;
-		}
-	}
-	return undef;
+	return scalar DynaLoader::dl_findfile(
+		(map { "-L$_" } @autoDirs, grep { defined && !ref } @INC),
+		'XSTools'
+	);
 }
 
 sub _inspectWin32PE {
