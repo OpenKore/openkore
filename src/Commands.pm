@@ -6413,7 +6413,13 @@ sub cmdUnequip {
 		$arg1 .= " $arg2" if $arg2;
 	}
 
-	$item = Actor::Item::get(defined $slot ? $arg2 : $arg1, undef, 0);
+	if (defined $slot && $arg2 !~ /^\d+$/) {
+		$item = $char->{equipment} && $char->{equipment}{$slot};
+		$item = $char->inventory->getByID($item->{ID}) if $item;
+		$item = undef if $item && (!$item->{equipped} || $item->{name} ne $arg2);
+	} else {
+		$item = Actor::Item::get(defined $slot ? $arg2 : $arg1, undef, 0);
+	}
 
 	if (!$item) {
 		$args =~ s/^($slot)\s//g if ($slot);
