@@ -35,6 +35,7 @@ sub new {
 	$hsizer2->Add ($vsizer, 1, wxGROW);
 	
 	$self->{chatLog} = new Interface::Wx::LogView ($self);
+	$self->{chatLog}->SetMinSize ([0, $self->{chatLog}->GetCharHeight * 2 + 4]);
 	$vsizer->Add ($self->{chatLog}, 1, wxGROW | wxALL, 4);
 	
 	$self->{hintLabel} = new Wx::StaticText ($self, wxID_ANY, '');
@@ -42,10 +43,11 @@ sub new {
 	
 	$self->{listResponses} = new Wx::ListBox ($self, wxID_ANY,
 		wxDefaultPosition, wxDefaultSize, [], wxLB_HSCROLL);
+	$self->{listResponses}->SetMinSize ([0, $self->{listResponses}->GetCharHeight * 2 + 4]);
 	$self->{listResponses}->Show (0);
 	EVT_LISTBOX ($self, $self->{listResponses}->GetId, sub { $self->{value} = $self->{listResponses}->GetSelection; });
 	EVT_LISTBOX_DCLICK ($self, $self->{listResponses}->GetId, sub { $self->_onOk; });
-	$vsizer->Add ($self->{listResponses}, 0, wxGROW | wxALL, 4);
+	$vsizer->Add ($self->{listResponses}, 1, wxGROW | wxALL, 4);
 	
 	$self->{inputBox} = new Wx::TextCtrl ($self, wxID_ANY, '', wxDefaultPosition, wxDefaultSize, wxTE_PROCESS_ENTER);
 	$self->{inputBox}->Show (0);
