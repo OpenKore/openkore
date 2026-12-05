@@ -2356,6 +2356,7 @@ sub processAutoCart {
 			my @addItems;
 			my @getItems;
 			my %invAmounts;
+			$invAmounts{lc $_->{name}} += $_->{amount} for @{$char->inventory};
 			my $max;
 
 			if ($char->cart->{weight_max} && $char->cart->{weight} < $char->cart->{weight_max}) {
@@ -2363,10 +2364,12 @@ sub processAutoCart {
 					next if ($invItem->{broken} && $invItem->{type} == 7); # dont auto-cart add pet eggs in use
 					next if ($invItem->{equipped});
 					my $control = items_control($invItem->{name}, $invItem->{nameID});
-					if ($control->{cart_add} && $invItem->{amount} > $control->{keep}) {
+					my $name = lc $invItem->{name};
+					if ($control->{cart_add} && $invAmounts{$name} > $control->{keep}) {
 						my %obj;
 						$obj{index} = $invItem->{binID};
-						$obj{amount} = $invItem->{amount} - $control->{keep};
+						$obj{amount} = min($invItem->{amount}, $invAmounts{$name} - $control->{keep});
+						$invAmounts{$name} -= $obj{amount};
 						push @addItems, \%obj;
 						debug "Scheduling $invItem->{name} ($invItem->{binID}) x $obj{amount} for adding to cart\n", "ai_autoCart";
 					}
