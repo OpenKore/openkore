@@ -4222,7 +4222,9 @@ sub processRepairAuto {
         foreach my $repairListItem (@{$repairList}) {
             next if (!$repairListItem);
             $name = itemNameSimple($repairListItem->{nameID});
-            if (existsInList($config{'repairAuto_list'}, $name) || !$config{'repairAuto_list'}) {
+            if (!$config{'repairAuto_list'}
+                    || existsInList($config{'repairAuto_list'}, $name)
+                    || existsInList($config{'repairAuto_list'}, $repairListItem->{nameID})) {
                 $messageSender->sendRepairItem($repairListItem);
                 if (defined(my $repairIndex = AI::findAction("repairAuto"))) {
                     my $args = AI::args($repairIndex);
