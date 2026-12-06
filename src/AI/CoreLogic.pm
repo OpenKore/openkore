@@ -4016,7 +4016,7 @@ sub repairAutoBrokenItems {
 
     my @broken;
     for my $item (@{$char->inventory}) {
-        next unless $item->{broken};
+        next unless $item->{broken} && $item->{type_equip};
         my $name = itemNameSimple($item->{nameID});
         next if ($config{'repairAuto_list'}
                 && !existsInList($config{'repairAuto_list'}, $name)
