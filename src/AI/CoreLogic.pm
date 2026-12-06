@@ -1386,9 +1386,11 @@ sub processCartAdd {
 	if (AI::action() eq "cartAdd" && timeOut(AI::args())) {
 		my $item = AI::args()->{items}[0];
 		my $invItem = $char->inventory->get($item->{index});
-		if ($invItem) {
+		my $selectedItems = AI::args()->{selectedItems};
+		if ($invItem && (!$selectedItems || ($selectedItems->[0] && refaddr($invItem) == refaddr($selectedItems->[0])))) {
 			$messageSender->sendCartAdd($invItem->{ID}, min($invItem->{amount}, $item->{amount} || $invItem->{amount}));
 		}
+		shift @{$selectedItems} if $selectedItems;
 		shift @{AI::args()->{items}};
 		AI::args()->{time} = time;
 		AI::dequeue() if (@{AI::args()->{items}} <= 0);
@@ -1402,9 +1404,11 @@ sub processCartGet {
 		my $item = AI::args()->{items}[0];
 		my $amount = $item->{amount};
 		my $cartItem = $char->cart->get($item->{index});
-		if ($cartItem) {
+		my $selectedItems = AI::args()->{selectedItems};
+		if ($cartItem && (!$selectedItems || ($selectedItems->[0] && refaddr($cartItem) == refaddr($selectedItems->[0])))) {
 			$messageSender->sendCartGet($cartItem->{ID}, min($cartItem->{amount}, $item->{amount} || $cartItem->{amount}));
 		}
+		shift @{$selectedItems} if $selectedItems;
 		shift @{AI::args()->{items}};
 		AI::args()->{time} = time;
 		AI::dequeue() if (@{AI::args()->{items}} <= 0);
