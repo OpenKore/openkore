@@ -247,6 +247,7 @@ sub ai_drop {
 	} else {
 		# Dropping multiple items; queue an AI sequence
 		$seq{items} = \@{$r_items};
+		$seq{selectedItems} = [map { $char->inventory->get($_) } @{$r_items}];
 		$seq{max} = $max;
 		$seq{timeout} = 1;
 		AI::queue("drop", \%seq);
@@ -887,6 +888,7 @@ sub cartGet {
 
 	my %args;
 	$args{items} = $items;
+	$args{selectedItems} = [map { $char->cart->get($_->{index}) } @{$items}] if $char;
 	$args{timeout} = $timeout{ai_cartAuto} ? $timeout{ai_cartAuto}{timeout} : 0.15;
 	AI::queue("cartGet", \%args);
 }
@@ -912,6 +914,7 @@ sub cartAdd {
 
 	my %args;
 	$args{items} = $items;
+	$args{selectedItems} = [map { $char->inventory->get($_->{index}) } @{$items}] if $char;
 	$args{timeout} = $timeout{ai_cartAuto} ? $timeout{ai_cartAuto}{timeout} : 0.15;
 	AI::queue("cartAdd", \%args);
 }

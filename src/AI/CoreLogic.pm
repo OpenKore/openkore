@@ -22,6 +22,7 @@ use Time::HiRes qw(time);
 use Carp::Assert;
 use IO::Socket;
 use Text::ParseWords;
+use Scalar::Util qw(refaddr);
 use utf8;
 
 use Globals;
@@ -519,7 +520,10 @@ sub processDrop {
 		my $item = AI::args()->{'items'}[0];
 		my $amount = AI::args()->{max};
 
-		drop($item, $amount);
+		my $selectedItems = AI::args()->{selectedItems};
+		my $current = $selectedItems && $selectedItems->[0] && $char->inventory->get($item);
+		drop($item, $amount) if !$selectedItems || ($current && refaddr($current) == refaddr($selectedItems->[0]));
+		shift @{$selectedItems} if $selectedItems;
 		shift @{AI::args()->{items}};
 		AI::args()->{time} = time;
 		AI::dequeue() if (@{AI::args()->{'items'}} <= 0);
@@ -1289,7 +1293,7 @@ sub processTransferItems {
 	return if AI::action() ne 'transferItems';
 	return if !timeOut( AI::args() );
 
-	{
+	TRANSFER: {
 		my $row = shift @{ AI::args()->{items} };
 		last if !$row;
 		redo if !$row->{source} || !$row->{target} || !$row->{item};
@@ -1320,7 +1324,7 @@ sub processTransferItems {
 			next if $list->isReady;
 			#name can be storage, inventory or cart
 			error TF( "Your %s is not available. Unable to transfer item '%s'.\n", $name, $row->{item} );
-			redo;
+			redo TRANSFER;
 		}
 
 		# Verify that the item is still in the source list and has not changed.
@@ -1382,9 +1386,11 @@ sub processCartAdd {
 	if (AI::action() eq "cartAdd" && timeOut(AI::args())) {
 		my $item = AI::args()->{items}[0];
 		my $invItem = $char->inventory->get($item->{index});
-		if ($invItem) {
+		my $selectedItems = AI::args()->{selectedItems};
+		if ($invItem && (!$selectedItems || ($selectedItems->[0] && refaddr($invItem) == refaddr($selectedItems->[0])))) {
 			$messageSender->sendCartAdd($invItem->{ID}, min($invItem->{amount}, $item->{amount} || $invItem->{amount}));
 		}
+		shift @{$selectedItems} if $selectedItems;
 		shift @{AI::args()->{items}};
 		AI::args()->{time} = time;
 		AI::dequeue() if (@{AI::args()->{items}} <= 0);
@@ -1398,9 +1404,11 @@ sub processCartGet {
 		my $item = AI::args()->{items}[0];
 		my $amount = $item->{amount};
 		my $cartItem = $char->cart->get($item->{index});
-		if ($cartItem) {
+		my $selectedItems = AI::args()->{selectedItems};
+		if ($cartItem && (!$selectedItems || ($selectedItems->[0] && refaddr($cartItem) == refaddr($selectedItems->[0])))) {
 			$messageSender->sendCartGet($cartItem->{ID}, min($cartItem->{amount}, $item->{amount} || $cartItem->{amount}));
 		}
+		shift @{$selectedItems} if $selectedItems;
 		shift @{AI::args()->{items}};
 		AI::args()->{time} = time;
 		AI::dequeue() if (@{AI::args()->{items}} <= 0);
@@ -2351,6 +2359,8 @@ sub processAutoCart {
 		if (timeOut($AI::Timeouts::autoCart, $timeout) && $char->cartActive) {
 			my @addItems;
 			my @getItems;
+			my %invAmounts;
+			$invAmounts{lc $_->{name}} += $_->{amount} for @{$char->inventory};
 			my $max;
 
 			if ($char->cart->{weight_max} && $char->cart->{weight} < $char->cart->{weight_max}) {
@@ -2358,10 +2368,12 @@ sub processAutoCart {
 					next if ($invItem->{broken} && $invItem->{type} == 7); # dont auto-cart add pet eggs in use
 					next if ($invItem->{equipped});
 					my $control = items_control($invItem->{name}, $invItem->{nameID});
-					if ($control->{cart_add} && $invItem->{amount} > $control->{keep}) {
+					my $name = lc $invItem->{name};
+					if ($control->{cart_add} && $invAmounts{$name} > $control->{keep}) {
 						my %obj;
 						$obj{index} = $invItem->{binID};
-						$obj{amount} = $invItem->{amount} - $control->{keep};
+						$obj{amount} = min($invItem->{amount}, $invAmounts{$name} - $control->{keep});
+						$invAmounts{$name} -= $obj{amount};
 						push @addItems, \%obj;
 						debug "Scheduling $invItem->{name} ($invItem->{binID}) x $obj{amount} for adding to cart\n", "ai_autoCart";
 					}
@@ -2373,13 +2385,9 @@ sub processAutoCart {
 				my $control = items_control($cartItem->{name}, $cartItem->{nameID});
 				next unless ($control->{cart_get});
 
-				my $invItem = $char->inventory->getByName($cartItem->{name});
-				my $amount;
-				if (!$invItem) {
-					$amount = $control->{keep};
-				} elsif ($invItem->{amount} < $control->{keep}) {
-					$amount = $control->{keep} - $invItem->{amount};
-				}
+				my $name = lc $cartItem->{name};
+				$invAmounts{$name} = $char->inventory->sumByName($name) unless exists $invAmounts{$name};
+				my $amount = $control->{keep} - $invAmounts{$name};
 				if ($amount > $cartItem->{amount}) {
 					$amount = $cartItem->{amount};
 				}
@@ -2388,6 +2396,7 @@ sub processAutoCart {
 					$obj{index} = $cartItem->{binID};
 					$obj{amount} = $amount;
 					push @getItems, \%obj;
+					$invAmounts{$name} += $amount;
 					debug "Scheduling $cartItem->{name} ($cartItem->{ID}) x $obj{amount} for getting from cart\n", "ai_autoCart";
 				}
 			}
@@ -2529,7 +2538,12 @@ sub processRandomWalk {
 		Plugins::callHook('ai_processRandomWalk' => \%plugin_args);
 		return if ($plugin_args{return});
 
-		my $cell = get_lockMap_cell();
+		require Task::Route;
+		my $cell;
+		for (1..($config{route_randomWalk_maxTries} || 10)) {
+			$cell = get_lockMap_cell();
+			last if !defined $cell || $config{route_randomWalk} != 2 || Task::Route->getRoute(undef, $field, $char->{pos_to}, $cell, 0);
+		}
 
 		if (!defined $cell) {
 			error T("Invalid coordinates specified for randomWalk (coordinates are unwalkable); randomWalk disabled\n");
@@ -2631,7 +2645,14 @@ sub start_follow {
 		return 1;
 	}
 
-	$char->move(@{$master_pos_to}{qw(x y)});
+	my $move_to = $master_pos_to;
+	if ($route_args{distFromGoal}) {
+		my ($stop) = grep { blockDistance($_, $master_pos_to) <= $route_args{distFromGoal} } @{get_solution($field, $char->{pos_to}, $master_pos_to)};
+		$move_to = $stop if $stop;
+	}
+	return 1 if ($move_to->{x} == $char->{pos_to}{x} && $move_to->{y} == $char->{pos_to}{y});
+
+	$char->move(@{$move_to}{qw(x y)});
 	if (AI::action() eq 'move' && AI::args()) {
 		AI::args()->{isFollow} = 1;
 		AI::args()->{masterLastMap} = $master_map if defined $master_map && $master_map ne '';
@@ -3642,8 +3663,10 @@ sub processItemsAutoGather {
 		my $bestItem;
 		my $smallestDist;
 		my $myPos = calcPosFromPathfinding($field, $char);
-		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} || 6;
-		my $minPortalDist = $config{itemsGatherAutoMinPortalDistance} || 5;
+		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} // '';
+		$minPlayerDist = 6 if $minPlayerDist eq '';
+		my $minPortalDist = $config{itemsGatherAutoMinPortalDistance} // '';
+		$minPortalDist = 5 if $minPortalDist eq '';
 
 		foreach (@itemsID) {
 			next unless $_;
@@ -3687,7 +3710,8 @@ sub processItemsGather {
 
 	} elsif (AI::action() eq "items_gather") {
 		my $ID = AI::args()->{ID};
-		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} || 6;
+		my $minPlayerDist = $config{itemsGatherAutoMinPlayerDistance} // '';
+		$minPlayerDist = 6 if $minPlayerDist eq '';
 
 		if (positionNearPlayer($items{$ID}{pos}, $minPlayerDist)) {
 			message TF("Failed to gather %s (%s) : No looting! (player near)\n", $items{$ID}{name}, $items{$ID}{binID}), undef, 1;
@@ -3724,7 +3748,7 @@ sub processItemsGather {
 
 ##### AUTO-TELEPORT #####
 sub processAutoTeleport {
-	return if (AI::inQueue("NPC"));
+	return if ($char->{dead} || AI::inQueue("NPC"));
 	if (defined(my $index = AI::findAction('teleport'))) {
 		my $task = AI::args($index);
 		return unless UNIVERSAL::isa($task, 'Task::Teleport::Random') && !$task->{flee};
@@ -3804,7 +3828,6 @@ sub processAutoTeleport {
 		foreach (@monstersID) {
 			next unless $_;
 			my $teleAuto = mon_control($monsters{$_}{name},$monsters{$_}{nameID})->{teleport_auto};
-			# TODO: check for dead should actually be for the whole autoteleport logic
 			if ($teleAuto == 1 && !$char->{dead}) {
 				message TF("Teleporting to avoid %s\n", $monsters{$_}{name}), "teleport";
 				$ai_v{temp}{clear_aiQueue} = 1;
@@ -3971,7 +3994,7 @@ sub processAutoBuyerShopOpen {
 	}
 
 	if ($config{'buyerShopAuto_open'} && AI::isIdle() && $net->getState() == Network::IN_GAME && !$char->{sitting} && timeOut($timeout{ai_shop}) && timeOut($timeout{ai_buyer_shopCheck}) && !$buyershopstarted
-		&& $field->baseName eq $config{'lockMap'} && !$taskManager->countTasksByName('openShop')) {
+		&& $char->{zeny} > 0 && $field->baseName eq $config{'lockMap'} && !$taskManager->countTasksByName('openShop')) {
 		if (!$char->{skills}{ALL_BUYING_STORE}{lv}) {
 			my $item = $char->inventory->getByNameID(12548);
 			if (!$item) {
@@ -4005,7 +4028,7 @@ sub repairAutoBrokenItems {
 
     my @broken;
     for my $item (@{$char->inventory}) {
-        next unless $item->{broken};
+        next unless $item->{broken} && $item->{type_equip};
         my $name = itemNameSimple($item->{nameID});
         next if ($config{'repairAuto_list'}
                 && !existsInList($config{'repairAuto_list'}, $name)
@@ -4211,7 +4234,9 @@ sub processRepairAuto {
         foreach my $repairListItem (@{$repairList}) {
             next if (!$repairListItem);
             $name = itemNameSimple($repairListItem->{nameID});
-            if (existsInList($config{'repairAuto_list'}, $name) || !$config{'repairAuto_list'}) {
+            if (!$config{'repairAuto_list'}
+                    || existsInList($config{'repairAuto_list'}, $name)
+                    || existsInList($config{'repairAuto_list'}, $repairListItem->{nameID})) {
                 $messageSender->sendRepairItem($repairListItem);
                 if (defined(my $repairIndex = AI::findAction("repairAuto"))) {
                     my $args = AI::args($repairIndex);
@@ -4310,7 +4335,7 @@ sub processPartyShareAuto {
 		if (
 			   ($config{partyAutoShare} || $config{partyAutoShareItem} || $config{partyAutoShareItemDiv})
 			&& $char->{party}{joined}
-			&& ($char->{party}{share} ne $config{partyAutoShare} || $char->{party}{itemPickup} ne $config{partyAutoShareItem} || $char->{party}{itemDivision} ne $config{partyAutoShareItemDiv})
+			&& ($char->{party}{share} != $config{partyAutoShare} || $char->{party}{itemPickup} != $config{partyAutoShareItem} || $char->{party}{itemDivision} != $config{partyAutoShareItemDiv})
 		) {
 			$messageSender->sendPartyOption($config{partyAutoShare}, $config{partyAutoShareItem}, $config{partyAutoShareItemDiv});
 			$char->{party}{shareTimes}++;

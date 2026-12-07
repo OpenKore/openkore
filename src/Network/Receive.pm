@@ -4511,6 +4511,7 @@ sub area_spell_multiple2 {
 	my $msg = "";
 	my $binID;
 	my ($ID, $sourceID, $x, $y, $type, $range, $isVisible);
+	my @units;
 	for (my $i = 0; $i < $len; $i += 18) {
 		$msg = substr($spellInfo, $i, 18);
 		($ID, $sourceID, $x, $y, $type, $range, $isVisible) = unpack('a4 a4 v2 V C2', $msg);
@@ -4536,17 +4537,19 @@ sub area_spell_multiple2 {
 			message TF("%s opened Warp Portal on (%d, %d)\n", getActorName($sourceID), $x, $y), "skill";
 		}
 		debug "Area effect ".getSpellName($type)." ($binID) from ".getActorName($sourceID)." appeared on ($x, $y), isVisible = $isVisible, range = $range\n", "skill", 2;
+
+		push @units, {
+			ID => $ID,
+			sourceID => $sourceID,
+			x => $x,
+			y => $y,
+			type => $type,
+			isVisible => $isVisible,
+			range => $range
+		};
 	}
 
-	Plugins::callHook('packet_areaSpell', {
-		ID => $ID,
-		sourceID => $sourceID,
-		x => $x,
-		y => $y,
-		type => $type,
-		isVisible => $isVisible,
-		range => $range
-	});
+	Plugins::callHook('packet_areaSpell', $_) for @units;
 }
 
 #09CA
@@ -4559,6 +4562,7 @@ sub area_spell_multiple3 {
 	my $msg = "";
 	my $binID;
 	my ($ID, $sourceID, $x, $y, $type, $range, $isVisible, $lvl);
+	my @units;
 	for (my $i = 0; $i < $len; $i += 19) {
 		$msg = substr($spellInfo, $i, 19);
 		($ID, $sourceID, $x, $y, $type, $range, $isVisible, $lvl) = unpack('a4 a4 v2 V C3', $msg);
@@ -4585,18 +4589,20 @@ sub area_spell_multiple3 {
 			message TF("%s opened Warp Portal on (%d, %d)\n", getActorName($sourceID), $x, $y), "skill";
 		}
 		debug "Area effect ".getSpellName($type)." ($binID) from ".getActorName($sourceID)." appeared on ($x, $y), isVisible = $isVisible, range = $range, lvl = $lvl\n", "skill", 2;
+
+		push @units, {
+			ID => $ID,
+			sourceID => $sourceID,
+			x => $x,
+			y => $y,
+			type => $type,
+			isVisible => $isVisible,
+			range => $range,
+			lvl => $lvl
+		};
 	}
 
-	Plugins::callHook('packet_areaSpell', {
-		ID => $ID,
-		sourceID => $sourceID,
-		x => $x,
-		y => $y,
-		type => $type,
-		isVisible => $isVisible,
-		range => $range,
-		lvl => $lvl
-	});
+	Plugins::callHook('packet_areaSpell', $_) for @units;
 }
 
 sub sync_request_ex {
@@ -6115,7 +6121,11 @@ sub chat_modified {
 
 	my ($ownerID, $chat_ID, $limit, $public, $num_users) = @{$args}{qw(ownerID ID limit public num_users)};
 	my $ID;
-	if ($ownerID eq $accountID) {
+	if ($currentChatRoom ne "" && ($currentChatRoom eq $chat_ID
+		|| ($currentChatRoom eq $accountID && $chatRooms{$currentChatRoom}
+			&& $chatRooms{$currentChatRoom}{ownerID} eq $ownerID))) {
+		$ID = $currentChatRoom;
+	} elsif ($ownerID eq $accountID) {
 		$ID = $accountID;
 	} else {
 		$ID = $chat_ID;
@@ -6127,6 +6137,7 @@ sub chat_modified {
 	$chat{limit} = $limit;
 	$chat{public} = $public;
 	$chat{num_users} = $num_users;
+	$chat{users} = {%{$chatRooms{$ID}{users}}} if $chatRooms{$ID} && $chatRooms{$ID}{users};
 
 	Plugins::callHook('chat_modified', {
 		ID => $ID,
@@ -7384,7 +7395,6 @@ sub identify {
 	delete $char->{identifyItems};
 }
 
-# TODO: store this state
 sub ignore_all_result {
 	my ($self, $args) = @_;
 	if ($args->{type} == 0) {
@@ -7392,6 +7402,7 @@ sub ignore_all_result {
 		message T("All Players ignored\n");
 	} elsif ($args->{type} == 1) {
 		if ($args->{error} == 0) {
+			$ignored_all = 0;
 			message T("All players unignored\n");
 		}
 	}
@@ -8195,10 +8206,11 @@ sub buy_result {
 	} else {
 		error TF("Buy failed (failure code %s).\n", $args->{fail});
 	}
-	if (AI::is("buyAuto") && !($char && $char->{barterShop})) {
-		AI::args()->{recv_buy_packet} = 1;
-		AI::args()->{recv_buy_packet_overweight} = 1 if $args->{fail} == 2;
-		delete AI::args()->{weight_recovery} if $args->{fail} == 0;
+	my $buyAutoIndex = AI::findAction("buyAuto");
+	if (defined $buyAutoIndex && exists AI::args($buyAutoIndex)->{sentBuyPacket_time} && !($char && $char->{barterShop})) {
+		AI::args($buyAutoIndex)->{recv_buy_packet} = 1;
+		AI::args($buyAutoIndex)->{recv_buy_packet_overweight} = 1 if $args->{fail} == 2;
+		delete AI::args($buyAutoIndex)->{weight_recovery} if $args->{fail} == 0;
 	}
 	Plugins::callHook('buy_result', {fail => $args->{fail}});
 }
@@ -8352,8 +8364,9 @@ sub npc_market_purchase_result {
 		error TF("Error while trying to buy in a Market Store (Unknown). (%s)\n", $args->{result}), "info";
 	}
 
-	if (AI::is("buyAuto")) {
-		AI::args()->{recv_buy_packet} = 1;
+	my $buyAutoIndex = AI::findAction("buyAuto");
+	if (defined $buyAutoIndex && exists AI::args($buyAutoIndex)->{sentBuyPacket_time}) {
+		AI::args($buyAutoIndex)->{recv_buy_packet} = 1;
 	}
 
 	return if $args->{switch} eq '0B4E';
@@ -10599,11 +10612,13 @@ sub buyer_lost {
 
 sub buying_buy_fail {
 	my ($self, $args) = @_;
+	if ($args->{result} == 3 || $args->{result} == 4) {
+		$buyershopstarted = 0;
+		Plugins::callHook('buyer_shop_closed');
+	}
 	if ($args->{result} == 3) {
 		error T("Failed to buying (insufficient zeny).\n");
 	} elsif ($args->{result} == 4) {
-		$buyershopstarted = 0;
-		Plugins::callHook('buyer_shop_closed');
 		message T("Buying up complete.\n");
 	} else {
 		error TF("Failed to buying (unknown error: %s).\n", $args->{result});

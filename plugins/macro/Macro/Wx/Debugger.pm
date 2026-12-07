@@ -37,7 +37,7 @@ sub new {
 	
 	$vsizer->Add ($self->{toolbar} = new Wx::ToolBar (
 		$self, wxID_ANY, wxDefaultPosition, wxDefaultSize,
-		wxTB_HORIZONTAL | wxNO_BORDER | wxTB_3DBUTTONS | wxTB_FLAT | wxTB_TEXT
+		wxTB_HORIZONTAL | wxNO_BORDER | (eval { Wx::wxTB_3DBUTTONS() } || 0) | wxTB_FLAT | wxTB_TEXT
 	), 0, wxGROW);
 	$self->{toolbar}->SetToolBitmapSize (new Wx::Size (12, 12));
 	EVT_TOOL ($self->{toolbar}, $self->{tool}{reload} = $self->{toolbar}->AddTool (wxID_ANY, T('Reload'), $bitmap{reload})->GetId, sub { $self->_onReload });

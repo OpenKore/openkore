@@ -228,6 +228,7 @@ route_randomWalk 1
 route_randomWalk_inLockOnly 0
 route_randomWalk_inTown 0
 route_randomWalk_maxRouteTime 75
+route_randomWalk_maxTries 10
 route_maxWarpFee
 route_maxNpcTries 5
 route_npcTalk_maxDistance 10

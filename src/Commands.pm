@@ -2063,7 +2063,7 @@ sub cmdChatRoom {
 
 	} elsif ($arg1 eq "join") {
 		my ($arg2) = $args =~ /^\w+ (\d+)/;
-		my ($arg3) = $args =~ /^\w+ \d+ (\w+)/;
+		my ($arg3) = $args =~ /^\w+ \d+ ([\s\S]+)/;
 
 		if ($arg2 eq "") {
 			error T("Syntax Error in function 'chat join' (Join Chat Room)\n" .
@@ -4530,10 +4530,14 @@ sub cmdParty {
 		}
 
 		if ($arg1 eq "request") {
+			my $quoted = defined $arg2 && $arg2 =~ /\A(["']).*\1\z/s;
+			my ($target, @extra) = $quoted ? parseArgs($arg2) : ();
+			$quoted = 0 if @extra;
+			$arg2 = $target if $quoted;
 			if ($arg2 eq "") {
 				error T("Syntax Error in function 'party request' (Request to Join Party)\n" .
 					"Usage: party request <player>\n");
-			} elsif ($arg2 =~ /\D/ || $args =~ /".*"/) {
+			} elsif ($arg2 =~ /\D/ || $quoted) {
 				message TF("Requesting player %s to join your party.\n", $arg2);
 				$messageSender->sendPartyJoinRequestByName($arg2);
 			} else {
@@ -6409,7 +6413,13 @@ sub cmdUnequip {
 		$arg1 .= " $arg2" if $arg2;
 	}
 
-	$item = Actor::Item::get(defined $slot ? $arg2 : $arg1, undef, 0);
+	if (defined $slot && $arg2 !~ /^\d+$/) {
+		$item = $char->{equipment} && $char->{equipment}{$slot};
+		$item = $char->inventory->getByID($item->{ID}) if $item;
+		$item = undef if $item && (!$item->{equipped} || $item->{name} ne $arg2);
+	} else {
+		$item = Actor::Item::get(defined $slot ? $arg2 : $arg1, undef, 0);
+	}
 
 	if (!$item) {
 		$args =~ s/^($slot)\s//g if ($slot);

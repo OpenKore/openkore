@@ -19,6 +19,7 @@ my @tests = qw(
 	ItemsTest
 	HandConditionsTest
 	CastConditionsTest
+	AttackSkillDeferTest
 	TeleportFallbackTest
 	ShopTest
 	TaskManagerTest TaskWithSubtaskTest TaskChainedTest
@@ -27,7 +28,7 @@ my @tests = qw(
 	FileParsersTest
 	DynamicPortalGroupsTest
 	NetworkTest RodexCoreTest
-	QuestReceiveTest
+	QuestReceiveTest AreaSpellReceiveTest
 	FieldTest
 	NativeClosestWalkableTest
 	XConfTest
