@@ -5668,6 +5668,7 @@ sub inventory_items_stackable {
 
 sub item_list_start {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{item_list_start} = $args->{switch};
 	$current_item_list = $args->{type};
 	if ($args->{type} == INVTYPE_INVENTORY) {
 		$char->{xkore2_inventory_packets} = [$args->{RAW_MSG}];
@@ -5794,6 +5795,7 @@ sub item_list_nonstackable {
 
 sub item_list_end {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{item_list_end} = $args->{switch};
 	if ($args->{type} == INVTYPE_INVENTORY && ref $char->{xkore2_inventory_packets} eq 'ARRAY') {
 		push @{$char->{xkore2_inventory_packets}}, $args->{RAW_MSG};
 		$char->{xkore2_inventory_complete} = 1;

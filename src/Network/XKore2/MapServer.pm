@@ -872,7 +872,8 @@ sub send_player_info {
 sub send_inventory {
 	my ($self, $client, $char) = @_;
 	my $parser = $self->{recvPacketParser};
-	my $use_item_list = ($parser->{packet_lut}{item_list_stackable} || '') =~ /^(?:0B09|0B0A|0B39)$/
+	my $use_item_list = ($parser->{packet_lut}{item_list_start} || '') eq '0B08'
+		|| ($parser->{packet_lut}{item_list_stackable} || '') =~ /^(?:0B09|0B0A|0B39)$/
 		|| ($parser->{packet_lut}{item_list_nonstackable} || '') =~ /^(?:0B0A|0B39)$/;
 
 	# Send cart information including the items
@@ -898,10 +899,10 @@ sub send_inventory {
 		}
 
 		if ($use_item_list && exists $parser->{packet_list}{'0B08'}) {
-			$client->send($parser->reconstruct({ switch => 'item_list_start', type => 1, name => '' }));
+			$client->send($parser->reconstruct({ switch => 'item_list_start', len => 0, type => 1, name => '' }));
 			$client->send($parser->reconstruct({ switch => 'item_list_stackable', type => 1, items => \@stackable })) if @stackable;
 			$client->send($parser->reconstruct({ switch => 'item_list_nonstackable', type => 1, items => \@nonstackable })) if @nonstackable;
-			$client->send($parser->reconstruct({ switch => 'item_list_end', type => 1 }));
+			$client->send($parser->reconstruct({ switch => 'item_list_end', type => 1, flag => 0 }));
 		} else {
 			$client->send($parser->reconstruct({ switch => 'cart_items_stackable', items => \@stackable })) if @stackable;
 			$client->send($parser->reconstruct({ switch => 'cart_items_nonstackable', items => \@nonstackable })) if @nonstackable;
@@ -921,10 +922,10 @@ sub send_inventory {
 		}
 
 		if ($use_item_list && exists $parser->{packet_list}{'0B08'}) {
-			$client->send($parser->reconstruct({ switch => 'item_list_start', type => 0, name => '' }));
+			$client->send($parser->reconstruct({ switch => 'item_list_start', len => 0, type => 0, name => '' }));
 			$client->send($parser->reconstruct({ switch => 'item_list_stackable', type => 0, items => \@stackable })) if @stackable;
 			$client->send($parser->reconstruct({ switch => 'item_list_nonstackable', type => 0, items => \@nonstackable })) if @nonstackable;
-			$client->send($parser->reconstruct({ switch => 'item_list_end', type => 0 }));
+			$client->send($parser->reconstruct({ switch => 'item_list_end', type => 0, flag => 0 }));
 		} else {
 			$client->send($parser->reconstruct({ switch => 'inventory_items_stackable', items => \@stackable }));
 			$client->send($parser->reconstruct({ switch => 'inventory_items_nonstackable', items => \@nonstackable }));
