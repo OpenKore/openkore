@@ -19,6 +19,7 @@ my @tests = qw(
 	ItemsTest
 	HandConditionsTest
 	CastConditionsTest
+	AttackSkillDeferTest
 	TeleportFallbackTest
 	ShopTest
 	TaskManagerTest TaskWithSubtaskTest TaskChainedTest
