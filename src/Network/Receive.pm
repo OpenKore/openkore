@@ -1743,6 +1743,8 @@ sub stat_info {
 
 	return unless changeToInGameState;
 
+	$self->{xkore2_exp_switch} = $args->{switch} if $args->{switch} eq '0ACB';
+
 	my $actor = {
 		'00B0' => $char,
 		'00B1' => $char,
@@ -3497,6 +3499,8 @@ sub misc_config {
 sub misc_config_reply {
 	my ($self, $args) = @_;
 
+	$char->{misc_config}{$args->{type}} = $args->{flag} if $char;
+
 	if ( $args->{type} == CONFIG_OPEN_EQUIPMENT_WINDOW ) {
 		if ($args->{flag}) {
 			message T("Your Equipment information is now open to the public.\n");
@@ -3534,6 +3538,7 @@ sub misc_config_reply {
 
 sub show_eq_msg_self {
 	my ($self, $args) = @_;
+	$char->{show_eq} = $args->{type} ? 1 : 0 if $char;
 	if ($args->{type}) {
 		message T("Your Equipment information is now open to the public.\n");
 		} else {
@@ -4405,6 +4410,7 @@ sub actor_status_active {
 	my ($self, $args) = @_;
 
 	return unless changeToInGameState();
+	$self->{packet_lut}{actor_status_active} = $args->{switch} if exists $args->{flag};
 
 	my ($type, $ID, $tick, $unknown1, $unknown2, $unknown3, $unknown4) = @{$args}{qw(type ID tick unknown1 unknown2 unknown3 unknown4)};
 	my $flag = (exists $args->{flag}) ? $args->{flag} : 1;
@@ -4451,6 +4457,11 @@ sub actor_status_active {
 #099B
 sub map_property3 {
 	my ($self, $args) = @_;
+	$field->{map_property} = {
+		switch     => $args->{switch},
+		type       => $args->{type},
+		info_table => $args->{info_table},
+	} if $field;
 
 	if ($config{'status_mapType'}){
 		$char->setStatus(@$_) for map {[$_->[1], $args->{type} == $_->[0]]}
@@ -4852,6 +4863,7 @@ sub _quest_normalize_time_window {
 
 sub quest_all_list {
 	my ( $self, $args ) = @_;
+	$self->{packet_lut}{quest_all_list} = $args->{switch};
 
 	my $offset = 0;
 
@@ -5540,6 +5552,7 @@ sub storage_item_removed {
 
 sub cart_items_stackable {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{cart_items_stackable} = $args->{switch};
 
 	$self->_items_list({
 		class => 'Actor::Item',
@@ -5553,6 +5566,7 @@ sub cart_items_stackable {
 
 sub cart_items_nonstackable {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{cart_items_nonstackable} = $args->{switch};
 
 	$self->_items_list({
 		class => 'Actor::Item',
@@ -5631,6 +5645,7 @@ sub cart_add_failed {
 sub inventory_items_stackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{inventory_items_stackable} = $args->{switch};
 	$char->{xkore2_inventory_stackable_packet} = $args->{RAW_MSG};
 
 	$self->_items_list({
@@ -5675,6 +5690,7 @@ sub item_list_start {
 sub item_list_stackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{item_list_stackable} = $args->{switch};
 	if ($args->{type} == INVTYPE_INVENTORY && ref $char->{xkore2_inventory_packets} eq 'ARRAY') {
 		push @{$char->{xkore2_inventory_packets}}, $args->{RAW_MSG};
 	}
@@ -5720,6 +5736,7 @@ sub item_list_stackable {
 sub item_list_nonstackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{item_list_nonstackable} = $args->{switch};
 	if ($args->{type} == INVTYPE_INVENTORY && ref $char->{xkore2_inventory_packets} eq 'ARRAY') {
 		push @{$char->{xkore2_inventory_packets}}, $args->{RAW_MSG};
 	}
@@ -7134,6 +7151,7 @@ sub guild_members_title_list {
 #     &0x10 = allow expel
 sub guild_name {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{guild_name} = $args->{switch};
 
 	my $guildID = $args->{guildID};
 	my $emblemID = $args->{emblemID};
@@ -7142,6 +7160,10 @@ sub guild_name {
 	$char->{guild}{name} = $guildName;
 	$char->{guildID} = $guildID;
 	$char->{guild}{emblem} = $emblemID;
+	$char->{guild}{mode} = $mode;
+	$char->{guild}{is_master} = $args->{is_master};
+	$char->{guild}{interSID} = $args->{interSID};
+	$char->{guild}{master_char_id} = $args->{master_char_id} if exists $args->{master_char_id};
 
 	debug "guild name: $guildName\n";
 
@@ -7343,6 +7365,10 @@ sub guild_notice {
 	my ($self, $args) = @_;
 	stripLanguageCode(\$args->{subject});
 	stripLanguageCode(\$args->{notice});
+	if ($char) {
+		$char->{guild}{notice_subject} = $args->{subject};
+		$char->{guild}{notice} = $args->{notice};
+	}
 	# don't show the huge guildmessage notice if there is none
 	# the client does something similar to this...
 	if ($args->{subject} || $args->{notice}) {
@@ -8698,10 +8724,15 @@ sub received_login_token {
 # this info will be sent to xkore 2 clients
 sub hotkeys {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{hotkeys} = $args->{switch};
 	undef $hotkeyList;
 	my $msg;
 
-	# TODO: implement this: $hotkeyList->{rotate} = $args->{rotate} if $args->{rotate};
+	my $tab = $args->{tab} || 0;
+	my @tab_hotkeys;
+	if ($char) {
+		$char->{hotkeys}{rotate} = $args->{rotate} if exists $args->{rotate};
+	}
 	$msg .= center(" " . T("Hotkeys") . " ", 79, '-') . "\n";
 	$msg .=	swrite(sprintf("\@%s \@%s \@%s \@%s", ('>'x3), ('<'x30), ('<'x5), ('>'x3)),
 			["#", T("Name"), T("Type"), T("Lv")]);
@@ -8709,12 +8740,14 @@ sub hotkeys {
 	my $j = 0;
 	for (my $i = 0; $i < length($args->{hotkeys}); $i += 7) {
 		@{$hotkeyList->[$j]}{qw(type ID lv)} = unpack('C V v', substr($args->{hotkeys}, $i, 7));
+		$tab_hotkeys[$j] = { %{$hotkeyList->[$j]} };
 		$msg .= swrite(sprintf("\@%s \@%s \@%s \@%s", ('>'x3), ('<'x30), ('<'x5), ('>'x3)),
 			[$j, $hotkeyList->[$j]->{type} ? Skill->new(idn => $hotkeyList->[$j]->{ID})->getName() : itemNameSimple($hotkeyList->[$j]->{ID}),
 			$hotkeyList->[$j]->{type} ? T("skill") : T("item"),
 			$hotkeyList->[$j]->{lv}]);
 		$j++;
 	}
+	$char->{hotkeys}{tabs}{$tab} = \@tab_hotkeys if $char;
 	$msg .= sprintf("%s\n", ('-'x79));
 	debug($msg, "list");
 }
@@ -8979,6 +9012,7 @@ sub party_leader {
 sub party_hp_info {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{party_hp_info} = $args->{switch};
 	my $ID = $args->{ID};
 
 	if ($char->{party}{users}{$ID}) {
@@ -9120,6 +9154,7 @@ sub party_show_picker {
 sub party_users_info {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{party_users_info} = $args->{switch};
 
 	my $player_info;
 
@@ -9398,6 +9433,7 @@ sub rodex_read_mail {
 
 sub unread_rodex {
 	my ( $self, $args ) = @_;
+	$char->{unread_rodex} = $args->{show} ? 1 : 0 if $char;
 	return unless $args->{show};
 	message T("You have new unread rodex mails.\n");
 	Plugins::callHook('rodex_unread_mail');
@@ -10108,6 +10144,7 @@ sub skills_list {
 
 	my $skillsIDref;
 	if ($ownerType == Skill::OWNER_CHAR()) {
+		$self->{packet_lut}{skills_list} = $args->{switch};
 		$skillsIDref = \@skillsID;
 		delete @{$char->{skills}}{@$skillsIDref};
 	} elsif ($ownerType == Skill::OWNER_HOMUN()) {
@@ -11502,13 +11539,17 @@ sub equip_switch_run_res {
 # 0A9B <length>.W { <index>.W <position>.L }*
 sub equip_switch_log {
 	my ($self, $args) = @_;
+	my @entries;
+	$char->{eqswitch} = {} if $char;
 	for (my $i = 0; $i < length($args->{log}); $i+= 6) {
 		my ($index, $position) = unpack('a2 V', substr($args->{log}, $i, 6));
+		push @entries, { index => $index, position => $position };
 		my $item = $char->inventory->getByID($index);
 		foreach my $slot (grep { $_ & $position } keys %equipSlot_lut) {
 			$char->{eqswitch}{$equipSlot_lut{$slot}} = $item;
 		}
 	}
+	$char->{eqswitch_entries} = \@entries if $char;
 }
 
 # 02EF
