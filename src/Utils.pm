@@ -22,7 +22,6 @@ package Utils;
 use strict;
 use Time::HiRes qw(time usleep);
 use IO::Socket::INET;
-use Math::Trig;
 use Text::Wrap;
 use Scalar::Util;
 use Exporter;
@@ -59,6 +58,7 @@ our %strings;
 our %quarks;
 
 use constant {
+	RADIANS_TO_DEGREES => 45 / atan2(1, 1),
 	MOVE_COST => 10,
 	MOVE_DIAGONAL_COST => 14,
 };
@@ -533,9 +533,15 @@ sub calcTimeFromPathfinding {
 #
 # Reference: hercules src\map\battle.c battle_check_range
 sub canAttack {
-	my ($field, $pos1, $pos2, $attackCanSnipe, $range, $clientSight) = @_;
+	my ($field, $pos1, $pos2, $attackCanSnipe, $range, $clientSight, $target) = @_;
 
-	my $distance = blockDistance($pos1, $pos2);
+	my $range_pos = $pos2;
+	if ($target && $target->{pos} && $target->{pos_to}
+		&& $target->{pos}{x} == $target->{pos_to}{x} && $target->{pos}{y} == $target->{pos_to}{y}
+		&& !$field->isOffMap($target->{pos}{x}, $target->{pos}{y})) {
+		$range_pos = $target->{pos};
+	}
+	my $distance = blockDistance($pos1, $range_pos);
 	return 1 if ($distance < 2);
 
 	# hercules conf\map\battle\client.conf area_size
@@ -543,7 +549,7 @@ sub canAttack {
 	# Openkore clientSight should be area_size+1 (by default 15)
 	return 0 if ($distance >= $clientSight);
 
-	my $client_distance = getClientDist($pos1, $pos2);
+	my $client_distance = getClientDist($pos1, $range_pos);
 	return 0 unless ($client_distance <= $range);
 
 	return -1 unless ($field->checkLOS($pos1, $pos2, $attackCanSnipe));
@@ -1066,7 +1072,7 @@ sub vectorToDegree {
 			return undef;
 		}
 	} else {
-		my $ret = rad2deg(atan2($x, $y));
+		my $ret = RADIANS_TO_DEGREES * atan2($x, $y);
 		if ($ret < 0) {
 			return 360 + $ret;
 		} else {
@@ -1868,9 +1874,9 @@ sub parseArgs {
 		} elsif ($char =~ /$delimiters/) {
 			unshift @args, '';
 			$command = substr($command, $i + 1);
-			($tmp, $command) =~ /^(${delimiters}*)(.*)/;
+			($tmp, $command) = $command =~ /^(${delimiters}*)(.*)/;
 			$len = length $command;
-			$last_arg_pos += $i + 1;
+			$last_arg_pos += $i + 1 + length $tmp;
 			$i = -1;
 
 		} else {

@@ -30,6 +30,7 @@ sub new {
 
 	$self->{packet_lut}{$_} = $handlers{$_} for keys %handlers;
 	
+	$self->{oldItemLink} = 1;
 	return $self;
 }
 

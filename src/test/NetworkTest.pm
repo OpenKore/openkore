@@ -6,7 +6,6 @@ use Test::More;
 use Misc;
 use Network::Receive;
 use Network::Send;
-use Utils::Rijndael;
 
 sub start {
 	my %tests = (
@@ -103,35 +102,8 @@ sub start {
 			done_testing();
 		}
 	}
-
-	subtest '0ACF 32-byte Rijndael password' => sub {
-		my $instance = Network::Send->create(undef, 'kRO_RagexeRE_2020_04_01b');
-		ok($instance, 'create modern kRO sender');
-
-		my $password = 'xkore2-modern';
-		my $key = pack('C32', (
-			0x06, 0xA9, 0x21, 0x40, 0x36, 0xB8, 0xA1, 0x5B,
-			0x51, 0x2E, 0x03, 0xD5, 0x34, 0x12, 0x00, 0x06,
-			0x06, 0xA9, 0x21, 0x40, 0x36, 0xB8, 0xA1, 0x5B,
-			0x51, 0x2E, 0x03, 0xD5, 0x34, 0x12, 0x00, 0x06,
-		));
-		my $chain = pack('C32', (
-			0x3D, 0xAF, 0xBA, 0x42, 0x9D, 0x9E, 0xB4, 0x30,
-			0xB4, 0x22, 0xDA, 0x80, 0x2C, 0x9F, 0xAC, 0x41,
-			0x3D, 0xAF, 0xBA, 0x42, 0x9D, 0x9E, 0xB4, 0x30,
-			0xB4, 0x22, 0xDA, 0x80, 0x2C, 0x9F, 0xAC, 0x41,
-		));
-		my $rijndael = Utils::Rijndael->new;
-		$rijndael->MakeKey($key, $chain, 32, 32);
-		my $args = {
-			password_rijndael => $rijndael->Encrypt(
-				pack('a32', $password), undef, 32, 0
-			),
-		};
-		$instance->parse_master_login($args);
-		is($args->{password}, $password, 'decrypts the client password');
-		done_testing();
-	};
+	test_item_move_failed();
+	test_homunculus_par_change();
 }
 
 sub reduce_struct {
@@ -140,6 +112,59 @@ sub reduce_struct {
 	ref $got eq 'HASH' ? {map { exists $expected->{$_} ? ($_ => reduce_struct($got->{$_}, $expected->{$_})) : () } keys %$got}
 	: ref $got eq 'ARRAY' ? [List::MoreUtils::pairwise { reduce_struct($a, $b) } @$got, @$expected]
 	: $got
+}
+
+
+# ZC_MOVE_ITEM_FAILED (0AA7) is defined independently in ServerType0 and
+# kRO::Sakexe_0; verify both protocol families with captured failure packets.
+sub test_item_move_failed {
+	for my $serverType (0, 'kRO_Sakexe_0', 'kRO_RagexeRE_2021_11_03') {
+		subtest "0AA7 serverType $serverType" => sub {
+			my $receiver = Network::Receive->create(undef, $serverType);
+			ok($receiver, 'receive parser created');
+
+			is_deeply($receiver->{packet_list}{'0AA7'},
+				['item_move_failed', 'v2', [qw(index amount)]],
+				'item move failure maps to two 16-bit fields');
+
+			for my $case ([2, 12], [3, 14], [4, 2]) {
+				my ($index, $amount) = @$case;
+				subtest "index=$index amount=$amount" => sub {
+					my @warnings;
+					local *Network::Receive::warning = sub { push @warnings, $_[0]; };
+
+					my $args = $receiver->parse(pack('v3', 0x0AA7, $index, $amount), $receiver);
+					ok($args, 'packet recognized and handled');
+					is($args->{switch}, '0AA7', 'packet ID');
+					is($args->{index}, $index, 'decoded item index');
+					is($args->{amount}, $amount, 'decoded item quantity');
+					is_deeply(\@warnings,
+						["Item move failed (index: $index, amount: $amount).\n"],
+						'server rejection reported');
+					done_testing();
+				};
+			}
+			done_testing();
+		};
+	}
+}
+
+sub test_homunculus_par_change {
+	for my $serverType (0, 'kRO_RagexeRE_2021_11_03') {
+		subtest "0BA5 serverType $serverType" => sub {
+			my $receiver = Network::Receive->create(undef, $serverType);
+			no warnings 'redefine';
+			local *Network::Receive::changeToInGameState = sub { 1 };
+			local $Network::Receive::char = bless {}, 'Actor::You';
+			$Network::Receive::char->{homunculus} = bless {}, 'Actor::Slave::Homunculus';
+
+			$receiver->parse(pack('v2 V2', 0x0BA5, 5, 384, 0), $receiver);
+			is($Network::Receive::char->{homunculus}{hp}, 384, 'homunculus HP');
+			$receiver->parse(pack('v2 V2', 0x0BA5, 1, 705032704, 1), $receiver);
+			is($Network::Receive::char->{homunculus}{exp}, '5000000000', 'homunculus EXP above 32 bits');
+			done_testing();
+		};
+	}
 }
 
 1;

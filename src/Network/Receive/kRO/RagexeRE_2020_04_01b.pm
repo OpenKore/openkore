@@ -18,6 +18,7 @@ use base qw(Network::Receive::kRO::RagexeRE_2020_03_04a);
 sub new {
 	my ($class) = @_;
 	my $self = $class->SUPER::new(@_);
+	$self->{oldItemLink} = 0;
 
 	# PacketParser keeps several generations for these handler names. Pin the
 	# opcodes expected by this client so XKore2 reconstructs modern snapshots.

@@ -72,9 +72,9 @@ sub new {
 		'00CF' => ['ignore_player', 'Z24 C', [qw(name flag)]],
 		'00D0' => ['ignore_all', 'C', [qw(flag)]],
 		'00D3' => ['get_ignore_list'],
-		'00D5' => ['chat_room_create', 'v2 C Z8 a*', [qw(len limit public password title)]],
-		'00D9' => ['chat_room_join', 'a4 Z8', [qw(ID password)]],
-		'00DE' => ['chat_room_change', 'v2 C Z8 a*', [qw(len limit public password title)]],
+		'00D5' => ['chat_room_create', 'v2 C a8 a*', [qw(len limit public password title)]],
+		'00D9' => ['chat_room_join', 'a4 a8', [qw(ID password)]],
+		'00DE' => ['chat_room_change', 'v2 C a8 a*', [qw(len limit public password title)]],
 		'00E0' => ['chat_room_bestow', 'V Z24', [qw(role name)]],
 		'00E2' => ['chat_room_kick', 'Z24', [qw(name)]],
 		'00E3' => ['chat_room_leave'],
@@ -116,7 +116,7 @@ sub new {
 		'0151' => ['guild_emblem_request', 'a4', [qw(guildID)]],
 		'0159' => ['guild_leave', 'a4 a4 a4 Z40', [qw(guildID accountID charID reason)]],
 		'015B' => ['guild_kick', 'a4 a4 a4 Z40', [qw(guildID accountID charID reason)]],
-		'015D' => ['guild_break', 'a4', [qw(guildName)]],
+		'015D' => ['guild_break', 'Z40', [qw(guildName)]],
 		'0165' => ['guild_create', 'a4 Z24', [qw(charID guildName)]],
 		'0168' => ['guild_join_request', 'a4 a4 a4', [qw(ID accountID charID)]],
 		'016B' => ['guild_join', 'a4 V', [qw(ID flag)]],
@@ -235,6 +235,7 @@ sub new {
 		'0838' => ['search_store_request_next_page'],
 		'083B' => ['search_store_close'],
 		'083C' => ['search_store_select', 'a4 a4 v', [qw(accountID storeID nameID)]],
+		'0841' => ['select_accessible_mapname', 'C C', [qw(char_slot map_slot)]],
 		'0842' => ['recall_sso', 'V', [qw(ID)]],
 		'0843' => ['remove_aid_sso', 'V', [qw(ID)]],
 		'0844' => ['cash_shop_open'],#2
@@ -301,12 +302,12 @@ sub new {
 		'0A99' => ['equip_switch_remove', 'a2', [qw(ID)]], # remove item in equipswitch
 		'0A9C' => ['equip_switch_run'], # switch Item !
 		'0AA1' => ['refineui_select', 'a2' ,[qw(index)]],
-		'0AA3' => ['refineui_refine', 'a2 v C' ,[qw(index catalyst bless)]],
+		'0AA3' => ['refineui_refine', 'a2 a*', [qw(index options)]],
 		'0AA4' => ['refineui_close', '' ,[qw()]],
 		'0AE8' => ['change_dress'],
 		'0AF4' => ['skill_use_location', 'v4 C', [qw(lv skillID x y unknown)]], #11
-		'0AC0' => ['rodex_open_mailbox', 'C V6', [qw(type mailID1 mailID2 mailReturnID1 mailReturnID2 mailAccountID1 mailAccountID2)]],  # 26 -- RodexOpenMailbox
-		'0AC1' => ['rodex_refresh_maillist', 'C V6', [qw(type mailID1 mailID2 mailReturnID1 mailReturnID2 mailAccountID1 mailAccountID2)]], # 26 -- RodexRefreshMaillist
+		'0AC0' => ['rodex_open_mailbox', 'V6', [qw(mailID1 mailID2 mailReturnID1 mailReturnID2 mailAccountID1 mailAccountID2)]],  # 26 -- RodexOpenMailbox
+		'0AC1' => ['rodex_refresh_maillist', 'V6', [qw(mailID1 mailID2 mailReturnID1 mailReturnID2 mailAccountID1 mailAccountID2)]], # 26 -- RodexRefreshMaillist
 		'0ACE' => ['equip_switch_single', 'a2', [qw(ID)]],
 		'0ACF' => ['master_login', 'a4 Z25 a32 a5', [qw(game_code username password_rijndael flag)]],
 		'0AE8' => ['change_dress'],
@@ -315,9 +316,14 @@ sub new {
 		'0B10' => ['start_skill_use', 'v2 a4', [qw(skillID lv targetID)]],
 		'0B11' => ['stop_skill_use', 'v', [qw(skillID)]],
 		'0B14' => ['inventory_expansion_request'], #2
+		'0B0F' => ['npc_barter_buy', 'v a*', [qw(len purchases)]],
+		'0B12' => ['npc_barter_close'],
+		'0B57' => ['npc_expanded_barter_buy', 'v a*', [qw(len purchases)]],
+		'0B58' => ['npc_expanded_barter_close'],
 		'0B19' => ['inventory_expansion_rejected'], #2
 		'0B1C' => ['ping'], #2
 		'0B21' => ['hotkey_change', 'v2 C V v', [qw(tab idx type id lvl)]],
+		'0B24' => ['send_add_trait_status_point', 'v2', [qw(statusID Amount)]],
 	);
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
 

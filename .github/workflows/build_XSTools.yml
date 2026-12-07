@@ -19,6 +19,76 @@ on:
 
 jobs:
 
+####################
+## macOS Actions ##
+####################
+# GitHub-hosted coverage uses macOS 15; older macOS releases are not validated here.
+
+  build_XSTools_macOS:
+
+    name: XSTools macOS (${{ matrix.architecture }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - os: macos-15
+          architecture: arm64
+        - os: macos-15-intel
+          architecture: x86_64
+
+    steps:
+    - name: GIT checkout
+      uses: actions/checkout@v7
+
+    - name: Setup Python 3.11
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.11'
+
+    - name: Install Perl and XSTools dependencies
+      run: |
+        brew install perl readline curl
+        echo "$(brew --prefix perl)/bin" >> "$GITHUB_PATH"
+
+    - name: Select and report toolchain
+      shell: bash
+      run: |
+        echo "XSTOOLS_PERL=$(command -v perl)" >> "$GITHUB_ENV"
+        echo "SCONS_PYTHON=python3" >> "$GITHUB_ENV"
+        perl -V:version -V:archname -V:ccflags -V:cppflags -V:cccdlflags -V:lddlflags -V:archlibexp
+        python3 --version
+        test "$(uname -m)" = "${{ matrix.architecture }}"
+
+    - name: Check Python discovery and build failure propagation
+      run: sh src/test/test_makefile_python.sh
+
+    - name: Clean build and compile XSTools
+      run: |
+        make SCONS_PYTHON=python3 clean
+        make SCONS_PYTHON=python3 all
+
+    - name: Verify architecture and load XS modules
+      run: |
+        file src/auto/XSTools/XSTools.bundle
+        test "$(lipo -archs src/auto/XSTools/XSTools.bundle)" = "${{ matrix.architecture }}"
+        perl -I src/deps -I src -e 'use XSTools; XSTools::bootModule("Utils::Whirlpool"); XSTools::bootModule("Utils::Rijndael"); XSTools::bootModule("PathFinding"); XSTools::bootModule("Translation"); print "XSTools and representative XS modules loaded\n";'
+
+    - name: Verify automatic rebuild of an incompatible bundle
+      run: |
+        printf '%s\n' 'deliberately invalid XSTools binary' > src/auto/XSTools/XSTools.bundle
+        perl -I src/deps -I src -e 'use XSTools; XSTools::bootModule("Utils::Whirlpool"); print "Automatic XSTools rebuild succeeded\n";'
+        test "$(lipo -archs src/auto/XSTools/XSTools.bundle)" = "${{ matrix.architecture }}"
+
+    - name: Test XSTools compile isolation and failed-build recovery
+      run: perl src/test/XSToolsCompileTest.pl
+
+    - name: Run OpenKore tests and startup check
+      run: |
+        make test
+        perl plugins/eventMacro/test/unit_tests.pl
+        perl ./openkore.pl --version
+
 #####################
 ## Windows Actions ##
 #####################
@@ -39,18 +109,18 @@ jobs:
           strawberry_distr: 'https://strawberryperl.com/download/5.12.3.0/strawberry-perl-5.12.3.0-portable.zip'
 
         - os: windows-2025
-          python: 3
+          python: 3.11
           architecture: x86
           perl: 5.32
           strawberry_distr: 'https://strawberryperl.com/download/5.32.1.1/strawberry-perl-5.32.1.1-32bit-portable.zip'
 
     steps:
     - name: GIT checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     # setup matrix:
     # - windows-2022 + python 2.7.18 x86 + strawberry perl 5.12 x86 + strawberry g++ x86
-    # - windows-2025 + python 3      x86 + strawberry perl 5.32 x86 + strawberry g++ x86
+    # - windows-2025 + python 3.11   x86 + strawberry perl 5.32 x86 + strawberry g++ x86
 
     ########################
     # preparing Windows OS #
@@ -59,7 +129,7 @@ jobs:
     - name: (Windows 2022) Check the Python2 cache
       if: matrix.os == 'windows-2022'
       id: cache-python2
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: c:\python27
         key: ${{ runner.os }}-python-${{ matrix.python }}
@@ -87,7 +157,7 @@ jobs:
 
     - name: (Windows 2025) Setup python ${{ matrix.python }} ${{ matrix.architecture }}
       if: matrix.os == 'windows-2025'
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python }}
         architecture: ${{ matrix.architecture }}
@@ -116,7 +186,7 @@ jobs:
 
     - name: Check the Strawberry cache
       id: cache-strawberry
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: c:\Strawberry
         key: ${{ runner.os }}-strawberry-${{ matrix.perl }}
@@ -178,7 +248,7 @@ jobs:
     ####################
 
     - name: Making artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: XSTools_${{ matrix.os }}_perl-${{ matrix.perl }}${{ matrix.architecture }}
         path: |
@@ -190,6 +260,30 @@ jobs:
   ########################
   # start the second job #
   ########################
+
+  test_Windows_PerlApp:
+
+    name: PerlApp launchers ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - os: windows-2022
+        - os: windows-2025
+
+    steps:
+    - name: GIT checkout
+      uses: actions/checkout@v7
+
+    # These are the checked-in PerlApp binaries and their checked-in distribution
+    # DLLs. Keep them separate from the ABI-specific DLLs built by the Perl matrix.
+    - name: Test distributed Windows PerlApp launchers
+      shell: pwsh
+      run: |
+        ./src/test/test_windows_launchers.ps1 `
+          -Executables @('start.exe', 'wxstart.exe', 'tkstart.exe', 'vxstart.exe', 'winguistart.exe') `
+          -GuiExecutables @('vxstart.exe', 'winguistart.exe')
 
   make_Windows_test:
 
@@ -210,7 +304,7 @@ jobs:
 
     steps:
     - name: GIT checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     ########################
     # preparing Windows OS #
@@ -237,7 +331,7 @@ jobs:
     - name: Check the Strawberry cache
       id: cache-strawberry
       if: runner.os == 'Windows'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: c:\Strawberry
         key: ${{ runner.os }}-strawberry-${{ matrix.perl }}
@@ -258,9 +352,12 @@ jobs:
         perl --version
 
     - name: Restoring XTools from artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: XSTools_${{ matrix.os }}_perl-${{ matrix.perl }}${{ matrix.architecture }}
+
+    - name: Test XSTools Windows compile guard and startup imports
+      run: perl src/test/XSToolsCompileTest.pl
 
     - name: Checking for XSTools
       shell: bash
@@ -276,6 +373,9 @@ jobs:
       run: |
         cd src\test
         perl unittests.pl
+
+    - name: Running eventMacro tests
+      run: perl plugins/eventMacro/test/unit_tests.pl
 
     ###################
     # OpenKore launch #
@@ -307,17 +407,17 @@ jobs:
           perl: 5.12
 
         - os: ubuntu-latest
-          python: 3
+          python: '3.11'
           architecture: x64
           perl: latest
 
     steps:
     - name: GIT checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     # setup matrix:
     # - ubuntu-22.04          + python 2.7.18 x64 + perl 5.12        x64
-    # - ubuntu-latest (24.04) + python 3      x64 + perl last (5.40) x64
+    # - ubuntu-latest (24.04) + python 3.11   x64 + perl last (5.40) x64
 
     ######################
     # preparing Linux OS #
@@ -339,7 +439,7 @@ jobs:
 
     - name: (${{ matrix.os }}) Setup python ${{ matrix.python }} ${{ matrix.architecture }}
       if: matrix.os == 'ubuntu-latest'
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python }}
         architecture: ${{ matrix.architecture }}
@@ -389,12 +489,18 @@ jobs:
         ls -lh src/auto/XSTools/ | grep so
         echo "These XSTools.so and NetRedirect.so are built using: $OS + python $PYTHON $ARCHITECTURE + strawberry perl $PERL $ARCHITECTURE + strawberry g++ x86" > src/auto/XSTools/XSTools_notes.txt
 
+    - name: Verify automatic rebuild of an incompatible shared library
+      run: |
+        printf '%s\n' 'deliberately invalid XSTools binary' > src/auto/XSTools/XSTools.so
+        perl -I src/deps -I src -e 'use XSTools; XSTools::bootModule("Utils::Whirlpool"); print "Automatic XSTools rebuild succeeded\n";'
+        test -s src/auto/XSTools/XSTools.so
+
     ####################
     # making artifacts #
     ####################
 
     - name: Making artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: XSTools_${{ matrix.os }}_perl-${{ matrix.perl }}${{ matrix.architecture }}
         path: |
@@ -425,7 +531,7 @@ jobs:
 
     steps:
     - name: GIT checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     ######################
     # preparing Linux OS #
@@ -446,7 +552,7 @@ jobs:
         perl --version
 
     - name: Restoring XTools from artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: XSTools_${{ matrix.os }}_perl-${{ matrix.perl }}${{ matrix.architecture }}
 
@@ -463,6 +569,12 @@ jobs:
     - name: Running tests
       run: |
         make test
+
+    - name: Test XSTools lazy compilation imports and failed-build recovery
+      run: perl src/test/XSToolsCompileTest.pl
+
+    - name: Running eventMacro tests
+      run: perl plugins/eventMacro/test/unit_tests.pl
 
     ###################
     # OpenKore launch #
@@ -487,7 +599,7 @@ jobs:
 
     steps:
     - name: GIT checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: run "makedist.sh --help"
       shell: bash

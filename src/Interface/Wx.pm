@@ -28,15 +28,22 @@ package Interface::Wx;
 # Note: some wx constants are defined by Wx::Event only if corresponding events are imported
 
 BEGIN {
-	require Wx::Perl::Packager if ($^O eq 'MSWin32');
+	require Wx::Perl::Packager if ($^O eq 'MSWin32' && defined $ENV{INTERPRETER} && !$ENV{PAR_PROGNAME});
 }
 
 use strict;
 use Wx ':everything';
+BEGIN {
+	if ($^O eq 'MSWin32' && defined $ENV{INTERPRETER} && !$ENV{PAR_PROGNAME}) {
+		require Win32;
+		Win32::LoadLibrary('Wx.dll');
+	}
+}
 use Wx::Event qw(EVT_CLOSE EVT_MENU EVT_MENU_OPEN EVT_LISTBOX_DCLICK
 		EVT_CHOICE EVT_TIMER EVT_TASKBAR_LEFT_DOWN EVT_KEY_DOWN
 		EVT_BUTTON);
 use Time::HiRes qw(time sleep);
+use Carp::Assert;
 use File::Spec;
 use FindBin qw($RealBin);
 
@@ -48,6 +55,7 @@ use Modules;
 use Field;
 use I18N qw/bytesToString/;
 
+use Interface::Wx::Utils qw(wxFilePath);
 use Interface::Wx::Dock;
 use Interface::Wx::MapViewer;
 use Interface::Wx::LogView;
@@ -64,6 +72,7 @@ use Commands;
 use Utils;
 use Translation qw/T TF/;
 use FileParsers;
+use Utils::Benchmark;
 
 our $CVS;
 our ($iterationTime, $updateUITime, $updateUITime2);
@@ -137,7 +146,7 @@ sub OnInit {
 
 	{
 		my $icon = [$0 =~ m{^(.*?)((\w|\.)*)$}]->[0] . 'src/build/openkore.ico';
-		$self->{frame}->SetIcon(new Wx::Icon($icon, wxBITMAP_TYPE_ANY)) if -f $icon;
+		$self->{frame}->SetIcon(new Wx::Icon(wxFilePath($icon), wxBITMAP_TYPE_ANY)) if -f $icon;
 	}
 
 	return 1;
@@ -202,12 +211,14 @@ sub realMainLoop {
 sub iterate {
 	my $self = shift;
 
+	Benchmark::begin("mainLoop_interfaceIterate") if DEBUG;
 	if ($self->{iterating} == 0) {
 		$self->{console}->Refresh;
 		$self->{console}->Update;
 	}
 	$self->Yield();
 	$iterationTime = time;
+	Benchmark::end("mainLoop_interfaceIterate") if DEBUG;
 }
 
 sub getInput {
@@ -1120,6 +1131,7 @@ sub onMinimizeToTray {
 	my $title = ($char) ? "$char->{name} - $Settings::NAME" : "$Settings::NAME";
 	$tray->SetIcon($self->{frame}->GetIcon, $title);
 	EVT_TASKBAR_LEFT_DOWN($tray, sub {
+		return unless $tray;
 		$tray->RemoveIcon;
 		undef $tray;
 		$self->{frame}->Show(1);
@@ -1189,7 +1201,7 @@ sub onAdvancedConfig {
 	$cfg->addCategory('lockMap', 'Grid', ['lockMap', 'lockMap_x', 'lockMap_y', 'lockMap_randX', 'lockMap_randY']);
 	$cfg->addCategory('attack', 'Grid', ['attackAuto', 'attackAuto_routeToLock', 'attackAuto_outOfLock', 'attackAuto_party', 'attackAuto_onlyWhenSafe', 'attackAuto_followTarget', 'attackAuto_inLockOnly', 'attackDistance', 'attackDistanceAuto', 'attackMaxDistance', 'attackRouteMaxPathDistance', 'attackMaxRouteTime', 'attackMinPlayerDistance', 'attackMinPortalDistance', 'attackUseWeapon', 'attackNoGiveup', 'attackCanSnipe', 'attackCheckLOS', 'attackLooters', 'attackChangeTarget', 'aggressiveAntiKS']);
 	$cfg->addCategory('route', 'Grid', ['route_escape_reachedNoPortal', 'route_escape_randomWalk', 'route_escape_shout', 'route_randomWalk', 'route_randomWalk_inTown', 'route_randomWalk_maxRouteTime', 'route_maxWarpFee', 'route_maxNpcTries', 'route_teleport', 'route_teleport_minDistance', 'route_teleport_maxTries', 'route_teleport_notInMaps', 'route_step']);
-	$cfg->addCategory('teleport', 'Grid', ['teleportAuto_hp', 'teleportAuto_sp', 'teleportAuto_idle', 'teleportAuto_portal', 'teleportAuto_search', 'teleportAuto_minAggressives', 'teleportAuto_minAggressivesInLock', 'teleportAuto_onlyWhenSafe', 'teleportAuto_maxDmg', 'teleportAuto_maxDmgInLock', 'teleportAuto_deadly', 'teleportAuto_useSkill', 'teleportAuto_useChatCommand', 'teleportAuto_allPlayers', 'teleportAuto_atkCount', 'teleportAuto_atkMiss', 'teleportAuto_unstuck', 'teleportAuto_dropTarget', 'teleportAuto_dropTargetKS', 'teleportAuto_attackedWhenSitting', 'teleportAuto_totalDmg', 'teleportAuto_totalDmgInLock', 'teleportAuto_equip_leftAccessory', 'teleportAuto_equip_rightAccessory', 'teleportAuto_lostHomunculus']);
+	$cfg->addCategory('teleport', 'Grid', ['teleportAuto_hp', 'teleportAuto_sp', 'teleportAuto_idle', 'teleportAuto_portal', 'teleportAuto_portalDistance', 'teleportAuto_search', 'teleportAuto_minAggressives', 'teleportAuto_minAggressivesInLock', 'teleportAuto_onlyWhenSafe', 'teleportAuto_maxDmg', 'teleportAuto_maxDmgInLock', 'teleportAuto_deadly', 'teleportAuto_useSkill', 'teleportAuto_useChatCommand', 'teleportAuto_allPlayers', 'teleportAuto_atkCount', 'teleportAuto_atkMiss', 'teleportAuto_unstuck', 'teleportAuto_dropTarget', 'teleportAuto_dropTargetKS', 'teleportAuto_attackedWhenSitting', 'teleportAuto_totalDmg', 'teleportAuto_totalDmgInLock', 'teleportAuto_equip_leftAccessory', 'teleportAuto_equip_rightAccessory', 'teleportAuto_lostHomunculus']);
 	$cfg->addCategory('follow', 'Grid', ['follow', 'followTarget', 'followEmotion', 'followEmotion_distance', 'followFaceDirection', 'followDistanceMax', 'followDistanceMin', 'followLostStep', 'followSitAuto', 'followBot']);
 	$cfg->addCategory('items', 'Grid', ['itemsTakeAuto', 'itemsTakeAuto_party', 'itemsGatherAuto', 'itemsMaxWeight', 'itemsMaxWeight_sellOrStore', 'itemsMaxNum_sellOrStore', 'cartMaxWeight']);
 	$cfg->addCategory('sellAuto', 'Grid', ['sellAuto', 'sellAuto_npc', 'sellAuto_standpoint', 'sellAuto_distance']);

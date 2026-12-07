@@ -19,6 +19,7 @@ my @tests = qw(
 	ItemsTest
 	HandConditionsTest
 	CastConditionsTest
+	AttackSkillDeferTest
 	TeleportFallbackTest
 	ShopTest
 	TaskManagerTest TaskWithSubtaskTest TaskChainedTest
@@ -26,9 +27,10 @@ my @tests = qw(
 	PluginsHookTest
 	FileParsersTest
 	DynamicPortalGroupsTest
-	NetworkTest
-	QuestReceiveTest
+	NetworkTest RodexCoreTest
+	QuestReceiveTest AreaSpellReceiveTest
 	FieldTest
+	NativeClosestWalkableTest
 	XConfTest
 );
 if ($^O eq 'MSWin32') {

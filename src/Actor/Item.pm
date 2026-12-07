@@ -34,6 +34,30 @@ use Network::Send ();
 use AI;
 use Translation;
 
+use constant {
+	TYPE_USABLE_HEAL => 0,
+	TYPE_USABLE_STATUS => 1,
+	TYPE_USABLE_SPECIAL => 2,
+	TYPE_EVENT => 3,
+	TYPE_ARMOR => 4,
+	TYPE_WEAPON => 5,
+	TYPE_CARD => 6,
+	TYPE_QUEST => 7,
+	TYPE_PET_ARMOR => 8,
+	TYPE_TWO_HAND_WEAPON => 9,
+	TYPE_ARROW => 10,
+	TYPE_HELMET => 11,
+	TYPE_UNKNOWN_12 => 12,
+	TYPE_MASK => 13,
+	TYPE_HEADGEAR => 14,
+	TYPE_GUN => 15,
+	TYPE_AMMO => 16,
+	TYPE_SHURIKEN => 17,
+	TYPE_CASH_ITEM => 18,
+	TYPE_CANNONBALL => 19,
+	TYPE_COSTUME => 20,
+};
+
 use overload '""' => \&_toString;
 use overload '==' => \&_isis;
 use overload '!=' => \&_not_is;
@@ -88,8 +112,6 @@ our @slots = qw(
 sub new {
 	my $class = $_[0];
 	my $self = $class->SUPER::new(T('Item'));
-	$self->{name} = 'Uninitialized Item';
-	$self->{ID} = 0;
 	$self->{amount} = 0;
 	$self->{type} = 0;
 	$self->{equipped} = 0;
@@ -178,13 +200,21 @@ sub getMultiple {
 sub bulkEquip {
 	my $list = $_[0];
 	return unless $list && %{$list};
-	my ($item, $rightHand, $rightAccessory);
-	foreach (keys %{$list}) {
+	my ($item, $rightAccessory);
+	my @accessories = grep { exists $list->{$_} } qw(rightAccessory leftAccessory);
+	foreach ((grep { $list->{$_} eq '[NONE]' } @accessories),
+		(grep { $list->{$_} ne '[NONE]' } @accessories),
+		grep { $_ ne 'rightAccessory' && $_ ne 'leftAccessory' } keys %{$list}) {
 		error "Wrong Itemslot specified: $_\n",'Actor::Item' if (!exists $equipSlot_rlut{$_});
 
 		my $skipIndex;
-		$skipIndex = $rightHand if ($_ eq 'leftHand');
 		$skipIndex = $rightAccessory if ($_ eq 'leftAccessory');
+		if ($_ eq 'rightAccessory' && exists $list->{leftAccessory} && $char->{equipment} && $char->{equipment}{leftAccessory}) {
+			my $otherItem = $char->{equipment}{leftAccessory};
+			my $otherName = $list->{leftAccessory};
+			$skipIndex = $otherItem->{binID} if $otherName =~ /^\d{3,}$/
+				? $otherItem->{nameID} == $otherName : lc($otherItem->{name}) eq lc($otherName);
+		}
 
 		if ($list->{$_} eq "[NONE]") {
 			next unless ($char->{equipment} && $char->{equipment}{$_});
@@ -192,18 +222,17 @@ sub bulkEquip {
 		} else {
 			my $eqName = $list->{$_};
 
-			if ($eqName =~ /^\d{3,}$/) {
-				$item = $char->inventory->getByNameID($eqName, 1);
-			} else {
-				$item = $char->inventory->getByName($eqName, 1);
-			}
+			my $byID = $eqName =~ /^\d{3,}$/;
+			$item = $char->inventory->getByCondition(sub {
+				$_[0]->{identified} && (!defined $skipIndex || $_[0]->{binID} != $skipIndex)
+					&& ($byID ? $_[0]->{nameID} == $eqName : lc($_[0]->{name}) eq lc($eqName))
+			});
+			next unless $item && $char->{equipment};
+			$item = $char->{equipment}{$_} if $char->{equipment}{$_} && $char->{equipment}{$_}{name} eq $item->{name};
 
-			next unless ($item && $item->{identified} && $char->{equipment} && (!$char->{equipment}{$_} || $char->{equipment}{$_}{name} ne $item->{name}));
-
-			$item->equipInSlot($_);
-
-			$rightHand = $item->{binID} if ($_ eq 'rightHand');
 			$rightAccessory = $item->{binID} if ($_ eq 'rightAccessory');
+			next if $char->{equipment}{$_} && $char->{equipment}{$_}{name} eq $item->{name};
+			$item->equipInSlot($_);
 		}
 	}
 }
@@ -250,7 +279,10 @@ sub scanConfigAndCheck {
 			if ($config{"${prefix}_$slot"} eq "[NONE]") {
 				$count++ if ($char->{equipment} && $char->{equipment}{$slot});
 			} else {
-				my $item = Actor::Item::get($config{"${prefix}_$slot"}, undef, 1);
+				my $eqName = $config{"${prefix}_$slot"};
+				my $item = $eqName =~ /^\d{3,}$/
+					? $char->inventory->getByNameID($eqName, 1)
+					: Actor::Item::get($eqName, undef, 1);
 				$count++ if ($item && $char->{equipment} && (!$char->{equipment}{$slot} || $char->{equipment}{$slot}{name} ne $item->{name}));
 			}
 		}
@@ -387,6 +419,8 @@ sub usable     	{ (1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0
 sub equippable	{ (0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1)[$_[0]{type}] }
 sub mergeable 	{ (0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)[$_[0]{type}] }
 
+sub isEnhanced { $_[0]{upgrade} || $_[0]{grade} || ($_[0]{cards} || '') =~ /[^\x00]/ || ($_[0]{options} || '') =~ /[^\x00]/ }
+
 ##
 # $ActorItem->equippedInSlot(slot)
 # slot: slot to check
@@ -509,7 +543,8 @@ sub unequipFromSlot {
 		return 1;
 	}
 	# return if no Item is equiped in this slot or if the item name does not match the given one
-	if (!$char->{equipment}{$slot} || $char->{equipment}{$slot}{name} ne $self->{name}) {
+	my $equipped = $char->{equipment} && $char->{equipment}{$slot};
+	if (!$equipped || $equipped->{name} ne $self->{name} || $equipped->{ID} ne $self->{ID}) {
 		error TF("No such equipped Inventory Item: %s in slot: %s\n", $self->{name}, $slot);
 		return 1;
 	}
