@@ -77,9 +77,11 @@ format(char *buf, unsigned int size, const char *format, ...)
 void
 split(const char *str, char delim, vector<char *> &list)
 {
+	char *orig;
 	char *copy;
 
-	copy = strdup(str);
+	orig = strdup(str);
+	copy = orig;
 	while (copy[0] != '\0') {
 		char *end = strchr(copy, delim);
 		if (end != NULL) {
@@ -94,7 +96,7 @@ split(const char *str, char delim, vector<char *> &list)
 			break;
 		}
 	}
-	free(copy);
+	free(orig);
 }
 
 int

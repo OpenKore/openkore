@@ -16,6 +16,9 @@
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
+#include <limits.h>
+#include <stdlib.h>
+#include <string.h>
 #include <vector>
 #include "utils.h"
 
@@ -24,6 +27,7 @@ using namespace std;
 #define DEFAULT_ACTIVEPERL_BIN_PATH "C:\\Perl\\bin"
 
 static const char *launchers[] = {
+	"openkore.exe",
 	"start.exe",
 	"wxstart.exe",
 	"korebin.exe",
@@ -97,7 +101,7 @@ findLauncher(const vector<char *> &searchDirs)
 
 	while (i < searchDirs.size() && result == NULL) {
 		unsigned int j = 0;
-		while (launchers[j] != NULL) {
+		while (launchers[j] != NULL && result == NULL) {
 			char file[PATH_MAX];
 			format(file, sizeof(file), "%s\\%s", searchDirs[i], launchers[j]);
 			if (fileExists(file)) {

@@ -9,6 +9,13 @@ public:
 	virtual ~FileReader ();
 
 	/**
+	 * Check whether the underlying file was opened and mapped successfully.
+	 *
+	 * @return true if valid, false otherwise.
+	 */
+	virtual bool isValid () const = 0;
+
+	/**
 	 * Return the file size.
 	 *
 	 * @return The file size in bytes.

@@ -43,6 +43,7 @@ sub __start {
 
 	use Globals;
 	use Interface;
+	parseInterfaceName();
 	$interface = Interface->loadInterface($Settings::interface);
 	$interface->title($Settings::NAME);
 	selfCheck();
@@ -112,6 +113,18 @@ sub parseArguments {
 			exit 0;
 		}
 	};
+	_handleStartupException();
+}
+
+# Resolve interface selection and validate incompatible flags.
+sub parseInterfaceName {
+	eval {
+		Settings::parseInterfaceName();
+	};
+	_handleStartupException();
+}
+
+sub _handleStartupException {
 	if (my $e = caught('IOException', 'ArgumentException')) {
 		print "Error: $e\n";
 		if ($e->isa('ArgumentException')) {

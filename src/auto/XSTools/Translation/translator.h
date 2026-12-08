@@ -19,14 +19,19 @@ private:
 	const char *getTranslationMessage (unsigned int index, unsigned int &len);
 public:
 	/**
-	 * Create a new Translator object. Throws an exception if the
-	 * translation file cannot be loaded.
+	 * Create a new Translator object. Check isValid() to see whether the
+	 * translation file was loaded successfully.
 	 *
 	 * @param filename Filename of the .gmo file which contains translations.
 	 * @pre filename != NULL
 	 */
 	Translator (const char *filename);
 	~Translator ();
+
+	/**
+	 * Return whether the translation file was loaded and validated successfully.
+	 */
+	bool isValid () const;
 
 	/**
 	 * Translate a message.
