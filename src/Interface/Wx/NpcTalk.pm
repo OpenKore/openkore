@@ -2,13 +2,13 @@ package Interface::Wx::NpcTalk;
 
 use strict;
 use Wx ':everything';
-use Wx::Event qw/EVT_BUTTON EVT_LISTBOX EVT_LISTBOX_DCLICK EVT_TEXT EVT_TEXT_ENTER EVT_LEFT_DOWN EVT_LEFT_DCLICK EVT_LEFT_UP EVT_MOTION/;
+use Wx::Event qw/EVT_BUTTON EVT_LISTBOX EVT_LISTBOX_DCLICK EVT_TEXT EVT_TEXT_ENTER/;
 use base 'Wx::Panel';
 
 use Globals;
 use Misc qw/configModify/;
 use Translation qw/T TF/;
-use Interface::Wx::Utils qw(wxFilePath disablePageCompositing);
+use Interface::Wx::Utils qw(wxFilePath);
 
 sub new {
 	my ($class, $parent, $id) = @_;
@@ -37,43 +37,6 @@ sub new {
 	
 	$self->{chatLog} = new Interface::Wx::LogView ($self);
 	$self->{chatLog}->SetMinSize ([0, $self->{chatLog}->GetCharHeight * 2 + 4]);
-	$self->{chatLog}->setDefaultColor;
-	if ($^O eq 'MSWin32' && Wx::wxVERSION() == 3.003) {
-		my ($trackDrag, $dragAnchor);
-		my $startDrag = sub {
-			my (undef, $event) = @_;
-			$dragAnchor = undef;
-			$trackDrag = !$event->ShiftDown && !$event->ControlDown && !$event->AltDown;
-			$event->Skip;
-		};
-		EVT_LEFT_DOWN ($self->{chatLog}, $startDrag);
-		EVT_LEFT_DCLICK ($self->{chatLog}, $startDrag);
-		EVT_MOTION ($self->{chatLog}, sub {
-			my (undef, $event) = @_;
-			$event->Skip;
-			return unless $trackDrag && $event->Dragging && $event->LeftIsDown;
-			$trackDrag = 0;
-			my $log = $event->GetEventObject;
-			my ($from, $to) = $log->GetSelection;
-			$dragAnchor = $from if $from == $to || ($from == $log->GetLastPosition && $to == $from + 1);
-		});
-		EVT_LEFT_UP ($self->{chatLog}, sub {
-			my (undef, $event) = @_;
-			my $anchor = $dragAnchor;
-			$trackDrag = 0;
-			$dragAnchor = undef;
-			$event->Skip;
-			return unless defined $anchor && !$event->ShiftDown && !$event->ControlDown && !$event->AltDown;
-			my $log = $event->GetEventObject;
-			my ($from, $to) = $log->GetSelection;
-			return unless $from > 0 && $from < $to;
-			return unless $to == $anchor || ($anchor == $log->GetLastPosition && $to == $anchor + 1);
-			my ($where, $column, $line) = $log->HitTest($event->GetPosition);
-			return unless $where == wxTE_HT_ON_TEXT;
-			my $end = $log->XYToPosition($column, $line);
-			$log->SetSelection($end, $to) if $end >= 0 && $end < $to && $end != $from;
-		});
-	}
 	$vsizer->Add ($self->{chatLog}, 1, wxGROW | wxALL, 4);
 	
 	$self->{hintLabel} = new Wx::StaticText ($self, wxID_ANY, '');
@@ -81,23 +44,9 @@ sub new {
 	
 	$self->{listResponses} = new Wx::ListBox ($self, wxID_ANY,
 		wxDefaultPosition, wxDefaultSize, [], wxLB_HSCROLL);
-	if ($^O eq 'MSWin32' && Wx::wxVERSION() == 3.003 && Wx::SystemSettings->can('GetAppearance')
-		&& Wx::SystemSettings::GetAppearance()->IsUsingDarkBackground) {
-		local $@;
-		eval {
-			require Win32;
-			require Win32::API;
-			my $setTheme = Win32::API->new('uxtheme', 'SetWindowTheme', 'NPP', 'I');
-			$setTheme->Call($self->{listResponses}->GetHandle,
-				map { pack('v*', unpack('C*', "$_\0")) } 'Explorer', 'ScrollBar')
-				if $setTheme && (Win32::GetOSVersion())[3] >= 26200;
-		};
-	}
 	$self->{listResponses}->SetMinSize ([0, $self->{listResponses}->GetCharHeight * 2 + 4]);
 	$self->{listResponses}->Show (0);
-	EVT_LISTBOX ($self, $self->{listResponses}->GetId, sub {
-		$self->{value} = $self->{listResponses}->GetSelection;
-	});
+	EVT_LISTBOX ($self, $self->{listResponses}->GetId, sub { $self->{value} = $self->{listResponses}->GetSelection; });
 	EVT_LISTBOX_DCLICK ($self, $self->{listResponses}->GetId, sub { $self->_onOk; });
 	$vsizer->Add ($self->{listResponses}, 1, wxGROW | wxALL, 4);
 	
@@ -107,21 +56,18 @@ sub new {
 	EVT_TEXT_ENTER ($self, $self->{inputBox}->GetId, sub { $self->_onOk; });
 	$vsizer->Add ($self->{inputBox}, 0, wxGROW | wxALL, 4);
 	
-	my $imagePane = $self->{imagePane} = new Wx::ScrolledWindow ($self, wxID_ANY);
-	$imagePane->SetScrollRate (8, 8);
-	$imagePane->SetMinSize ([0, 0]);
-	$imagePane->Show (0);
-	$hsizer2->Add ($imagePane, 1, wxGROW);
 	my $vsizer2 = new Wx::BoxSizer (wxVERTICAL);
-	$imagePane->SetSizer ($vsizer2);
-
-	$self->{imageLabel} = new Wx::StaticText ($imagePane, wxID_ANY, '');
+	$hsizer2->Add ($vsizer2, 0, wxGROW);
+	
+	$self->{imageLabel} = new Wx::StaticText ($self, wxID_ANY, '');
 	$self->{imageLabel}->Show (0);
 	$vsizer2->Add ($self->{imageLabel}, 0, wxGROW | wxALL, 4);
 	
-	$self->{imageView} = new Wx::StaticBitmap ($imagePane, wxID_ANY, new Wx::Bitmap (0, 0, -1));
+	$self->{imageView} = new Wx::StaticBitmap ($self, wxID_ANY, new Wx::Bitmap (0, 0, -1));
 	$self->{imageView}->Show (0);
-	$vsizer2->Add ($self->{imageView}, 0, wxALL, 4);
+	$vsizer2->Add ($self->{imageView}, 0, wxGROW | wxALL, 4);
+	
+	$vsizer2->AddStretchSpacer;
 	
 	my $hsizer = new Wx::BoxSizer (wxHORIZONTAL);
 	$sizer->Add ($hsizer, 0, wxGROW | wxALL, 4);
@@ -146,8 +92,6 @@ sub new {
 	EVT_BUTTON ($self, $self->{cancelButton}->GetId, sub { $self->_onCancel; });
 	$hsizer->Add ($self->{cancelButton}, 0);
 	
-	disablePageCompositing($parent, $self) if $^O eq 'MSWin32' && Wx::wxVERSION() == 3.003;
-
 	return $self;
 }
 
@@ -201,7 +145,8 @@ sub _onAction {
 		$self->{value} = 0;
 	}
 	
-	$self->Layout;
+	$self->GetSizer->Layout;
+	$self->{chatLog}->AppendText ('');
 	$self->Thaw;
 }
 
@@ -226,10 +171,8 @@ sub _updateImage {
 		$self->{imageView}->Show (0);
 	}
 	
-	$self->{imagePane}->Show (defined $self->{image});
-	$self->Layout;
-	$self->{imagePane}->FitInside;
-	$self->{imagePane}->Scroll (0, 0);
+	$self->GetSizer->Layout;
+	$self->{chatLog}->AppendText ('');
 	$self->Thaw;
 }
 
