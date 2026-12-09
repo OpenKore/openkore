@@ -12,7 +12,6 @@ package Interface::Wx::CaptchaDialog;
 
 use strict;
 use List::Util qw(min max);
-use Interface::Wx::Utils qw(wxFilePath);
 use Wx ':everything';
 use Wx::Event qw(EVT_TEXT_ENTER EVT_BUTTON);
 use base qw(Wx::Dialog);
@@ -43,7 +42,7 @@ sub _buildGUI {
 
 	$sizer = new Wx::BoxSizer(wxVERTICAL);
 	
-	my $bitmap = new Wx::Bitmap (new Wx::Image (wxFilePath($imageFile), wxBITMAP_TYPE_ANY));
+	my $bitmap = new Wx::Bitmap (new Wx::Image ($imageFile, wxBITMAP_TYPE_ANY));
 	my $viewport = new Wx::ScrolledWindow ($self, wxID_ANY);
 	$viewport->SetScrollRate (8, 8) if $bitmap->IsOk;
 	my $imageSizer = new Wx::BoxSizer (wxVERTICAL);

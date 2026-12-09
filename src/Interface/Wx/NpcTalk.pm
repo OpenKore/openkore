@@ -8,7 +8,6 @@ use base 'Wx::Panel';
 use Globals;
 use Misc qw/configModify/;
 use Translation qw/T TF/;
-use Interface::Wx::Utils qw(wxFilePath);
 
 sub new {
 	my ($class, $parent, $id) = @_;
@@ -161,7 +160,7 @@ sub _updateImage {
 		
 		my $imageFile = $self->{illustDir} . $self->{image} . '.png';
 		if (-f $imageFile) {
-			$self->{imageView}->SetBitmap (new Wx::Bitmap (new Wx::Image (wxFilePath($imageFile), wxBITMAP_TYPE_ANY)));
+			$self->{imageView}->SetBitmap (new Wx::Bitmap (new Wx::Image ($imageFile, wxBITMAP_TYPE_ANY)));
 			$self->{imageView}->Show (1);
 		} else {
 			$self->{imageView}->Show (0);

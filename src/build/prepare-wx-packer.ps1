@@ -1,5 +1,5 @@
 param(
-    [string]$BuildScript = 'PAR_compile_openkore.bat',
+    [string]$BuildScript = 'PAR_compile_wx.bat',
     [string]$IconPath = (Join-Path $PSScriptRoot 'openkore.ico')
 )
 
@@ -450,8 +450,10 @@ try {
     $parCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MPAR::Packer', '-e', 'print $PAR::Packer::VERSION')
     if ($parCheck.ExitCode -ne 0 -or $parCheck.Output -ne '1.064') { throw "PAR::Packer 1.064 is required (perl: $perlExe)" }
 
-    $wxCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MWx', '-e', 'exit(Wx::wxVERSION() >= 3.003001 ? 0 : 1)')
-    if ($wxCheck.ExitCode -ne 0) { throw "wxWidgets 3.3.1 or newer is required for native dark mode (perl: $perlExe)" }
+    if ($BuildScript -in @('PAR_compile_openkore.bat', 'PAR_compile_wx.bat')) {
+        $wxCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MWx', '-e', 'exit(Wx::wxVERSION() >= 3.003001 ? 0 : 1)')
+        if ($wxCheck.ExitCode -ne 0) { throw "wxWidgets 3.3.1 or newer is required for native dark mode (perl: $perlExe)" }
+    }
 
     $dllSearchDirs = Find-PerlLibrarySearchDirs -PerlExe $perlExe -PerlBin $perlBin -PerlDir $perlDir -DistRoot $distRoot
     $sslDlls = Find-SslLinkLibraries -PerlExe $perlExe -SearchDirs $dllSearchDirs
