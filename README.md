@@ -50,12 +50,6 @@ _(or `perl openkore.pl --interface=Wx`)_
 The Windows distribution uses `openkore.exe` for every interface. The `Wx`
 interface follows the Windows app theme, including native dark mode.
 
-To start Poseidon on Windows, run:
-
-```
-openkore.exe ! src/Poseidon/poseidon.pl
-```
-
 ## F.A.Q. (Frequently Asked Questions)
 <!-- Source: https://forums.openkore.com/viewtopic.php?f=0&t=11287 -->
  1. **Have a problem?**

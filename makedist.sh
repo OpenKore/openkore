@@ -135,7 +135,7 @@ else
 fi
 
 if [[ "$BINDIST" == "1" ]]; then
-	for F in openkore.exe NetRedirect.dll XSTools.dll; do
+	for F in openkore.exe NetRedirect.dll XSTools.dll start-poseidon.exe; do
 		if [[ ! -f "$F" ]]; then
 			echo "Please put $F in the current folder."
 			exit 1
@@ -215,7 +215,7 @@ perl src/build/unix2dos.pl "$PACKAGEDIR/README.md" || err
 
 if [[ "$BINDIST" == "1" ]]; then
 	# Create binary zipfile
-	cp -v openkore.exe XSTools.dll NetRedirect.dll "$PACKAGEDIR/" || err
+	cp -v openkore.exe XSTools.dll NetRedirect.dll start-poseidon.exe "$PACKAGEDIR/" || err
 	zip -9r "$PACKAGE-$VERSION-win32.zip" "$PACKAGEDIR" || err
 	echo "$PACKAGE-$VERSION-win32.zip created"
 

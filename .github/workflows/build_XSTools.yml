@@ -364,7 +364,7 @@ jobs:
       run: |
         ./src/test/test_windows_launchers.ps1 `
           -Executables @('openkore.exe') `
-          -PoseidonExecutables @('openkore.exe')
+          -PoseidonExecutables @('start-poseidon.exe')
 
   make_Windows_test:
 

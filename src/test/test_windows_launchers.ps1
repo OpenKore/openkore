@@ -123,7 +123,7 @@ function Invoke-LauncherSmokeTest {
 				do {
 					$queryPort = Get-FreeTcpPort
 				} while ($queryPort -eq $roPort)
-				$launchArgs = "! src/Poseidon/poseidon.pl --server_type=Default --ragnarokserver_ip=127.0.0.1 --ragnarokserver_port=$roPort --queryserver_ip=127.0.0.1 --queryserver_port=$queryPort --debug=0"
+				$launchArgs = "--server_type=Default --ragnarokserver_ip=127.0.0.1 --ragnarokserver_port=$roPort --queryserver_ip=127.0.0.1 --queryserver_port=$queryPort --debug=0"
 			} else {
 				$launchArgs = '--version'
 			}
