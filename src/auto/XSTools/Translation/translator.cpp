@@ -17,16 +17,24 @@ Translator::Translator (const char *filename)
 {
 	FileReader *loadedReader;
 
+	reader = NULL;
+	origTableOffset = 0;
+	translationTableOffset = 0;
+	count = 0;
+
+	if (filename == NULL || filename[0] == '\0')
+		return;
+
 	#ifdef WIN32
 	loadedReader = new WinFileReader (filename);
 	#else
 	loadedReader = new UnixFileReader (filename);
 	#endif
 
-	// Sanity check file size.
-	if (loadedReader->getSize () < TRANSLATION_TABLE_POINTER_OFFSET) {
+	// Sanity check file size and map status.
+	if (!loadedReader->isValid () || loadedReader->getSize () < TRANSLATION_TABLE_POINTER_OFFSET + 4) {
 		delete loadedReader;
-		throw 0;
+		return;
 	}
 
 	// Load pointer info.
@@ -41,7 +49,7 @@ Translator::Translator (const char *filename)
 	if (loadedReader->getSize () < origTableOffset
 	    || loadedReader->getSize () < translationTableOffset) {
 		delete loadedReader;
-		throw 1;
+		return;
 	}
 
 	reader = loadedReader;
@@ -50,6 +58,12 @@ Translator::Translator (const char *filename)
 Translator::~Translator ()
 {
 	delete reader;
+}
+
+bool
+Translator::isValid () const
+{
+	return reader != NULL;
 }
 
 const char *
@@ -76,6 +90,9 @@ const char *
 Translator::translate (const char *message, unsigned int &retlen)
 {
 	unsigned int low, high, mid;
+
+	if (count == 0)
+		return NULL;
 
 	// Lookup the translation with binary search.
 	low = 0;

@@ -42,3 +42,14 @@ WhirlpoolTest.pm
 
 NativeClosestWalkableTest.pm
 LogDebugEnabledTest.pm
+ErrorHandlerTest.pm
+CastConditionsTest.pm
+console-window.t
+HandConditionsTest.pm
+QuestReceiveTest.pm
+RodexCoreTest.pm
+SettingsInterfaceTest.pm
+test_makefile_python.sh
+test_windows_launchers.ps1
+XConfTest.pm
+XSToolsCompileTest.pl

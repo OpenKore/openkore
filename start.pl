@@ -40,7 +40,7 @@ use Config;
 
 if ($^O ne 'MSWin32') {
 	# We are not on Windows, so tell the user about it
-	print "\nThis file is meant to be compiled by PerlApp.\n";
+	print "\nThis file is meant to be compiled by PerlApp or PAR.\n";
 	print "To run kore, execute openkore.pl instead.\n\n";
 	exit 1;
 }
@@ -71,6 +71,7 @@ if (0) {
 	require Math::Trig;
 	require Text::Wrap;
 	require Text::ParseWords;
+	require Text::Balanced;
 	require Time::HiRes;
 	require IO::Socket::INET;
 	require Getopt::Long;
@@ -89,6 +90,26 @@ if (0) {
 	require encoding;
 	require Storable;
 	require Compress::Zlib;
+	require List::Util;
+	require File::Path;
+	require Math::BigInt;
+	require Math::BigInt::Calc;
+	require Math::BigInt::CalcEmu;
+	require Math::BigInt::FastCalc;
+	require Math::BigInt::Trace;
+	require Math::BigFloat;
+	require Math::BigFloat::Trace;
+	require Math::BigRat;
+	require Math::Complex;
+	# include http request libs - https://github.com/rathena/rathena/pull/5731
+	require LWP::UserAgent;
+	require LWP::Protocol::https;
+	require IO::Socket::SSL;
+	require Mozilla::CA;
+	require HTTP::Request;
+	require HTTP::Request::Common;
+	require HTTP::Cookies;
+	require HTTP::Headers;
 	# new Perl 5.12 and more
 	require "unicore/lib/Perl/SpacePer.pl";
 	require "unicore/lib/Perl/Word.pl";
@@ -107,23 +128,9 @@ if (0) {
 
 if ($PerlApp::TOOL eq "PerlApp") {
 	$ENV{INTERPRETER} = PerlApp::exe();
-	if (PerlApp::exe() =~ /wxstart\.exe$/i) {
-		$ENV{OPENKORE_DEFAULT_INTERFACE} = 'Wx';
-	}
-
-	if (PerlApp::exe() =~ /vxstart\.exe$/i) {
-		$ENV{OPENKORE_DEFAULT_INTERFACE} = 'Vx';
-	}
-
-	if (PerlApp::exe() =~ /winguistart\.exe$/i) {
-		$ENV{OPENKORE_DEFAULT_INTERFACE} = 'Win32';
-	}
-
-	if (PerlApp::exe() =~ /tkstart\.exe$/i) {
-		$ENV{OPENKORE_DEFAULT_INTERFACE} = 'Tk';
-	}
-
-
+} elsif ($ENV{PAR_PROGNAME}) {
+	# Compiled by PAR; Settings::parseInterfaceName resolves executable name via PAR_PROGNAME.
+	$ENV{INTERPRETER} = $ENV{PAR_PROGNAME};
 } else {
 	print "Do not run start.pl directly! If you're using Perl then run openkore.pl instead!\n";
 	<STDIN>;

@@ -50,7 +50,7 @@ if ($searchPaths eq "\n") {
 	$searchPaths = DEFAULT_SEARCH_PATHS;
 } else {
 	$searchPaths =~ s/[\r\n]//g;
-	if (length($script) > MAX_SEARCH_DIRS_LENGTH) {
+	if (length($searchPaths) > MAX_SEARCH_DIRS_LENGTH - 1) {
 		print STDERR "This search path is too long.";
 		exit 1;
 	}
@@ -69,10 +69,18 @@ my $data;
 close F;
 
 my $i = index($data, DEFAULT_SCRIPT_VALUE);
+if ($i < 0) {
+	print STDERR "Cannot find script placeholder in launcher.exe.\n";
+	exit 1;
+}
 my $replacement = pack("a" . (MAX_SCRIPT_LENGTH - 1), $script) . chr(0);
 substr($data, $i, MAX_SCRIPT_LENGTH, $replacement);
 
 $i = index($data, INVALID_SEARCH_DIRS_VALUE);
+if ($i < 0) {
+	print STDERR "Cannot find search path placeholder in launcher.exe.\n";
+	exit 1;
+}
 $replacement = pack("a" . (MAX_SEARCH_DIRS_LENGTH - 1), $searchPaths) . chr(0);
 substr($data, $i, MAX_SEARCH_DIRS_LENGTH, $replacement);
 

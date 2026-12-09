@@ -32,7 +32,20 @@ git clone https://github.com/OpenKore/openkore.git
 ```
 
 2. Configure OpenKore: [documentation](https://openkore.com/wiki/Category:control).
-3. Run openkore.pl _(You can run start.exe or wxstart.exe if you use Windows)_.
+3. Run openkore.pl _(You can run `openkore.exe` if you use Windows)_.
+
+## Selecting an Interface
+
+You can choose which user interface OpenKore uses in two ways:
+
+* **In `control/sys.txt`:** Set the `interface` option (for example, `interface Wx`).
+* **Via command-line argument:** Pass `--interface=<name>` when starting OpenKore, for example:
+```
+openkore.exe --interface=Wx
+```
+_(or `perl openkore.pl --interface=Wx`)_
+
+**Available interfaces:** `Console`, `Tk`, `Vx`, `Win32`, `Wx`, `Socket`
 
 ## F.A.Q. (Frequently Asked Questions)
 <!-- Source: https://forums.openkore.com/viewtopic.php?f=0&t=11287 -->

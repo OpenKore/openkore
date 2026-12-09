@@ -5,3 +5,4 @@ utils.cpp
 utils.h
 utils-netredirect.cpp
 wrapper.xs
+wrapper.c
