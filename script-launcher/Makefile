@@ -1,6 +1,6 @@
 CXX=g++
 CXXFLAGS=-Wall
-LINKFLAGS=-mno-cygwin -s
+LINKFLAGS=-static -static-libgcc -static-libstdc++ -s
 SRC=utils.cpp core.cpp hstring.c
 HEADERS=utils.h core.h launcher.h hstring.h
 

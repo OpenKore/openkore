@@ -41,8 +41,27 @@ sub showError {
 	}
 }
 
+our $handled;
+
+sub _isInsideEval {
+	return 0 if (defined $^S && $^S == 0);
+	return 1 unless ($ENV{PAR_PROGNAME} && defined $^S);
+
+	# PAR::_run_member executes the packed script inside `do 'main'`, so $^S == 1
+	# even for uncaught errors. Only treat it as caught if an (eval) frame sits
+	# below the PAR::_run_* boundary.
+	my $i = 1;
+	while (my @frame = caller($i++)) {
+		my ($pkg, $sub) = @frame[0, 3];
+		last if ($pkg eq 'PAR' && ($sub eq '(eval)' || $sub =~ /^PAR::_run_/));
+		return 1 if ($sub eq '(eval)');
+	}
+	return 0;
+}
+
 sub errorHandler {
-	return unless (defined $^S && $^S == 0);
+	return if ($handled || _isInsideEval());
+	$handled = 1;
 	my $e = $_[0];
 
 	# Get the error message, and extract file and line number.

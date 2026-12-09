@@ -211,15 +211,33 @@ def CheckLibCurl(context):
 	return result
 
 
+def CheckLinkFlag(context, flag):
+	context.Message('Checking whether linker supports %s... ' % flag)
+	last_flags = list(context.env.get('LINKFLAGS', []))
+	context.env['LINKFLAGS'] = last_flags + [flag]
+	result = context.TryLink('int main() { return 0; }\n', '.cpp')
+	context.env['LINKFLAGS'] = last_flags
+	context.Result(result)
+	return result
+
+
 conf = Configure(env, custom_tests = {
 	'CheckPerl' : CheckPerl,
 	'CheckReadline' : CheckReadline,
-	'CheckLibCurl'  : CheckLibCurl
+	'CheckLibCurl'  : CheckLibCurl,
+	'CheckLinkFlag' : CheckLinkFlag
 })
 if not conf.CheckPerl():
 	print ("You do not have Perl installed! Read:")
 	print ("https://openkore.com/wiki/How_to_run_OpenKore#Perl")
 	Exit(1)
+win32_static_linkflags = []
+if win32 and not cygwin:
+	# Statically link MinGW C/C++/pthread runtimes so NetRedirect.dll and XSTools.dll
+	# do not depend on toolchain DLLs absent from target processes (e.g. RO client for XKore 1).
+	for flag in ('-static', '-static-libgcc', '-static-libstdc++'):
+		if conf.CheckLinkFlag(flag):
+			win32_static_linkflags.append(flag)
 if not win32:
 	have_ncurses = conf.CheckLib('ncurses')
 	if not conf.CheckReadline(conf):
@@ -253,9 +271,12 @@ perlversion = int(''.join(perlconfig['perlversion'][1:].split('.')[:2]))
 
 if win32:
 	import platform
-	# have to use -static-libgcc while compiling with mingw’s g++ to eliminate the dependency on LIBGCC_S_SJLJ-1.DLL
-	if(perlversion == 512):
-		env['LINKFLAGS'] += ['-static-libgcc']
+	if cygwin:
+		# have to use -static-libgcc while compiling with mingw's g++ to eliminate the dependency on LIBGCC_S_SJLJ-1.DLL
+		if(perlversion == 512):
+			env['LINKFLAGS'] += ['-static-libgcc']
+	else:
+		env['LINKFLAGS'] += win32_static_linkflags
 
 	if "64" in platform.machine():
 		env['CCFLAGS'] += ['-fpermissive', '-DWINx86_64']

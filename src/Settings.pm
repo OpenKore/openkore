@@ -134,6 +134,13 @@ our $command;
 our $no_connect;
 
 
+my %EXECUTABLE_INTERFACES = (
+	wxstart     => 'Wx',
+	vxstart     => 'Vx',
+	winguistart => 'Win32',
+	tkstart     => 'Tk',
+);
+
 my $pathDelimiter = ($^O eq 'MSWin32') ? ';' : ':';
 
 sub MODINIT {
@@ -175,6 +182,7 @@ sub parseArguments {
 	undef $console_log_file;
 	undef $storage_log_file;
 	undef $sys_file;
+	undef $options{interface};
 	undef $interface;
 	undef $lockdown;
 
@@ -199,7 +207,7 @@ sub parseArguments {
 		'storage-log=s',	\$base_storage_log_file,
 		'sys=s',			\$sys_file,
 
-		'interface=s',		\$interface,
+		'interface=s',		\$options{interface},
 		'headless',		\$options{headless},
 		'lockdown',			\$lockdown,
 		'ai=s',				\$starting_ai,
@@ -210,7 +218,12 @@ sub parseArguments {
 		'no-connect',		\$no_connect
 	);
 
-	if ($options{headless} && ($^O ne 'MSWin32' || $interface ne 'Console')) {
+	if (defined $options{interface}) {
+		$options{interface} =~ s/^\s+|\s+$//g;
+		$interface = $options{interface} if $options{interface} ne '';
+	}
+
+	if ($options{headless} && ($^O ne 'MSWin32' || (defined $interface && $interface ne 'Console'))) {
 		ArgumentException->throw('--headless requires the Windows Console interface.');
 	}
 
@@ -243,13 +256,6 @@ sub parseArguments {
 	$base_dead_log_file = File::Spec->catfile($logs_folder, "dead_log.txt");
 	update_log_filenames();
 
-	if (!defined $interface) {
-		if ($ENV{OPENKORE_DEFAULT_INTERFACE} && $ENV{OPENKORE_DEFAULT_INTERFACE} ne "") {
-			$interface = $ENV{OPENKORE_DEFAULT_INTERFACE};
-		} else {
-			$interface = "Console"
-		}
-	}
 	if ($starting_ai) {
 		require AI;
 		$AI::AI = AI::AUTO()   if $starting_ai =~ /^(on|auto)$/;
@@ -266,6 +272,56 @@ sub parseArguments {
 		}
 	}
 	return 1;
+}
+
+##
+# String Settings::parseInterfaceName()
+#
+# Resolve the interface name in precedence order:
+# flag (--interface) > env (OPENKORE_DEFAULT_INTERFACE) > conf (sys.txt interface) > executable name > Console.
+sub parseInterfaceName {
+	$interface = _firstNonEmpty(
+		$options{interface},
+		$ENV{OPENKORE_DEFAULT_INTERFACE},
+		$sys{interface},
+		_resolveExecutableInterface(),
+		'Console',
+	);
+	if ($options{headless} && ($^O ne 'MSWin32' || $interface ne 'Console')) {
+		ArgumentException->throw('--headless requires the Windows Console interface.');
+	}
+	return $interface;
+}
+
+sub _firstNonEmpty {
+	for my $value (@_) {
+		next unless defined $value;
+		my $trimmed = $value;
+		$trimmed =~ s/^\s+|\s+$//g;
+		return $trimmed if $trimmed ne '';
+	}
+	return undef;
+}
+
+sub _getExecutablePath {
+	if (defined $PerlApp::TOOL && $PerlApp::TOOL eq 'PerlApp' && defined &PerlApp::exe) {
+		return PerlApp::exe();
+	}
+	if (defined $ENV{PAR_PROGNAME} && $ENV{PAR_PROGNAME} ne '') {
+		return $ENV{PAR_PROGNAME};
+	}
+	return $0;
+}
+
+sub _resolveExecutableInterface {
+	my $executable = _getExecutablePath();
+	return undef unless defined $executable && $executable ne '';
+
+	my ($basename) = $executable =~ m{([^/\\]+)\z};
+	return undef unless defined $basename;
+
+	$basename =~ s/\.(?:exe|pl)\z//i;
+	return $EXECUTABLE_INTERFACES{lc $basename};
 }
 
 sub update_log_filenames {

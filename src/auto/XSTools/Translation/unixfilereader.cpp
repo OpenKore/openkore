@@ -12,23 +12,40 @@ UnixFileReader::UnixFileReader (const char *filename)
 	struct stat buf;
 	int fd;
 
-	if (stat (filename, &buf) == -1)
-		throw 1;
+	len = 0;
+	addr = NULL;
+
+	if (filename == NULL || filename[0] == '\0')
+		return;
+
+	if (stat (filename, &buf) == -1 || buf.st_size <= 0)
+		return;
 
 	len = buf.st_size;
 	fd = open (filename, O_RDONLY);
-	if (fd == -1)
-		throw 2;
+	if (fd == -1) {
+		len = 0;
+		return;
+	}
 
 	addr = (char *) mmap (NULL, len, PROT_READ, MAP_PRIVATE, fd, 0);
 	close (fd);
-	if (addr == MAP_FAILED)
-		throw 3;
+	if (addr == MAP_FAILED) {
+		addr = NULL;
+		len = 0;
+	}
 }
 
 UnixFileReader::~UnixFileReader ()
 {
-	munmap (addr, len);
+	if (addr != NULL)
+		munmap (addr, len);
+}
+
+bool
+UnixFileReader::isValid () const
+{
+	return addr != NULL;
 }
 
 unsigned int

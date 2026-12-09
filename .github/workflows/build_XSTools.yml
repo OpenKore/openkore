@@ -4,7 +4,7 @@
 # actions setup-python      https://github.com/actions/setup-python
 # actions setup-perl        https://github.com/marketplace/actions/setup-perl-environment
 # strawberry Perl 5.12.3.0  https://strawberryperl.com/download/5.12.3.0/strawberry-perl-5.12.3.0-portable.zip
-# strawberry Perl 5.32.1.1  https://strawberryperl.com/download/5.32.1.1/strawberry-perl-5.32.1.1-32bit-portable.zip
+# strawberry Perl 5.38.2.1  https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_5382_32bit/strawberry-perl-5.38.2.1-32bit-portable.zip
 # actions upload-artifact   https://github.com/actions/upload-artifact
 # actions download-artifact https://github.com/actions/download-artifact
 # actions cache             https://github.com/actions/cache
@@ -111,8 +111,8 @@ jobs:
         - os: windows-2025
           python: 3.11
           architecture: x86
-          perl: 5.32
-          strawberry_distr: 'https://strawberryperl.com/download/5.32.1.1/strawberry-perl-5.32.1.1-32bit-portable.zip'
+          perl: 5.38
+          strawberry_distr: 'https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_5382_32bit/strawberry-perl-5.38.2.1-32bit-portable.zip'
 
     steps:
     - name: GIT checkout
@@ -120,7 +120,7 @@ jobs:
 
     # setup matrix:
     # - windows-2022 + python 2.7.18 x86 + strawberry perl 5.12 x86 + strawberry g++ x86
-    # - windows-2025 + python 3.11   x86 + strawberry perl 5.32 x86 + strawberry g++ x86
+    # - windows-2025 + python 3.11   x86 + strawberry perl 5.38 x86 + strawberry g++ x86
 
     ########################
     # preparing Windows OS #
@@ -131,29 +131,80 @@ jobs:
       id: cache-python2
       uses: actions/cache@v6
       with:
-        path: c:\python27
-        key: ${{ runner.os }}-python-${{ matrix.python }}
+        path: .ci-tools/python27
+        key: ${{ runner.os }}-python-${{ matrix.python }}-local-v2
 
     - name: (Windows 2022) Replace python to ${{ matrix.python }} ${{ matrix.architecture }}
-      if: matrix.os == 'windows-2022' && steps.cache-python2.outputs.cache-hit != 'true'
+      if: matrix.os == 'windows-2022'
       run: |
-        echo "::warning ::cache '${{ runner.os }}-python-${{ matrix.python }}' was NOT found, download the Python2"
-        echo "== python version check:"
-        python -V
-        $python_path = python -c "import os, sys; print(os.path.dirname(sys.executable))"
-        echo $python_path
-        if ( Test-Path $python_path ) {
-          echo '== Remove default Python 3:'
-          echo "rm -r $python_path\python.exe"
-          rm -r $python_path\python.exe
+        $pythonDir = [IO.Path]::GetFullPath((Join-Path (Get-Location).Path '.ci-tools\python27'))
+        $pythonExe = Join-Path $pythonDir 'python.exe'
+        $pythonDll = Join-Path $pythonDir 'python27.dll'
+        $needsInstall = ("${{ steps.cache-python2.outputs.cache-hit }}" -ne "true")
+        if (-not $needsInstall) {
+          if (-not (Test-Path -LiteralPath $pythonExe -PathType Leaf) -or -not (Test-Path -LiteralPath $pythonDll -PathType Leaf)) {
+            echo "::warning ::cached Python 2.7 at '$pythonDir' is incomplete, reinstalling"
+            $needsInstall = $true
+          } else {
+            & $pythonExe -V
+            if ($LASTEXITCODE -ne 0) {
+              echo "::warning ::cached Python 2.7 failed to run (exit code $LASTEXITCODE), reinstalling"
+              $needsInstall = $true
+            }
+          }
         }
-        echo "================================"
-        echo "== download python ${{ matrix.python }} (${{ matrix.architecture }})"
-        Invoke-WebRequest ${{ matrix.python_distr }} -OutFile python-2.7.18.msi
-        echo "== install python-2.7.18.msi"
-        cmd /c start /wait msiexec.exe /passive /i python-2.7.18.msi /norestart /L*V "python_install.log" ADDLOCAL=ALL ALLUSERS=1 TARGETDIR=c:\python27
+        if ($needsInstall) {
+          echo "::warning ::cache '${{ runner.os }}-python-${{ matrix.python }}-local-v2' was NOT usable, download the Python2"
+          echo "== python version check:"
+          if ( Get-Command python -ErrorAction SilentlyContinue ) {
+            python -V
+            $python_path = python -c "import os, sys; print(os.path.dirname(sys.executable))"
+            echo $python_path
+            if ( $python_path -and (Test-Path -LiteralPath (Join-Path $python_path 'python.exe') -PathType Leaf) ) {
+              echo '== Remove default Python 3:'
+              echo "rm -r $(Join-Path $python_path 'python.exe')"
+              Remove-Item -LiteralPath (Join-Path $python_path 'python.exe') -Force
+            }
+          }
+          echo "================================"
+          echo "== download python ${{ matrix.python }} (${{ matrix.architecture }})"
+          New-Item -ItemType Directory -Force -Path '.ci-tools' | Out-Null
+          $toolsDir = (Resolve-Path -LiteralPath '.ci-tools').Path
+          $msiPath = Join-Path $toolsDir 'python-2.7.18.msi'
+          $logPath = Join-Path $toolsDir 'python_install.log'
+          Invoke-WebRequest ${{ matrix.python_distr }} -OutFile $msiPath
+          echo "== install python-2.7.18.msi"
+          $proc = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/passive', '/i', "`"$msiPath`"", '/norestart', '/L*V', "`"$logPath`"", 'ADDLOCAL=ALL', 'ALLUSERS=1', "TARGETDIR=`"$pythonDir`"") -Wait -PassThru
+          if ( $proc.ExitCode -ne 0 ) {
+            throw "msiexec failed with exit code $($proc.ExitCode)"
+          }
+          Remove-Item -LiteralPath $msiPath -Force -ErrorAction SilentlyContinue
+          if (-not (Test-Path -LiteralPath $pythonDll -PathType Leaf)) {
+            foreach ($sysDll in @((Join-Path $env:WINDIR 'SysWOW64\python27.dll'), (Join-Path $env:WINDIR 'System32\python27.dll'))) {
+              if (Test-Path -LiteralPath $sysDll -PathType Leaf) {
+                Copy-Item -LiteralPath $sysDll -Destination $pythonDll -Force
+                break
+              }
+            }
+          }
+        }
+        foreach ($cmd in @(Get-Command python.exe -All -ErrorAction SilentlyContinue)) {
+          if ($cmd.Source) {
+            $full = [IO.Path]::GetFullPath($cmd.Source)
+            if (-not $full.StartsWith($pythonDir + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -and $full -notmatch '\\WindowsApps\\') {
+              Remove-Item -LiteralPath $full -Force -ErrorAction SilentlyContinue
+            }
+          }
+        }
+        if (-not (Test-Path -LiteralPath $pythonExe -PathType Leaf)) {
+          throw "Expected Python 2.7 executable was not found at $pythonExe"
+        }
+        & $pythonExe -V
+        if ($LASTEXITCODE -ne 0) {
+          throw "Installed Python 2.7 at $pythonExe failed to run with exit code $LASTEXITCODE"
+        }
         echo "== add the path to python27 to the PATH variable"
-        echo "c:\python27" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+        $pythonDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
     - name: (Windows 2025) Setup python ${{ matrix.python }} ${{ matrix.architecture }}
       if: matrix.os == 'windows-2025'
@@ -164,46 +215,70 @@ jobs:
 
     - name: Remove default Strawberry perl and g++
       run: |
-        if ( "${{ matrix.os }}" -eq "windows-2025" ) {
-          echo "== add the path to strawberry to the PATH variable"
-          echo "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+        $strawberryRoot = [IO.Path]::GetFullPath((Join-Path (Get-Location).Path '.ci-tools\strawberry'))
+        echo "== add the path to strawberry to the PATH variable"
+        "$strawberryRoot\c\bin;$strawberryRoot\perl\site\bin;$strawberryRoot\perl\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+        $candidateRoots = [System.Collections.Generic.List[string]]::new()
+        foreach ($cmd in @(Get-Command perl.exe -All -ErrorAction SilentlyContinue)) {
+          if ($cmd.Source -and $cmd.Source -match '^(.*?\\Strawberry)(?:\\|$)') {
+            [void]$candidateRoots.Add($matches[1])
+          }
         }
-        if ( Test-Path "c:/Strawberry/" ) {
-          echo "== remove c:/Strawberry/"
-          echo 'mv c:/Strawberry/ c:/Strawberry_old'
-          mv c:/Strawberry/ c:/Strawberry_old
+        foreach ($drive in @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' })) {
+          [void]$candidateRoots.Add((Join-Path $drive.RootDirectory.FullName 'Strawberry'))
         }
-        if ( Test-Path "c:/ProgramData/Chocolatey/bin/g++.exe" -PathType leaf ) {
-          echo "== remove g++ x64"
-          echo 'rm c:/ProgramData/Chocolatey/bin/g++.exe'
-          rm c:/ProgramData/Chocolatey/bin/g++.exe
+        foreach ($root in ($candidateRoots | Select-Object -Unique)) {
+          $fullRoot = [IO.Path]::GetFullPath($root)
+          if ($fullRoot -ne $strawberryRoot -and (Test-Path -LiteralPath $fullRoot -PathType Container)) {
+            echo "== remove $fullRoot"
+            if (Test-Path -LiteralPath "${fullRoot}_old") {
+              Remove-Item -LiteralPath "${fullRoot}_old" -Recurse -Force
+            }
+            Move-Item -LiteralPath $fullRoot -Destination "${fullRoot}_old" -Force
+          }
         }
-        if ( Test-Path "c:/mingw64/bin/g++.exe" -PathType leaf) {
-          echo "== remove mingw64 g++"
-          echo 'rm c:/mingw64/bin/g++.exe'
-          rm c:/mingw64/bin/g++.exe
+
+        $gppCandidates = [System.Collections.Generic.List[string]]::new()
+        foreach ($cmd in @(Get-Command g++.exe -All -ErrorAction SilentlyContinue)) {
+          if ($cmd.Source) { [void]$gppCandidates.Add($cmd.Source) }
+        }
+        if ($env:ChocolateyInstall) {
+          [void]$gppCandidates.Add((Join-Path $env:ChocolateyInstall 'bin\g++.exe'))
+        }
+        foreach ($drive in @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' })) {
+          [void]$gppCandidates.Add((Join-Path $drive.RootDirectory.FullName 'mingw64\bin\g++.exe'))
+        }
+        foreach ($gpp in ($gppCandidates | Select-Object -Unique)) {
+          $fullGpp = [IO.Path]::GetFullPath($gpp)
+          if (-not $fullGpp.StartsWith($strawberryRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $fullGpp -PathType Leaf)) {
+            echo "== remove pre-installed g++ at $fullGpp"
+            Remove-Item -LiteralPath $fullGpp -Force
+          }
         }
 
     - name: Check the Strawberry cache
       id: cache-strawberry
       uses: actions/cache@v6
       with:
-        path: c:\Strawberry
-        key: ${{ runner.os }}-strawberry-${{ matrix.perl }}
+        path: .ci-tools/strawberry
+        key: ${{ runner.os }}-strawberry-${{ matrix.perl }}-local
 
     - name: (Windows) Replace perl to Strawberry ${{ matrix.perl }} ${{ matrix.architecture }}
       if: steps.cache-strawberry.outputs.cache-hit != 'true'
       run: |
-        echo "::warning ::cache '${{ runner.os }}-strawberry-${{ matrix.perl }}' was NOT found, download the Strawberry perl"
+        echo "::warning ::cache '${{ runner.os }}-strawberry-${{ matrix.perl }}-local' was NOT found, download the Strawberry perl"
         echo "===================================="
         echo "== previous version of Perl:"
-        perl --version
+        if (Get-Command perl -ErrorAction SilentlyContinue) { perl --version }
         echo "===================================="
         echo "== download Strawberry perl ${{ matrix.perl }} ${{ matrix.architecture }}"
-        Invoke-WebRequest ${{ matrix.strawberry_distr }} -OutFile strawberry.zip
+        New-Item -ItemType Directory -Force -Path '.ci-tools' | Out-Null
+        Invoke-WebRequest ${{ matrix.strawberry_distr }} -OutFile '.ci-tools\strawberry.zip'
         echo "===================================="
         echo "== unpack strawberry-perl ${{ matrix.perl }}"
-        7z.exe x strawberry.zip -o"C:/Strawberry"
+        7z.exe x '.ci-tools\strawberry.zip' -o'.ci-tools\strawberry'
+        Remove-Item -LiteralPath '.ci-tools\strawberry.zip' -Force -ErrorAction SilentlyContinue
 
     ###############################
     # final check of all versions #
@@ -213,18 +288,23 @@ jobs:
       run: |
         echo "== python version check (should be '${{ matrix.python }}'):"
         python -V
+        if ($LASTEXITCODE -ne 0) { throw "python -V failed with exit code $LASTEXITCODE" }
         echo "======================"
         echo "== perl version check (should be '${{ matrix.perl }}'):"
         perl --version
+        if ($LASTEXITCODE -ne 0) { throw "perl --version failed with exit code $LASTEXITCODE" }
         echo "======================"
         echo "== Time::HiRes module:"
         perl -e "use Time::HiRes;"
+        if ($LASTEXITCODE -ne 0) { throw "perl Time::HiRes check failed with exit code $LASTEXITCODE" }
         echo "========================="
         echo "== Compress::Zlib module:"
         perl -e "use Compress::Zlib;"
+        if ($LASTEXITCODE -ne 0) { throw "perl Compress::Zlib check failed with exit code $LASTEXITCODE" }
         echo "====================="
         echo "== g++ version check:"
         g++ --version
+        if ($LASTEXITCODE -ne 0) { throw "g++ --version failed with exit code $LASTEXITCODE" }
 
     ####################
     # building XSTools #
@@ -238,6 +318,7 @@ jobs:
           ARCHITECTURE: ${{ matrix.architecture }}
       run: |
         gmake all
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         echo "================================================================="
         echo "DONE:"
         dir src\auto\XSTools\ | findstr "dll"
@@ -261,9 +342,9 @@ jobs:
   # start the second job #
   ########################
 
-  test_Windows_PerlApp:
+  test_Windows_launchers:
 
-    name: PerlApp launchers ${{ matrix.os }}
+    name: Windows launchers ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -276,14 +357,14 @@ jobs:
     - name: GIT checkout
       uses: actions/checkout@v7
 
-    # These are the checked-in PerlApp binaries and their checked-in distribution
+    # These are the checked-in PAR/launcher binaries and their checked-in distribution
     # DLLs. Keep them separate from the ABI-specific DLLs built by the Perl matrix.
-    - name: Test distributed Windows PerlApp launchers
+    - name: Test distributed Windows launchers
       shell: pwsh
       run: |
         ./src/test/test_windows_launchers.ps1 `
-          -Executables @('start.exe', 'wxstart.exe', 'tkstart.exe', 'vxstart.exe', 'winguistart.exe') `
-          -GuiExecutables @('vxstart.exe', 'winguistart.exe')
+          -Executables @('openkore.exe') `
+          -PoseidonExecutables @('openkore.exe')
 
   make_Windows_test:
 
@@ -300,7 +381,7 @@ jobs:
 
         - os: windows-2025
           architecture: x86
-          perl: 5.32
+          perl: 5.38
 
     steps:
     - name: GIT checkout
@@ -313,17 +394,30 @@ jobs:
     - name: Remove default Strawberry perl, XSTools.dll
       if: runner.os == 'Windows'
       run: |
-        $OS = "${{ matrix.os }}"
-        if ( $OS -eq "windows-2025" ) {
-          echo "Add the path to strawberry to the PATH variable"
-          echo "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
-          echo "====================="
+        $strawberryRoot = [IO.Path]::GetFullPath((Join-Path (Get-Location).Path '.ci-tools\strawberry'))
+        echo "Add the path to strawberry to the PATH variable"
+        "$strawberryRoot\c\bin;$strawberryRoot\perl\site\bin;$strawberryRoot\perl\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+        echo "====================="
+
+        $candidateRoots = [System.Collections.Generic.List[string]]::new()
+        foreach ($cmd in @(Get-Command perl.exe -All -ErrorAction SilentlyContinue)) {
+          if ($cmd.Source -and $cmd.Source -match '^(.*?\\Strawberry)(?:\\|$)') {
+            [void]$candidateRoots.Add($matches[1])
+          }
         }
-        if ( Test-Path "c:/Strawberry/" ) {
-          echo "== remove c:/Strawberry/"
-          echo 'mv c:/Strawberry/ c:/Strawberry_old'
-          mv c:/Strawberry/ c:/Strawberry_old
-          echo "====================="
+        foreach ($drive in @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' })) {
+          [void]$candidateRoots.Add((Join-Path $drive.RootDirectory.FullName 'Strawberry'))
+        }
+        foreach ($root in ($candidateRoots | Select-Object -Unique)) {
+          $fullRoot = [IO.Path]::GetFullPath($root)
+          if ($fullRoot -ne $strawberryRoot -and (Test-Path -LiteralPath $fullRoot -PathType Container)) {
+            echo "== remove $fullRoot"
+            if (Test-Path -LiteralPath "${fullRoot}_old") {
+              Remove-Item -LiteralPath "${fullRoot}_old" -Recurse -Force
+            }
+            Move-Item -LiteralPath $fullRoot -Destination "${fullRoot}_old" -Force
+            echo "====================="
+          }
         }
         echo "rm XSTools.dll"
         rm XSTools.dll
@@ -333,13 +427,13 @@ jobs:
       if: runner.os == 'Windows'
       uses: actions/cache@v6
       with:
-        path: c:\Strawberry
-        key: ${{ runner.os }}-strawberry-${{ matrix.perl }}
+        path: .ci-tools/strawberry
+        key: ${{ runner.os }}-strawberry-${{ matrix.perl }}-local
 
     - name: Display an error if the cache is found
       if: steps.cache-strawberry.outputs.cache-hit != 'true'
       run: |
-        echo "::error ::cache '${{ runner.os }}-strawberry-${{ matrix.perl }}' was NOT found!!! See the 'Post Check the Strawberry cache' step in the previous job"
+        echo "::error ::cache '${{ runner.os }}-strawberry-${{ matrix.perl }}-local' was NOT found!!! See the 'Post Check the Strawberry cache' step in the previous job"
         exit 1
 
     ###############
@@ -427,15 +521,19 @@ jobs:
       if: matrix.os == 'ubuntu-22.04'
       run: |
         echo "== python version check:"
-        python -V
+        python -V || true
         echo "== sudo apt-get install python2.7:"
-        sudo apt-get install python2.7
-        echo "== rename symbolic link"
-        sudo rm -f /usr/bin/python
-        cd /usr/bin/ && sudo ln -rs python2.7 python
-        # ls -l /usr/bin/ |grep python
+        sudo apt-get update
+        sudo apt-get install -y python2.7
+        echo "== locate python2.7 and configure relative toolchain bin"
+        python27_bin=$(command -v python2.7)
+        test -n "$python27_bin"
+        mkdir -p .ci-tools/bin
+        ln -sf "$python27_bin" .ci-tools/bin/python
+        python_bin_dir=$(CDPATH= cd -- .ci-tools/bin && pwd)
+        echo "$python_bin_dir" >> "$GITHUB_PATH"
         echo "== new python version check:"
-        python -V
+        .ci-tools/bin/python -V
 
     - name: (${{ matrix.os }}) Setup python ${{ matrix.python }} ${{ matrix.architecture }}
       if: matrix.os == 'ubuntu-latest'
