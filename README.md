@@ -47,9 +47,6 @@ _(or `perl openkore.pl --interface=Wx`)_
 
 **Available interfaces:** `Console`, `Tk`, `Vx`, `Win32`, `Wx`, `Socket`
 
-The Windows distribution uses `openkore.exe` for every interface. The `Wx`
-interface follows the Windows app theme, including native dark mode.
-
 ## F.A.Q. (Frequently Asked Questions)
 <!-- Source: https://forums.openkore.com/viewtopic.php?f=0&t=11287 -->
  1. **Have a problem?**
