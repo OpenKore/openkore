@@ -1,5 +1,5 @@
 param(
-    [string]$BuildScript = 'PAR_compile_wx.bat',
+    [string]$BuildScript = 'PAR_compile_openkore.bat',
     [string]$IconPath = (Join-Path $PSScriptRoot 'openkore.ico')
 )
 
