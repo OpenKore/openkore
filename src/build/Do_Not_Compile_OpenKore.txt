@@ -1,4 +1,4 @@
-Before you think "ha now I can compile OpenKore using these bat files":
+Before you think "ha now I can compile OpenKore using the build script":
 DON'T DO IT!
 
 You are not supposed to compile OpenKore unless you have a very good
@@ -6,3 +6,12 @@ reason to do so! Every day, people keep coming to the forum asking "how
 do I compile?", "why does compilation fail?", etc. You are NOT supposed
 to compile! Save yourself all the hassle and read this:
 https://openkore.com/wiki/How_to_run_OpenKore
+
+To build the unified executable, run from the repository root:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File src\build\build-openkore.ps1
+
+The old PAR_compile_*.bat and compile*.bat entry points are retired.
+prepare-wx-packer.ps1 and its -BuildScript parameter are also retired.
+Use -IconPath with the new script to choose a different icon.
+Choose the interface using sys.txt or the executable flags.
