@@ -1,14 +1,9 @@
 param(
-    [string]$BuildScript = 'PAR_compile_openkore.bat',
     [string]$IconPath = (Join-Path $PSScriptRoot 'openkore.ico')
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
-$buildPath = Join-Path $PSScriptRoot $BuildScript
-if (-not (Test-Path -LiteralPath $buildPath -PathType Leaf)) {
-    throw "Build script not found: $buildPath"
-}
 
 function Resolve-IconPath {
     param(
@@ -420,9 +415,7 @@ $null = New-Item -ItemType Directory -Path $directory
 
 $previousPath = $env:PATH
 $previousPerl5Lib = $env:PERL5LIB
-$previousLoaderReady = $env:OPENKORE_WX_LOADER_READY
 $previousPerlBadLang = $env:PERL_BADLANG
-$previousParSslLibs = $env:OPENKORE_PAR_SSL_LIBS
 $env:PERL_BADLANG = '0'
 
 try {
@@ -452,7 +445,7 @@ try {
 
     $dllSearchDirs = Find-PerlLibrarySearchDirs -PerlExe $perlExe -PerlBin $perlBin -PerlDir $perlDir -DistRoot $distRoot
     $sslDlls = Find-SslLinkLibraries -PerlExe $perlExe -SearchDirs $dllSearchDirs
-    $env:OPENKORE_PAR_SSL_LIBS = (@($sslDlls | ForEach-Object { "-l `"$_`"" }) -join ' ')
+    $sslArguments = @($sslDlls | ForEach-Object { '-l'; $_ })
 
     $archive = Join-Path $directory 'PAR-Packer-1.064.tar.gz'
     $localCache = Find-LocalParPackerArchive -PerlExe $perlExe
@@ -538,18 +531,25 @@ try {
     }
 
     $env:PERL5LIB = if ($previousPerl5Lib) { "$overlay;$previousPerl5Lib" } else { $overlay }
-    $env:OPENKORE_WX_LOADER_READY = '1'
-
+    $buildExe = Join-Path $directory 'openkore.exe'
+    $arguments = @('-lib', 'src', '-M', 'LWP::Protocol::https', '-M', 'IO::Socket::SSL',
+        '-M', 'Net::SSLeay', '-M', 'Mozilla::CA') + $sslArguments + @(
+        '-o', $buildExe, 'start.pl', '--module', 'Wx::Perl::Packager', '--module', 'Wx',
+        '--module', 'Wx::', '--module', 'Win32::GUI', '--module', 'Win32::GUI::Constants',
+        '--module', 'Tk', '--module', 'Tk::', '--module', 'Win32::API')
     Push-Location $repo
     try {
-        Invoke-StreamedCommand -FilePath 'cmd.exe' -ArgumentList @('/d', '/c', $buildPath) -FailureMessage "$BuildScript failed"
+        Invoke-StreamedCommand -FilePath 'wxpar' -ArgumentList $arguments -FailureMessage 'wxpar failed'
+        if (-not (Test-Path -LiteralPath $buildExe -PathType Leaf) -or (Get-Item -LiteralPath $buildExe).Length -eq 0) {
+            throw 'wxpar did not produce an executable'
+        }
+        Invoke-StreamedCommand -FilePath $buildExe -ArgumentList @('--version') -FailureMessage 'Executable version check failed'
+        Move-Item -LiteralPath $buildExe -Destination (Join-Path $repo 'openkore.exe') -Force
     } finally { Pop-Location }
 } finally {
     $env:PATH = $previousPath
     $env:PERL5LIB = $previousPerl5Lib
-    $env:OPENKORE_WX_LOADER_READY = $previousLoaderReady
     if ($null -eq $previousPerlBadLang) { Remove-Item Env:PERL_BADLANG -ErrorAction SilentlyContinue } else { $env:PERL_BADLANG = $previousPerlBadLang }
-    if ($null -eq $previousParSslLibs) { Remove-Item Env:OPENKORE_PAR_SSL_LIBS -ErrorAction SilentlyContinue } else { $env:OPENKORE_PAR_SSL_LIBS = $previousParSslLibs }
     $target = [IO.Path]::GetFullPath($directory)
     if (-not $target.StartsWith($temp, [StringComparison]::OrdinalIgnoreCase) -or $target -eq $temp) { throw 'Invalid temporary directory' }
     if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
