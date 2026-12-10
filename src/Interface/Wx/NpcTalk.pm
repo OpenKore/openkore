@@ -230,13 +230,40 @@ sub npcTalk {
 	my $style;
 	for (@items) {
 		if (s/^\^([a-fA-F0-9]{2})([a-fA-F0-9]{2})([a-fA-F0-9]{2})//) {
-			$style = "$1$2$3";
-			$self->{chatLog}->addColor ($style, (hex $1), (hex $2), (hex $3)) unless $self->{chatLog}{styles}{$style};
+			my ($rgb, @color) = ("$1$2$3", hex($1), hex($2), hex($3));
+			$style = $rgb eq '000000' ? undef : $rgb;
+			if (defined $style && !$self->{chatLog}{styles}{$style}) {
+				$self->{chatLog}->addColor ($style, $self->_readableTextColor(@color));
+			}
 		}
 		$self->{chatLog}->add ($_, $style);
 	}
 	
 	$self->{chatLog}->add ("\n");
+}
+
+sub _luminance {
+	my @components = map {
+		my $channel = $_ / 255;
+		$channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
+	} @_;
+	return 0.2126 * $components[0] + 0.7152 * $components[1] + 0.0722 * $components[2];
+}
+
+sub _readableTextColor {
+	my ($self, @color) = @_;
+	my $background = $self->{chatLog}->GetBackgroundColour;
+	my $text = Wx::SystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT);
+	my $backgroundLuminance = _luminance($background->Red, $background->Green, $background->Blue);
+	my @foreground = ($text->Red, $text->Green, $text->Blue);
+	return @color if $backgroundLuminance >= _luminance(@foreground);
+
+	my @result = @color;
+	for my $step (1..4) {
+		last if (_luminance(@result) + 0.05) / ($backgroundLuminance + 0.05) >= 4.5;
+		@result = map { int(($color[$_] * (4 - $step) + $foreground[$_] * $step) / 4) } 0..2;
+	}
+	return @result;
 }
 
 sub npcContinue {
