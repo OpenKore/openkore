@@ -1017,7 +1017,7 @@ sub mainLoop_initialized {
 		my $type;
 		#$messageSender->encryptMessageID(\$data);
 		$outgoingClientMessages->add($data);
-		$messageSender->forwardClientPacket($_) for $messageSender->process(
+		$messageSender->sendToServer($_) for $messageSender->process(
 			$outgoingClientMessages, $clientPacketHandler
 		);
 	}

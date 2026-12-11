@@ -230,11 +230,6 @@ sub pinEncode {
 # void $messageSender->sendToServer(Bytes msg)
 #
 # Send a raw data to the server.
-sub forwardClientPacket {
-	my $self = shift;
-	return $self->sendToServer(@_);
-}
-
 sub sendToServer {
 	my ($self, $msg) = @_;
 	my $net = $self->{net};

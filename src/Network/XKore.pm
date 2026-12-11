@@ -631,7 +631,7 @@ sub onClientData {
 	# lengths in recvpackets, which per-frame handling does not depend on.
 	if ($config{XKore_clientStream} && !$currentClientKey && !$messageSender->{encryption}->{crypt_key_3}) {
 		$self->{tokenizer}->add($msg);
-		$messageSender->forwardClientPacket($_) for $messageSender->process(
+		$messageSender->sendToServer($_) for $messageSender->process(
 			$self->{tokenizer}, $clientPacketHandler
 		);
 		return;
@@ -648,7 +648,7 @@ sub onClientData {
 
 	$self->{tokenizer}->add($msg, 1);
 
-	$messageSender->forwardClientPacket($_) for $messageSender->process(
+	$messageSender->sendToServer($_) for $messageSender->process(
 		$self->{tokenizer}, $clientPacketHandler
 	);
 
