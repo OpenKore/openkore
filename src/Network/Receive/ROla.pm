@@ -34,6 +34,22 @@ sub new {
 		received_characters_info 082D
 		sync_received_characters 09A0
 		account_server_info 0C32
+		actor_exists 09FF
+		actor_status_active 0983
+		area_spell 08C7
+		character_status 0229
+		guild_name 016C
+		hotkeys 0B20
+		item_exists 009D
+		item_list_stackable 0B09
+		item_list_nonstackable 0B0A
+		map_property3 099B
+		party_hp_info 080E
+		party_users_info 0AE5
+		quest_all_list 0AFF
+		skills_list 0B32
+		sprite_change 01D7
+		stat_info 00B0
 	);
 
 	$self->{packet_lut}{$_} = $handlers{$_} for keys %handlers;
@@ -58,6 +74,10 @@ sub guild_name {
 	$char->{guild}{name} = $guildName;
 	$char->{guildID} = $guildID;
 	$char->{guild}{emblem} = $emblemID;
+	$char->{guild}{mode} = $mode;
+	$char->{guild}{is_master} = $args->{is_master};
+	$char->{guild}{interSID} = $args->{interSID};
+	$char->{guild}{master_char_id} = $args->{master_char_id} if exists $args->{master_char_id};
 
 	debug "guild name: $guildName\n";
 

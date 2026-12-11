@@ -891,6 +891,11 @@ sub received_characters_slots_info {
 # CHARACTER_INFO_NEO_UNION3 is based in charblocksize, check sub received_characters_unpackString
 sub received_characters {
 	my ($self, $args) = @_;
+	$charSvrSet{received_characters_switch} = $args->{switch} if $args->{switch};
+	if ($args->{switch} && $args->{switch} eq $self->{packet_lut}{received_characters} && $args->{RAW_MSG}) {
+		push @{$charSvrSet{xkore2_character_pages_raw}},
+			substr($args->{RAW_MSG}, 0, $args->{RAW_MSG_SIZE});
+	}
 	my $blockSize = $self->received_characters_blockSize();
 	my $char_info = $self->received_characters_unpackString;
 
@@ -975,6 +980,11 @@ sub received_characters {
 # total count: Server send from total pages until 1 page
 sub sync_received_characters {
 	my ($self, $args) = @_;
+	$charSvrSet{sync_received_characters_switch} = $args->{switch} if $args->{switch};
+	if ($args->{RAW_MSG}) {
+		push @{$charSvrSet{xkore2_character_bootstrap_raw}},
+			substr($args->{RAW_MSG}, 0, $args->{RAW_MSG_SIZE});
+	}
 
 	return unless (UNIVERSAL::isa($net, 'Network::DirectConnection'));
 
@@ -1082,6 +1092,13 @@ sub character_creation_failed {
 # CHARACTER_INFO_NEO_UNION3 and CHARACTER_INFO_NEO_UNION2 are based in charblocksize, check sub received_characters_unpackString
 sub received_characters_info {
 	my ($self, $args) = @_;
+	$charSvrSet{received_characters_info_switch} = $args->{switch} if $args->{switch};
+	$charSvrSet{xkore2_character_bootstrap_raw} = [];
+	$charSvrSet{xkore2_character_pages_raw} = [];
+	if ($args->{RAW_MSG}) {
+		push @{$charSvrSet{xkore2_character_bootstrap_raw}},
+			substr($args->{RAW_MSG}, 0, $args->{RAW_MSG_SIZE});
+	}
  	Scalar::Util::weaken(my $weak = $self);
 	my $timeout = {timeout => 6, time => time};
 
@@ -1725,6 +1742,8 @@ sub stat_info {
 	my ($self, $args) = @_;
 
 	return unless changeToInGameState;
+
+	$self->{xkore2_exp_switch} = $args->{switch} if $args->{switch} eq '0ACB';
 
 	my $actor = {
 		'00B0' => $char,
@@ -3480,6 +3499,8 @@ sub misc_config {
 sub misc_config_reply {
 	my ($self, $args) = @_;
 
+	$char->{misc_config}{$args->{type}} = $args->{flag} if $char;
+
 	if ( $args->{type} == CONFIG_OPEN_EQUIPMENT_WINDOW ) {
 		if ($args->{flag}) {
 			message T("Your Equipment information is now open to the public.\n");
@@ -3517,6 +3538,7 @@ sub misc_config_reply {
 
 sub show_eq_msg_self {
 	my ($self, $args) = @_;
+	$char->{show_eq} = $args->{type} ? 1 : 0 if $char;
 	if ($args->{type}) {
 		message T("Your Equipment information is now open to the public.\n");
 		} else {
@@ -4281,6 +4303,10 @@ sub marriage_partner_name {
 sub login_pin_code_request {
 	# This is ten second-level password login for 2013/3/29 upgrading of twRO
 	my ($self, $args) = @_;
+	if ($args->{RAW_MSG} && ref($charSvrSet{xkore2_character_bootstrap_raw}) eq 'ARRAY') {
+		push @{$charSvrSet{xkore2_character_bootstrap_raw}},
+			substr($args->{RAW_MSG}, 0, $args->{RAW_MSG_SIZE});
+	}
 
 	if ($args->{flag} ne 0 && ($config{XKore} eq "1" || $config{XKore} eq "3")) {
 		$timeout{master}{time} = time;
@@ -4384,6 +4410,7 @@ sub actor_status_active {
 	my ($self, $args) = @_;
 
 	return unless changeToInGameState();
+	$self->{packet_lut}{actor_status_active} = $args->{switch} if exists $args->{flag};
 
 	my ($type, $ID, $tick, $unknown1, $unknown2, $unknown3, $unknown4) = @{$args}{qw(type ID tick unknown1 unknown2 unknown3 unknown4)};
 	my $flag = (exists $args->{flag}) ? $args->{flag} : 1;
@@ -4430,6 +4457,11 @@ sub actor_status_active {
 #099B
 sub map_property3 {
 	my ($self, $args) = @_;
+	$field->{map_property} = {
+		switch     => $args->{switch},
+		type       => $args->{type},
+		info_table => $args->{info_table},
+	} if $field;
 
 	if ($config{'status_mapType'}){
 		$char->setStatus(@$_) for map {[$_->[1], $args->{type} == $_->[0]]}
@@ -4835,6 +4867,7 @@ sub _quest_normalize_time_window {
 
 sub quest_all_list {
 	my ( $self, $args ) = @_;
+	$self->{packet_lut}{quest_all_list} = $args->{switch};
 
 	my $offset = 0;
 
@@ -5523,6 +5556,7 @@ sub storage_item_removed {
 
 sub cart_items_stackable {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{cart_items_stackable} = $args->{switch};
 
 	$self->_items_list({
 		class => 'Actor::Item',
@@ -5536,6 +5570,7 @@ sub cart_items_stackable {
 
 sub cart_items_nonstackable {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{cart_items_nonstackable} = $args->{switch};
 
 	$self->_items_list({
 		class => 'Actor::Item',
@@ -5614,6 +5649,8 @@ sub cart_add_failed {
 sub inventory_items_stackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{inventory_items_stackable} = $args->{switch};
+	$char->{xkore2_inventory_stackable_packet} = $args->{RAW_MSG};
 
 	$self->_items_list({
 		class => 'Actor::Item',
@@ -5635,7 +5672,12 @@ sub inventory_items_stackable {
 
 sub item_list_start {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{item_list_start} = $args->{switch};
 	$current_item_list = $args->{type};
+	if ($args->{type} == INVTYPE_INVENTORY) {
+		$char->{xkore2_inventory_packets} = [$args->{RAW_MSG}];
+		$char->{xkore2_inventory_complete} = 0;
+	}
 
 	debug "Starting Item List. ID: $args->{type}". ($args->{name} ? " ($args->{name})\n" : "\n"), "info";
 
@@ -5653,6 +5695,10 @@ sub item_list_start {
 sub item_list_stackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{item_list_stackable} = $args->{switch};
+	if ($args->{type} == INVTYPE_INVENTORY && ref $char->{xkore2_inventory_packets} eq 'ARRAY') {
+		push @{$char->{xkore2_inventory_packets}}, $args->{RAW_MSG};
+	}
 
 	my $arguments = {
 		class => 'Actor::Item',
@@ -5695,6 +5741,10 @@ sub item_list_stackable {
 sub item_list_nonstackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{item_list_nonstackable} = $args->{switch};
+	if ($args->{type} == INVTYPE_INVENTORY && ref $char->{xkore2_inventory_packets} eq 'ARRAY') {
+		push @{$char->{xkore2_inventory_packets}}, $args->{RAW_MSG};
+	}
 
 	my $arguments = {
 		class => 'Actor::Item',
@@ -5749,6 +5799,11 @@ sub item_list_nonstackable {
 
 sub item_list_end {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{item_list_end} = $args->{switch};
+	if ($args->{type} == INVTYPE_INVENTORY && ref $char->{xkore2_inventory_packets} eq 'ARRAY') {
+		push @{$char->{xkore2_inventory_packets}}, $args->{RAW_MSG};
+		$char->{xkore2_inventory_complete} = 1;
+	}
 	debug TF("Ending Item List. ID: %s\n", $args->{type}), "info";
 	if ( $args->{type} == INVTYPE_INVENTORY ) {
 		$char->inventory->onitemListEnd();
@@ -7102,6 +7157,7 @@ sub guild_members_title_list {
 #     &0x10 = allow expel
 sub guild_name {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{guild_name} = $args->{switch};
 
 	my $guildID = $args->{guildID};
 	my $emblemID = $args->{emblemID};
@@ -7110,6 +7166,10 @@ sub guild_name {
 	$char->{guild}{name} = $guildName;
 	$char->{guildID} = $guildID;
 	$char->{guild}{emblem} = $emblemID;
+	$char->{guild}{mode} = $mode;
+	$char->{guild}{is_master} = $args->{is_master};
+	$char->{guild}{interSID} = $args->{interSID};
+	$char->{guild}{master_char_id} = $args->{master_char_id} if exists $args->{master_char_id};
 
 	debug "guild name: $guildName\n";
 
@@ -7311,6 +7371,10 @@ sub guild_notice {
 	my ($self, $args) = @_;
 	stripLanguageCode(\$args->{subject});
 	stripLanguageCode(\$args->{notice});
+	if ($char) {
+		$char->{guild}{notice_subject} = $args->{subject};
+		$char->{guild}{notice} = $args->{notice};
+	}
 	# don't show the huge guildmessage notice if there is none
 	# the client does something similar to this...
 	if ($args->{subject} || $args->{notice}) {
@@ -8666,10 +8730,15 @@ sub received_login_token {
 # this info will be sent to xkore 2 clients
 sub hotkeys {
 	my ($self, $args) = @_;
+	$self->{packet_lut}{hotkeys} = $args->{switch};
 	undef $hotkeyList;
 	my $msg;
 
-	# TODO: implement this: $hotkeyList->{rotate} = $args->{rotate} if $args->{rotate};
+	my $tab = $args->{tab} || 0;
+	my @tab_hotkeys;
+	if ($char) {
+		$char->{hotkeys}{rotate} = $args->{rotate} if exists $args->{rotate};
+	}
 	$msg .= center(" " . T("Hotkeys") . " ", 79, '-') . "\n";
 	$msg .=	swrite(sprintf("\@%s \@%s \@%s \@%s", ('>'x3), ('<'x30), ('<'x5), ('>'x3)),
 			["#", T("Name"), T("Type"), T("Lv")]);
@@ -8677,12 +8746,14 @@ sub hotkeys {
 	my $j = 0;
 	for (my $i = 0; $i < length($args->{hotkeys}); $i += 7) {
 		@{$hotkeyList->[$j]}{qw(type ID lv)} = unpack('C V v', substr($args->{hotkeys}, $i, 7));
+		$tab_hotkeys[$j] = { %{$hotkeyList->[$j]} };
 		$msg .= swrite(sprintf("\@%s \@%s \@%s \@%s", ('>'x3), ('<'x30), ('<'x5), ('>'x3)),
 			[$j, $hotkeyList->[$j]->{type} ? Skill->new(idn => $hotkeyList->[$j]->{ID})->getName() : itemNameSimple($hotkeyList->[$j]->{ID}),
 			$hotkeyList->[$j]->{type} ? T("skill") : T("item"),
 			$hotkeyList->[$j]->{lv}]);
 		$j++;
 	}
+	$char->{hotkeys}{tabs}{$tab} = \@tab_hotkeys if $char;
 	$msg .= sprintf("%s\n", ('-'x79));
 	debug($msg, "list");
 }
@@ -8947,6 +9018,7 @@ sub party_leader {
 sub party_hp_info {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{party_hp_info} = $args->{switch};
 	my $ID = $args->{ID};
 
 	if ($char->{party}{users}{$ID}) {
@@ -9088,6 +9160,7 @@ sub party_show_picker {
 sub party_users_info {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{party_users_info} = $args->{switch};
 
 	my $player_info;
 
@@ -9366,6 +9439,7 @@ sub rodex_read_mail {
 
 sub unread_rodex {
 	my ( $self, $args ) = @_;
+	$char->{unread_rodex} = $args->{show} ? 1 : 0 if $char;
 	return unless $args->{show};
 	message T("You have new unread rodex mails.\n");
 	Plugins::callHook('rodex_unread_mail');
@@ -10076,6 +10150,7 @@ sub skills_list {
 
 	my $skillsIDref;
 	if ($ownerType == Skill::OWNER_CHAR()) {
+		$self->{packet_lut}{skills_list} = $args->{switch};
 		$skillsIDref = \@skillsID;
 		delete @{$char->{skills}}{@$skillsIDref};
 	} elsif ($ownerType == Skill::OWNER_HOMUN()) {
@@ -11470,13 +11545,17 @@ sub equip_switch_run_res {
 # 0A9B <length>.W { <index>.W <position>.L }*
 sub equip_switch_log {
 	my ($self, $args) = @_;
+	my @entries;
+	$char->{eqswitch} = {} if $char;
 	for (my $i = 0; $i < length($args->{log}); $i+= 6) {
 		my ($index, $position) = unpack('a2 V', substr($args->{log}, $i, 6));
+		push @entries, { index => $index, position => $position };
 		my $item = $char->inventory->getByID($index);
 		foreach my $slot (grep { $_ & $position } keys %equipSlot_lut) {
 			$char->{eqswitch}{$equipSlot_lut{$slot}} = $item;
 		}
 	}
+	$char->{eqswitch_entries} = \@entries if $char;
 }
 
 # 02EF
@@ -13257,6 +13336,286 @@ sub notify_accessible_mapname {
 	}
 
 	$messageSender->sendSelectAccessibleMapname($map_index);
+}
+
+sub _reconstruct_items_list {
+	my ($self, $args, $descriptor, $header_len) = @_;
+	return unless ref $args->{items} eq 'ARRAY' && $descriptor;
+
+	my $item_info = '';
+	for my $item (@{$args->{items}}) {
+		my @vals = map {
+			if ($_ eq 'ID' || $_ eq 'cards' || $_ eq 'options') {
+				$item->{$_} // '';
+			} elsif ($_ eq 'identified') {
+				defined $item->{identified} ? $item->{identified} : 1;
+			} else {
+				$item->{$_} // 0;
+			}
+		} @{$descriptor->{keys}};
+		$item_info .= pack($descriptor->{types}, @vals);
+	}
+
+	$args->{itemInfo} = $item_info;
+	$args->{len} = $header_len + length($item_info);
+}
+
+sub reconstruct_item_list_stackable {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	$self->_reconstruct_items_list($args, $self->items_stackable({ switch => $switch }), 5);
+}
+
+sub reconstruct_item_list_nonstackable {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	$self->_reconstruct_items_list($args, $self->items_nonstackable({ switch => $switch }), 5);
+}
+
+sub reconstruct_inventory_items_stackable {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	$self->_reconstruct_items_list($args, $self->items_stackable({ switch => $switch }), 4);
+}
+
+sub reconstruct_inventory_items_nonstackable {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	$self->_reconstruct_items_list($args, $self->items_nonstackable({ switch => $switch }), 4);
+}
+
+sub reconstruct_cart_items_stackable {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	$self->_reconstruct_items_list($args, $self->items_stackable({ switch => $switch }), 4);
+}
+
+sub reconstruct_cart_items_nonstackable {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	$self->_reconstruct_items_list($args, $self->items_nonstackable({ switch => $switch }), 4);
+}
+
+sub reconstruct_skills_list {
+	my ($self, $args) = @_;
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	my $payload = '';
+
+	for my $skill (@{$args->{skills} || []}) {
+		if ($switch eq '0B32') {
+			$payload .= pack('v V v3 C v',
+				$skill->{ID} || 0,
+				$skill->{targetType} || 0,
+				$skill->{lv} || 0,
+				$skill->{sp} || 0,
+				$skill->{range} || 0,
+				$skill->{up} || 0,
+				$skill->{lv2} || 0,
+			);
+		} else {
+			$payload .= pack('v V v3 Z24 C',
+				$skill->{ID} || 0,
+				$skill->{targetType} || 0,
+				$skill->{lv} || 0,
+				$skill->{sp} || 0,
+				$skill->{range} || 0,
+				$skill->{handle} || '',
+				$skill->{up} || 0,
+			);
+		}
+	}
+
+	$args->{__raw_payload} = pack('v a*', 4 + length($payload), $payload);
+}
+
+sub reconstruct_hotkeys {
+	my ($self, $args) = @_;
+	return if defined $args->{hotkeys};
+
+	my $hotkeys_bin = '';
+	for my $hotkey (@{$args->{hotkeys_list} || []}) {
+		$hotkeys_bin .= pack('C V v',
+			$hotkey->{type} || 0,
+			$hotkey->{ID} || 0,
+			$hotkey->{lv} || 0,
+		);
+	}
+
+	$args->{hotkeys} = $hotkeys_bin;
+	$args->{rotate} //= 0;
+	$args->{tab} //= 0;
+}
+
+sub reconstruct_party_users_info {
+	my ($self, $args) = @_;
+	return if defined $args->{playerInfo};
+
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	my $player_info = '';
+
+	for my $member (@{$args->{members} || []}) {
+		my $id_bytes = (defined $member->{ID} && length($member->{ID}) == 4)
+			? $member->{ID}
+			: pack('V', $member->{ID} || 0);
+		my $admin_flag = $member->{admin} ? 0 : 1;
+		my $offline_flag = $member->{online} ? 0 : 1;
+
+		if ($switch eq '0AE5') {
+			$player_info .= pack('a4 V Z24 Z16 C2 v2',
+				$id_bytes,
+				$member->{GID} || 0,
+				$member->{name} // '',
+				$member->{map} // '',
+				$admin_flag,
+				$offline_flag,
+				$member->{jobID} || 0,
+				$member->{lv} || 0,
+			);
+		} elsif ($switch eq '0A44') {
+			$player_info .= pack('a4 Z24 Z16 C2 v2',
+				$id_bytes,
+				$member->{name} // '',
+				$member->{map} // '',
+				$admin_flag,
+				$offline_flag,
+				$member->{jobID} || 0,
+				$member->{lv} || 0,
+			);
+		} else {
+			$player_info .= pack('a4 Z24 Z16 C2',
+				$id_bytes,
+				$member->{name} // '',
+				$member->{map} // '',
+				$admin_flag,
+				$offline_flag,
+			);
+		}
+	}
+
+	$args->{playerInfo} = $player_info;
+	$args->{len} = 28 + length($player_info);
+}
+
+sub reconstruct_quest_all_list {
+	my ($self, $args) = @_;
+	return if defined $args->{message};
+
+	my $switch = $self->{packet_lut}{$args->{switch}} || $args->{switch};
+	my $message = '';
+	my $count = 0;
+
+	for my $quest (@{$args->{quests} || []}) {
+		if ($switch eq '02B1') {
+			$message .= pack('V C', $quest->{quest_id} || 0, $quest->{active} || 0);
+		} else {
+			my @missions = @{$quest->{missions_list} || []};
+			$message .= pack('V C V2 v',
+				$quest->{quest_id} || 0,
+				$quest->{active} || 0,
+				$quest->{time_expire} || 0,
+				$quest->{time_start} || 0,
+				scalar(@missions),
+			);
+			for my $m (@missions) {
+				if ($switch eq '097A') {
+					$message .= pack('V v2 Z24',
+						$m->{mob_id} || 0,
+						$m->{mob_count} || 0,
+						$m->{mob_goal} || 0,
+						$m->{mob_name_original} // '',
+					);
+				} elsif ($switch eq '09F8') {
+					$message .= pack('V3 v4 Z24',
+						$m->{hunt_id} || 0,
+						$m->{mob_type} || 0,
+						$m->{mob_id} || 0,
+						$m->{min_level} || 0,
+						$m->{max_level} || 0,
+						$m->{mob_count} || 0,
+						$m->{mob_goal} || 0,
+						$m->{mob_name_original} // '',
+					);
+				} else {
+					$message .= pack('V4 v4 Z24',
+						$m->{hunt_id} || 0,
+						$m->{hunt_id_cont} || 0,
+						$m->{mob_type} || 0,
+						$m->{mob_id} || 0,
+						$m->{min_level} || 0,
+						$m->{max_level} || 0,
+						$m->{mob_count} || 0,
+						$m->{mob_goal} || 0,
+						$m->{mob_name_original} // '',
+					);
+				}
+			}
+		}
+		$count++;
+	}
+
+	$args->{quest_amount} = $count;
+	$args->{message} = $message;
+	$args->{len} = 8 + length($message);
+}
+
+sub reconstruct_quest_all_mission {
+	my ($self, $args) = @_;
+	return if defined $args->{message};
+
+	my $message = '';
+	my $count = 0;
+
+	for my $quest (@{$args->{quests} || []}) {
+		my @missions = @{$quest->{missions_list} || []};
+		my $tmp = '';
+		my $mi = 0;
+		for my $m (@missions) {
+			$tmp .= pack('V v Z24',
+				$m->{mob_id} || 0,
+				$m->{mob_count} || 0,
+				$m->{mob_name_original} // '',
+			);
+			$mi++;
+		}
+		$message .= pack('V3 v a90',
+			$quest->{quest_id} || 0,
+			$quest->{time_start} || 0,
+			$quest->{time_expire} || 0,
+			$mi,
+			$tmp,
+		);
+		$count++;
+	}
+
+	$args->{mission_amount} = $count;
+	$args->{message} = $message;
+	$args->{len} = 8 + length($message);
+}
+
+sub reconstruct_friend_list {
+	my ($self, $args) = @_;
+	my $entry_size = $args->{entry_size} || $self->{friendListEntrySize} || 32;
+	my $payload = '';
+
+	for my $friend (@{$args->{friends} || []}) {
+		$payload .= pack('a4 a4', $friend->{accountID} // '', $friend->{charID} // '');
+		$payload .= pack('Z24', $friend->{name} // '') if $entry_size == 32;
+	}
+
+	$args->{__raw_payload} = pack('v a*', 4 + length($payload), $payload);
+}
+
+sub reconstruct_equip_switch_log {
+	my ($self, $args) = @_;
+	return if defined $args->{log};
+
+	my $log = '';
+	for my $entry (@{$args->{entries} || []}) {
+		$log .= pack('a2 V', $entry->{index} // '', $entry->{position} || 0);
+	}
+
+	$args->{log} = $log;
+	$args->{len} = 4 + length($log);
 }
 
 1;
