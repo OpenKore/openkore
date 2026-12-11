@@ -23,6 +23,7 @@ sub new {
 	);
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
 	$self->{packet_list}{$_} = ['roza_control'] for qw(0860 0862 0863 0864 0866 0867 0868 0869);
+	$self->{packet_list}{$_} = ['roza_unparsed'] for qw(0BC9 0BF2 0C05 0C80);
 	return $self;
 }
 
@@ -48,6 +49,7 @@ sub parse_roza_staff_notice {
 }
 sub roza_staff_notice { my ($self, $args) = @_; $self->system_chat($args); }
 sub roza_control { }
+sub roza_unparsed { }
 
 sub parse_item_appeared {
 	my ($self, $args) = @_;
