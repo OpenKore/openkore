@@ -53,15 +53,3 @@ test_makefile_python.sh
 test_windows_launchers.ps1
 XConfTest.pm
 XSToolsCompileTest.pl
-roza-control-passthrough.t
-roza-client-forward.t
-roza-client-forward-ingame.t
-roza-equip-missing-item.t
-roza-ground-item-flow.t
-roza-item-announcement.t
-roza-megaphone.t
-roza-npc-bubble.t
-roza-npc-close-dialog2.t
-roza-profile-isolation.t
-roza-send-observation.t
-roza-staff-notice.t

@@ -160,7 +160,7 @@ port 6900
 serverType ROza
 serverEncoding UTF-8
 charBlockSize 175
-addTableFolders kRO/ZeroAmericas;kRO/Zero;kRO
+addTableFolders ROza;kRO/Zero;kRO
 pinCode 1
 field_tu_ac01_a iz_ac01_a
 
@@ -170,7 +170,7 @@ port 6900
 serverType ROza
 serverEncoding UTF-8
 charBlockSize 175
-addTableFolders kRO/ZeroAmericas;kRO/Zero;kRO
+addTableFolders ROza;kRO/Zero;kRO
 pinCode 1
 field_tu_ac01_a iz_ac01_a
 
