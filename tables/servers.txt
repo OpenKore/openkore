@@ -162,6 +162,7 @@ serverEncoding UTF-8
 charBlockSize 175
 addTableFolders ROza;kRO/Zero;kRO
 pinCode 1
+itemListType 1
 
 [ROza - NA]
 ip txlive-roz.gnjoyamericas.com
@@ -171,6 +172,7 @@ serverEncoding UTF-8
 charBlockSize 175
 addTableFolders ROza;kRO/Zero;kRO
 pinCode 1
+itemListType 1
 
 # http://roz.gnjoy.com/
 [Korea - kRO: Zero]
