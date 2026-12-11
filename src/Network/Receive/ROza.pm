@@ -2,10 +2,6 @@ package Network::Receive::ROza;
 
 use strict;
 use base qw(Network::Receive::Zero);
-use Globals qw($field $char %ai_v);
-use Log qw(warning);
-use Scalar::Util qw(blessed);
-use bytes ();
 
 sub new {
 	my ($class) = @_;
@@ -40,29 +36,9 @@ sub new {
 	return $self;
 }
 
-sub parse_roza_megaphone {
-	my ($self, $args) = @_;
-	my $raw = $args->{RAW_MSG};
-	unless (defined($raw) && bytes::length($raw) >= 49 && defined($args->{len})
-		&& $args->{len} == bytes::length($raw) && substr($raw, -1) eq "\0") {
-		$args->{return} = 1;
-		warning "Ignoring invalid ROza Megaphone packet.\n", 'connection';
-	}
-}
-
 sub roza_megaphone {
 	my ($self, $args) = @_;
 	$self->system_chat($args);
-}
-
-sub parse_roza_staff_notice {
-	my ($self, $args) = @_;
-	my $raw = $args->{RAW_MSG};
-	unless (defined($raw) && bytes::length($raw) >= 37 && defined($args->{len})
-		&& $args->{len} == bytes::length($raw)) {
-		$args->{return} = 1;
-		warning "Ignoring invalid ROza staff notice.\n", 'connection';
-	}
 }
 
 sub roza_staff_notice {
@@ -71,47 +47,6 @@ sub roza_staff_notice {
 }
 
 sub roza_unparsed {
-}
-
-sub parse_item_appeared {
-	my ($self, $args) = @_;
-	return unless $args->{switch} eq '0C29';
-	my $valid = defined($args->{RAW_MSG}) && bytes::length($args->{RAW_MSG}) == 26
-		&& defined($args->{RAW_MSG_SIZE}) && $args->{RAW_MSG_SIZE} == 26
-		&& defined($args->{len}) && $args->{len} == 26
-		&& defined($args->{ID}) && bytes::length($args->{ID}) == 4 && $args->{ID} ne "\0" x 4
-		&& $args->{nameID} && $args->{amount} && defined($args->{x}) && defined($args->{y});
-	$valid = 0 if $valid && blessed($field) && $field->can('isOffMap') && $field->isOffMap($args->{x}, $args->{y});
-	unless ($valid) {
-		$args->{return} = 1;
-		warning "Ignoring unsupported or invalid ROza ground item packet.\n", 'connection';
-	}
-}
-
-sub _known_inventory_item {
-	my ($args) = @_;
-	return unless $char && ref($args) eq 'HASH' && defined $args->{ID};
-	my $item = $char->inventory->getByID($args->{ID});
-	return blessed($item) && $item->isa('Actor::Item') ? $item : undef;
-}
-
-sub equip_item {
-	my ($self, $args) = @_;
-	unless (_known_inventory_item($args)) {
-		warning "Cannot update equipment: item is absent from the OpenKore inventory.\n", 'inventory';
-		$ai_v{temp}{waitForEquip}-- if $ai_v{temp}{waitForEquip};
-		return;
-	}
-	return $self->SUPER::equip_item($args);
-}
-
-sub unequip_item {
-	my ($self, $args) = @_;
-	unless (_known_inventory_item($args)) {
-		warning "Cannot update equipment: item is absent from the OpenKore inventory.\n", 'inventory';
-		return;
-	}
-	return $self->SUPER::unequip_item($args);
 }
 
 1;
