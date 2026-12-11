@@ -14,24 +14,15 @@ sub new {
 		'02FB' => [ 'roza_staff_notice',   'v x32 Z*',               [qw(len message)] ],
 		'02FC' => [ 'roza_megaphone',      'v x20 Z24 Z*',           [qw(len sender message)] ],
 		'07FD' => [ 'special_item_obtain', 'v C V c/Z a*',           [qw(len type nameID holder etc)] ],
-		'0860' => [ 'roza_unparsed' ],
-		'0862' => [ 'roza_unparsed' ],
-		'0863' => [ 'roza_unparsed' ],
-		'0864' => [ 'roza_unparsed' ],
-		'0866' => [ 'roza_unparsed' ],
-		'0867' => [ 'roza_unparsed' ],
-		'0868' => [ 'roza_unparsed' ],
-		'0869' => [ 'roza_unparsed' ],
 		'0ADD' => [ 'item_appeared',       'a4 V v C v2 C2 v C v',   [qw(ID nameID type identified x y subx suby amount show_effect effect_type)] ],
-		'0BC9' => [ 'roza_unparsed' ],
-		'0BF2' => [ 'roza_unparsed' ],
-		'0C05' => [ 'roza_unparsed' ],
 		'0C08' => [ 'npc_talk_close',      'a4',                     [qw(ID)] ],
 		'0C29' => [ 'item_appeared',       'v a4 V v C v2 C2 v C v', [qw(len ID nameID type identified x y subx suby amount show_effect effect_type)] ],
-		'0C80' => [ 'roza_unparsed' ],
 	);
 
+	my @roza_unparsed = qw(0860 0862 0863 0864 0866 0867 0868 0869 0BC9 0BF2 0C05 0C80);
+
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
+	$self->{packet_list}{$_} = [ 'roza_unparsed' ] for @roza_unparsed;
 
 	return $self;
 }
