@@ -1,6 +1,4 @@
-# Experimental ROza receive table based on ROla.
-# 0BF2, 0C05, 0000 and 0C80 retain previous ROza settings;
-# these overrides and other ROla lengths require ROza validation.
+# Experimental ROza receive table; some packet lengths require validation.
 0064 55
 0065 17
 0066 3
