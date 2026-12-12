@@ -1,0 +1,1120 @@
+1@ant01.rsw#Ant Hell
+1@begi.rsw#Poring Village
+1@gat.rsw#Inside the Suspicious Portal
+1@nraid.rsw#Nordfeld Defense Battle
+1@orcs.rsw#Orc Underground Cave
+1@pbs.rsw#Baby Shark's Playground
+1@sewb2.rsw#Culvert
+alb2trea.rsw#Island Near the Shipwreck
+alb_ship.rsw#Inside Alberta Ship
+alberta.rsw#Alberta, the Port City
+alberta_in.rsw#Inside Alberta
+alde_alche.rsw#Alchemist Job Change
+alde_d01_a.rsw#Clock Tower B1F
+alde_d01_b.rsw#Clock Tower B1F
+alde_d01_c.rsw#Clock Tower B1F
+alde_d01_d.rsw#Clock Tower B1F
+alde_d01_y.rsw#Clock Tower B1F
+alde_d01_z.rsw#Clock Tower B1F
+alde_d02_a.rsw#Clock Tower B2F
+alde_d02_b.rsw#Clock Tower B2F
+alde_d02_c.rsw#Clock Tower B2F
+alde_d02_d.rsw#Clock Tower B2F
+alde_d02_y.rsw#Clock Tower B2F
+alde_d02_z.rsw#Clock Tower B2F
+alde_d03_a.rsw#Clock Tower B3F
+alde_d03_b.rsw#Clock Tower B3F
+alde_d03_c.rsw#Clock Tower B3F
+alde_d03_d.rsw#Clock Tower B3F
+alde_d03_y.rsw#Clock Tower B3F
+alde_d03_z.rsw#Clock Tower B3F
+alde_d04_a.rsw#Clock Tower B4F
+alde_d04_b.rsw#Clock Tower B4F
+alde_d04_c.rsw#Clock Tower B4F
+alde_d04_d.rsw#Clock Tower B4F
+alde_d04_y.rsw#Clock Tower B4F
+alde_d04_z.rsw#Clock Tower B4F
+alde_dun01.rsw#Clock Tower B1F
+alde_dun02.rsw#Clock Tower B2F
+alde_dun03.rsw#Clock Tower B3F
+alde_dun04.rsw#Clock Tower B4F
+alde_gld.rsw#Luina, the Satellite City
+aldeba_in.rsw#Inside Al De Baran
+aldebaran.rsw#Al De Baran, the Border City
+aldeg_cas01.rsw#Neuschwanstein
+aldeg_cas02.rsw#Hohenschwangau
+aldeg_cas03.rsw#Nuernberg
+aldeg_cas04.rsw#Wuerzburg
+aldeg_cas05.rsw#Rothenburg
+an_d01_a.rsw#Ant Hell 1F
+an_d01_b.rsw#Ant Hell 1F
+an_d01_c.rsw#Ant Hell 1F
+an_d01_d.rsw#Ant Hell 1F
+an_d01_y.rsw#Ant Hell 1F
+an_d01_z.rsw#Ant Hell 1F
+an_d02_a.rsw#Ant Hell 2F
+an_d02_b.rsw#Ant Hell 2F
+an_d02_c.rsw#Ant Hell 2F
+an_d02_d.rsw#Ant Hell 2F
+an_d02_y.rsw#Ant Hell 2F
+an_d02_z.rsw#Ant Hell 2F
+anthell01.rsw#Ant Hell 1F
+anthell02.rsw#Ant Hell 2F
+b_gef_d01.rsw#Geffen Dungeon B2F
+b_gef_d01_z.rsw#Geffen Dungeon B2F
+b_gef_d02.rsw#Geffen Dungeon B3F
+b_gef_d02_y.rsw#Geffen Dungeon B3F
+b_gef_d02_z.rsw#Geffen Dungeon B3F
+b_gef_f03.rsw#Geffen Field
+b_gef_f03_z.rsw#Geffen Field
+b_gef_f10.rsw#Orc Village
+b_gef_f10_z.rsw#Orc Village
+b_maz_d03.rsw#Labyrinth Forest 3F
+b_maz_d03_z.rsw#Labyrinth Forest 3F
+b_pay_d04.rsw#Payon Cave 5F (Abandoned Village)
+b_pay_d04_z.rsw#Payon Cave 5F (Abandoned Village)
+b_prt_d04.rsw#Culvert 4F
+b_prt_d04_z.rsw#Culvert 4F
+b_pry_d04.rsw#Pyramid 4F
+b_pry_d04_z.rsw#Pyramid 4F
+b_pry_d06.rsw#Pyramid B2F
+b_pry_d06_z.rsw#Pyramid B2F
+bea_d01_a.rsw#West Cave Karu
+bea_d01_b.rsw#West Cave Karu
+bea_d01_z.rsw#West Cave Karu
+bea_d02_a.rsw#Northern Cave Luanda
+bea_d02_b.rsw#Northern Cave Luanda
+bea_d02_c.rsw#Northern Cave Luanda
+bea_d02_d.rsw#Northern Cave Luanda
+bea_d02_y.rsw#Northern Cave Luanda
+bea_d02_z.rsw#Northern Cave Luanda
+bea_d03_a.rsw#Eastern Cave Mao
+bea_d03_b.rsw#Eastern Cave Mao
+bea_d03_c.rsw#Eastern Cave Mao
+bea_d03_d.rsw#Eastern Cave Mao
+bea_d03_y.rsw#Eastern Cave Mao
+bea_d03_z.rsw#Eastern Cave Mao
+beach_dun.rsw#Western Cave Karu
+beach_dun2.rsw#Northern Cave Luanda
+beach_dun3.rsw#East Cave Mao
+c_tower1.rsw#Clock Tower 1F
+c_tower2.rsw#Clock Tower 2F
+c_tower3.rsw#Clock Tower 3F
+c_tower4.rsw#Clock Tower 4F
+clb_kuma.rsw#Kumamoto Experience Farm
+cmd_f01_a.rsw#Papuchicha Forest
+cmd_f01_b.rsw#Papuchicha Forest
+cmd_f01_c.rsw#Papuchicha Forest
+cmd_f01_d.rsw#Papuchicha Forest
+cmd_f01_y.rsw#Papuchicha Forest
+cmd_f01_z.rsw#Papuchicha Forest
+cmd_f02_a.rsw#Kokomo Beach
+cmd_f02_b.rsw#Kokomo Beach
+cmd_f02_c.rsw#Kokomo Beach
+cmd_f02_d.rsw#Kokomo Beach
+cmd_f02_y.rsw#Kokomo Beach
+cmd_f02_z.rsw#Kokomo Beach
+cmd_f03_a.rsw#Zenhai Marsh
+cmd_f03_b.rsw#Zenhai Marsh
+cmd_f03_c.rsw#Zenhai Marsh
+cmd_f03_d.rsw#Zenhai Marsh
+cmd_f03_y.rsw#Zenhai Marsh
+cmd_f03_z.rsw#Zenhai Marsh
+cmd_f04_a.rsw#Kokomo Beach
+cmd_f04_b.rsw#Kokomo Beach
+cmd_f04_c.rsw#Kokomo Beach
+cmd_f04_d.rsw#Kokomo Beach
+cmd_f04_y.rsw#Kokomo Beach
+cmd_f04_z.rsw#Kokomo Beach
+cmd_f06_a.rsw#Fortress Saint Darmain, West Side
+cmd_f06_b.rsw#Fortress Saint Darmain, West Side
+cmd_f06_c.rsw#Fortress Saint Darmain, West Side
+cmd_f06_d.rsw#Fortress Saint Darmain, West Side
+cmd_f06_y.rsw#Fortress Saint Darmain, West Side
+cmd_f06_z.rsw#Fortress Saint Darmain, West Side
+cmd_f07_a.rsw#Pharos Lighthouse
+cmd_f07_b.rsw#Pharos Lighthouse
+cmd_f07_c.rsw#Pharos Lighthouse
+cmd_f07_d.rsw#Pharos Lighthouse
+cmd_f07_y.rsw#Pharos Lighthouse
+cmd_f07_z.rsw#Pharos Lighthouse
+cmd_f08_a.rsw#Fortress Saint Darmain, East Side
+cmd_f08_b.rsw#Fortress Saint Darmain, East Side
+cmd_f08_c.rsw#Fortress Saint Darmain, East Side
+cmd_f08_d.rsw#Fortress Saint Darmain, East Side
+cmd_f08_y.rsw#Fortress Saint Darmain, East Side
+cmd_f08_z.rsw#Fortress Saint Darmain, East Side
+cmd_f09_a.rsw#Fortress Saint Darmain, South Side
+cmd_f09_b.rsw#Fortress Saint Darmain, South Side
+cmd_f09_c.rsw#Fortress Saint Darmain, South Side
+cmd_f09_d.rsw#Fortress Saint Darmain, South Side
+cmd_f09_y.rsw#Fortress Saint Darmain, South Side
+cmd_f09_z.rsw#Fortress Saint Darmain, South Side
+cmd_fild01.rsw#Papuchicha Forest
+cmd_fild02.rsw#Kokomo Beach
+cmd_fild03.rsw#Zenhai Marsh
+cmd_fild04.rsw#Kokomo Beach
+cmd_fild06.rsw#Fortress Saint Darmain, West Side
+cmd_fild07.rsw#Pharos Lighthouse
+cmd_fild08.rsw#Fortress Saint Darmain, East Side
+cmd_fild09.rsw#Fortress Saint Darmain, South Side
+cmd_in01.rsw#Inside Comodo
+cmd_in02.rsw#Inside Comodo
+comodo.rsw#Comodo, the Beach Town
+gef_d00_a.rsw#Geffen Dungeon B1F
+gef_d00_b.rsw#Geffen Dungeon B1F
+gef_d00_c.rsw#Geffen Dungeon B1F
+gef_d00_d.rsw#Geffen Dungeon B1F
+gef_d00_y.rsw#Geffen Dungeon B1F
+gef_d00_z.rsw#Geffen Dungeon B1F
+gef_d01_a.rsw#Geffen Dungeon B2F
+gef_d01_b.rsw#Geffen Dungeon B2F
+gef_d01_c.rsw#Geffen Dungeon B2F
+gef_d01_d.rsw#Geffen Dungeon B2F
+gef_d01_y.rsw#Geffen Dungeon B2F
+gef_d01_z.rsw#Geffen Dungeon B2F
+gef_d02_a.rsw#Geffen Dungeon B3F
+gef_d02_b.rsw#Geffen Dungeon B3F
+gef_d02_c.rsw#Geffen Dungeon B3F
+gef_d02_d.rsw#Geffen Dungeon B3F
+gef_d02_y.rsw#Geffen Dungeon B3F
+gef_d02_z.rsw#Geffen Dungeon B3F
+gef_dun00.rsw#Geffen Dungeon B1F
+gef_dun01.rsw#Geffen Dungeon B2F
+gef_dun02.rsw#Geffen Dungeon B3F
+gef_f00_a.rsw#Geffen Field
+gef_f00_b.rsw#Geffen Field
+gef_f00_c.rsw#Geffen Field
+gef_f00_d.rsw#Geffen Field
+gef_f00_y.rsw#Geffen Field
+gef_f00_z.rsw#Geffen Field
+gef_f01_a.rsw#Geffen Field
+gef_f01_b.rsw#Geffen Field
+gef_f01_c.rsw#Geffen Field
+gef_f01_d.rsw#Geffen Field
+gef_f01_y.rsw#Geffen Field
+gef_f01_z.rsw#Geffen Field
+gef_f02_a.rsw#Geffen Field
+gef_f02_b.rsw#Geffen Field
+gef_f02_c.rsw#Geffen Field
+gef_f02_d.rsw#Geffen Field
+gef_f02_y.rsw#Geffen Field
+gef_f02_z.rsw#Geffen Field
+gef_f03_a.rsw#Geffen Field
+gef_f03_b.rsw#Geffen Field
+gef_f03_c.rsw#Geffen Field
+gef_f03_d.rsw#Geffen Field
+gef_f03_y.rsw#Geffen Field
+gef_f03_z.rsw#Geffen Field
+gef_f04_a.rsw#Geffen Field
+gef_f04_b.rsw#Geffen Field
+gef_f04_c.rsw#Geffen Field
+gef_f04_d.rsw#Geffen Field
+gef_f04_y.rsw#Geffen Field
+gef_f04_z.rsw#Geffen Field
+gef_f05_a.rsw#Gypsy Village
+gef_f05_b.rsw#Gypsy Village
+gef_f05_c.rsw#Gypsy Village
+gef_f05_d.rsw#Gypsy Village
+gef_f05_y.rsw#Gypsy Village
+gef_f05_z.rsw#Gypsy Village
+gef_f06_a.rsw#Geffen Field
+gef_f06_b.rsw#Geffen Field
+gef_f06_c.rsw#Geffen Field
+gef_f06_d.rsw#Geffen Field
+gef_f06_y.rsw#Geffen Field
+gef_f06_z.rsw#Geffen Field
+gef_f07_a.rsw#Geffen Field
+gef_f07_b.rsw#Geffen Field
+gef_f07_c.rsw#Geffen Field
+gef_f07_d.rsw#Geffen Field
+gef_f07_y.rsw#Geffen Field
+gef_f07_z.rsw#Geffen Field
+gef_f08_a.rsw#Geffen Field
+gef_f08_b.rsw#Geffen Field
+gef_f08_c.rsw#Geffen Field
+gef_f08_d.rsw#Geffen Field
+gef_f08_y.rsw#Geffen Field
+gef_f08_z.rsw#Geffen Field
+gef_f09_a.rsw#Geffen Field
+gef_f09_b.rsw#Geffen Field
+gef_f09_c.rsw#Geffen Field
+gef_f09_d.rsw#Geffen Field
+gef_f09_y.rsw#Geffen Field
+gef_f09_z.rsw#Geffen Field
+gef_f10_a.rsw#Orc Village
+gef_f10_b.rsw#Orc Village
+gef_f10_c.rsw#Orc Village
+gef_f10_d.rsw#Orc Village
+gef_f10_y.rsw#Orc Village
+gef_f10_z.rsw#Orc Village
+gef_f11_a.rsw#Geffen Field
+gef_f11_b.rsw#Geffen Field
+gef_f11_c.rsw#Geffen Field
+gef_f11_d.rsw#Geffen Field
+gef_f11_y.rsw#Geffen Field
+gef_f11_z.rsw#Geffen Field
+gef_fild00.rsw#Geffen Field
+gef_fild01.rsw#Geffen Field
+gef_fild02.rsw#Geffen Field
+gef_fild03.rsw#Geffen Field
+gef_fild04.rsw#Geffen Field
+gef_fild05.rsw#Gypsy Village
+gef_fild06.rsw#Geffen Field
+gef_fild07.rsw#Geffen Field
+gef_fild08.rsw#Geffen Field
+gef_fild09.rsw#Geffen Field
+gef_fild10.rsw#Orc Village
+gef_fild11.rsw#Geffen Field
+gef_fild13.rsw#Britoniah
+gef_tower.rsw#Geffen Tower
+geffen.rsw#Geffen, the City of Magic
+geffen_in.rsw#Inside Geffen
+gefg_cas01.rsw#Repherion
+gefg_cas02.rsw#Eeyorbriggar
+gefg_cas03.rsw#Yesnelph
+gefg_cas04.rsw#Bergel
+gefg_cas05.rsw#Mersetzdeitz
+gl_c01_a.rsw#Glast Heim Castle 1F
+gl_c01_b.rsw#Glast Heim Castle 1F
+gl_c01_z.rsw#Glast Heim Castle 1F
+gl_c02_a.rsw#Glast Heim Castle 2F
+gl_c02_b.rsw#Glast Heim Castle 2F
+gl_c02_z.rsw#Glast Heim Castle 2F
+gl_cas01.rsw#Glast Heim Castle 1F
+gl_cas02.rsw#Glast Heim Castle 2F
+gl_chu_a.rsw#Monastery
+gl_chu_b.rsw#Monastery
+gl_chu_z.rsw#Monastery
+gl_church.rsw#Monastery
+gl_chy_a.rsw#Catacombs
+gl_chy_b.rsw#Catacombs
+gl_chy_z.rsw#Catacombs
+gl_chyard.rsw#Catacombs
+gl_d02_a.rsw#Underground Cave 2F
+gl_d02_b.rsw#Underground Cave 2F
+gl_d02_z.rsw#Underground Cave 2F
+gl_dun01.rsw#Underground Cave 1F
+gl_dun02.rsw#Underground Cave 2F
+gl_in01.rsw#Inside Glast Heim
+gl_k01_a.rsw#Knights Hall 1F
+gl_k01_b.rsw#Knights Hall 1F
+gl_k01_z.rsw#Knights Hall 1F
+gl_knt01.rsw#Knights Hall 1F
+gl_knt02.rsw#Knights Hall 2F
+gl_pri_a.rsw#Underground Prison 1F
+gl_pri_b.rsw#Underground Prison 1F
+gl_pri_z.rsw#Underground Prison 1F
+gl_prison.rsw#Underground Prison 1F
+gl_prison1.rsw#Underground Prison 2F
+gl_sew01.rsw#Glast Heim Culvert 1F
+gl_sew02.rsw#Glast Heim Culvert 2F
+gl_sew03.rsw#Glast Heim Culvert 3F
+gl_sew04.rsw#Glast Heim Culvert 4F
+gl_step.rsw#Stair Dungeon
+glast_01.rsw#Glast Heim
+gld_dun01.rsw#Greenwood Lake Dungeon 1F
+gld_dun01_2.rsw#Greenwood Lake Dungeon 2F
+gld_dun02.rsw#Luina Dungeon 1F
+gld_dun02_2.rsw#Luina Dungeon 2F
+gld_dun03.rsw#Valkyrie Realm Dungeon 1F
+gld_dun03_2.rsw#Valkyrie Realm Dungeon 2F
+gld_dun04.rsw#Britoniah Dungeon 1F
+gld_dun04_2.rsw#Britoniah Dungeon 2F
+in_hunter.rsw#Hunter Guild
+in_moc_16.rsw#Assassin Guild
+in_orcs01.rsw#Inside Orc Village
+in_rogue.rsw#Inside the Rogue Guild
+in_sphinx1.rsw#Sphinx B1F
+in_sphinx2.rsw#Sphinx B2F
+in_sphinx3.rsw#Sphinx B3F
+in_sphinx4.rsw#Sphinx B4F
+in_sphinx5.rsw#Sphinx B5F
+itemmall.rsw#Item Mall
+iz_ac01.rsw#Academy 1F
+iz_ac02.rsw#Academy 2F
+iz_d00_a.rsw#Undersea Cave 1F
+iz_d00_b.rsw#Undersea Cave 1F
+iz_d00_c.rsw#Undersea Cave 1F
+iz_d00_d.rsw#Undersea Cave 1F
+iz_d00_y.rsw#Undersea Cave 1F
+iz_d00_z.rsw#Undersea Cave 1F
+iz_d01_a.rsw#Undersea Cave 2F
+iz_d01_b.rsw#Undersea Cave 2F
+iz_d01_c.rsw#Undersea Cave 2F
+iz_d01_d.rsw#Undersea Cave 2F
+iz_d01_y.rsw#Undersea Cave 2F
+iz_d01_z.rsw#Undersea Cave 2F
+iz_d02_a.rsw#Undersea Cave 3F
+iz_d02_b.rsw#Undersea Cave 3F
+iz_d02_c.rsw#Undersea Cave 3F
+iz_d02_d.rsw#Undersea Cave 3F
+iz_d02_y.rsw#Undersea Cave 3F
+iz_d02_z.rsw#Undersea Cave 3F
+iz_d03_a.rsw#Undersea Cave 4F
+iz_d03_b.rsw#Undersea Cave 4F
+iz_d03_z.rsw#Undersea Cave 4F
+iz_d04_a.rsw#Undersea Cave 5F
+iz_d04_b.rsw#Undersea Cave 5F
+iz_d04_z.rsw#Undersea Cave 5F
+iz_dun00.rsw#Undersea Cave 1F
+iz_dun01.rsw#Undersea Cave 2F
+iz_dun02.rsw#Undersea Cave 3F
+iz_dun03.rsw#Undersea Cave 4F
+iz_dun04.rsw#Undersea Cave 5F
+izlu2dun.rsw#Byalan Island
+izlude.rsw#Izlude, the Satellite City
+izlude_in.rsw#Inside Izlude
+job_duncer.rsw#Comodo Small Theater
+job_thief1.rsw#Thief Job Change Office
+maz_d01_a.rsw#Labyrinth Forest 1F
+maz_d01_b.rsw#Labyrinth Forest 1F
+maz_d01_c.rsw#Labyrinth Forest 1F
+maz_d01_d.rsw#Labyrinth Forest 1F
+maz_d01_y.rsw#Labyrinth Forest 1F
+maz_d01_z.rsw#Labyrinth Forest 1F
+maz_d02_a.rsw#Labyrinth Forest 2F
+maz_d02_b.rsw#Labyrinth Forest 2F
+maz_d02_c.rsw#Labyrinth Forest 2F
+maz_d02_d.rsw#Labyrinth Forest 2F
+maz_d02_y.rsw#Labyrinth Forest 2F
+maz_d02_z.rsw#Labyrinth Forest 2F
+maz_d03_a.rsw#Labyrinth Forest 3F
+maz_d03_b.rsw#Labyrinth Forest 3F
+maz_d03_c.rsw#Labyrinth Forest 3F
+maz_d03_d.rsw#Labyrinth Forest 3F
+maz_d03_y.rsw#Labyrinth Forest 3F
+maz_d03_z.rsw#Labyrinth Forest 3F
+mjo_d01_a.rsw#Mjolnir Dead Pit 1F
+mjo_d01_b.rsw#Mjolnir Dead Pit 1F
+mjo_d01_c.rsw#Mjolnir Dead Pit 1F
+mjo_d01_d.rsw#Mjolnir Dead Pit 1F
+mjo_d01_y.rsw#Mjolnir Dead Pit 1F
+mjo_d01_z.rsw#Mjolnir Dead Pit 1F
+mjo_d02_a.rsw#Mjolnir Dead Pit 2F
+mjo_d02_b.rsw#Mjolnir Dead Pit 2F
+mjo_d02_c.rsw#Mjolnir Dead Pit 2F
+mjo_d02_d.rsw#Mjolnir Dead Pit 2F
+mjo_d02_y.rsw#Mjolnir Dead Pit 2F
+mjo_d02_z.rsw#Mjolnir Dead Pit 2F
+mjo_d03_a.rsw#Mjolnir Dead Pit 3F
+mjo_d03_b.rsw#Mjolnir Dead Pit 3F
+mjo_d03_c.rsw#Mjolnir Dead Pit 3F
+mjo_d03_d.rsw#Mjolnir Dead Pit 3F
+mjo_d03_y.rsw#Mjolnir Dead Pit 3F
+mjo_d03_z.rsw#Mjolnir Dead Pit 3F
+mjo_dun01.rsw#Mjolnir Dead Pit 1F
+mjo_dun02.rsw#Mjolnir Dead Pit 2F
+mjo_dun03.rsw#Mjolnir Dead Pit 3F
+mjo_f01_a.rsw#Mt. Mjolnir North Side
+mjo_f01_b.rsw#Mt. Mjolnir North Side
+mjo_f01_c.rsw#Mt. Mjolnir North Side
+mjo_f01_d.rsw#Mt. Mjolnir North Side
+mjo_f01_y.rsw#Mt. Mjolnir North Side
+mjo_f01_z.rsw#Mt. Mjolnir North Side
+mjo_f02_a.rsw#Mt. Mjolnir North Side
+mjo_f02_b.rsw#Mt. Mjolnir North Side
+mjo_f02_c.rsw#Mt. Mjolnir North Side
+mjo_f02_d.rsw#Mt. Mjolnir North Side
+mjo_f02_y.rsw#Mt. Mjolnir North Side
+mjo_f02_z.rsw#Mt. Mjolnir North Side
+mjo_f03_a.rsw#Mt. Mjolnir North Side
+mjo_f03_b.rsw#Mt. Mjolnir North Side
+mjo_f03_c.rsw#Mt. Mjolnir North Side
+mjo_f03_d.rsw#Mt. Mjolnir North Side
+mjo_f03_y.rsw#Mt. Mjolnir North Side
+mjo_f03_z.rsw#Mt. Mjolnir North Side
+mjo_f04_a.rsw#Mt. Mjolnir North Side
+mjo_f04_b.rsw#Mt. Mjolnir North Side
+mjo_f04_c.rsw#Mt. Mjolnir North Side
+mjo_f04_d.rsw#Mt. Mjolnir North Side
+mjo_f04_y.rsw#Mt. Mjolnir North Side
+mjo_f04_z.rsw#Mt. Mjolnir North Side
+mjo_f05_a.rsw#Mt. Mjolnir North Side
+mjo_f05_b.rsw#Mt. Mjolnir North Side
+mjo_f05_c.rsw#Mt. Mjolnir North Side
+mjo_f05_d.rsw#Mt. Mjolnir North Side
+mjo_f05_y.rsw#Mt. Mjolnir North Side
+mjo_f05_z.rsw#Mt. Mjolnir North Side
+mjo_f06_a.rsw#Mt. Mjolnir South Side
+mjo_f06_b.rsw#Mt. Mjolnir South Side
+mjo_f06_c.rsw#Mt. Mjolnir South Side
+mjo_f06_d.rsw#Mt. Mjolnir South Side
+mjo_f06_y.rsw#Mt. Mjolnir South Side
+mjo_f06_z.rsw#Mt. Mjolnir South Side
+mjo_f07_a.rsw#Mt. Mjolnir South Side
+mjo_f07_b.rsw#Mt. Mjolnir South Side
+mjo_f07_c.rsw#Mt. Mjolnir South Side
+mjo_f07_d.rsw#Mt. Mjolnir South Side
+mjo_f07_y.rsw#Mt. Mjolnir South Side
+mjo_f07_z.rsw#Mt. Mjolnir South Side
+mjo_f08_a.rsw#Mt. Mjolnir South Side
+mjo_f08_b.rsw#Mt. Mjolnir South Side
+mjo_f08_c.rsw#Mt. Mjolnir South Side
+mjo_f08_d.rsw#Mt. Mjolnir South Side
+mjo_f08_y.rsw#Mt. Mjolnir South Side
+mjo_f08_z.rsw#Mt. Mjolnir South Side
+mjo_f09_a.rsw#Mt. Mjolnir Southern Foot
+mjo_f09_b.rsw#Mt. Mjolnir Southern Foot
+mjo_f09_c.rsw#Mt. Mjolnir Southern Foot
+mjo_f09_d.rsw#Mt. Mjolnir Southern Foot
+mjo_f09_y.rsw#Mt. Mjolnir Southern Foot
+mjo_f09_z.rsw#Mt. Mjolnir Southern Foot
+mjo_f10_a.rsw#Mt. Mjolnir South Side
+mjo_f10_b.rsw#Mt. Mjolnir South Side
+mjo_f10_c.rsw#Mt. Mjolnir South Side
+mjo_f10_d.rsw#Mt. Mjolnir South Side
+mjo_f10_y.rsw#Mt. Mjolnir South Side
+mjo_f10_z.rsw#Mt. Mjolnir South Side
+mjo_f11_a.rsw#Mt. Mjolnir South Side
+mjo_f11_b.rsw#Mt. Mjolnir South Side
+mjo_f11_c.rsw#Mt. Mjolnir South Side
+mjo_f11_d.rsw#Mt. Mjolnir South Side
+mjo_f11_y.rsw#Mt. Mjolnir South Side
+mjo_f11_z.rsw#Mt. Mjolnir South Side
+mjo_f12_a.rsw#Mt. Mjolnir Northern Foot
+mjo_f12_b.rsw#Mt. Mjolnir Northern Foot
+mjo_f12_c.rsw#Mt. Mjolnir Northern Foot
+mjo_f12_d.rsw#Mt. Mjolnir Northern Foot
+mjo_f12_y.rsw#Mt. Mjolnir Northern Foot
+mjo_f12_z.rsw#Mt. Mjolnir Northern Foot
+mjolnir_01.rsw#Mt. Mjolnir North Side
+mjolnir_02.rsw#Mt. Mjolnir North Side
+mjolnir_03.rsw#Mt. Mjolnir North Side
+mjolnir_04.rsw#Mt. Mjolnir North Side
+mjolnir_05.rsw#Mt. Mjolnir North Side
+mjolnir_06.rsw#Mt. Mjolnir South Side
+mjolnir_07.rsw#Mt. Mjolnir South Side
+mjolnir_08.rsw#Mt. Mjolnir South Side
+mjolnir_09.rsw#Mt. Mjolnir Southern Foot
+mjolnir_10.rsw#Mt. Mjolnir South Side
+mjolnir_11.rsw#Mt. Mjolnir South Side
+mjolnir_12.rsw#Mt. Mjolnir Northern Foot
+moc_f01_a.rsw#Sograt Desert
+moc_f01_b.rsw#Sograt Desert
+moc_f01_c.rsw#Sograt Desert
+moc_f01_d.rsw#Sograt Desert
+moc_f01_y.rsw#Sograt Desert
+moc_f01_z.rsw#Sograt Desert
+moc_f02_a.rsw#Sograt Desert
+moc_f02_b.rsw#Sograt Desert
+moc_f02_c.rsw#Sograt Desert
+moc_f02_d.rsw#Sograt Desert
+moc_f02_y.rsw#Sograt Desert
+moc_f02_z.rsw#Sograt Desert
+moc_f03_a.rsw#Sograt Desert
+moc_f03_b.rsw#Sograt Desert
+moc_f03_c.rsw#Sograt Desert
+moc_f03_d.rsw#Sograt Desert
+moc_f03_y.rsw#Sograt Desert
+moc_f03_z.rsw#Sograt Desert
+moc_f07_a.rsw#Sograt Desert
+moc_f07_b.rsw#Sograt Desert
+moc_f07_c.rsw#Sograt Desert
+moc_f07_d.rsw#Sograt Desert
+moc_f07_y.rsw#Sograt Desert
+moc_f07_z.rsw#Sograt Desert
+moc_f11_a.rsw#Sograt Desert
+moc_f11_b.rsw#Sograt Desert
+moc_f11_c.rsw#Sograt Desert
+moc_f11_d.rsw#Sograt Desert
+moc_f11_y.rsw#Sograt Desert
+moc_f11_z.rsw#Sograt Desert
+moc_f12_a.rsw#Sograt Desert
+moc_f12_b.rsw#Sograt Desert
+moc_f12_c.rsw#Sograt Desert
+moc_f12_d.rsw#Sograt Desert
+moc_f12_y.rsw#Sograt Desert
+moc_f12_z.rsw#Sograt Desert
+moc_f13_a.rsw#Sograt Desert
+moc_f13_b.rsw#Sograt Desert
+moc_f13_c.rsw#Sograt Desert
+moc_f13_d.rsw#Sograt Desert
+moc_f13_y.rsw#Sograt Desert
+moc_f13_z.rsw#Sograt Desert
+moc_f16_a.rsw#Sograt Desert
+moc_f16_b.rsw#Sograt Desert
+moc_f16_c.rsw#Sograt Desert
+moc_f16_d.rsw#Sograt Desert
+moc_f16_y.rsw#Sograt Desert
+moc_f16_z.rsw#Sograt Desert
+moc_f17_a.rsw#Sograt Desert
+moc_f17_b.rsw#Sograt Desert
+moc_f17_c.rsw#Sograt Desert
+moc_f17_d.rsw#Sograt Desert
+moc_f17_y.rsw#Sograt Desert
+moc_f17_z.rsw#Sograt Desert
+moc_f18_a.rsw#Sograt Desert
+moc_f18_b.rsw#Sograt Desert
+moc_f18_c.rsw#Sograt Desert
+moc_f18_d.rsw#Sograt Desert
+moc_f18_y.rsw#Sograt Desert
+moc_f18_z.rsw#Sograt Desert
+moc_fild01.rsw#Sograt Desert
+moc_fild02.rsw#Sograt Desert
+moc_fild03.rsw#Sograt Desert
+moc_fild07.rsw#Sograt Desert
+moc_fild11.rsw#Sograt Desert
+moc_fild12.rsw#Sograt Desert
+moc_fild13.rsw#Sograt Desert
+moc_fild16.rsw#Sograt Desert
+moc_fild17.rsw#Sograt Desert
+moc_fild18.rsw#Sograt Desert
+moc_fild19.rsw#Sograt Desert
+moc_para01.rsw#Inside Morroc Eden Group
+moc_pryd01.rsw#Pyramid 1F
+moc_pryd02.rsw#Pyramid 2F
+moc_pryd03.rsw#Pyramid 3F
+moc_pryd04.rsw#Pyramid 4F
+moc_pryd05.rsw#Pyramid B1F
+moc_pryd06.rsw#Pyramid B2F
+moc_prydb1.rsw#Thief Guild
+moc_ruins.rsw#Morroc Ruins
+monk_in.rsw#Inside St. Capitolina Abbey
+morocc.rsw#Morroc, the Desert City
+morocc_in.rsw#Inside Morroc
+nordfeld.rsw#Nordfeld
+nrd_d01_a.rsw#Nordfeld Cave 1F
+nrd_d01_b.rsw#Nordfeld Cave 1F
+nrd_d01_c.rsw#Nordfeld Cave 1F
+nrd_d01_d.rsw#Nordfeld Cave 1F
+nrd_d01_y.rsw#Nordfeld Cave 1F
+nrd_d01_z.rsw#Nordfeld Cave 1F
+nrd_d02_a.rsw#Nordfeld Cave 2F
+nrd_d02_b.rsw#Nordfeld Cave 2F
+nrd_d02_c.rsw#Nordfeld Cave 2F
+nrd_d02_d.rsw#Nordfeld Cave 2F
+nrd_d02_y.rsw#Nordfeld Cave 2F
+nrd_d02_z.rsw#Nordfeld Cave 2F
+nrd_dun01.rsw#Nordfeld Cave 1F
+nrd_dun02.rsw#Nordfeld Cave 2F
+nrd_f01_a.rsw#Nordfeld Plains
+nrd_f01_b.rsw#Nordfeld Plains
+nrd_f01_c.rsw#Nordfeld Plains
+nrd_f01_d.rsw#Nordfeld Plains
+nrd_f01_y.rsw#Nordfeld Plains
+nrd_f01_z.rsw#Nordfeld Plains
+nrd_f02_a.rsw#Nordfeld Hills
+nrd_f02_b.rsw#Nordfeld Hills
+nrd_f02_c.rsw#Nordfeld Hills
+nrd_f02_d.rsw#Nordfeld Hills
+nrd_f02_y.rsw#Nordfeld Hills
+nrd_f02_z.rsw#Nordfeld Hills
+nrd_fild01.rsw#Nordfeld Plains
+nrd_fild02.rsw#Nordfeld Hills
+nrd_in.rsw#Inside Nordfeld
+orc_d01_a.rsw#Orc Underground Cave 1F
+orc_d01_b.rsw#Orc Underground Cave 1F
+orc_d01_c.rsw#Orc Underground Cave 1F
+orc_d01_d.rsw#Orc Underground Cave 1F
+orc_d01_y.rsw#Orc Underground Cave 1F
+orc_d01_z.rsw#Orc Underground Cave 1F
+orc_d02_a.rsw#Orc Underground Cave 2F
+orc_d02_b.rsw#Orc Underground Cave 2F
+orc_d02_c.rsw#Orc Underground Cave 2F
+orc_d02_d.rsw#Orc Underground Cave 2F
+orc_d02_y.rsw#Orc Underground Cave 2F
+orc_d02_z.rsw#Orc Underground Cave 2F
+orcsdun01.rsw#Orc Underground Cave 1F
+orcsdun02.rsw#Orc Underground Cave 2F
+pay_arche.rsw#Payon Archer Village
+pay_d00_a.rsw#Payon Cave 1F
+pay_d00_b.rsw#Payon Cave 1F
+pay_d00_c.rsw#Payon Cave 1F
+pay_d00_d.rsw#Payon Cave 1F
+pay_d00_y.rsw#Payon Cave 1F
+pay_d00_z.rsw#Payon Cave 1F
+pay_d01_a.rsw#Payon Cave 2F
+pay_d01_b.rsw#Payon Cave 2F
+pay_d01_c.rsw#Payon Cave 2F
+pay_d01_d.rsw#Payon Cave 2F
+pay_d01_y.rsw#Payon Cave 2F
+pay_d01_z.rsw#Payon Cave 2F
+pay_d02_a.rsw#Payon Cave 3F
+pay_d02_b.rsw#Payon Cave 3F
+pay_d02_c.rsw#Payon Cave 3F
+pay_d02_d.rsw#Payon Cave 3F
+pay_d02_y.rsw#Payon Cave 3F
+pay_d02_z.rsw#Payon Cave 3F
+pay_d03_a.rsw#Payon Cave 4F (Abandoned Village)
+pay_d03_b.rsw#Payon Cave 4F (Abandoned Village)
+pay_d03_c.rsw#Payon Cave 4F (Abandoned Village)
+pay_d03_d.rsw#Payon Cave 4F (Abandoned Village)
+pay_d03_y.rsw#Payon Cave 4F (Abandoned Village)
+pay_d03_z.rsw#Payon Cave 4F (Abandoned Village)
+pay_d04_a.rsw#Payon Cave 5F (Abandoned Village)
+pay_d04_b.rsw#Payon Cave 5F (Abandoned Village)
+pay_d04_c.rsw#Payon Cave 5F (Abandoned Village)
+pay_d04_d.rsw#Payon Cave 5F (Abandoned Village)
+pay_d04_y.rsw#Payon Cave 5F (Abandoned Village)
+pay_d04_z.rsw#Payon Cave 5F (Abandoned Village)
+pay_dc01.rsw#Payon Cave 1F
+pay_dc02.rsw#Secret Place
+pay_dun00.rsw#Payon Cave 1F
+pay_dun01.rsw#Payon Cave 2F
+pay_dun02.rsw#Payon Cave 3F
+pay_dun03.rsw#Payon Cave 4F (Abandoned Village)
+pay_dun04.rsw#Payon Cave 5F (Abandoned Village)
+pay_f01_a.rsw#Payon Forest
+pay_f01_b.rsw#Payon Forest
+pay_f01_c.rsw#Payon Forest
+pay_f01_d.rsw#Payon Forest
+pay_f01_y.rsw#Payon Forest
+pay_f01_z.rsw#Payon Forest
+pay_f02_a.rsw#Payon Forest
+pay_f02_b.rsw#Payon Forest
+pay_f02_c.rsw#Payon Forest
+pay_f02_d.rsw#Payon Forest
+pay_f02_y.rsw#Payon Forest
+pay_f02_z.rsw#Payon Forest
+pay_f03_a.rsw#Payon Forest
+pay_f03_b.rsw#Payon Forest
+pay_f03_c.rsw#Payon Forest
+pay_f03_d.rsw#Payon Forest
+pay_f03_y.rsw#Payon Forest
+pay_f03_z.rsw#Payon Forest
+pay_f04_a.rsw#Sograt Desert
+pay_f04_b.rsw#Sograt Desert
+pay_f04_c.rsw#Sograt Desert
+pay_f04_d.rsw#Sograt Desert
+pay_f04_y.rsw#Sograt Desert
+pay_f04_z.rsw#Sograt Desert
+pay_f06_a.rsw#Payon Forest
+pay_f06_b.rsw#Payon Forest
+pay_f06_c.rsw#Payon Forest
+pay_f06_d.rsw#Payon Forest
+pay_f06_y.rsw#Payon Forest
+pay_f06_z.rsw#Payon Forest
+pay_f07_a.rsw#Payon Forest
+pay_f07_b.rsw#Payon Forest
+pay_f07_c.rsw#Payon Forest
+pay_f07_d.rsw#Payon Forest
+pay_f07_y.rsw#Payon Forest
+pay_f07_z.rsw#Payon Forest
+pay_f08_a.rsw#Payon Forest
+pay_f08_b.rsw#Payon Forest
+pay_f08_c.rsw#Payon Forest
+pay_f08_d.rsw#Payon Forest
+pay_f08_y.rsw#Payon Forest
+pay_f08_z.rsw#Payon Forest
+pay_f09_a.rsw#Payon Forest
+pay_f09_b.rsw#Payon Forest
+pay_f09_c.rsw#Payon Forest
+pay_f09_d.rsw#Payon Forest
+pay_f09_y.rsw#Payon Forest
+pay_f09_z.rsw#Payon Forest
+pay_f10_a.rsw#Payon Forest
+pay_f10_b.rsw#Payon Forest
+pay_f10_c.rsw#Payon Forest
+pay_f10_d.rsw#Payon Forest
+pay_f10_y.rsw#Payon Forest
+pay_f10_z.rsw#Payon Forest
+pay_fild01.rsw#Payon Forest
+pay_fild02.rsw#Payon Forest
+pay_fild03.rsw#Payon Forest
+pay_fild04.rsw#Sograt Desert
+pay_fild06.rsw#Payon Forest
+pay_fild07.rsw#Payon Forest
+pay_fild08.rsw#Payon Forest
+pay_fild09.rsw#Payon Forest
+pay_fild10.rsw#Payon Forest
+pay_gld.rsw#Greenwood Lake
+pay_mk.rsw#Payon Market Street
+payg_cas01.rsw#Bright Arbor
+payg_cas02.rsw#Sacred Palace
+payg_cas03.rsw#Holy Shadow
+payg_cas04.rsw#Scarlet Palace
+payg_cas05.rsw#Bamboo Grove Hill
+payon.rsw#Payon, the Mountain Village
+payon_in01.rsw#Inside Payon
+payon_in02.rsw#Inside Payon
+payon_in03.rsw#Inside Payon
+pbse.rsw#Baby Shark's Playground
+prontera.rsw#Prontera
+prt_ca01.rsw#Prontera Castle B1F
+prt_ca02.rsw#Prontera Castle B2F
+prt_cas.rsw#Central Palace of Prontera
+prt_cas_q.rsw#Prontera Annex Palace
+prt_castle.rsw#Inside Prontera Castle
+prt_church.rsw#Inside Prontera Sanctuary
+prt_d01_a.rsw#Culvert 1F
+prt_d01_b.rsw#Culvert 1F
+prt_d01_c.rsw#Culvert 1F
+prt_d01_d.rsw#Culvert 1F
+prt_d01_y.rsw#Culvert 1F
+prt_d01_z.rsw#Culvert 1F
+prt_d02_a.rsw#Culvert 2F
+prt_d02_b.rsw#Culvert 2F
+prt_d02_c.rsw#Culvert 2F
+prt_d02_d.rsw#Culvert 2F
+prt_d02_y.rsw#Culvert 2F
+prt_d02_z.rsw#Culvert 2F
+prt_d03_a.rsw#Culvert 3F
+prt_d03_b.rsw#Culvert 3F
+prt_d03_c.rsw#Culvert 3F
+prt_d03_d.rsw#Culvert 3F
+prt_d03_y.rsw#Culvert 3F
+prt_d03_z.rsw#Culvert 3F
+prt_d04_a.rsw#Culvert 4F
+prt_d04_b.rsw#Culvert 4F
+prt_d04_c.rsw#Culvert 4F
+prt_d04_d.rsw#Culvert 4F
+prt_d04_y.rsw#Culvert 4F
+prt_d04_z.rsw#Culvert 4F
+prt_f00_a.rsw#Prontera Field
+prt_f00_b.rsw#Prontera Field
+prt_f00_c.rsw#Prontera Field
+prt_f00_d.rsw#Prontera Field
+prt_f00_y.rsw#Prontera Field
+prt_f00_z.rsw#Prontera Field
+prt_f01_a.rsw#Prontera Field
+prt_f01_b.rsw#Prontera Field
+prt_f01_c.rsw#Prontera Field
+prt_f01_d.rsw#Prontera Field
+prt_f01_y.rsw#Prontera Field
+prt_f01_z.rsw#Prontera Field
+prt_f02_a.rsw#Prontera Field
+prt_f02_b.rsw#Prontera Field
+prt_f02_c.rsw#Prontera Field
+prt_f02_d.rsw#Prontera Field
+prt_f02_y.rsw#Prontera Field
+prt_f02_z.rsw#Prontera Field
+prt_f03_a.rsw#Prontera Field
+prt_f03_b.rsw#Prontera Field
+prt_f03_c.rsw#Prontera Field
+prt_f03_d.rsw#Prontera Field
+prt_f03_y.rsw#Prontera Field
+prt_f03_z.rsw#Prontera Field
+prt_f04_a.rsw#Prontera Field
+prt_f04_b.rsw#Prontera Field
+prt_f04_c.rsw#Prontera Field
+prt_f04_d.rsw#Prontera Field
+prt_f04_y.rsw#Prontera Field
+prt_f04_z.rsw#Prontera Field
+prt_f05_a.rsw#Prontera Field
+prt_f05_b.rsw#Prontera Field
+prt_f05_c.rsw#Prontera Field
+prt_f05_d.rsw#Prontera Field
+prt_f05_y.rsw#Prontera Field
+prt_f05_z.rsw#Prontera Field
+prt_f06_a.rsw#Prontera Field
+prt_f06_b.rsw#Prontera Field
+prt_f06_c.rsw#Prontera Field
+prt_f06_d.rsw#Prontera Field
+prt_f06_y.rsw#Prontera Field
+prt_f06_z.rsw#Prontera Field
+prt_f07_a.rsw#Prontera Field
+prt_f07_b.rsw#Prontera Field
+prt_f07_c.rsw#Prontera Field
+prt_f07_d.rsw#Prontera Field
+prt_f07_y.rsw#Prontera Field
+prt_f07_z.rsw#Prontera Field
+prt_f08_a.rsw#Prontera Field
+prt_f08_b.rsw#Prontera Field
+prt_f08_c.rsw#Prontera Field
+prt_f08_d.rsw#Prontera Field
+prt_f08_y.rsw#Prontera Field
+prt_f08_z.rsw#Prontera Field
+prt_f09_a.rsw#Prontera Field
+prt_f09_b.rsw#Prontera Field
+prt_f09_c.rsw#Prontera Field
+prt_f09_d.rsw#Prontera Field
+prt_f09_y.rsw#Prontera Field
+prt_f09_z.rsw#Prontera Field
+prt_f10_a.rsw#Prontera Field
+prt_f10_b.rsw#Prontera Field
+prt_f10_c.rsw#Prontera Field
+prt_f10_d.rsw#Prontera Field
+prt_f10_y.rsw#Prontera Field
+prt_f10_z.rsw#Prontera Field
+prt_f11_a.rsw#Prontera Field
+prt_f11_b.rsw#Prontera Field
+prt_f11_c.rsw#Prontera Field
+prt_f11_d.rsw#Prontera Field
+prt_f11_y.rsw#Prontera Field
+prt_f11_z.rsw#Prontera Field
+prt_fild00.rsw#Prontera Field
+prt_fild01.rsw#Prontera Field
+prt_fild02.rsw#Prontera Field
+prt_fild03.rsw#Prontera Field
+prt_fild04.rsw#Prontera Field
+prt_fild05.rsw#Prontera Field
+prt_fild06.rsw#Prontera Field
+prt_fild07.rsw#Prontera Field
+prt_fild08.rsw#Prontera Field
+prt_fild09.rsw#Prontera Field
+prt_fild10.rsw#Prontera Field
+prt_fild11.rsw#Prontera Field
+prt_gld.rsw#Valkyrie Realm
+prt_in.rsw#Inside Prontera
+prt_maze01.rsw#Labyrinth Forest 1F
+prt_maze02.rsw#Labyrinth Forest 2F
+prt_maze03.rsw#Labyrinth Forest 3F
+prt_mk.rsw#Prontera Market Street
+prt_mk_g1.rsw#Prontera Market Street
+prt_mk_g2.rsw#Prontera Market Street
+prt_monk.rsw#St. Capitolina Abbey
+prt_pri00.rsw#Prison of Prontera
+prt_sewb1.rsw#Sewer Tunnel 1F
+prt_sewb2.rsw#Sewer Tunnel 2F
+prt_sewb3.rsw#Sewer Tunnel 3F
+prt_sewb4.rsw#Sewer Tunnel 4F
+prtg_cas01.rsw#Kriemhild
+prtg_cas02.rsw#Swanhild
+prtg_cas03.rsw#Lazreagues
+prtg_cas04.rsw#Skogul
+prtg_cas05.rsw#Gondul
+pry_d01_a.rsw#Pyramid 1F
+pry_d01_b.rsw#Pyramid 1F
+pry_d01_c.rsw#Pyramid 1F
+pry_d01_d.rsw#Pyramid 1F
+pry_d01_y.rsw#Pyramid 1F
+pry_d01_z.rsw#Pyramid 1F
+pry_d02_a.rsw#Pyramid 2F
+pry_d02_b.rsw#Pyramid 2F
+pry_d02_c.rsw#Pyramid 2F
+pry_d02_d.rsw#Pyramid 2F
+pry_d02_y.rsw#Pyramid 2F
+pry_d02_z.rsw#Pyramid 2F
+pry_d03_a.rsw#Pyramid 3F
+pry_d03_b.rsw#Pyramid 3F
+pry_d03_c.rsw#Pyramid 3F
+pry_d03_d.rsw#Pyramid 3F
+pry_d03_y.rsw#Pyramid 3F
+pry_d03_z.rsw#Pyramid 3F
+pry_d04_a.rsw#Pyramid 4F
+pry_d04_b.rsw#Pyramid 4F
+pry_d04_c.rsw#Pyramid 4F
+pry_d04_d.rsw#Pyramid 4F
+pry_d04_y.rsw#Pyramid 4F
+pry_d04_z.rsw#Pyramid 4F
+pry_d05_a.rsw#Pyramid B1F
+pry_d05_b.rsw#Pyramid B1F
+pry_d05_c.rsw#Pyramid B1F
+pry_d05_d.rsw#Pyramid B1F
+pry_d05_y.rsw#Pyramid B1F
+pry_d05_z.rsw#Pyramid B1F
+pry_d06_a.rsw#Pyramid B2F
+pry_d06_b.rsw#Pyramid B2F
+pry_d06_c.rsw#Pyramid B2F
+pry_d06_d.rsw#Pyramid B2F
+pry_d06_y.rsw#Pyramid B2F
+pry_d06_z.rsw#Pyramid B2F
+sec_in01.rsw#Inside Valhalla
+sec_in02.rsw#Inside Valhalla
+sec_pri.rsw#Chamber of Atonement (Valhalla Palace)
+sp_d01_a.rsw#Sphinx B1F
+sp_d01_b.rsw#Sphinx B1F
+sp_d01_c.rsw#Sphinx B1F
+sp_d01_d.rsw#Sphinx B1F
+sp_d01_y.rsw#Sphinx B1F
+sp_d01_z.rsw#Sphinx B1F
+sp_d02_a.rsw#Sphinx B2F
+sp_d02_b.rsw#Sphinx B2F
+sp_d02_c.rsw#Sphinx B2F
+sp_d02_d.rsw#Sphinx B2F
+sp_d02_y.rsw#Sphinx B2F
+sp_d02_z.rsw#Sphinx B2F
+sp_d03_a.rsw#Sphinx B3F
+sp_d03_b.rsw#Sphinx B3F
+sp_d03_c.rsw#Sphinx B3F
+sp_d03_d.rsw#Sphinx B3F
+sp_d03_y.rsw#Sphinx B3F
+sp_d03_z.rsw#Sphinx B3F
+sp_d04_a.rsw#Sphinx B4F
+sp_d04_b.rsw#Sphinx B4F
+sp_d04_c.rsw#Sphinx B4F
+sp_d04_d.rsw#Sphinx B4F
+sp_d04_y.rsw#Sphinx B4F
+sp_d04_z.rsw#Sphinx B4F
+sp_d05_a.rsw#Sphinx B5F
+sp_d05_b.rsw#Sphinx B5F
+sp_d05_c.rsw#Sphinx B5F
+sp_d05_d.rsw#Sphinx B5F
+sp_d05_y.rsw#Sphinx B5F
+sp_d05_z.rsw#Sphinx B5F
+tow_d01_a.rsw#Clock Tower 1F
+tow_d01_b.rsw#Clock Tower 1F
+tow_d01_c.rsw#Clock Tower 1F
+tow_d01_d.rsw#Clock Tower 1F
+tow_d01_y.rsw#Clock Tower 1F
+tow_d01_z.rsw#Clock Tower 1F
+tow_d02_a.rsw#Clock Tower 2F
+tow_d02_b.rsw#Clock Tower 2F
+tow_d02_c.rsw#Clock Tower 2F
+tow_d02_d.rsw#Clock Tower 2F
+tow_d02_y.rsw#Clock Tower 2F
+tow_d02_z.rsw#Clock Tower 2F
+tow_d03_a.rsw#Clock Tower 3F
+tow_d03_b.rsw#Clock Tower 3F
+tow_d03_c.rsw#Clock Tower 3F
+tow_d03_d.rsw#Clock Tower 3F
+tow_d03_y.rsw#Clock Tower 3F
+tow_d03_z.rsw#Clock Tower 3F
+tow_d04_a.rsw#Clock Tower 4F
+tow_d04_b.rsw#Clock Tower 4F
+tow_d04_c.rsw#Clock Tower 4F
+tow_d04_d.rsw#Clock Tower 4F
+tow_d04_y.rsw#Clock Tower 4F
+tow_d04_z.rsw#Clock Tower 4F
+tra_fild.rsw#Prontera Training Ground
+tre_d01_a.rsw#Sunken Ship 1F
+tre_d01_b.rsw#Sunken Ship 1F
+tre_d01_c.rsw#Sunken Ship 1F
+tre_d01_d.rsw#Sunken Ship 1F
+tre_d01_y.rsw#Sunken Ship 1F
+tre_d01_z.rsw#Sunken Ship 1F
+tre_d02_a.rsw#Sunken Ship 2F
+tre_d02_b.rsw#Sunken Ship 2F
+tre_d02_c.rsw#Sunken Ship 2F
+tre_d02_d.rsw#Sunken Ship 2F
+tre_d02_y.rsw#Sunken Ship 2F
+tre_d02_z.rsw#Sunken Ship 2F
+treasure01.rsw#Sunken Ship 1F
+treasure02.rsw#Sunken Ship 2F
+treasure_n1.rsw#Izlude Shipwreck 1F
+treasure_n2.rsw#Izlude Shipwreck 2F
+tu_ac01_a.rsw#Academy 1F
+tu_ac01_b.rsw#Academy 1F
+tu_ac01_c.rsw#Academy 1F
+tu_ac01_d.rsw#Academy 1F
+tu_ac01_e.rsw#Academy 1F
+tu_ac01_f.rsw#Academy 1F
+tu_ac01_g.rsw#Academy 1F
+tu_ac01_h.rsw#Academy 1F
+tu_ac01_i.rsw#Academy 1F
+tu_ac01_j.rsw#Academy 1F
+tu_ac02_a.rsw#Academy 2F
+tu_ac02_b.rsw#Academy 2F
+tu_ac02_c.rsw#Academy 2F
+tu_ac02_d.rsw#Academy 2F
+tu_ac02_e.rsw#Academy 2F
+tu_ac02_f.rsw#Academy 2F
+tu_ac02_g.rsw#Academy 2F
+tu_ac02_h.rsw#Academy 2F
+tu_ac02_i.rsw#Academy 2F
+tu_ac02_j.rsw#Academy 2F
+tu_arche_a.rsw#Payon Archer Village
+tu_arche_b.rsw#Payon Archer Village
+tu_arche_c.rsw#Payon Archer Village
+tu_arche_d.rsw#Payon Archer Village
+tu_arche_e.rsw#Payon Archer Village
+tu_arche_f.rsw#Payon Archer Village
+tu_arche_g.rsw#Payon Archer Village
+tu_arche_h.rsw#Payon Archer Village
+tu_arche_i.rsw#Payon Archer Village
+tu_arche_j.rsw#Payon Archer Village
+tu_dc01_a.rsw#Payon Cave 1F
+tu_dc01_b.rsw#Payon Cave 1F
+tu_dc01_c.rsw#Payon Cave 1F
+tu_dc01_d.rsw#Payon Cave 1F
+tu_dc01_e.rsw#Payon Cave 1F
+tu_dc01_f.rsw#Payon Cave 1F
+tu_dc01_g.rsw#Payon Cave 1F
+tu_dc01_h.rsw#Payon Cave 1F
+tu_dc01_i.rsw#Payon Cave 1F
+tu_dc01_j.rsw#Payon Cave 1F
+tu_dc02_a.rsw#Secret Place
+tu_dc02_b.rsw#Secret Place
+tu_dc02_c.rsw#Secret Place
+tu_dc02_d.rsw#Secret Place
+tu_dc02_e.rsw#Secret Place
+tu_dc02_f.rsw#Secret Place
+tu_dc02_g.rsw#Secret Place
+tu_dc02_h.rsw#Secret Place
+tu_dc02_i.rsw#Secret Place
+tu_dc02_j.rsw#Secret Place
+tu_f01_a.rsw#Payon Forest
+tu_f01_b.rsw#Payon Forest
+tu_f01_c.rsw#Payon Forest
+tu_f01_d.rsw#Payon Forest
+tu_f01_e.rsw#Payon Forest
+tu_f01_f.rsw#Payon Forest
+tu_f01_g.rsw#Payon Forest
+tu_f01_h.rsw#Payon Forest
+tu_f01_i.rsw#Payon Forest
+tu_f01_j.rsw#Payon Forest
+tu_fild_a.rsw#Criatura Region
+tu_fild_b.rsw#Criatura Region
+tu_fild_c.rsw#Criatura Region
+tu_fild_d.rsw#Criatura Region
+tu_fild_e.rsw#Criatura Region
+tu_fild_f.rsw#Criatura Region
+tu_fild_g.rsw#Criatura Region
+tu_fild_h.rsw#Criatura Region
+tu_fild_i.rsw#Criatura Region
+tu_fild_j.rsw#Criatura Region
+tu_pay_a.rsw#Payon, the Mountain Village
+tu_pay_b.rsw#Payon, the Mountain Village
+tu_pay_c.rsw#Payon, the Mountain Village
+tu_pay_d.rsw#Payon, the Mountain Village
+tu_pay_e.rsw#Payon, the Mountain Village
+tu_pay_f.rsw#Payon, the Mountain Village
+tu_pay_g.rsw#Payon, the Mountain Village
+tu_pay_h.rsw#Payon, the Mountain Village
+tu_pay_i.rsw#Payon, the Mountain Village
+tu_pay_j.rsw#Payon, the Mountain Village
+tu_town_a.rsw#Izlude, the Satellite City
+tu_town_b.rsw#Izlude, the Satellite City
+tu_town_c.rsw#Izlude, the Satellite City
+tu_town_d.rsw#Izlude, the Satellite City
+tu_town_e.rsw#Izlude, the Satellite City
+tu_town_f.rsw#Izlude, the Satellite City
+tu_town_g.rsw#Izlude, the Satellite City
+tu_town_h.rsw#Izlude, the Satellite City
+tu_town_i.rsw#Izlude, the Satellite City
+tu_town_j.rsw#Izlude, the Satellite City
+um_dun01.rsw#Carpenter's Shop in the Tree
+um_dun02.rsw#Passage to a Foreign World
+um_f01_a.rsw#Luluka Forest in Umbala
+um_f01_b.rsw#Luluka Forest in Umbala
+um_f01_c.rsw#Luluka Forest in Umbala
+um_f01_d.rsw#Luluka Forest in Umbala
+um_f01_y.rsw#Luluka Forest in Umbala
+um_f01_z.rsw#Luluka Forest in Umbala
+um_f02_a.rsw#Umbala Hoomga Forest
+um_f02_b.rsw#Umbala Hoomga Forest
+um_f02_c.rsw#Umbala Hoomga Forest
+um_f02_d.rsw#Umbala Hoomga Forest
+um_f02_y.rsw#Umbala Hoomga Forest
+um_f02_z.rsw#Umbala Hoomga Forest
+um_f03_a.rsw#Kalala Swamp in Umbala
+um_f03_b.rsw#Kalala Swamp in Umbala
+um_f03_c.rsw#Kalala Swamp in Umbala
+um_f03_d.rsw#Kalala Swamp in Umbala
+um_f03_y.rsw#Kalala Swamp in Umbala
+um_f03_z.rsw#Kalala Swamp in Umbala
+um_f04_a.rsw#Hoomga Jungle in Umbala
+um_f04_b.rsw#Hoomga Jungle in Umbala
+um_f04_c.rsw#Hoomga Jungle in Umbala
+um_f04_d.rsw#Hoomga Jungle in Umbala
+um_f04_y.rsw#Hoomga Jungle in Umbala
+um_f04_z.rsw#Hoomga Jungle in Umbala
+um_fild01.rsw#Luluka Forest in Umbala
+um_fild02.rsw#Umbala Hoomga Forest
+um_fild03.rsw#Kalala Swamp in Umbala
+um_fild04.rsw#Hoomga Jungle in Umbala
+um_in.rsw#Inside Umbala
+umbala.rsw#Utan Tribe's Village, Umbala
+xma_d01_a.rsw#Toy Factory Storage
+xma_d01_b.rsw#Toy Factory Storage
+xma_d01_z.rsw#Toy Factory Storage
+xma_d02_a.rsw#Toy Factory Sorting Room
+xma_d02_b.rsw#Toy Factory Sorting Room
+xma_d02_z.rsw#Toy Factory Sorting Room
+xma_f01_a.rsw#Lutie Field
+xma_f01_b.rsw#Lutie Field
+xma_f01_z.rsw#Lutie Field
+xmas.rsw#Lutie, the Snow Village
+xmas_dun01.rsw#Toy Factory Storage
+xmas_dun02.rsw#Toy Factory Sorting Room
+xmas_fild01.rsw#Lutie Field
+xmas_in.rsw#Inside Lutie
+ztw_e01_a.rsw#Summer Festival Grounds
+ztw_e01_b.rsw#Summer Festival Grounds
+ztw_e01_z.rsw#Summer Festival Grounds
+ztw_e03_a.rsw#Lutie Plaza
+ztw_e03_b.rsw#Lutie Plaza
+ztw_e03_z.rsw#Lutie Plaza
+ztw_evt01.rsw#Summer Festival Grounds
+ztw_evt03.rsw#Lutie Plaza
