@@ -15,6 +15,8 @@ sub new {
 		'02FC' => [ 'roza_megaphone',      'v x20 Z24 Z*',           [qw(len sender message)] ],
 		'07FD' => [ 'special_item_obtain', 'v C V c/Z a*',           [qw(len type nameID holder etc)] ],
 		'0ADD' => [ 'item_appeared',       'a4 V v C v2 C2 v C v',   [qw(ID nameID type identified x y subx suby amount show_effect effect_type)] ],
+		'0BA6' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
+		'0BA7' => [ 'npc_talk_responses' ],
 		'0C08' => [ 'npc_talk_close',      'a4',                     [qw(ID)] ],
 		'0C29' => [ 'item_appeared',       'v a4 V v C v2 C2 v C v', [qw(len ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 	);
