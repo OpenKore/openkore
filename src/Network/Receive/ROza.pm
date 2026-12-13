@@ -19,7 +19,7 @@ sub new {
 		'0C29' => [ 'item_appeared',       'v a4 V v C v2 C2 v C v', [qw(len ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 	);
 
-	my @roza_unparsed = qw(0860 0862 0863 0864 0866 0867 0868 0869 0BC9 0BF2 0C05 0C80);
+	my @roza_unparsed = qw(02F9 0860 0862 0863 0864 0866 0867 0868 0869 0BC9 0BF2 0C05 0C80);
 
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
 	$self->{packet_list}{$_} = [ 'roza_unparsed' ] for @roza_unparsed;
