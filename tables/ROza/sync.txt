@@ -1,4 +1,4 @@
-# Packet Extractor by Baphomello
+# Extracted by Baphomello
 # ROza Date: 2026-12-07
 085A 0884
 085B 0885
