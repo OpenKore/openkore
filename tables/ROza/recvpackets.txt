@@ -1,4 +1,5 @@
-# Experimental ROza receive table; some packet lengths require validation.
+# Packet Extractor by Baphomello
+# ROza Date: 2026-12-07
 0064 55
 0065 17
 0066 3
