@@ -2,6 +2,7 @@ package Network::Receive::ROza;
 
 use strict;
 use base qw(Network::Receive::Zero);
+use Log qw(debug);
 
 sub new {
 	my ($class) = @_;
@@ -19,6 +20,8 @@ sub new {
 		'0BA7' => [ 'npc_talk_responses' ],
 		'0C08' => [ 'npc_talk_close',      'a4',                     [qw(ID)] ],
 		'0C29' => [ 'item_appeared',       'v a4 V v C v2 C2 v C v', [qw(len ID nameID type identified x y subx suby amount show_effect effect_type)] ],
+		'0C40' => [ 'roza_auto_hunt',      'x12 C2 x3',              [qw(flag value)] ],
+		'0C42' => [ 'roza_auto_hunt',      'x12 C2 x3',              [qw(flag value)] ],
 	);
 
 	my @roza_unparsed = qw(02F9 0AC8 0BC9 0BF2 0C05 0C80);
@@ -37,6 +40,11 @@ sub roza_megaphone {
 sub roza_staff_notice {
 	my ($self, $args) = @_;
 	$self->system_chat($args);
+}
+
+sub roza_auto_hunt {
+	my ($self, $args) = @_;
+	debug "Auto-hunt state: flag $args->{flag}, value $args->{value}\n", 'parseMsg', 2;
 }
 
 sub roza_unparsed {
