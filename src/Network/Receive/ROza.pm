@@ -2,6 +2,7 @@ package Network::Receive::ROza;
 
 use strict;
 use base qw(Network::Receive::Zero);
+use Globals qw(%ai_v);
 use Log qw(debug error message);
 
 sub new {
@@ -60,6 +61,14 @@ sub roza_macro_check_result {
 	} else {
 		error "The server's macro check timed out. The server will close the session.\n", 'connection';
 	}
+}
+
+sub npc_talk_close {
+	my ($self, $args) = @_;
+	return if exists $ai_v{'npc_talk'} && defined $ai_v{'npc_talk'}
+		&& exists $ai_v{'npc_talk'}{'talk'}
+		&& ($ai_v{'npc_talk'}{'talk'} eq 'store' || $ai_v{'npc_talk'}{'talk'} eq 'sell');
+	$self->SUPER::npc_talk_close($args);
 }
 
 1;
