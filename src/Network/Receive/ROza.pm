@@ -12,7 +12,7 @@ sub new {
 	my %packets = (
 		'009D' => [ 'item_exists',         'a4 V C v3 C2',           [qw(ID nameID identified x y amount subx suby)] ],
 		'009E' => [ 'item_appeared',       'a4 v2 C v2 C2 v',        [qw(ID nameID type identified x y subx suby amount)] ],
-		'01C8' => [ 'item_used',           'a2 V a4 v C',             [qw(ID itemID actorID remaining success)] ],
+		'01C8' => [ 'item_used',           'a2 V a4 v C',            [qw(ID itemID actorID remaining success)] ],
 		'02F8' => [ 'npc_chat',            'v a4 x28 Z*',            [qw(len ID message)] ],
 		'02FB' => [ 'roza_staff_notice',   'v x32 Z*',               [qw(len message)] ],
 		'02FC' => [ 'roza_megaphone',      'v x20 Z24 Z*',           [qw(len sender message)] ],
