@@ -2,7 +2,7 @@ package Network::Receive::ROza;
 
 use strict;
 use base qw(Network::Receive::Zero);
-use Log qw(debug);
+use Log qw(debug error message);
 
 sub new {
 	my ($class) = @_;
@@ -18,6 +18,7 @@ sub new {
 		'0ADD' => [ 'item_appeared',       'a4 V v C v2 C2 v C v',   [qw(ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 		'0BA6' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
 		'0BA7' => [ 'npc_talk_responses' ],
+		'0BC7' => [ 'roza_macro_check_result', 'V',                  [qw(result)] ],
 		'0C08' => [ 'npc_talk_close',      'a4',                     [qw(ID)] ],
 		'0C29' => [ 'item_appeared',       'v a4 V v C v2 C2 v C v', [qw(len ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 		'0C40' => [ 'roza_auto_hunt',      'x12 C2 x3',              [qw(flag value)] ],
@@ -45,6 +46,17 @@ sub roza_staff_notice {
 sub roza_auto_hunt {
 	my ($self, $args) = @_;
 	debug "Auto-hunt state: flag $args->{flag}, value $args->{value}\n", 'parseMsg', 2;
+}
+
+sub roza_macro_check_result {
+	my ($self, $args) = @_;
+	if ($args->{result} == 2) {
+		message "The server's macro check was passed.\n", 'connection';
+	} elsif ($args->{result} == 1) {
+		error "The server's macro check failed: wrong answer. The server will close the session.\n", 'connection';
+	} else {
+		error "The server's macro check timed out. The server will close the session.\n", 'connection';
+	}
 }
 
 sub roza_unparsed {
