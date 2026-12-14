@@ -15,20 +15,22 @@ sub new {
 		'02FB' => [ 'roza_staff_notice',   'v x32 Z*',               [qw(len message)] ],
 		'02FC' => [ 'roza_megaphone',      'v x20 Z24 Z*',           [qw(len sender message)] ],
 		'07FD' => [ 'special_item_obtain', 'v C V c/Z a*',           [qw(len type nameID holder etc)] ],
+		'0AC8' => [ 'roza_clear_swap_equip_list' ],
 		'0ADD' => [ 'item_appeared',       'a4 V v C v2 C2 v C v',   [qw(ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 		'0BA6' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
 		'0BA7' => [ 'npc_talk_responses' ],
 		'0BC7' => [ 'roza_macro_check_result', 'V',                  [qw(result)] ],
+		'0BC9' => [ 'roza_config_notify',  'C4 V',                   [qw(type flag value option remaining)] ],
+		'0BF2' => [ 'roza_runeset_current', 'C v V v2',              [qw(result slot runeID requestID requestType)] ],
+		'0C05' => [ 'roza_character_slots', 'v C6 a*',               [qw(len normal restricted premium billing producible valid extension)] ],
 		'0C08' => [ 'npc_talk_close',      'a4',                     [qw(ID)] ],
 		'0C29' => [ 'item_appeared',       'v a4 V v C v2 C2 v C v', [qw(len ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 		'0C40' => [ 'roza_auto_hunt',      'x12 C2 x3',              [qw(flag value)] ],
 		'0C42' => [ 'roza_auto_hunt',      'x12 C2 x3',              [qw(flag value)] ],
+		'0C80' => [ 'roza_login_account_data', 'a4 a*',              [qw(accountID data)] ],
 	);
 
-	my @roza_unparsed = qw(02F9 0AC8 0BC9 0BF2 0C05 0C80);
-
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
-	$self->{packet_list}{$_} = [ 'roza_unparsed' ] for @roza_unparsed;
 
 	return $self;
 }
@@ -57,9 +59,6 @@ sub roza_macro_check_result {
 	} else {
 		error "The server's macro check timed out. The server will close the session.\n", 'connection';
 	}
-}
-
-sub roza_unparsed {
 }
 
 1;
