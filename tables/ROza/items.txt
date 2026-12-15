@@ -1,0 +1,4461 @@
+501#Red Potion#
+502#Orange Potion#
+503#Yellow Potion#
+504#White Potion#
+505#Blue Potion#
+506#Green Potion#
+507#Red Herb#
+508#Yellow Herb#
+509#White Herb#
+510#Blue Herb#
+511#Green Herb#
+512#Apple#
+513#Banana#
+514#Grape#
+515#Carrot#
+516#Sweet Potato#
+517#Meat#
+518#Honey#
+519#Milk#
+520#Hinalle Leaflet#
+521#Aloe Leaflet#
+522#Mastela Fruit#
+523#Holy Water#
+525#Panacea#
+526#Royal Jelly#
+528#Monster's Feed#
+529#Candy#
+530#Candy Cane#
+531#Apple Juice#
+532#Banana Juice#
+533#Grape Juice#
+534#Carrot Juice#
+535#Pumpkin#
+536#Ice Cream#
+537#Pet Food#
+538#Well-Baked Cookie#
+539#Piece of Cake#
+544#Raw Fish#
+545#Red Slim Potion#
+546#Yellow Slim Potion#
+547#White Slim Potion#
+548#Cheese#
+549#Yam#
+550#Rice Cake#
+551#Sushi#
+553#Bao#
+554#Mochi#
+567#Shrimp#
+568#Lemon#
+569#Novice Potion#
+576#Prickly Fruit#
+577#Grain#
+578#Strawberry#
+579#Delicious Fish#
+580#Bread#
+581#Edible Mushroom#
+582#Orange#
+601#Fly Wing#
+602#Butterfly Wing#
+603#Old Blue Box#
+604#Dead Branch#
+605#Anodyne#
+606#Aloevera#
+607#Yggdrasil Berry#
+608#Yggdrasil Seed#
+609#Amulet#
+610#Yggdrasil Leaf#
+611#Magnifier#
+612#Mini Furnace#
+613#Iron Hammer#
+614#Golden Hammer#
+615#Oridecon Hammer#
+616#Old Card Album#
+618#Worn Out Scroll#
+619#Unripe Apple#
+620#Orange Juice#
+621#Bitter Herb#
+622#Rainbow Carrot#
+623#Earthworm the Dude#
+624#Rotten Fish#
+625#Rusty Iron#
+626#Monster Juice#
+627#Sweet Milk#
+628#Well-Dried Bone#
+629#Singing Flower#
+630#Dew-Laden Moss#
+631#Deadly Noxious Herb#
+632#Fatty Chubby Earthworm#
+633#Baked Sweet Potato#
+634#Tropical Banana#
+635#Orc Trophy#
+636#No Recipient#
+637#Old Broom#
+638#Silver Knife of Chastity#
+639#Armlet of Obedience#
+640#Shining Stone#
+641#Contract in Shadow#
+642#Book of the Devil#
+643#Pet Incubator#
+644#Gift Box#
+645#Concentration Potion#
+656#Awakening Potion#
+657#Berserk Potion#
+658#Union of Tribe#
+659#Her Heart#
+662#Authoritative Badge#
+678#Poison Bottle#
+686#Lv.3 Earth Spike#
+689#Lv.5 Cold Bolt#
+690#Lv.3 Fire Bolt#
+691#Lv.5 Fire Bolt#
+692#Lv.3 Lightning Bolt#
+693#Lv.5 Lightning Bolt#
+694#Lv.3 Soul Strike#
+695#Lv.5 Soul Strike#
+699#Lv.5 Fire Wall#
+700#Lv.1 Frost Diver#
+701#Ora Ora#
+702#Animal Blood#
+703#Hinalle#
+704#Aloe#
+705#Clover#
+706#Four-Leaf Clover#
+707#Singing Plant#
+708#Ment#
+709#Izidor#
+710#Illusion Flower#
+711#Shoot#
+712#Flower#
+713#Empty Bottle#
+714#Emperium#
+715#Yellow Gemstone#
+716#Red Gemstone#
+717#Blue Gemstone#
+718#Garnet#
+719#Amethyst#
+720#Aquamarine#
+721#Emerald#
+722#Pearl#
+723#Ruby#
+724#Cursed Ruby#
+725#Sardonyx#
+726#Sapphire#
+727#Opal#
+728#Topaz#
+729#Zircon#
+730#1 Carat Diamond#
+731#2 Carat Diamond#
+732#3 Carat Diamond#
+733#Cracked Diamond#
+734#Red Frame#
+735#Chung Jah#
+736#China#
+737#Black Ladle#
+738#Pencil Case#
+739#Rouge#
+740#Puppet#
+741#Poring Doll#
+742#Chonchon Doll#
+743#Spore Doll#
+744#Bouquet#
+745#Wedding Bouquet#
+746#Glass Bead#
+747#Crystal Mirror#
+748#Witherless Rose#
+749#Frozen Rose#
+750#Baphomet Doll#
+751#Osiris Doll#
+752#Rocker Doll#
+753#Yoyo Doll#
+754#Racoon Doll#
+756#Rough Oridecon#
+757#Rough Elunium#
+784#Archaeologist's Research Journal#
+785#Expedition Token#
+786#Familiar Sample#
+787#Thief Bug Sample#
+788#Ymir Heart Fragment#
+789#Shining Armor#
+901#Daenggie#
+902#Tree Root#
+903#Reptile Tongue#
+904#Scorpion Tail#
+905#Stem#
+906#Pointed Scale#
+907#Resin#
+908#Spawn#
+909#Jellopy#
+910#Garlet#
+911#Scell#
+912#Zargon#
+913#Tooth of Bat#
+914#Fluff#
+915#Chrysalis#
+916#Feather of Birds#
+917#Talon#
+918#Sticky Webfoot#
+919#Animal Skin#
+920#Wolf Claw#
+921#Mushroom Spore#
+922#Orc's Fang#
+923#Evil Horn#
+924#Powder of Butterfly#
+925#Bill of Birds#
+926#Snake Scale#
+928#Insect Feeler#
+929#Immortal Heart#
+930#Rotten Bandage#
+931#Orcish Voucher#
+932#Skel-Bone#
+934#Memento#
+935#Shell#
+936#Scale Shell#
+937#Venom Canine#
+938#Sticky Mucus#
+939#Bee Sting#
+940#Grasshopper's Leg#
+941#Nose Ring#
+942#Yoyo Tail#
+943#Solid Shell#
+944#Horseshoe#
+945#Raccoon Leaf#
+946#Snail's Shell#
+947#Horn#
+948#Bear's Footskin#
+949#Feather#
+950#Mermaid's Heart#
+951#Fin#
+952#Cactus Needle#
+953#Stone Heart#
+954#Shining Scale#
+955#Worm Peeling#
+956#Gill#
+957#Decayed Nail#
+958#Horrendous Mouth#
+959#Stinky Scale#
+960#Nipper#
+961#Conch#
+962#Tentacle#
+963#Sharp Scale#
+964#Crab Shell#
+965#Clam Shell#
+966#Clam Flesh#
+968#Heroic Emblem#
+969#Gold#
+970#Alcohol#
+971#Detrimindexta#
+972#Karvodailnirol#
+973#Counteragent#
+974#Mixture#
+975#Scarlet Dyestuffs#
+976#Lemon Dyestuffs#
+978#Cobaltblue Dyestuffs#
+979#Darkgreen Dyestuffs#
+980#Orange Dyestuffs#
+981#Violet Dyestuffs#
+982#White Dyestuffs#
+983#Black Dyestuffs#
+984#Oridecon#
+985#Elunium#
+986#Anvil#
+987#Oridecon Anvil#
+988#Golden Anvil#
+990#Red Blood#
+991#Crystal Blue#
+992#Wind of Verdure#
+993#Green Live#
+994#Flame Heart#
+995#Mystic Frozen#
+996#Rough Wind#
+997#Great Nature#
+998#Iron#
+999#Steel#
+1000#Star Crumb#
+1001#Star Dust#
+1002#Iron Ore#
+1003#Coal#
+1004#Chivalry Emblem#
+1005#Hammer of Blacksmith#
+1006#Old Magicbook#
+1007#Necklace of Wisdom#
+1008#Necklace of Oblivion#
+1009#Hand of God#
+1010#Phracon#
+1011#Emveretarcon#
+1012#Frill#
+1013#Rainbow Shell#
+1014#Ant Jaw#
+1015#Tongue#
+1016#Rat Tail#
+1017#Mole Whiskers#
+1018#Mole Claw#
+1019#Trunk#
+1020#Black Hair#
+1021#Dokebi Horn#
+1022#Nine Tails#
+1023#Fish Tail#
+1024#Squid Ink#
+1025#Cobweb#
+1026#Acorn#
+1027#Porcupine Quill#
+1028#Mane#
+1029#Tiger Skin#
+1030#Tiger's Footskin#
+1031#Mantis Scythe#
+1032#Maneater Blossom#
+1033#Maneater Root#
+1035#Dragon Canine#
+1036#Dragon Scale#
+1037#Dragon Tail#
+1038#Little Evil Horn#
+1039#Little Evil Wing#
+1040#Elder Pixie's Moustache#
+1041#Lantern#
+1042#Bug Leg#
+1043#Orc Claw#
+1044#Zenorc's Fang#
+1045#Cultish Masque#
+1048#Horrendous Hair#
+1049#Skirt of Virgin#
+1050#Tendon#
+1051#Detonator#
+1052#Single Cell#
+1053#Ancient Tooth#
+1054#Ancient Lips#
+1055#Earthworm Peeling#
+1056#Grit#
+1057#Moth Dust#
+1058#Moth Wings#
+1059#Fabric#
+1060#Golden Hair#
+1061#Witch Starsand#
+1062#Jack o' Pumpkin#
+1063#Fang#
+1064#Reins#
+1065#Trap#
+1066#Fine-grained Trunk#
+1067#Solid Trunk#
+1068#Barren Trunk#
+1088#Morroc Solution#
+1089#Payon Solution#
+1092#Empty Test Tube#
+1093#Empty Potion Bottle#
+1094#Short Daenggie#
+1095#Clock Hands#
+1096#Round Shell#
+1097#Worn-out Page#
+1098#Manacles#
+1099#Worn-out Prison Uniform#
+1101#Sword#
+1104#Falchion#
+1107#Blade#
+1110#Rapier#
+1113#Scimiter#
+1116#Katana#
+1119#Tsurugi#
+1122#Ring Pommel Saber#
+1123#Haedonggum#
+1126#Saber#
+1129#Flamberge#
+1133#Fireblend#
+1135#Cutlus#
+1148#Star Dust Blade#
+1151#Slayer#
+1154#Bastard Sword#
+1157#Two-Handed Sword#
+1160#Broad Sword#
+1163#Claymore#
+1164#Muramasa#
+1168#Zweihander#
+1170#Katzbalger#
+1201#Knife#
+1202#Knife#
+1204#Cutter#
+1207#Main Gauche#
+1210#Dirk#
+1213#Dagger#
+1216#Stiletto#
+1219#Gladius#
+1222#Damascus#
+1223#Fortune Sword#
+1231#Bazerald#
+1232#Assassin Dagger#
+1234#Moonlight Dagger#
+1236#Sucsamad#
+1237#Grimtooth#
+1243#Novice Main Gauche#
+1301#Axe#
+1304#Orcish Axe#
+1305#Cleaver#
+1306#War Axe#
+1309#Orcish Axe#
+1329#Basic Guild Cleaver#
+1351#Battle Axe#
+1354#Hammer#
+1357#Buster#
+1360#Two-Handed Axe#
+1363#Bloody Axe#
+1364#Great Axe#
+1366#Light Epsilon#
+1381#Novice Battle Axe#
+1401#Javelin#
+1404#Spear#
+1407#Pike#
+1410#Lance#
+1417#Pole Axe#
+1421#Battle Hook#
+1451#Guisarme#
+1454#Glaive#
+1457#Partizan#
+1460#Trident#
+1463#Hallberd#
+1466#Crescent Scythe#
+1471#Hellfire#
+1472#Soul Staff#
+1476#Crescent Scythe#
+1501#Club#
+1504#Mace#
+1507#Smasher#
+1510#Flail#
+1513#Morning Star#
+1516#Sword Mace#
+1519#Chain#
+1522#Stunner#
+1523#Spike#
+1524#Golden Mace#
+1525#Long Mace#
+1527#Quadrille#
+1545#Novice Mace#
+1553#Book of Billows#
+1554#Book of Mother Earth#
+1555#Book of the Blazing Sun#
+1556#Book of Gust of Wind#
+1557#Book of the Apocalypse#
+1564#Encyclopedia#
+1599#Angra Manyu#
+1613#Mighty Staff#
+1614#Wand of Occult#
+1615#Evil Bone Wand#
+1629#Gentleman's Staff#
+1639#Novice Rod#
+1720#Rudra Bow#
+1734#Orc Archer Bow#
+1742#Novice Composite Bow#
+1750#Arrow#
+1751#Silver Arrow#
+1752#Fire Arrow#
+1753#Steel Arrow#
+1754#Crystal Arrow#
+1755#Arrow of Wind#
+1756#Stone Arrow#
+1757#Immaterial Arrow#
+1758#Stun Arrow#
+1759#Frozen Arrow#
+1760#Flash Arrow#
+1761#Cursed Arrow#
+1762#Rusty Arrow#
+1763#Poison Arrow#
+1764#Sharp Arrow#
+1765#Oridecon Arrow#
+1767#Arrow of Shadow#
+1768#Sleep Arrow#
+1769#Mute Arrow#
+1770#Iron Arrow#
+1771#Venom Knife#
+1772#Holy Arrow#
+1801#Waghnak#
+1803#Knuckle Dusters#
+1805#Hora#
+1807#Fist#
+1809#Claw#
+1811#Finger#
+1849#Odin Church Knuckle Duster#
+1856#Joker Claw#
+1859#Basic Guild Fist#
+1949#Bard Guild Violin#
+1964#Chemeti Whip#
+1969#Blade Whip#
+1970#Queen's Whip#
+1971#Electric Wire#
+2049#Staff of Blue Flame#
+2050#Wizard Guild Staff#
+2052#Basic Guild Destruction Staff#
+2109#Memory Book#
+2116#Angelic Guard#
+2199#Ahura Mazdah#
+2201#Sunglasses#
+2203#Glasses#
+2205#Diver Goggles#
+2206#Wedding Veil#
+2207#Fancy Flower#
+2208#Ribbon#
+2209#Ribbon#
+2210#Hair Band#
+2211#Bandana#
+2212#Eye Patch#
+2213#Kitty Band#
+2214#Bunny Band#
+2215#Flower Band#
+2216#Biretta#
+2217#Biretta#
+2218#Mask#
+2220#Hat#
+2221#Hat#
+2225#Goggles#
+2226#Cap#
+2227#Cap#
+2228#Helm#
+2229#Helm#
+2230#Gemmed Sallet#
+2231#Gemmed Sallet#
+2232#Circlet#
+2233#Circlet#
+2234#Tiara#
+2235#Crown#
+2239#Monocle#
+2241#Grampa Beard#
+2242#Purple Glasses#
+2243#Geek Glasses#
+2244#Big Ribbon#
+2245#Sweet Gent#
+2246#Golden Gear#
+2247#Romantic Gent#
+2248#Western Grace#
+2250#Cute Ribbon#
+2251#Monk Hat#
+2252#Wizard Hat#
+2253#Sunflower#
+2254#Angel Wing#
+2255#Evil Wing#
+2256#Majestic Goat#
+2257#Unicorn Horn#
+2258#Spiky Band#
+2259#Mini Propeller#
+2262#Clown Nose#
+2263#Zorro Masque#
+2264#Munak Hat#
+2265#Gangster Mask#
+2266#Iron Cain#
+2267#Cigarette#
+2268#Pipe#
+2269#Romantic Flower#
+2270#Romantic Leaf#
+2271#Jack be Dandy#
+2272#Stop Post#
+2273#Doctor Band#
+2274#Ghost Bandana#
+2275#Red Bandana#
+2276#Angled Glasses#
+2277#Nurse Cap#
+2278#Mr. Smile#
+2279#Bomb Wick#
+2280#Sakkat#
+2281#Opera Masque#
+2282#Halo#
+2283#Ear Muffs#
+2284#Antlers#
+2285#Apple of Archer#
+2287#Pirate Bandana#
+2288#Mr. Scream#
+2289#Poo Poo Hat#
+2291#Masquerade#
+2292#Welding Mask#
+2293#Pretend Murdered#
+2294#Stellar#
+2296#Binoculars#
+2297#Goblin Mask#
+2298#Green Feeler#
+2299#Orc Helm#
+2301#Cotton Shirt#
+2302#Cotton Shirt#
+2318#Lord's Clothes#
+2319#Glittering Jacket#
+2320#Formal Suit#
+2327#Holy Robe#
+2334#Mage Coat#
+2337#Ninja Suit#
+2338#Wedding Dress#
+2339#Pantie#
+2355#Angelic Protection#
+2393#Novice Adventurer's Suit#
+2407#Crystal Pumps#
+2408#Shackles#
+2409#High Heels#
+2420#Angel's Reincarnation#
+2521#Angelic Cardigan#
+2522#Undershirt#
+2584#Wanderer Outer#
+2601#Ring#
+2602#Earring#
+2603#Necklace#
+2604#Glove#
+2605#Brooch#
+2607#Clip#
+2608#Rosary#
+2609#Skull Ring#
+2611#Silver Ring#
+2612#Flower Ring#
+2613#Diamond Ring#
+2615#Safety Ring#
+2617#Acolyte Gloves#
+2618#Matyr's Leash#
+2619#Bow Thimble#
+2627#Belt#
+2628#Novice Armlet#
+2671#Bow Thimble#
+2904#Naqsi#
+2913#Thief Handcuffs#
+4001#Poring Card#
+4002#Fabre Card#
+4003#Pupa Card#
+4004#Drops Card#
+4006#Lunatic Card#
+4007#Peco Peco Egg Card#
+4008#Picky Card#
+4009#Chonchon Card#
+4010#Willow Card#
+4011#Picky Egg Card#
+4012#Thief Bug Egg Card#
+4013#Andre Egg Card#
+4014#Roda Frog Card#
+4015#Condor Card#
+4016#Thief Bug Card#
+4017#Savage Babe Card#
+4019#Hornet Card#
+4020#Familiar Card#
+4021#Rocker Card#
+4022#Spore Card#
+4023#Baby Desert Wolf Card#
+4024#Plankton Card#
+4025#Skeleton Card#
+4026#Female Thief Bug Card#
+4027#Kukre Card#
+4028#Tarou Card#
+4029#Wolf Card#
+4030#Mandragora Card#
+4031#Peco Peco Card#
+4032#Ambernite Card#
+4033#Poporing Card#
+4034#Wormtail Card#
+4035#Hydra Card#
+4036#Muka Card#
+4037#Snake Card#
+4038#Zombie Card#
+4039#Stainer Card#
+4040#Creamy Card#
+4041#Coco Card#
+4042#Steel Chonchon Card#
+4043#Andre Card#
+4044#Smokie Card#
+4045#Horn Card#
+4046#Martin Card#
+4047#Ghostring Card#
+4048#Poison Spore Card#
+4049#Vadon Card#
+4050#Male Thief Bug Card#
+4051#Yoyo Card#
+4052#Elder Willow Card#
+4053#Vitata Card#
+4054#Angeling Card#
+4055#Marina Card#
+4056#Dustiness Card#
+4057#Metaller Card#
+4058#Thara Frog Card#
+4060#Goblin Card#
+4061#Cornutus Card#
+4063#Caramel Card#
+4064#Zerom Card#
+4066#Orc Warrior Card#
+4067#Megalodon Card#
+4068#Scorpion Card#
+4069#Drainliar Card#
+4070#Eggyra Card#
+4071#Orc Zombie Card#
+4072#Golem Card#
+4073#Pirate Skeleton Card#
+4074#Bigfoot Card#
+4075#Argos Card#
+4076#Magnolia Card#
+4077#Phen Card#
+4078#Savage Card#
+4079#Mantis Card#
+4080#Flora Card#
+4081#Hode Card#
+4084#Marine Sphere Card#
+4085#Orc Skeleton Card#
+4086#Soldier Skeleton Card#
+4087#Giearth Card#
+4088#Frilldora Card#
+4089#Swordfish Card#
+4090#Munak Card#
+4092#Skeleton Worker Card#
+4093#Obeaune Card#
+4094#Archer Skeleton Card#
+4095#Marse Card#
+4096#Zenorc Card#
+4097#Matyr Card#
+4098#Dokebi Card#
+4099#Pasana Card#
+4100#Sohee Card#
+4101#Sandman Card#
+4102#Whisper Card#
+4103#Horong Card#
+4104#Requiem Card#
+4105#Marc Card#
+4106#Mummy Card#
+4107#Verit Card#
+4108#Myst Card#
+4109#Jakk Card#
+4110#Ghoul Card#
+4111#Strouf Card#
+4112#Marduk Card#
+4113#Marionette Card#
+4114#Argiope Card#
+4116#Isis Card#
+4117#Sidewinder Card#
+4118#Earth Petite Card#
+4119#Bathory Card#
+4120#Sky Petite Card#
+4122#Deviruchi Card#
+4123#Eddga Card#
+4124#Medusa Card#
+4125#Deviace Card#
+4126#Minorous Card#
+4127#Nightmare Card#
+4129#Baphomet Jr. Card#
+4133#Raydric Card#
+4135#Orc Lord Card#
+4136#Khalitzburg Card#
+4137#Drake Card#
+4138#Anubis Card#
+4139#Joker Card#
+4140#Abysmal Knight Card#
+4141#Evil Druid Card#
+4143#Orc Hero Card#
+4147#Baphomet Card#
+4148#Pharaoh Card#
+4149#Gargoyle Card#
+4152#Galapago Card#
+4153#Crab Card#
+4155#Goblin Leader Card#
+4156#Goblin Steamrider Card#
+4157#Goblin Archer Card#
+4159#Nine Tail Card#
+4164#Gullinbursti Card#
+4167#Nereid Card#
+4168#Dark Lord Card#
+4169#Dark Illusion Card#
+4170#Dark Frame Card#
+4171#Dark Priest Card#
+4177#Dryad Card#
+4178#Dragon Tail Card#
+4179#Dragon Fly Card#
+4180#Driller Card#
+4183#Vagabond Wolf Card#
+4185#Rideword Card#
+4186#Raggler Card#
+4187#Raydric Archer Card#
+4188#Leib Olmai Card#
+4189#Wraith Dead Card#
+4190#Wraith Card#
+4192#Rotar Zairo Card#
+4194#Rybio Card#
+4196#Marin Card#
+4197#Mastering Card#
+4199#Merman Card#
+4200#Megalith Card#
+4201#Majoruros Card#
+4203#Mutant Dragonoid Card#
+4205#Mimic Card#
+4206#Myst Case Card#
+4210#Wander Man Card#
+4211#Vocal Card#
+4212#Bongun Card#
+4213#Brilight Card#
+4216#Sasquatch Card#
+4219#Sage Worm Card#
+4222#Skel Prisoner Card#
+4223#Stalactic Golem Card#
+4225#Stone Shooter Card#
+4226#Sting Card#
+4229#Tower Keeper Card#
+4234#Anolian Card#
+4235#Christmas Cookie Card#
+4236#Amon Ra Card#
+4237#Owl Duke Card#
+4238#Owl Baron Card#
+4240#Arclouse Card#
+4244#Alarm Card#
+4247#Aster Card#
+4248#Ancient Mummy Card#
+4249#Ancient Worm Card#
+4251#Elder Card#
+4252#Alligator Card#
+4253#Alice Card#
+4255#Orc Lady Card#
+4256#Orc Archer Card#
+4257#Wild Rose Card#
+4259#Wooden Golem Card#
+4260#Wootan Shooter Card#
+4261#Wootan Fighter Card#
+4264#Wind Ghost Card#
+4266#Eclipse Card#
+4268#Injustice Card#
+4271#Giant Hornet Card#
+4273#Shell Fish Card#
+4274#Zombie Master Card#
+4275#Zombie Prisoner Card#
+4277#Zealotus Card#
+4283#Greatest General Card#
+4284#Chepet Card#
+4285#Choco Card#
+4288#Carat Card#
+4289#Caterpillar Card#
+4293#Cookie Card#
+4296#Cramp Card#
+4297#Cruiser Card#
+4298#Creamy Fear Card#
+4299#Clock Card#
+4300#Chimera Card#
+4302#Tao Gunka Card#
+4306#Toad Card#
+4307#Beetle King Card#
+4308#Tri-Joint Card#
+4309#Parasite Card#
+4310#Panzer Goblin Card#
+4312#Fur Seal Card#
+4313#Punk Card#
+4314#Penomena Card#
+4315#Pest Card#
+4317#Mobster Card#
+4322#High Orc Card#
+4323#Hatii Bebe Card#
+4326#Sea-Otter Card#
+4329#Phendark Card#
+4375#Orc Baby Card#
+4377#Grove Card#
+4545#Novice Poring Card#
+4700#STR +1#
+4701#STR +2#
+4702#STR +3#
+4703#STR +4#
+4704#STR +5#
+4705#STR +6#
+4706#STR +7#
+4707#STR +8#
+4708#STR +9#
+4709#STR +10#
+4710#INT +1#
+4711#INT +2#
+4712#INT +3#
+4713#INT +4#
+4714#INT +5#
+4715#INT +6#
+4716#INT +7#
+4717#INT +8#
+4718#INT +9#
+4719#INT +10#
+4720#DEX +1#
+4721#DEX +2#
+4722#DEX +3#
+4723#DEX +4#
+4724#DEX +5#
+4725#DEX +6#
+4726#DEX +7#
+4727#DEX +8#
+4728#DEX +9#
+4729#DEX +10#
+4730#AGI +1#
+4731#AGI +2#
+4732#AGI +3#
+4733#AGI +4#
+4734#AGI +5#
+4735#AGI +6#
+4736#AGI +7#
+4737#AGI +8#
+4738#AGI +9#
+4739#AGI +10#
+4740#VIT +1#
+4741#VIT +2#
+4742#VIT +3#
+4743#VIT +4#
+4744#VIT +5#
+4745#VIT +6#
+4746#VIT +7#
+4747#VIT +8#
+4748#VIT +9#
+4749#VIT +10#
+4750#LUK +1#
+4751#LUK +2#
+4752#LUK +3#
+4753#LUK +4#
+4754#LUK +5#
+4755#LUK +6#
+4756#LUK +7#
+4757#LUK +8#
+4758#LUK +9#
+4759#LUK +10#
+4760#MATK Lv.1#
+4761#MATK Lv.2#
+4766#ATK +2%#
+4786#MDEF +2#
+4795#MHP +100#
+4796#MHP +200#
+4797#MHP +300#
+4798#MHP +400#
+4800#SP +50#
+4801#SP +100#
+4805#Archbishop Lv.1#
+4806#MATK Lv.3#
+4807#ASPD +1#
+4808#Fighting Spirit Lv.4#
+4809#Fighting Spirit Lv.3#
+4812#Spell Lv.4#
+4813#Spell Lv.3#
+4814#Spell Lv.2#
+4815#Spell Lv.1#
+4816#Sharp Lv.3#
+4817#Sharp Lv.2#
+4818#Sharp Lv.1#
+4819#ATK +1%#
+4820#Fighting Spirit Lv.5#
+4826#Spell Lv.5#
+4832#Expert Archer Lv.1#
+4850#Archbishop Lv.2#
+4859#FLEE +1#
+4860#FLEE +3#
+4861#MHP +1%#
+4863#Critical Lv.1#
+4864#Critical Lv.2#
+4870#SP +25#
+4882#ATK +1%#
+4883#MATK +1%#
+4884#HIT +1#
+4885#Spell 1#
+4886#Spell 2#
+4887#Spell 3#
+4888#Spell 4#
+4889#Spell 5#
+4893#DEF +15#
+4926#Crit Lv.1#
+4927#MHP +50#
+4928#SP +10#
+4929#MSP +1%#
+4930#Recovery Up#
+4931#Restore 10 HP#
+4932#Restore 1 SP#
+4936#ATK Large +1%#
+4937#ATK Medium +1%#
+4938#ATK Small +1%#
+5001#Headset#
+5002#Jewel Crown#
+5003#Joker Jester#
+5004#Oxygen Mask#
+5005#Gas Mask#
+5007#Grand Circlet#
+5009#Safety Helmet#
+5010#Indian Fillet#
+5011#Aerial#
+5012#Ph.D Hat#
+5015#Egg Shell#
+5017#Bone Helm#
+5018#Feather Bonnet#
+5019#Corsair#
+5024#Cake Hat#
+5026#Chef Hat#
+5028#Candle#
+5030#Panda Hat#
+5031#Mine Hat#
+5033#Raccoon Hat#
+5034#Bulb Band#
+5035#Poring Hat#
+5036#Cross Hat#
+5037#Nut Shell#
+5039#Rainbow Eggshell#
+5041#Heart Hairpin#
+5043#Opera Phantom Mask#
+5045#Magician Hat#
+5046#Bongun Hat#
+5047#Fashionable Glasses#
+5049#Striped Hairband#
+5052#Blue Hairband#
+5053#Sphinx Hat#
+5061#Flower Hairpin#
+5062#Straw Hat#
+5063#Giant Band Aid#
+5064#Smokie Leaf#
+5065#Blue Fish#
+5067#Sombrero#
+5069#Kitsune Mask#
+5070#Hot-blooded Headband#
+5073#Model Training Hat#
+5076#Beanie#
+5077#Tulip Hairpin#
+5082#Decorative Mushroom#
+5085#Small Ribbons#
+5087#Poker Face#
+5088#Surprised Mask#
+5089#Annoyed Mask#
+5090#Goblin Leader Mask#
+5093#Coif#
+5113#Angry Snarl#
+5116#Banana Hat#
+5121#Zealotus Mask#
+5125#Angel's Kiss#
+5141#Marionette Doll#
+5160#Majestic Goat#
+5162#Bone Helm#
+5375#Orc Hero Headdress#
+5438#Cute Green Ribbon#
+5439#Cute Red Ribbon#
+5440#Cute Blue Ribbon#
+5441#Cute White Ribbon#
+5444#Hair Brush#
+5447#Frog Hat#
+5509#Sting Hat#
+5557#Wild Rose Hat#
+5915#[Costume] Angel's Veil#
+5979#[Costume] Fluttering Angel Wings#
+6046#Clothing Dye Coupon#
+6047#Clothing Dye Coupon II#
+6096#Fish With Blue Back#
+6121#Makeover Brush#
+6122#Paint Brush#
+6124#Wolf Flute#
+6219#Eden Group Mark#
+6223#Carnium#
+6224#Bradium#
+6228#Weapon +9 Refinement Guarantee Ticket#
+6229#Weapon +8 Refinement Guarantee Ticket#
+6230#Weapon +7 Refinement Guarantee Ticket#
+6231#Weapon +6 Refinement Guarantee Ticket#
+6232#Armor +9 Refinement Guarantee Ticket#
+6233#Armor +8 Refinement Guarantee Ticket#
+6234#Armor +7 Refinement Guarantee Ticket#
+6235#Armor +6 Refinement Guarantee Ticket#
+6238#Weapon +11 Refinement Guarantee Ticket#
+6239#Armor +11 Refinement Guarantee Ticket#
+6249#Savage Meat#
+6254#Beef Head#
+6260#Petite's Tail#
+6263#Coconut Fruit#
+6264#Melon#
+6265#Pineapple#
+6309#[Event] Gym Membership Card#
+6316#[Event] Token of Siegfried#
+6360#Scarlet Point#
+6361#Indigo Point#
+6362#Yellow Wish Point#
+6363#Lime Green Point#
+6377#Bulk Buyer Shop License#
+6381#Field Shovel#
+6456#Weapon +5 Refinement Guarantee Ticket#
+6457#Armor +5 Refinement Guarantee Ticket#
+6498#Jejellopy#
+6584#Weapon +12 Refinement Guarantee Ticket#
+6585#Armor +12 Refinement Guarantee Ticket#
+6635#Blacksmith Blessing#
+6636#STR Stone (Upper)#
+6637#INT Stone (Upper)#
+6638#AGI Stone (Upper)#
+6639#DEX Stone (Upper)#
+6640#VIT Stone (Upper)#
+6641#LUK Stone (Upper)#
+6642#ATK Stone (Middle)#
+6643#MATK Stone (Middle)#
+6644#HIT Stone (Lower)#
+6645#FLEE Stone (Lower)#
+6656#Ghost Free Charm#
+6707#Jeremy's Beauty Coupon#
+6716#CRI Stone (Upper)#
+6717#MaxHP Stone (Middle)#
+6718#MaxSP Stone (Lower)#
+6720#Status Reset Ticket#
+6721#Old Stat Reset Ticket#
+6740#Recovery Stone (Upper)#
+6741#Recovery Skill Stone (Upper)#
+6742#Recovery Stone (Middle)#
+6743#HP Stone (Middle)#
+6744#SP Stone (Middle)#
+6745#Recovery Stone (Lower)#
+6790#Large Stone (Upper)#
+6791#Medium Stone (Upper)#
+6792#Small Stone (Upper)#
+6846#[Event] Gym Membership Card#
+6864#Weapon +19 Refinement Guarantee Ticket#
+6865#Armor +19 Refinement Guarantee Ticket#
+6870#Weapon +13 Refinement Guarantee Ticket#
+6871#Weapon +14 Refinement Guarantee Ticket#
+6872#Weapon +15 Refinement Guarantee Ticket#
+6873#Weapon +16 Refinement Guarantee Ticket#
+6874#Weapon +17 Refinement Guarantee Ticket#
+6875#Weapon +18 Refinement Guarantee Ticket#
+6876#Armor +13 Refinement Guarantee Ticket#
+6877#Armor +14 Refinement Guarantee Ticket#
+6878#Armor +15 Refinement Guarantee Ticket#
+6879#Armor +16 Refinement Guarantee Ticket#
+6880#Armor +17 Refinement Guarantee Ticket#
+6881#Armor +18 Refinement Guarantee Ticket#
+6908#ASPD Stone (Garment)#
+6945#STR Stone (Middle)#
+6946#INT Stone (Middle)#
+6947#AGI Stone (Middle)#
+6948#DEX Stone (Middle)#
+6949#VIT Stone (Middle)#
+6950#LUK Stone (Middle)#
+6951#HP Stone (Lower)#
+6959#Costume Change Ticket#
+6993#Weapon +10 Refinement Guarantee Ticket#
+6994#Armor +10 Refinement Guarantee Ticket#
+7001#Mold Powder#
+7002#Ogre Tooth#
+7003#Anolian Skin#
+7004#Mud Lump#
+7005#Skull#
+7006#Wing of Red Bat#
+7007#Claw of Rat#
+7009#Glitter Shell#
+7011#Claw of Monkey#
+7012#Tough Scalelike Stem#
+7013#Coral Reef#
+7014#Old Portrait#
+7015#Bookmark of Memories#
+7016#Bent Spoon#
+7017#Executioner's Glove#
+7020#Mother's Nightmare#
+7021#Foolishness of the Blind#
+7022#Old_Hilt#
+7023#Blade of Darkness#
+7024#Bloody Edge#
+7026#Clock Tower Key#
+7027#Key of the Underground#
+7031#Old Frying Pan#
+7032#Piece of Egg Shell#
+7033#Poison Spore#
+7035#Matchstick#
+7041#Fine Grit#
+7043#Fine Sand#
+7047#Alice's Apron#
+7049#Stone#
+7053#Cyfar#
+7054#Brigan#
+7060#Kafra Warp Free Ticket#
+7061#Kafra Cart Free Ticket#
+7063#Soft Feather#
+7065#Sea-otter Fur#
+7066#Ice Cubic#
+7067#Stone Fragment#
+7071#Tattered Clothes#
+7073#Freya's Jewel#
+7074#Thor's Gauntlets#
+7075#Iron Maiden#
+7076#Wheel of the Unknown#
+7077#Silver Ornament#
+7078#Wrath of Valkyrie#
+7079#Feather of Angel Wing#
+7080#Cat Tread#
+7081#Woman's Moustache#
+7082#Root of Stone#
+7083#Spirit of Fish#
+7084#Sputum of Bird#
+7085#Sinew of Bear#
+7086#Emblem of the Sun God#
+7087#Breath of Spirit#
+7088#Snow Crystal#
+7089#Omen of Tempest#
+7090#Ripple#
+7091#Billow#
+7092#Drifting Air#
+7098#Live Coal#
+7099#Worn-out Magic Scroll#
+7100#Sharp Leaf#
+7110#Broken Sword#
+7113#Broken Pharaoh Emblem#
+7114#Masque of Tutankhamen#
+7117#Torn Magic Book#
+7119#Bacillus#
+7121#Honey Pot#
+7123#Dragon Skin#
+7125#Scorpion Claw#
+7126#Large Jellopy#
+7127#Alcohol Creation Guide#
+7128#Bottle Grenade Creation Guide#
+7129#Acid Bottle Creation Guide#
+7130#Plant Bottle Creation Guide#
+7131#Marine Sphere Creation Guide#
+7132#Glistening Coat Creation Guide#
+7133#Slim Potion Creation Guide#
+7134#Medicine Bowl#
+7135#Bottle Grenade#
+7136#Acid Bottle#
+7137#Plant Bottle#
+7138#Marine Sphere Bottle#
+7139#Glistening Coat#
+7140#Seed of Life#
+7141#Yggdrasil Morning Dew#
+7142#Embryo#
+7143#Glass Tube#
+7144#Potion Creation Guide#
+7164#Solid Peach#
+7170#Tuxedo#
+7182#Cacao#
+7186#Thin Trunk#
+7188#Brown Root#
+7189#Wooden Heart#
+7190#Solid Husk#
+7193#Sprout#
+7194#Soft Blade of Grass#
+7195#Slingshot#
+7196#Shoulder Protector#
+7197#Tough Vines#
+7198#Huge Leaf#
+7200#Elastic Band#
+7201#Log#
+7202#Pincher of Beetle#
+7203#Strong Branch#
+7211#Fragment of Rossata Stone#
+7228#Gold Bullion#
+7229#Silver Bullion#
+7230#Platinum Bullion#
+7269#Pinafore#
+7270#Nursing Bottle#
+7286#Red Chili#
+7291#Agate#
+7292#Muscovite#
+7293#Rose Quartz#
+7294#Turquoise#
+7295#Citrin#
+7296#Pyroxene#
+7297#Biotite#
+7298#Leaf Clothes#
+7300#Gemstone#
+7310#Free Ticket for Peco Ride#
+7318#Old Pickaxe#
+7431#Several Books#
+7432#Leather Pouch#
+7433#Empty Scroll#
+7434#Elemental Potion Creation Guide#
+7444#Treasure Box#
+7452#Yellow Spice#
+7453#Sweet Sauce#
+7454#Plain Sauce#
+7455#Hot Sauce#
+7456#Red Spice#
+7457#Cooking Oil#
+7472#Lv.1 Cookbook#
+7473#Lv.2 Cookbook#
+7474#Lv.3 Cookbook#
+7475#Lv.4 Cookbook#
+7476#Lv.5 Cookbook#
+7477#Lv.6 Cookbook#
+7478#Lv.7 Cookbook#
+7479#Lv.8 Cookbook#
+7480#Lv.9 Cookbook#
+7481#Lv.10 Cookbook#
+7482#Pot#
+7560#Old Heart Piece#
+7619#Enriched Elunium#
+7620#Enriched Oridecon#
+7621#Token of Siegfried#
+7622#New Style Coupon#
+7773#War Badge#
+9001#Poring Egg#
+9002#Drops Egg#
+9003#Poporing Egg#
+9004#Lunatic Egg#
+9005#Picky Egg#
+9006#Chonchon Egg#
+9007#Steel Chonchon Egg#
+9008#Hunter Fly Egg#
+9009#Savage Babe Egg#
+9010#Baby Desert Wolf Egg#
+9011#Rocker Egg#
+9012#Spore Egg#
+9013#Poison Spore Egg#
+9014#Peco Peco Egg#
+9015#Smokie Egg#
+9016#Yoyo Egg#
+9017#Orc Warrior Egg#
+9018#Munak Egg#
+9019#Dokebi Egg#
+9020#Sohee Egg#
+9021#Isis Egg#
+9022#Ground Petite Egg#
+9023#Deviruchi Egg#
+9024#Baphomet Jr. Egg#
+9025#Bongun Egg#
+9062#Little Poring Egg#
+9183#Fei-Chai Egg#
+9184#Tai-zi Egg#
+9527#[Event] Blessing of Yggdrasil#
+9539#[Event] Blue Potion 10ea Box#
+10001#Skull Helm#
+10002#Monster Oxygen Mask#
+10003#Transparent Head Protector#
+10004#Pacifier#
+10005#Fashion Wig#
+10006#Queen's Hair Ornament#
+10007#Silk Ribbon#
+10008#Punisher#
+10009#Wild Flower#
+10010#Battered Pot#
+10011#Stellar Hairpin#
+10012#Tiny Egg Shell#
+10013#Poring Pet Backpack#
+10014#Rocker Glasses#
+10015#Green Lace#
+10016#Golden Bell#
+10017#Bark Shorts#
+10018#Monkey Circlet#
+10019#Red Scarf#
+10020#Grave Keeper's Sword#
+11058#Novice Combination Book#
+11518#Novice Blue Potion#
+11547#WoE Violet Potion#
+11548#WoE White Potion#
+11549#WoE Blue Potion#
+11551#Savory Herb Salad#
+11552#Apple Carrot Salad#
+11553#Casual Stew#
+11554#Golden Roasted Apple#
+11565#[NFS] White Potion#
+11566#[NFS] Yellow Potion#
+11567#Novice Red Potion#
+11569#[NFS] Orange Potion#
+11570#[NFS] Red Potion#
+11571#[NFS] Green Potion#
+11572#[NFS] Blue Potion#
+11578#[NFS] Candy Cane#
+11580#[NFS] Candy#
+11614#Fresh Milk#
+11615#Raw Sweet Potato#
+11636#[Event] Lime Soda#
+11637#[Event] Berry Soda#
+12000#Lv.5 Frost Diver#
+12001#Lv.3 Heal#
+12004#Quiver#
+12005#Iron Arrow Quiver#
+12006#Steel Arrow Quiver#
+12007#Oridecon Arrow Quiver#
+12008#Fire Arrow Quiver#
+12009#Silver Arrow Quiver#
+12010#Wind Arrow Quiver#
+12011#Stone Arrow Quiver#
+12012#Crystal Arrow Quiver#
+12013#Shadow Arrow Quiver#
+12014#Immaterial Arrow Quiver#
+12015#Rusty Arrow Quiver#
+12018#Firecracker#
+12020#Cursed Water#
+12021#Pork#
+12022#Galbi#
+12027#Giggling Box#
+12028#Box of Thunder#
+12030#Box of Grudge#
+12032#Box of Storm#
+12034#Box of Panting#
+12040#Stone of Sage#
+12041#Fried Grasshopper#
+12042#Flipper Salad#
+12043#Bomber Steak#
+12044#Herb Marinade Beef#
+12045#Lutie Lady's Pancake#
+12046#Grape Juice Herbal Tea#
+12047#Autumn Red Tea#
+12048#Honey Herbal Tea#
+12049#Morrcc Fruit Wine#
+12050#Mastela Fruit Wine#
+12051#Steamed Crab#
+12052#Assorted Seafood#
+12053#Clam Soup#
+12054#Seasoned Jellyfish#
+12055#Spicy Fried Bao#
+12056#Frog Egg Squid Ink Soup#
+12057#Smooth Noodle#
+12058#Tentacle Cheese Gratin#
+12059#Lutie Cold Noodle#
+12060#Steamed Bat Wing in Pumpkin#
+12061#Honey Grape Juice#
+12062#Chocolate Mousse Cake#
+12063#Fruit Mix#
+12064#Cream Sandwich#
+12065#Green Salad#
+12066#Fried Monkey Tails#
+12067#Mixed Juice#
+12068#Fried Sweet Potato#
+12069#Steamed Ancient Lips#
+12070#Fried Scorpion Tails#
+12071#Shiny Marinade Beef#
+12072#Whole Roast#
+12073#Bearfoot Special#
+12074#Tendon Satay#
+12075#Steamed Tongue#
+12076#Red Mushroom Wine#
+12077#Special Royal Jelly Herbal Tea#
+12078#Royal Family Tea#
+12079#Tristan 12-Year#
+12080#Dragon Breath Cocktail#
+12081#Awfully Bitter Bracer#
+12082#Sumptuous Feast#
+12083#Giant Burito#
+12084#Ascending Dragon Soup#
+12085#Immortal Stew#
+12086#Chile Shrimp Gratin#
+12087#Steamed Alligator with Vegetable#
+12088#Incredibly Spicy Curry#
+12089#Special Meat Stew#
+12090#Steamed Desert Scorpions#
+12091#Peach Cake#
+12092#Soul Haunted Bread#
+12093#Special Toast#
+12094#Heavenly Fruit Juice#
+12095#Hwergelmir's Tonic#
+12096#Lucky Soup#
+12097#Assorted Shish Kebob#
+12098#Strawberry Flavored Rice Ball#
+12099#Blood Flavored Soda#
+12100#Cooked Nine Tail's Tails#
+12112#Tropical Sograt#
+12114#Elemental Converter (Fire)#
+12115#Elemental Converter (Water)#
+12116#Elemental Converter (Earth)#
+12117#Elemental Converter (Wind)#
+12118#Fireproof Potion#
+12119#Coldproof Potion#
+12120#Earthproof Potion#
+12121#Thunderproof Potion#
+12125#Outdoor Cooking Kit#
+12126#Home Cooking Kit#
+12127#Professional Cooking Kit#
+12183#Holy Arrow Quiver#
+12197#Salty Rice Cake#
+12209#Life Insurance#
+12210#Bubble Gum#
+12212#Giant Fly Wing#
+12215#Lv.10 Blessing Scroll#
+12216#Lv.10 Increase AGI Scroll#
+12217#Lv.5 Aspersio Scroll#
+12221#Megaphone#
+12323#Novice Fly Wing#
+12324#Novice Butterfly Wing#
+12325#Novice Magnifier#
+12409#1st Class Pork Belly#
+12410#Thick Pork Belly#
+12497#[Event] Bubble Gum#
+12516#[Event] Small Life Potion#
+12548#Black Market Bulk Buyer Shop License#
+12622#Halter Lead#
+12674#God Material Box#
+12676#WoE Violet Potion 50ea Box#
+12679#WoE White Potion 30ea Box#
+12680#WoE Blue Potion 10ea Box#
+12683#WoE Violet Potion 200ea Box#
+12790#Character Name Change Coupon#
+12846#Little Unripe Apple#
+12848#Falcon Flute#
+12849#Combination Kit#
+12887#Unlimited Fly Wing#
+12922#Token of Siegfried 10ea Box#
+13040#Novice Cutter#
+13041#Novice Main Gauche#
+13415#Novice Falchion#
+13437#Orcish Sword#
+13486#Crusader Knight Blade#
+13487#Guardian Knight's Sword#
+13490#Basic Guild Flamberge#
+13607#Bubble Gum 5ea Box#
+13711#Small Life Potion 10ea Box#
+13712#Small Life Potion 30ea Box#
+14534#Small Life Potion#
+14847#[Scroll] Small Life Potion#
+14873#Bubble Gum#
+15040#Prison Uniform#
+15065#Amesha Spenta#
+15216#Basic Guild Robe#
+15217#Basic Guild Suit#
+15218#Basic Guild Plate Armor#
+15220#Subjugation Team's Armor#
+15221#Expedition's Armor#
+15222#Expedition's Robe#
+15281#Khalitzburg Knight Armor#
+15282#Rabbit Pattern Shirt#
+15925#[Costume] Splashing Hat#
+16081#Alchemist Guild Chain#
+16085#Basic Guild Morning Star#
+17159#Name Change Box#
+17880#Zelstar 40ea Box#
+17898#Essential Package#
+17915#Account EXP Buff Box#
+17916#Account Drop Rate Buff Box#
+17917#Account Death Penalty Buff Box#
+17918#Zelstar 4ea Box#
+17920#Tool Dealer Summon Bell Box#
+17921#Kafra Storage Bell Box#
+17937#Account Storage Expansion Buff Box#
+17953#Account Storage Expansion Buff Box - 7 Days#
+17954#Account Death Penalty Buff Box - 7 Days#
+17955#Account Drop Rate Buff Box - 7 Days#
+17956#Account EXP Buff Box - 7 Days#
+17957#Essential Package - 7 Days#
+18169#Hunter Guild Gakkung Bow#
+18175#Basic Guild Hunter Bow#
+18730#Criatura Academy Hat#
+18740#[Costume] Strong Hair - Yellow#
+18742#[Costume] Moon and Stars#
+19238#Poring Village Leek#
+19239#Poring Village Carrot#
+19290#[Costume] Elder Devil Horn#
+19291#Costume Shiba Inu#
+19332#Khalitzburg Knight Helm#
+19333#Clock Tower Manager Headphones#
+19334#Pocket Watch Ornament#
+19356#Alice Wig#
+19357#Clock Casket#
+19358#Black Witch Hat#
+19361#Wanderer's Sakkat#
+19429#Zarathustra#
+19507#[Costume] Shining Sun#
+19513#[Costume] Chicken beak#
+19514#[Costume] Charlie Beard#
+19515#[Costume] Yellow Hat#
+19516#[Costume] Singing Bird#
+19517#[Costume] Rooster Comb#
+19519#[Costume] Lightning Cloud#
+19520#[Costume] Rain Cloud#
+19524#[Costume] Green Feeler#
+19525#[Costume] Jack be Dandy#
+19526#[Costume] Helm#
+19527#[Costume] Spiky Band#
+19529#[Costume] Angel Wing#
+19538#[Costume] Full Moon#
+19543#[Costume] Oliver Wolf Hood#
+19545#[Costume] Student Cap#
+19547#[Costume] Deviruchi Cap#
+19549#[Costume] Majestic Goat#
+19550#[Costume] Blush#
+19551#[Costume] Elven Ears#
+19552#[Costume] Sentimental Flower#
+19553#[Costume] Assassin Mask#
+19569#[Costume] Sprout Hat#
+19580#[Costume] Sphinx Helm#
+19581#[Costume] Adventurer's Hat#
+19586#[Costume] Pink Rabbit Headband#
+19591#[Costume] Red Ribbon#
+19608#[Costume] Chick Hat#
+19610#[Costume] Whisper Mask#
+19617#[Costume] Puppy Headband#
+19621#[Costume] Ear of Devils Wing#
+19624#[Costume] Round Eyes#
+19625#[Costume] Bunny Band#
+19629#[Costume] Tiara#
+19630#[Costume] Crown#
+19635#[Costume] Mini Propeller#
+19638#[Costume] Mr. Smile#
+19639#[Costume] Bamboo Hat#
+19649#[Costume] White Kitten Ears#
+19677#[Costume] Soulless Wing#
+19683#[Costume] Sweet Candy#
+19689#[Costume] Pagdaya#
+19692#[Costume] Captain's Pipe#
+19695#[Costume] Kettle Hat#
+19698#[Costume] Boyfriend Wanted#
+19707#[Costume] Polar Bear Cap#
+19712#[Costume] Little Angel Doll#
+19713#[Costume] Lucky Clover#
+19722#[Costume] Black Glasses#
+19730#[Costume] Snake Hat#
+19731#[Costume] Evil Wing#
+19732#[Costume] Goblin Leader Mask#
+19734#[Costume] Binoculars#
+19735#[Costume] Fin Helm#
+19736#[Costume] Gas Mask#
+19737#[Costume] Corsair#
+19738#[Costume] Detective's Cap#
+19739#[Costume] Sleeping Cat Hat#
+19740#[Costume] Guild Recruitment Hat#
+19758#[Costume] Frog Prince Hat#
+19760#[Costume] Rainbow Veil#
+19771#[Costume] Butterfly Hairpin#
+19778#[Costume] King Strawberry#
+19781#[Costume] Angel Wing Ears#
+19782#[Costume] Drooping Cat#
+19783#[Costume] Grampa Beard#
+19791#[Costume] Alarm Mask#
+19792#[Costume] Poker Face#
+19793#[Costume] Surprised Mask#
+19794#[Costume] Annoyed Mask#
+19795#[Costume] Grand Circlet#
+19796#[Costume] Bone Helm#
+19799#[Costume] Golden Gear#
+19812#[Costume] Large Hibiscus#
+19813#[Costume] Ice Cream Hat#
+19816#[Costume] Peco Peco Cap#
+19817#[Costume] Ifrit’s Breath#
+19823#[Costume] White Cat Hood#
+19824#[Costume] Evil Druid Hat#
+19826#[Costume] Ice Wing Ears#
+19828#[Costume] Fedora#
+19829#[Costume] Straw Hat#
+19830#[Costume] Sunglasses#
+19833#[Costume] Cute Ribbon#
+19840#[Costume] Sun God's Hat#
+19842#[Costume] Puppy Hat#
+19843#[Costume] Kitty Band#
+19848#[Costume] Angeling Hat#
+19849#[Costume] Munak Hat#
+19850#[Costume] Bongun Hat#
+19851#[Costume] Teddy Bear Hat#
+19852#[Costume] Galapago Hat#
+19855#[Costume] Happy Summer Wig#
+19856#[Costume] Ice Flake Hat#
+19865#[Costume] Jester Hat#
+19872#[Costume] Opera Masque#
+19887#[Costume] Monocle#
+19893#[Costume] Ordinary Black Magician Hat#
+19901#[Costume] Orc Helm#
+19902#[Costume] Cigarette#
+19910#[Costume] Halloween Hat#
+19911#[Costume] Triangle Roof Hat#
+19912#[Costume] Cat Eyes#
+19913#[Costume] Poo Poo Hat#
+19917#[Costume] Gloomy Pumpkin Hat#
+19921#[Costume] Drooping Wild Rose#
+19925#[Costume] One Eyed Glasses#
+19926#[Costume] Black Ribbon#
+19927#[Costume] Drooping Gray Cat#
+19929#[Costume] Classic Ribbon#
+19930#[Costume] Angel's Mini Silk Hat#
+19939#[Costume] Antlers#
+19941#[Costume] Ear Muffs#
+19943#[Costume] Judge Hat#
+19948#[Costume] Globe Hat#
+19954#[Costume] 3D Glasses#
+19959#[Costume] Drooping Argiope#
+19990#[Costume] Snow Rabbit Knit Hat#
+20004#[Costume] Giant Golden Bell#
+20006#[Costume] Dark Knight Mask#
+20010#[Costume] Rainbow Wing Ears#
+20015#[Costume] Lincoln Beard#
+20018#[Costume] Fox Ears#
+20031#[Costume] Bunny Headdress#
+20032#[Costume] Firinto Scarf#
+20036#[Costume] Sword Master Crown#
+20037#[Costume] Owlduke Silk Hat#
+20048#[Costume] Wind of the Prairie#
+20050#[Costume] Ph.D Hat#
+20055#[Costume] Ghost Bandana#
+20057#[Costume] Feather Bonnet#
+20059#[Costume] Welding Mask#
+20062#[Costume] Angel Stairs#
+20063#[Costume] Golden Brain Hat#
+20064#[Costume] Blue Brain Hat#
+20067#[Costume] White Rabbit Headband#
+20068#[Costume] Black Rabbit Headband#
+20071#[Costume] Baby Wolf In Mouth#
+20079#[Costume] Archangel's Wing Headband#
+20092#[Costume] Sales Banner#
+20093#[Costume] Wizard Hat#
+20094#[Costume] Cute Green Ribbon#
+20098#[Costume] Vampire Hairband#
+20106#[Costume] Classic Hat#
+20110#[Costume] Coiled Snake Hat#
+20111#[Costume] Coiled White Snake Hat#
+20112#[Costume] Aqua Ten-Gallon Hat#
+20114#[Costume] Funeral Hat#
+20116#[Costume] Mermaid Headphones#
+20118#[Costume] Cake Hat#
+20122#[Costume] Happy Summer Ribbon#
+20127#[Costume] Abyss Helm#
+20131#[Costume] Clock Tower Manager Headphones#
+20132#[Costume] Aura of Obsession#
+20133#[Costume] Poring Mascot#
+20145#[Costume] Robo Eye#
+20153#[Costume] Monochrome Cap#
+20157#[Costume] Blue Fish#
+20158#[Costume] Circlet#
+20159#[Costume] Blue Hairband#
+20160#[Costume] Magnolia's Hat#
+20167#[Costume] Deviruchi Headphones#
+20169#[Costume] Long Tongue#
+20175#[Costume] Diabolic Headphones#
+20180#[Costume] Western Grace#
+20181#[Costume] Mystic Rose#
+20182#[Costume] Colorful Eggshell#
+20184#[Costume] Party Hat#
+20195#[Costume] Scratching Cat#
+20198#[Costume] Brown Cat Ear Headband#
+20200#[Costume] Rabbit Headdress#
+20202#[Costume] Deviruchi Balloon#
+20205#[Costume] Fancy Flower#
+20208#[Costume] Necktie#
+20209#[Costume] Mermaid's Longing#
+20216#[Costume] Rideword#
+20218#[Costume] Spell Circuit#
+20220#[Costume] Dark Night Veil#
+20223#[Costume] Romantic Leaf#
+20225#[Costume] Pumpkin Hat#
+20239#[Costume] Large Orange Ribbon Muffler#
+20241#[Costume] Eclipse Hat#
+20244#[Costume] Zealotus Mask#
+20247#[Costume] Black Hand of Fate#
+20248#[Costume] Strong Hair - Black#
+20249#[Costume] Strong Hair - Red#
+20250#[Costume] Strong Hair - White#
+20256#[Costume] Honey Pancake#
+20261#[Costume] Cross Hat#
+20264#[Costume] Blood Sucker#
+20267#[Costume] Penguin Cap#
+20268#[Costume] Sleeping Eclipse Family#
+20283#[Costume] Over Protector#
+20285#[Costume] Fluttering Blossom#
+20296#[Costume] Yoyo Hat#
+20297#[Costume] Cactus Hat#
+20305#[Costume] Neti Heart Bubblegum#
+20315#[Costume] Analyze Eye#
+20325#[Costume] Little Aquarium#
+20335#[Costume] Tear#
+20336#[Costume] Tanghulu in Mouth#
+20344#[Costume] Happy Balloon#
+20350#[Costume] Spiky Hair - Yellow#
+20351#[Costume] Spiky Hair - Green#
+20356#[Costume] Spiky Hair - White#
+20372#[Costume] Ribbon Hat#
+20379#[Costume] Pocket Watch Ornament#
+20389#[Costume] Mosaic#
+20397#[Costume] Jakk#
+20401#[Costume] Angel Spirit Guides#
+20404#[Costume] Blessing of Angels#
+20432#[Costume] Khalitzburg Helm#
+20448#[Costume] Master of Water#
+20456#[Costume] Trace of Battle#
+20464#[Costume] Monochrome Ribbon Hat#
+20492#[Costume] Whistle#
+20496#[Costume] Black Shiba Inu Hat#
+20499#[Costume] Cat Ear Hat#
+20510#[Costume] Sword Wing#
+20515#[Costume] Magic Circle#
+20517#[Costume] Giant Cat Bag#
+20518#[Costume] Gerhard Von Devi Bag#
+20522#[Costume] Soul's Blessing#
+20526#[Costume] Blue Angeling Wing#
+20530#[Costume] Gabriel's Wings#
+20543#[Costume] Pumpkin Poring Bag#
+20544#[Costume] Gold Shower#
+20547#[Costume] Whisper’s Blessing#
+20548#[Costume] Popping Poring Aura#
+20570#[Costume] Heart Choco Bag#
+20571#[Costume] Valkyrie's Wings#
+20578#[Costume] Wing of Raguel#
+20581#[Costume] Soldier Backpack#
+20582#[Costume] Teddy Bear Backpack#
+20588#[Costume] Witch's Broom#
+20591#[Costume] Bow on Back#
+20598#[Costume] Giant Black Cat#
+20604#[Costume] Veil of Blessing#
+20605#[Costume] Leaf Umbrella#
+20613#[Costume] Spider Wings#
+20630#[Costume] Sorcerer's Cloak#
+20727#[Costume] Brilliant Golden Wings#
+20746#[Costume] Rudra Wings#
+20761#[Costume] Happiness Wings#
+20765#[Costume] Archangel Wings#
+20864#Basic Guild Manteau#
+20865#Basic Guild Muffler#
+20867#Subjugation Team's Shoulder Belt#
+20868#Expedition Manteau#
+20869#Expedition Muffler#
+20990#[Costume] Rotating Gears#
+20992#[Costume] Fairy of Eden#
+21039#Royal Knight's Broadsword#
+21040#Knight Claymore#
+21044#Basic Guild Claymore#
+21200#[Costume] Tear Drop#
+22146#Basic Guild Shoes#
+22147#Basic Guild Boots#
+22148#Basic Guild Greaves#
+22150#Subjugation Team Boots#
+22151#Expedition Boots#
+22152#Expedition Shoes#
+22188#Safety Boots#
+22508#Eden Group Mark#
+22542#[NFS] Concentration Potion#
+22543#[NFS] Berserk Potion#
+22544#[NFS] Awakening Potion#
+22545#[NFS] Speed Potion#
+22702#STR Reduction Potion#
+22703#AGI Reduction Potion#
+22704#VIT Reduction Potion#
+22705#INT Reduction Potion#
+22706#DEX Reduction Potion#
+22707#LUK Reduction Potion#
+22817#Small Healing Potion#
+22876#Old Money Pouch#
+23012#[Event] Small Mana Potion#
+23023#Unlimited Giant Fly Wing#
+23061#Sharp Arrow Quiver#
+23142#Lesser Growth Potion#
+23203#Small Mana Potion#
+23312#Chemical Bag#
+23328#Asha Vahishta#
+23342#Vending Part Timer- 1 Day (Beginner)#
+23343#Vending Part Timer - 1 Day (Normal)#
+23344#Vending Part Timer - 1 Day (Expert)#
+23345#Purchase Part Timer - 1 Day (Beginner)#
+23346#Purchase Part Timer - 1 Day (Normal)#
+23347#Purchase Part Timer - 1 Day (Expert)#
+23348#Vending Part Timer (Beginner)#
+23349#Vending Part Timer (Normal)#
+23350#Vending Part Timer (Expert)#
+23351#Purchase Part Timer (Beginner)#
+23352#Purchase Part Timer (Normal)#
+23353#Purchase Part Timer (Expert)#
+23354#Vending Part Timer- 3 Day (Beginner)#
+23355#Vending Part Timer - 3 Days (Normal)#
+23356#Vending Part Timer - 3 Days (Expert)#
+23357#Purchase Part Timer - 3 Days (Beginner)#
+23358#Purchase Part Timer - 3 Days (Normal)#
+23359#Purchase Part Timer - 3 Days (Expert)#
+23463#Account EXP Buff#
+23464#Account Drop Rate Buff#
+23465#Account Death Penalty Buff#
+23480#Yggdrasil Staff#
+23481#Blessing of Yggdrasil#
+23484#First Aid Box (5)#
+23485#First Aid Box (10)#
+23486#First Aid Box (15)#
+23487#First Aid Box (20)#
+23488#First Aid Box (25)#
+23489#First Aid Box (30)#
+23490#First Aid Box (35)#
+23491#First Aid Box (40)#
+23492#First Aid Box (45)#
+23493#First Aid Box (50)#
+23494#First Aid Box (55)#
+23495#First Aid Box (60)#
+23496#First Aid Box (65)#
+23497#First Aid Box (70)#
+23498#First Aid Box (75)#
+23499#First Aid Box (80)#
+23500#First Aid Box (85)#
+23501#First Aid Box (90)#
+23502#First Aid Box (95)#
+23503#[NFS] Red Potion 20ea Box#
+23504#[NFS] Orange Potion 20ea Box#
+23505#[NFS] Yellow Potion 20ea Box#
+23506#[NFS] White Potion 20ea Box#
+23543#Blessing of Yggdrasil#
+23582#[Event] Unlimited Fly Wing 3-Day Box#
+23604#Premium Course Meal#
+23605#Challenge Drink#
+23607#Unlimited Drink#
+23608#Ale's Blessing#
+23611#Mimir's Well#
+23613#Life Insurance#
+23626#Vending Search Scroll#
+23627#Deluxe Vending Search Scroll#
+23647#Tool Dealer Summon Bell#
+23648#Kafra Storage Bell#
+23649#Jellopy Fragment Box#
+23655#Inn Buff#
+23657#[Event] Life Insurance#
+23681#Account Storage Expansion Buff#
+23686#Essence of Blue Flame#
+23692#Account Storage Expansion Buff - 7 Days#
+23693#Account Death Penalty Buff - 7 Days#
+23694#Account Drop Rate Buff - 7 Days#
+23695#Account EXP Buff - 7 Days#
+23711#Trap Box#
+23725#[Event] Premium Course Meal#
+23726#[Event] Challenge Drink#
+23727#[Event] Unlimited Drink#
+23729#[Event] Ale's Blessing#
+23732#[Event] Mimir's Well#
+23737#Blessing of Yggdrasil - 7 Days#
+24966#Taming Ring#
+25001#DEF Stone (Middle)#
+25002#LUK Exchange Stone (Middle)#
+25003#STR Exchange Stone (Middle)#
+25004#AGI Exchange Stone (Middle)#
+25005#INT Exchange Stone (Middle)#
+25006#VIT Exchange Stone (Middle)#
+25007#DEX Exchange Stone (Middle)#
+25008#VIT Exchange Stone (Lower)#
+25009#AGI Exchange Stone (Lower)#
+25010#DEX Exchange Stone (Lower)#
+25011#LUK Exchange Stone (Lower)#
+25012#STR Exchange Stone (Lower)#
+25013#INT Exchange Stone (Lower)#
+25014#MDEF Stone (Lower)#
+25016#ATK Stone (Lower)#
+25017#MATK Stone (Lower)#
+25060#Critical Stone (Middle)#
+25073#Old Papyrus#
+25074#Old Coin#
+25075#Admiral Sword#
+25077#Knight Supply Box#
+25078#Hahwaju#
+25079#Last Breath#
+25080#Fox Marble#
+25172#Variable Casting Stone (Upper)#
+25173#Variable Casting Stone (Middle)#
+25174#Variable Casting Stone (Lower)#
+25176#Blue Aura Effect (Middle)#
+25177#Shadow Effect (Middle)#
+25188#Girl's Handkerchief#
+25302#Double Attack Stone (Garment)#
+25303#Critical Stone (Garment)#
+25304#Critical Stone (Upper)#
+25305#Critical Stone (Lower)#
+25306#Variable Casting Stone (Garment)#
+25310#Token of Siegfried#
+25358#Data Retrieval Card#
+25359#Slightly Worn Box#
+25360#Receipt#
+25378#Sealed Letter#
+25379#Tightly Sealed Letter#
+25380#Special Dragon Beard Noodles#
+25381#Charcoal-Broiled Breath Dumpling#
+25382#Dragon Head Cookie#
+25383#Dragon Beard Candy#
+25399#Zelstar#
+25405#Yggdrasil Dew#
+25424#Faintly Glowing Crystal#
+25429#Mithril Ore#
+25430#Mithril#
+25457#Cursed Emerald#
+25458#Shimmering Opal#
+25459#Sapphire of the Blue Sea#
+25460#Ruby Soaked in Blood#
+25464#World Teleport Ticket#
+25465#Poring Jello Fragment#
+25466#Poporing Jello Fragment#
+25467#Drops Jello Fragment#
+25468#Deviling Jello Fragment#
+25469#Angeling Jello Fragment#
+25470#Crimson Jellostone#
+25471#Wind of Verdure Jellostone#
+25472#Dusk Jellostone#
+25473#Chaos Jellostone#
+25474#Holy Jellostone#
+25475#Crystal of Blue Light#
+25505#Jokers Wild#
+25506#Cute Broom#
+25507#Fancy Coral Reef#
+25508#Orc General Token#
+25509#Shining Round Shell#
+25630#Guild Agit Coin#
+25736#Jeremy's Beauty Coupon II#
+25791#[Event] Inventory Expansion Coupon#
+25792#Inventory Expansion Coupon#
+25901#Mileage Ticket#
+26016#Royal Knight Lance#
+26019#Basic Guild Lance#
+26138#Wand of Flame#
+26139#Wand of Ice#
+26140#Witch's Broom#
+26146#Basic Guild Healing Staff#
+26147#Basic Guild Arc Wand#
+26148#Owl D. Stick#
+26205#Dancer Guild Rope#
+26210#Basic Guild Lariat#
+27153#Golden Thief Bug Card#
+27154#Maya Card#
+27206#Doppelganger Card#
+27207#Moonlight Flower Card#
+27208#Osiris Card#
+27266#Hunter Fly Card#
+27267#Phreeoni Card#
+27268#Dracula Card#
+27270#Extra Joker Card#
+27271#Erzsebet Card#
+27272#Jeniffer Card#
+27273#Orc General Card#
+27274#Sieglouse Card#
+27275#Bloody Knight Card#
+28028#Assassin Guild Katar#
+28032#Prison Guard#
+28036#Basic Guild Jamadhar#
+28129#Blacksmith Guild Axe#
+28133#Basic Guild Two-Handed Axe#
+28539#Subjugation Team's Ring#
+28540#Expedition Ring#
+28541#Expedition Magic Ring#
+28568#Cursed Emerald Earring#
+28569#Shimmering Opal Earrings#
+28570#Ring of Blue Oath#
+28571#Red Oath Ring#
+28619#Prisoner's Diary#
+28620#Sage Academy Tome of Magic#
+28621#Odin Church Bible#
+28743#Rogue Guild Dagger#
+28751#Basic Guild Gladius#
+29014#STR +3 INT -3#
+29015#STR +3 DEX -3#
+29016#INT +3 DEX -3#
+29017#INT +3 VIT -3#
+29018#DEX +3 VIT -3#
+29019#DEX +3 AGI -3#
+29020#VIT +3 AGI -3#
+29021#VIT +3 LUK -3#
+29022#AGI +3 LUK -3#
+29023#AGI +3 STR -3#
+29024#LUK +3 STR -3#
+29025#LUK +3 INT -3#
+29026#DEF +20#
+29029#ATK +1% (Lower)#
+29031#MATK +1% (Lower)#
+29033#MDEF +4#
+29047#Critical#
+29156#Variable Casting Reduction (Upper)#
+29157#Variable Casting Reduction (Middle)#
+29158#Variable Casting Reduction (Lower)#
+29160#Blue Aura Effect#
+29162#Shadow Effect#
+29358#Variable Casting Reduction (Garment)#
+29359#Critical (Upper)#
+29360#Critical (Lower)#
+29361#Critical (Garment)#
+29362#Double Attack#
+29387#Swordsman's Essence Lv.1#
+29388#Merchant's Essence Lv.1#
+29389#Thief's Essence Lv.1#
+29390#Mage's Essence Lv.1#
+29391#Acolyte's Essence Lv.1#
+29392#Archer's Essence Lv.1#
+29393#Swordsman's Essence Lv.2#
+29394#Merchant's Essence Lv.2#
+29395#Thief's Essence Lv.2#
+29396#Mage's Essence Lv.2#
+29397#Acolyte's Essence Lv.2#
+29398#Archer's Essence Lv.2#
+29399#Knight's Essence Lv.1#
+29400#Blacksmith's Essence Lv.1#
+29401#Assassin Essence Lv.1#
+29402#Wizard Essence Lv.1#
+29403#Priest Essence Lv.1#
+29404#Hunter Essence Lv.1#
+29405#Crusader Essence Lv.1#
+29406#Alchemist Essence Lv.1#
+29407#Rogue's Essence Lv.1#
+29408#Sage's Essence Lv.1#
+29409#Monk's Essence Lv.1#
+29410#Bard & Dancer's Essence Lv.1#
+29411#Knight's Essence Lv.2#
+29412#Blacksmith's Essence Lv.2#
+29413#Assassin Essence Lv.2#
+29414#Wizard Essence Lv.2#
+29415#Priest Essence Lv.2#
+29416#Hunter Essence Lv.2#
+29417#Crusader Essence Lv.2#
+29418#Alchemist Essence Lv.2#
+29419#Rogue's Essence Lv.2#
+29420#Sage's Essence Lv.2#
+29421#Monk's Essence Lv.2#
+29422#Bard & Dancer's Essence Lv.2#
+29553#Knight's Essence II Lv.1#
+29554#Blacksmith's Essence II Lv.1#
+29555#Assassin Essence II Lv.1#
+29556#Wizard Essence II Lv.1#
+29557#Priest Essence II Lv.1#
+29558#Hunter Essence II Lv.1#
+29560#Crusader Essence II Lv.1#
+29561#Alchemist Essence II Lv.1#
+29562#Rogue's Essence II Lv.1#
+29563#Sage's Essence II Lv.1#
+29564#Monk's Essence II Lv.1#
+29565#Bard & Dancer's Essence II Lv.1#
+29566#Knight's Essence II Lv.2#
+29567#Blacksmith's Essence II Lv.2#
+29568#Assassin Essence II Lv.2#
+29569#Wizard Essence II Lv.2#
+29570#Priest Essence II Lv.2#
+29571#Hunter Essence II Lv.2#
+29573#Crusader Essence II Lv.2#
+29574#Alchemist Essence II Lv.2#
+29575#Rogue's Essence II Lv.2#
+29576#Sage's Essence II Lv.2#
+29577#Monk's Essence II Lv.2#
+29578#Bard & Dancer's Essence II Lv.2#
+31027#[Costume] Pretty Bear#
+31029#[Costume] Pig Nose#
+31048#[Costume] White Lily - Black Ribbon#
+31054#[Costume] Sting Hat#
+31055#[Costume] Poring Bubble Pipe#
+31056#[Costume] Crimson Explosion Wave#
+31058#[Costume] Chewy Gelato#
+31060#[Costume] Starfish Headband#
+31061#[Costume] Claw Hairpin#
+31064#[Costume] Hair Buns - Red#
+31065#[Costume] Hair Buns - Yellow#
+31066#[Costume] Hair Buns - Green#
+31067#[Costume] Hair Buns - Black#
+31068#[Costume] Hair Buns - White#
+31069#[Costume] Hair Buns - Brown#
+31070#[Costume] Hair Buns - Purple#
+31080#[Costume] Long Ponytail - Red#
+31081#[Costume] Long Ponytail - Yellow#
+31083#[Costume] Long Ponytail - Black#
+31087#[Costume] Dwarf Beard#
+31092#[Costume] Rabbit Ribbon#
+31121#[Costume] Bat Stole#
+31123#[Costume] Ghostring Tall Hat#
+31132#[Costume] Christmas Wreath#
+31143#[Costume] Lotus Flower Crown#
+31148#[Costume] W Doll Hat#
+31160#[Costume] Rune Helm#
+31162#[Costume] Shaving Foam#
+31176#[Costume] Always Watching#
+31178#[Costume] Kasa Wing Feather#
+31179#[Costume] Wolf Masquerade#
+31183#[Costume] Fallen Angel's Blessing#
+31186#[Costume] Black Cat#
+31187#[Costume] Tilted Gothic Ribbon#
+31203#[Costume] Brazier#
+31204#[Costume] Drooping White Cat#
+31205#[Costume] Large Orc Hero Helm#
+31212#[Costume] Side Big Tail - Yellow#
+31214#[Costume] Side Big Tail - Black#
+31215#[Costume] Side Big Tail - White#
+31216#[Costume] Side Big Tail - Brown#
+31217#[Costume] Side Big Tail - Purple#
+31234#[Costume] Persica#
+31251#[Costume] Cat's Mouth#
+31252#[Costume] White Cat Ear Hat#
+31260#[Costume] Observer#
+31261#[Costume] Soda in Mouth#
+31299#[Costume] White Rabbit#
+31301#[Costume] Blinking Eyes#
+31314#[Costume] Holiday of the Specter#
+31315#[Costume] Angel's Stole#
+31323#[Costume] Yellow Heart Hat#
+31330#[Costume] Fallen Angel Beret#
+31345#[Costume] Low Ponytail - Black (Mid)#
+31346#[Costume] Low Ponytail - White (Mid)#
+31347#[Costume] Low Ponytail - Brown (Mid)#
+31348#[Costume] Low Ponytail - Purple (Mid)#
+31375#[Costume] Fiendish Eye#
+31388#[Costume] Garden of Eden#
+31395#[Costume] Book of Magic#
+31396#[Costume] Sorcerer's Hood#
+31400#[Costume] Ribbon#
+31401#[Costume] Coif#
+31403#[Costume] Wall#
+31415#[Costume] Wanderer's Sakkat#
+31419#[Costume] Angel of Happiness#
+31423#[Costume] Teddy Bear Balloon#
+31425#[Costume] Octopus Balloon#
+31429#[Costume] Blue Poring Balloon#
+31433#[Costume] Celestial Circle#
+31437#[Costume] Baby Penguin#
+31447#[Costume] Pale Moon Hat#
+31448#[Costume] Sting's Silk Ribbon#
+31450#[Costume] Lolita Two Side Up#
+31457#[Costume] Husky Hat#
+31460#[Costume] Blessed Sky Lantern#
+31463#[Costume] Mini Scout Drone#
+31473#[Costume] Tipsy Face#
+31479#[Costume] Countless Stars#
+31487#[Costume] Eyepatch#
+31491#[Costume] Brown Tabby Cat#
+31501#[Costume] Sparkler Fountain#
+31510#[Costume] Short Haired Cat Ears#
+31511#[Costume] Long Haired Cat Ears#
+31512#[Costume] Panda Rabbit#
+31514#[Costume] American Shorthair Cat#
+31519#[Costume] Slurp Slurp#
+31525#[Costume] Little Deviling#
+31527#[Costume] Type-14 Rainbow Wings#
+31542#[Costume] Poring Water Jar#
+31554#[Costume] Brown Paper Bag Hat (Middle)#
+31561#[Costume] Type 8 Purgatory Wings#
+31575#[Costume] Electro Two-Side Up Hair#
+31586#[Costume] Poporing Muffler#
+31587#[Costume] Double Tenth Hat#
+31589#[Costume] Golden Majestic Goat#
+31597#[Costume] Goldfish Head Hat#
+31607#[Costume] Black Witch Hat with Earflaps#
+31613#[Costume] Strong Hair - Blue#
+31616#[Costume] Counting Sheep#
+31625#[Costume] Protect Cloth#
+31636#[Costume] Fairy Long Hair - Silver#
+31637#[Costume] Straight Long - Blue#
+31639#[Costume] Straight Long - Blonde#
+31640#[Costume] Straight Long - Green#
+31641#[Costume] Straight Long - Jet Black#
+31643#[Costume] Straight Long - Orange#
+31667#[Costume] Poring Beret#
+31668#[Costume] Majoruros Horns#
+31669#[Costume] Enhanced Whisper Mask#
+31672#[Costume] Little Mermaid#
+31687#[Costume] Alchemist's Square Bag#
+31688#[Costume] Poring on Shoulder#
+31696#[Costume] Shark Hat#
+31699#[Costume] Smiling Eyes#
+31711#[Costume] Jewel Crown#
+31719#[Costume] Master of Fire#
+31721#[Costume] Ancient Resonance#
+31731#[Costume] Snack Party#
+31775#[Costume] Golden Bunny Hairband#
+31787#[Costume] Savage Babe on Shoulder#
+31794#[Costume] Puppy Ear Hat#
+31796#[Costume] Drooping Pink Dolphin#
+31798#[Costume] Baby Panda#
+31803#[Costume] Master of Wind#
+31809#[Costume] Red Wizard Hat#
+31813#[Costume] Lunatic on Shoulder#
+31816#[Costume] Moon Herald's Winged Robe#
+31835#[Costume] Double Tenth Scarf#
+31852#[Costume] Witch's Cloak#
+31853#[Costume] Zombie Face#
+31860#[Costume] Chignon Princess Wave - Yellow#
+31885#[Costume] Master of Earth#
+31908#[Costume] Antler Gentleman Hat#
+31915#[Costume] Sweet Coronet#
+31918#[Costume] Party Member Recruitment Hat#
+31921#[Costume] Fairy Long Hair - Light Pink#
+31927#[Costume] Blue Pencil Bite#
+31931#[Costume] Half-Rim Glasses#
+31935#[Costume] Baby Dragon#
+31943#[Costume] Green Frog Hood#
+31946#[Costume] Demon King's Eye#
+31954#[Costume] Necklace of Subjugation#
+31957#[Costume] Dripping Venom#
+31959#[Costume] Wave Perm Hair - Black#
+31960#[Costume] Wave Perm Hair - Blue#
+31961#[Costume] Wave Perm Hair - Green#
+31962#[Costume] Wave Perm Hair - Brown#
+31963#[Costume] Wave Perm Hair - Pink#
+31964#[Costume] Wave Perm Hair - Purple#
+31965#[Costume] Wave Perm Hair - Red#
+31966#[Costume] Wave Perm Hair - White#
+31967#[Costume] Wave Perm Hair - Yellow#
+31968#[Costume] Ponytail Hair - Black#
+31969#[Costume] Ponytail Hair (Light Purple)#
+32015#Basic Guild Pike#
+32103#Basic Guild Guitar#
+32200#Magician's Gloves#
+100005#Small Mana Potion#
+100075#Mixed Dish Lv.5#
+100076#Mixed Dish Lv.6#
+100077#Mixed Dish Lv.7#
+100078#Mixed Dish Lv.8#
+100079#Mixed Dish Lv.9#
+100080#Mixed Dish Lv.10#
+100110#Heavy Guild Coin Pouch#
+100115#Veteran Guild Member Enchant Box#
+100174#Poison Arrow Quiver#
+100353#Inn Buff#
+100371#Homunculus Nutrient#
+101139#Boarding Halter Box#
+101350#[Event] Kafra Storage Bell#
+102010#[Event] Tool Dealer Summon Bell#
+102011#[Event] Kafra Storage Bell Box#
+102012#[Event] Tool Dealer Summon Bell Box#
+102203#Blessing of Yggdrasil - 3 Days#
+102331#[Quest] Premium Course Meal#
+102336#[Quest] Life Insurance#
+102517#[Event] Blessing of Yggdrasil - 7 Days#
+102518#[Event] Kafra Storage Bell Box - 7 Days#
+102891#Agi Up Potion#
+102892#Enriched Abrasive#
+103014#Large WoE Violet Potion Box#
+103067#Sweet Watermelon Pudding#
+103068#Cold Watermelon Juice#
+103069#Cold Red Beans Shaved Ice#
+103267#MD Poring Village Reward#
+103307#Character Slot Expansion Card#
+104579#Key to the Hidden World#
+104582#Insight Lv.1#
+104583#Insight Lv.2#
+104584#Insight Lv.3#
+104585#Insight Lv.4#
+104586#Insight Lv.5#
+104587#Insight Lv.6#
+104588#Luck Power Lv.1#
+104589#Luck Power Lv.2#
+104590#Luck Power Lv.3#
+104591#Luck Power Lv.4#
+104592#Luck Power Lv.5#
+104593#Luck Power Lv.6#
+104672#Costume Enchant Stone (Garment) Box#
+104673#Costume Enchant Stone (Lower) Box#
+104674#Costume Enchant Stone (Middle) Box#
+104675#Costume Enchant Stone (Upper) Box#
+104676#Enchant Stone Craft Box#
+104723#Authoritative Badge (Bound)#
+104725#Top Adventurer Reward Box#
+104727#Shoulder Costume Selection Box#
+105049#Premium Fly Wing#
+105050#Premium Fly Wing (Event Only)#
+105051#Deluxe Fly Wing#
+105052#Premium Butterfly Wing#
+105053#Premium Butterfly Wing (Event Only)#
+105054#Deluxe Butterfly Wing#
+105150#Weapon Modification Box II#
+105212#Goblin Coin#
+105213#Goblin Silver Coin#
+105347#Physical Spellstone#
+105348#Magic Spellstone#
+105468#[Golden Thief Bug] Subjugation Reward Box (Standard)#
+105469#[Phreeoni] Subjugation Reward Box (Standard)#
+105471#[Eddga] Subjugation Reward Box (Standard)#
+105472#[Maya] Subjugation Reward Box (Standard)#
+105473#[Moonlight Flower] Subjugation Reward Box (Standard)#
+105474#[Orc Hero] Subjugation Reward Box (Standard)#
+105475#[Orc Lord] Subjugation Reward Box (Standard)#
+105477#[Golden Thief Bug] Subjugation Reward Box (Deluxe)#
+105478#[Phreeoni] Subjugation Reward Box (Deluxe)#
+105479#[Eddga] Subjugation Reward Box (Deluxe)#
+105481#[Maya] Subjugation Reward Box (Deluxe)#
+105482#[Moonlight Flower] Subjugation Reward Box (Deluxe)#
+105483#[Orc Hero] Subjugation Reward Box (Deluxe)#
+105484#[Orc Lord] Subjugation Reward Box (Deluxe)#
+105519#Costume Enchant Stone Effect Box A#
+105520#Enchant Stone Craft Box A#
+105548#Moon Rabbit Thank-You Box#
+105549#Moon Rabbit Heart Gift Box#
+105563#Memory Package A#
+105564#Celestial Package A#
+105565#Chuseok Package A#
+105566#[Osiris] Subjugation Reward Box (Standard)#
+105567#[Amon Ra] Subjugation Reward Box (Standard)#
+105568#[Osiris] Subjugation Reward Box (Deluxe)#
+105569#[Amon Ra] Subjugation Reward Box (Deluxe)#
+105575#Double Ten Day Package A#
+105583#Dimensional Rift Wing#
+105656#Dessert Package A#
+105657#Bear Package A#
+105658#Charm Package A#
+105663#[Drake] Subjugation Reward Box (Standard)#
+105664#[Tao Gunka] Subjugation Reward Box (Standard)#
+105665#[Drake] Subjugation Reward Box (Deluxe)#
+105666#[Tao Gunka] Subjugation Reward Box (Deluxe)#
+105667#Heavy Feather#
+105668#Gorgeous Feather#
+105669#Nimble Feather#
+105671#[Event] Growth Elixir#
+105672#Sturdy Feather#
+105707#Taiwan Card Exchange Box (1)#
+105708#Taiwan Card Exchange Box (20)#
+105720#Strong Hair Costume Box#
+105722#Braided Hair Costume Box#
+105724#Lord's Blessing Box#
+105725#Protect Cloth Box#
+105739#Halloween Candy Box#
+105740#Ribbon Package A#
+105741#Great Nature Package B#
+105742#Halloween Package A#
+105743#Growth Elixir#
+105795#[Dark Lord] Subjugation Reward Box (Standard)#
+105796#[Dark Lord] Subjugation Reward Box (Deluxe)#
+105805#Veil Package A#
+105806#Tail Package A#
+105807#Longing Package A#
+105808#KUSO Package A#
+105821#Shibasays Package#
+105844#Nyangwoong Package A#
+105846#Nyangwoong Package B#
+105849#Puppy Package A#
+105850#Angeling Package A#
+105903#Boarding Halter Box#
+105904#Battle Bandage (Event Only)#
+105909#Costume Enchant Stone (Upper) Box A#
+105910#Costume Enchant Stone (Middle) Box A#
+105911#Costume Enchant Stone (Lower) Box A#
+105912#Costume Enchant Stone (Garment) Box A#
+105913#Enchant Stone Craft Box B#
+106053#Winter Package A#
+106054#Red Magic Package#
+106055#Fate Package#
+106056#Atlantis Package#
+106057#[Pharaoh] Subjugation Reward Box (Standard)#
+106058#[Baphomet] Subjugation Reward Box (Standard)#
+106059#[Doppelganger] Subjugation Reward Box (Standard)#
+106060#[Dracula] Subjugation Reward Box (Standard)#
+106061#[Pharaoh] Subjugation Reward Box (Deluxe)#
+106062#[Baphomet] Subjugation Reward Box (Deluxe)#
+106063#[Doppelganger] Subjugation Reward Box (Deluxe)#
+106064#[Dracula] Subjugation Reward Box (Deluxe)#
+106093#[Event] Account Death Penalty Buff#
+106300#Gatchaman Costume Selection Scroll I#
+106301#Gatchaman Costume Selection Scroll II#
+106337#[Event] Tool Dealer Summon Bell Box - 7 Days#
+106885#Kumamoto Watermelon#
+106886#Kumamoto Tomato#
+107039#Premium Course Meal#
+107040#Challenge Drink#
+107041#Unlimited Drink#
+107042#Mimir's Well#
+107043#Ale's Blessing#
+107044#Enriched Abrasive#
+107045#Agi Up Potion#
+107046#Small Healing Potion#
+107047#Small Mana Potion#
+107069#[Event] Pre-Registration Gift Box#
+107070#[Event] Hidden Code Reward Box#
+107071#[Event] Referral Reward Box#
+107072#[Event] 1 Referral Reward Box#
+107073#[Event] 5 Referral Reward Box#
+107074#[Event] 10 Referral Reward Box#
+107075#[Event] Top Referrer Reward Box#
+107076#[Event] Fly Wing#
+107077#[Event] Butterfly Wing#
+107078#[Event] Adventurers, Gather! Gift Box#
+107079#[Event] 18-Day Login Reward Box#
+107080#[Event] 9-Day Login Reward Box#
+107081#[Event] 27-Day Login Reward Box#
+107082#[Event] 36-Day Login Reward Box#
+107083#[Event] 45-Day Login Reward Box#
+107084#[Event] 54-Day Login Reward Box#
+107085#[Event] 63-Day Login Reward Box#
+107086#[Event] VIP Kafra Buff Box#
+107316#Baby Shark Bag Selection Box#
+107317#Baby Shark Hood Selection Box#
+107318#Baby Shark Doll Selection Box#
+107320#[Event] Unlimited Fly Wing 1 Day Box#
+107326#[Event] Attendance Check Reward Box#
+107327#[Event] Attendance Check Reward Box#
+107328#[Event] Account EXP Buff#
+107329#[Event] Account Drop Rate Buff#
+107336#[Event] Small Mana Potion#
+107337#[Event] Small Healing Potion#
+107338#[Event] 1-Month Subscription Reward#
+107339#[Event] 3-Month Subscription Reward#
+107340#[Event] 6-Month Subscription Reward#
+107341#[Event] 12-Month Subscription Reward#
+107342#[Event] 12-Month Subscription Reward#
+107343#[Event] 6-Month Subscription Reward#
+107452#Nordfeld Beer#
+107506#[Golden Thief Bug] Doll Reward (Low Grade)#
+107507#[Golden Thief Bug] Doll Reward (Mid Grade)#
+107508#[Golden Thief Bug] Doll Reward (High Grade)#
+107509#[Moonlight Flower] Doll Reward (Low Grade)#
+107510#[Moonlight Flower] Doll Reward (Mid Grade)#
+107511#[Moonlight Flower] Doll Reward (High Grade)#
+107520#[Orc Hero] Doll Reward (Low Grade)#
+107521#[Orc Hero] Doll Reward (Mid Grade)#
+107522#[Orc Hero] Doll Reward (High Grade)#
+107588#[Event] Screenshot Event Reward#
+107593#RO FACTORY Test 1#
+107594#RO FACTORY Test 2#
+107595#[Event] Pre-Registration Cumulative Reward#
+107646#[Event] Pre-Registration Cumulative Reward#
+107647#[Event] Pre-Registration Cumulative Reward#
+107648#[Event] Pre-Registration Cumulative Reward#
+107649#[Event] Pre-Registration Cumulative Reward#
+107650#[Event] Survey Reward#
+107654#[Event] First Max Level Achievement Celebration Box (1st Place)#
+107655#[Event] First Max Level Achievement Celebration Box (2nd Place)#
+107656#[Event] First Max Level Achievement Celebration Box (3rd Place)#
+107666#[Event] Lv.10 Achievement Celebration Reward#
+107667#[Event] Lv.20 Achievement Celebration Reward#
+107668#[Event] Lv.25 Achievement Celebration Reward#
+107669#[Event] Lv.30 Achievement Celebration Reward#
+107670#[Event] Lv.35 Achievement Celebration Reward#
+107685#[Event] Lv.40 Achievement Celebration Reward#
+107686#[Event] Lv.45 Achievement Celebration Reward#
+107687#[Event] Lv.50 Achievement Celebration Reward#
+107688#[Event] Lv.40 Achievement Celebration Reward#
+107689#[Event] Lv.45 Achievement Celebration Reward#
+107690#[Event] Lv.50 Achievement Celebration Reward#
+107703#[VIP] Costume Selection Box (SEA)#
+107704#[VIP] Costume Selection Box (EU)#
+107710#Launch Celebration Costume Selection Package I#
+107711#Launch Celebration Costume Selection Package II#
+107716#[Event] Account EXP Buff - 7 Days#
+107717#[Event] Account Drop Rate Buff - 7 Days#
+107718#[Event] Account Death Penalty Buff - 7 Days#
+107719#[Event] Enriched Abrasive#
+107720#[Event] Agi Up Potion#
+107721#[Event] Red Potion 20ea Box#
+107722#[Event] Orange Potion 20ea Box#
+107723#[Event] Yellow Potion 20ea Box#
+107724#[Event] White Potion 20ea Box#
+107725#[Event] Blue Potion 10ea Box#
+107726#[Event] Concentration Potion#
+107727#[Event] Authoritative Badge#
+107754#Giant Fly Wing 100ea Box#
+107755#Mystery Scroll#
+107762#Treasure Hunt Card Box#
+107763#Treasure Hunt Costume Box#
+107765#Valkyrie Supply Box (Growth)#
+107766#Valkyrie Supply Box (Combat)#
+107767#Valkyrie Supply Box (Movement)#
+107768#Valkyrie Supply Box (Recovery)#
+107769#Valkyrie Supply Box (Premium)#
+107805#Organization's Unity (Iron)#
+107806#Organization's Unity (Copper)#
+107807#Organization's Unity (Silver)#
+107808#Organization's Unity (Gold)#
+107809#Organization's Unity (MVP)#
+107810#Organization's Honor (Iron)#
+107811#Organization's Honor (Copper)#
+107812#Organization's Honor (MVP)#
+107822#[Event] Boarding Halter Box - 30 Days#
+107830#[Event] 5-Day Check-In Event Box#
+107831#[Event] Daily Check-In Event Ticket Letter#
+107832#[Event] Unlimited Fly Wing 5-Day Box#
+107834#[Event] Rookie Live Star Reward Box#
+107835#[Event] Live Star Reward Box#
+107836#[Event] Video Creator Reward Box#
+107837#[Event] Live Super Star Reward Box#
+107838#[Event] Best Video Creator Reward Box#
+107851#Otherworld Transfer Reward Box#
+107862#[Event] Community 100,000 Reward Box#
+107864#[Event] Community 30,000 Reward Box#
+107865#[Event] Community 50,000 Reward Box#
+107866#[Event] Community 70,000 Reward Box#
+107871#Nordfeld Helm Scroll#
+107873#[Event] Daily Login 3-Day Box#
+107874#[Event] Daily Login 5-Day Box#
+107875#[Event] Daily Login 10-Day Box#
+107876#[Event] Daily Login 15-Day Box#
+107877#OTP Registration Reward#
+107878#[Event] First Level 50 Achievement Reward Box#
+107879#[Event] KP Cumulative Reward Box#
+107880#[Event] KP Cumulative Reward Box#
+107881#[Event] KP Cumulative Reward Box#
+107882#[Event] KP Cumulative Reward Box#
+107883#[Event] KP Cumulative Reward Box#
+107884#[Event] Weapon +7 Refine Reward Box#
+107885#[Event] Weapon +8 Refine Reward Box#
+107886#[Event] Weapon +9 Refine Reward Box#
+107887#[Event] Armor +7 Refine Reward Box#
+107888#[Event] Armor +8 Refine Reward Box#
+107889#[Event] Armor +9 Refine Reward Box#
+107894#[Event] Guild Level 5 Achievement Reward#
+107895#[Event] Guild Level 10 Achievement Reward#
+107896#[Event] Guild Level 15 Achievement Reward#
+107897#[Event] Megaphone#
+107898#[Event] First Max Level Celebration Box#
+107899#[Event] Find the GM Reward Box#
+107900#Valkyrie Supply Box#
+107905#[Event] Enhancement Drink Box#
+107906#[Event] Health Recovery Box#
+107907#[Event] Mental Recovery Box#
+107908#[Event] Growth Boost Box#
+107909#[Event] RHCP Starter Bundle#
+107931#[Event] Influencer Coupon Box (Offense)#
+107932#[Event] Influencer Coupon Box (Recovery)#
+107933#[Event] Influencer Coupon Box (Balanced)#
+107934#[Event] Influencer Coupon Box (HP/Mana)#
+107935#[Event] Influencer Coupon Box (Mana)#
+107965#[Event] User Livestream Event Reward#
+107966#[Event] Footprint Selection Reward#
+107967#[Event] Account EXP Buff - 3 Days#
+107968#[Event] Login Reward Box#
+107976#Launch Delay Compensation Box#
+107977#[Event] Basic Supplies Support Box#
+107984#[Event] Purchase Reward Box (Revival)#
+107985#[Event] Purchase Reward Box (Potion)#
+107986#[Event] Purchase Reward (Buff)#
+108000#[Event] Selection Event Participation Reward#
+108001#[Event] Selection Event Score Reward (30,000 Points)#
+108002#[Event] Selection Event Score Reward (40,000 Points)#
+108003#[Event] Selection Event Score Reward (50,000 Points)#
+108004#[Event] Selection Event 1st Place Reward#
+108005#[Event] Selection Event 2nd Place Reward#
+108006#[Event] Selection Event 3rd Place Reward#
+108009#[Event] Lv. 50 Reward for 5 Players#
+108010#[Event] Lv. 10 Reward#
+108011#[Event] Lv. 20 Reward#
+108012#[Event] Lv. 25 Reward#
+108013#[Event] Lv. 30 Reward#
+108014#[Event] Lv. 35 Reward#
+108015#[Event] Lv. 40 Reward#
+108016#[Event] Lv. 45 Reward#
+108017#[Event] Lv. 50 Reward#
+108018#[Event] Treasure Hunt Card Box#
+108025#[Event] KP Spending Payback Reward Box I#
+108026#[Event] KP Spending Payback Reward Box II#
+108027#[Event] KP Spending Payback Reward Box III#
+108028#[Event] KP Spending Payback Reward Box IV#
+108029#[Event] KP Spending Payback Reward Box V#
+108056#[Event] Reward Package II#
+108057#[Event] Reward Package I#
+108083#Special Buff Selection Box#
+108084#Abyss Scroll#
+108118#[Event] Boarding Halter Box - 7 Days#
+108122#[Dracula] Doll Reward (Low Grade)#
+108123#[Dracula] Doll Reward (Mid Grade)#
+108124#[Dracula] Doll Reward (High Grade)#
+108125#[Orc Lord] Doll Reward (Low Grade)#
+108126#[Orc Lord] Doll Reward (Mid Grade)#
+108127#[Orc Lord] Doll Reward (High Grade)#
+108128#[Doppelganger] Doll Reward (Low Grade)#
+108129#[Doppelganger] Doll Reward (Mid Grade)#
+108130#[Doppelganger] Doll Reward (High Grade)#
+108131#[Osiris] Doll Reward (Low Grade)#
+108132#[Osiris] Doll Reward (Mid Grade)#
+108133#[Osiris] Doll Reward (High Grade)#
+108137#Battle Pass Box#
+108153#Fable Scroll#
+108155#Power of Amon Ra#
+108165#Blessing of Exorcism#
+108172#[Event] Passion Guild Ticket#
+108173#[Event] Embrace Guild Ticket#
+108175#[Event] Calm Guild Ticket#
+108176#[Event] RHCP Viewer Reward#
+108177#[Event] RHCP Task Reward#
+108201#[Event] Potion Pouch#
+108202#[Event] Guild Ticket Box#
+108203#[Event] Wisdom Guild Ticket#
+108204#Blessing of the Clock Tower#
+108205#Curse of the Clock Tower#
+108227#[Baphomet] Doll Reward (Low Grade)#
+108228#[Baphomet] Doll Reward (Mid Grade)#
+108229#[Baphomet] Doll Reward (High Grade)#
+108230#[Amon Ra] Doll Reward (Low Grade)#
+108231#[Amon Ra] Doll Reward (Mid Grade)#
+108232#[Amon Ra] Doll Reward (High Grade)#
+108241#Crimson Scroll#
+108247#[Event] Selection Event Score Reward (70,000 Points)#
+108248#[Event] Selection Event Score Reward (100,000 Points)#
+108253#[Event] Selection Event 1st Place Reward#
+108254#[Event] Selection Event 2nd Place Reward#
+108255#[Event] Selection Event 3rd Place Reward#
+108260#[Event] KP Spending Payback Reward Box IV#
+108261#[Event] KP Spending Payback Reward Box V#
+108274#[Event] Account Drop Rate Buff - 5 Days#
+108275#[RO Lite] Event Box I#
+108276#[RO Lite] Event Box II#
+108277#[RO Lite] Event Box III#
+108278#[RO Lite] Event Box IV#
+108279#[RO Lite] Event Box V#
+108280#[RO Lite] Event Box VI#
+108281#[RO Lite] Event Box VII#
+108290#[Event] Guild Standard Armor Enhancement Powder#
+108291#[Event] Clean Standard-Issue Bandage#
+108292#[Event] Uhyo~ Lucky Cookie#
+108294#[Event] CM Reward Box I#
+108295#[Event] Muscle Activation Potion#
+108296#[Event] RHCP Exclusive Costume Bundle#
+108331#[Event] Standard Eyesight Enhancer Pouch#
+108332#Shadow Scroll#
+108389#[Event] CM Reward Box II#
+108390#[Event] CM Reward Box III#
+108391#[Event] RO FESTA 2026 Bundle#
+108434#Ghostly Scroll#
+108435#Jeremy's Beauty Coupon Selection Box#
+108446#[Event] Unlimited Giant Fly Wing 1-Day Box#
+108447#[Event] Unlimited Giant Fly Wing 3-Day Box#
+108448#[Event] Unlimited Giant Fly Wing 7-Day Box#
+108494#Clock Tower Gear#
+108504#[Event] KP Spending Payback Reward Box IV#
+108505#[Event] KP Spending Payback Reward Box V#
+108506#[Event] KP Spending Payback Reward Box VI#
+108507#[Event] KP Spending Payback Reward Box VII#
+108508#[VVIP] Veteran Costume Selection Box#
+108534#Light Scroll#
+108535#[Event] OneOne Reward Box I#
+108536#[Event] OneOne Reward Box II#
+108537#[Event] OneOne Reward Box III#
+108538#[Event] OneOne Reward Box IV#
+108551#[Event] Reward Box I#
+108552#[Event] CM Reward Box IV#
+200264#Inventory Expansion Coupon Box#
+200267#Enriched Oridecon 10ea Box#
+200268#Enriched Elunium 10ea Box#
+200271#Gym Membership Card Box#
+200280#Essential Package - 3 Days#
+200628#Hidden World Key Gift Box#
+200630#Master Package A#
+200631#Master Package B#
+200632#Master Package C#
+200633#Master Package D#
+200634#Master Package E#
+200635#Animal Package A#
+200636#Animal Package B#
+200637#Animal Package C#
+200638#Animal Package D#
+200639#Animal Package E#
+200640#Garment Package A#
+200641#Garment Package B#
+200642#Garment Package C#
+200643#Garment Package D#
+200644#Garment Package E#
+200645#Hair Package B#
+200646#Hair Package C#
+200647#Hair Package D#
+200648#Hair Package E#
+200649#Hair Package A#
+200663#Sigrun's Blessing#
+200694#Toothless Costume Package I#
+200695#Toothless Costume Package II#
+200696#Kung Fu Panda Costume Package I#
+200697#Kung Fu Panda Costume Package II#
+200710#Animal Gift Box F#
+200711#Gift Box A#
+200712#Love Daddy Gift Box A#
+200720#Hidden World Pouch#
+200731#Cat Ear Gift Box A#
+200732#Culture Gift Box A#
+200733#Hair Gift Box F#
+200734#Garment Gift Box F#
+200735#Sweet Gift Box A#
+200750#Small Mana Potion 10ea Box#
+200751#Small Mana Potion 30ea Box#
+200753#Deviruchi Package A#
+200754#Deviruchi Package B#
+200755#Deviruchi Package C#
+200756#Job Package A#
+200757#Job Package B#
+200758#Job Package C#
+200779#Growth Potion 5ea Box#
+200831#Gatchaman Collaboration Package I#
+200832#Gatchaman Collaboration Package II#
+200860#Kumamon Refinement Package#
+200861#Kumamon Growth Package#
+200878#Essential Package#
+200879#Account EXP Buff Box#
+200880#Account Drop Rate Buff Box#
+200881#Account Death Penalty Buff Box#
+200882#HD Elunium 10ea Box#
+200883#HD Oridecon 10ea Box#
+200884#HD Bradium 10ea Box#
+200885#HD Carnium 10ea Box#
+200886#Zelstar 4ea Box#
+200887#Zelstar 40ea Box#
+200888#Hidden World Key Gift Box#
+200889#Costume Unbinding Injector Box#
+200890#Small Healing Potion 10ea Box#
+200891#Small Mana Potion 10ea Box#
+200892#Premium Course Meal Box#
+200893#Challenge Drink 10ea Box#
+200894#Unlimited Drink 10ea Box#
+200895#Mimir's Well 10ea Box#
+200896#Ale's Blessing 10ea Box#
+200897#Enriched Abrasive 10ea Box#
+200898#Agi Up Potion 10ea Box#
+200899#Beauty Coupon Box#
+200900#Clothing Dye Coupon Box#
+200901#Clothing Dye Coupon II Box#
+200902#Name Change Card Box#
+200903#Life Insurance 10ea Box#
+200904#Token of Siegfried 10ea Box#
+200905#Megaphone 10ea Box#
+200906#Boarding Halter Box - 30 Days#
+200907#Kafra Storage Bell Box#
+200908#Tool Dealer Summon Bell Box#
+200909#Essential Package - 7 Days#
+200910#Account EXP Buff Box - 7 Days#
+200911#Account Drop Rate Buff Box - 7 Days#
+200912#Account Death Penalty Buff Box - 7 Days#
+200913#Kafra Storage Bell Box - 7 Days#
+200914#Tool Dealer Summon Bell Box - 7 Days#
+200915#Growth Elixir 5ea Box#
+200916#Bubble Gum 5ea Box#
+200917#Shining Swordsman Armor Package#
+200918#Shining Mage Armor Package#
+200919#Shining Merchant Armor Package#
+200920#Shining Acolyte Armor Package#
+200921#Shining Thief Armor Package#
+200922#Shining Archer Armor Package#
+200923#Shining Dagger Box#
+200924#Shining Sword Box#
+200925#Shining Spear Box#
+200926#Shining Axe Box#
+200927#Shining Staff Box#
+200928#Shining Mace Box#
+200929#Shining Bow Box#
+200930#Gym Membership Card Box#
+200931#Inventory Expansion Coupon Box#
+200968#Baby Shark Hood Costume Package#
+200969#Baby Shark Bag Costume Package#
+200970#Baby Shark Doll Package#
+200981#Launch Celebration Special Package I#
+200982#Launch Celebration Special Package II#
+200983#Launch Celebration Special Package III#
+200995#Mystery Scroll Box#
+200996#Mystery Scroll 10ea Box#
+200997#Costume Mystery Wing Box#
+200998#Costume Straight Long Box#
+200999#Launch Celebration Special Limited Package#
+201000#Launch Celebration Growth Package#
+201001#Launch Celebration Consumables Package#
+201002#Launch Celebration Elixir Package#
+201003#Launch Celebration Elunium Package#
+201004#Launch Celebration Oridecon Package#
+201005#Premium Growth Package#
+201006#Premium Recovery Package#
+201007#Premium Buff Package#
+201008#Premium Elixir Package#
+201009#Zelstar Package I#
+201010#Zelstar Package II#
+201011#Premium Elunium Package#
+201012#Premium Oridecon Package#
+201013#Premium Refining Package#
+201014#VIP Buff Package#
+201015#Zelstar Package III#
+201016#VIP Elunium Package#
+201017#VIP Oridecon Package#
+201018#VIP Refining Package#
+201061#Burning Package I#
+201062#Burning Package II#
+201076#Enriched Elunium Box (10)#
+201077#Enriched Oridecon Box (10)#
+201078#Character Slot Expansion Card Box#
+201079#Premium Buff Box#
+201082#Special Limited Package I#
+201083#Special Limited Package II#
+201084#Gym Membership Package#
+201085#Invent Expand Package#
+201086#Special Recovery Package#
+201087#Special Buff Package#
+201088#Growth Elixir Package#
+201089#HD Elunium Package#
+201090#HD Oridecon Package#
+201091#Enriched Elunium Package#
+201092#Enriched Oridecon Package#
+201093#Premium HD Elunium Package#
+201094#Premium HD Oridecon Package#
+201095#Premium Enriched Elunium Package#
+201096#Premium Enriched Oridecon Package#
+201097#Abyss Scroll Box#
+201098#Abyss Scroll Box (10)#
+201099#Premium Costume Box#
+201100#Special Costume Box#
+201103#Fable Scroll Box#
+201107#Fable Scroll 10 Box#
+201108#Premium Costume Box I#
+201109#Special Costume Box I#
+201110#Costume Change Ticket Box#
+201111#Value Pack#
+201112#Budget Pack I#
+201113#Costume Seller Pack I#
+201129#Burning Package III#
+201130#Burning Package IV#
+201136#Crimson Scroll Box#
+201137#Box of 10 Crimson Scrolls#
+201138#[Costume] Special Costume Box II#
+201139#[Costume] Premium Costume Box II#
+201140#Fashionista Pack#
+201141#Fashion Connoisseur Pack#
+201146#Shadow Scroll Box#
+201147#Shadow Scroll 10 Box#
+201148#Special Shadow Costume Box#
+201149#Premium Shadow Costume Box#
+201154#Ghostly Scroll Box#
+201155#Ghostly Scroll 10 Box#
+201156#Special Ghostly Costume Box#
+201157#Premium Ghostly Costume Box#
+201158#Jeremy's Beauty Coupon Box#
+201159#Fashionista Pack II#
+201160#Fashion Connoisseur Pack II#
+201161#Budget Pack II#
+201162#Value Pack II#
+201164#Unlimited Giant Fly Wing 1-Day Box#
+201165#Essential Package#
+201166#Account EXP Buff Box#
+201167#Account Drop Rate Buff Box#
+201168#Account Death Penalty Buff Box#
+201169#HD Elunium 10ea Box#
+201170#HD Oridecon 10ea Box#
+201171#HD Bradium 10ea Box#
+201172#HD Carnium 10ea Box#
+201173#Zelstar 4ea Box#
+201174#Zelstar 40ea Box#
+201175#Hidden World Key Gift Box#
+201176#Costume Unbinding Injector Box#
+201177#Small Healing Potion 10ea Box#
+201178#Small Mana Potion 10ea Box#
+201179#Premium Course Meal Box#
+201180#Challenge Drink 10ea Box#
+201181#Unlimited Drink 10ea Box#
+201182#Mimir's Well 10ea Box#
+201183#Ale's Blessing 10ea Box#
+201184#Enriched Abrasive 10ea Box#
+201185#Agi Up Potion 10ea Box#
+201186#Beauty Coupon Box#
+201187#Clothing Dye Coupon Box#
+201188#Clothing Dye Coupon II Box#
+201189#Name Change Card Box#
+201190#Life Insurance 10ea Box#
+201191#Token of Siegfried 10ea Box#
+201192#Megaphone 10ea Box#
+201193#Boarding Halter Box - 30 Days#
+201194#Kafra Storage Bell Box#
+201195#Tool Dealer Summon Bell Box#
+201196#Essential Package - 7 Days#
+201197#Account EXP Buff Box - 7 Days#
+201198#Account Drop Rate Buff Box - 7 Days#
+201199#Account Death Penalty Buff Box - 7 Days#
+201200#Kafra Storage Bell Box - 7 Days#
+201201#Tool Dealer Summon Bell Box - 7 Days#
+201202#Growth Elixir 5ea Box#
+201203#Bubble Gum 5ea Box#
+201204#Shining Swordsman Armor Package#
+201205#Shining Mage Armor Package#
+201206#Shining Merchant Armor Package#
+201207#Shining Acolyte Armor Package#
+201208#Shining Thief Armor Package#
+201209#Shining Archer Armor Package#
+201210#Shining Dagger Box#
+201211#Shining Sword Box#
+201212#Shining Spear Box#
+201213#Shining Axe Box#
+201214#Shining Staff Box#
+201215#Shining Mace Box#
+201216#Shining Bow Box#
+201217#Gym Membership Card Box#
+201218#Inventory Expansion Coupon Box#
+201219#Zelstar Package I#
+201220#Zelstar Package II#
+201221#Zelstar Package III#
+201222#Enriched Elunium Box (10)#
+201223#Enriched Oridecon Box (10)#
+201224#Premium HD Elunium Package#
+201225#Premium HD Oridecon Package#
+201226#Premium Enriched Elunium Package#
+201227#Premium Enriched Oridecon Package#
+201228#Costume Change Ticket Box#
+201229#Budget Pack I#
+201230#Ghostly Scroll Box#
+201231#Ghostly Scroll 10 Box#
+201232#Special Ghostly Costume Box#
+201233#Premium Ghostly Costume Box#
+201234#Jeremy's Beauty Coupon Box#
+201235#Fashionista Pack II#
+201236#Fashion Connoisseur Pack II#
+201237#Budget Pack II#
+201238#Value Pack II#
+201239#Unlimited Giant Fly Wing 1-Day Box#
+201240#Stat Reduction Potion Selection Box#
+201247#Light Scroll Box#
+201248#Light Scroll 10 Box#
+201249#Special Light Costume Box#
+201250#Premium Light Costume Box#
+201251#Costume Seller Pack II#
+300547#Luke & Alberta Card#
+300550#Fei-chai & Morroc Card#
+300551#A-Ji & Geffen Card#
+300618#Kung Fu Panda Collaboration Card#
+300732#Gatchaman Card#
+300733#Galactor Army Card#
+300734#Bird Missile Card#
+300735#Fei-chai Egg Lv.2#
+300737#Shibasays × Mountain City Card#
+300740#Shibasays × Border City Card#
+300741#Shibasays × Beach City Card#
+300742#Shibasays × Glast Heim Card#
+300834#Baby Shark Card#
+300835#Shark Family Card#
+300936#Mace Boulder Dwarf Card#
+300937#Hammer Boulder Dwarf Card#
+300938#Gem Poring Card#
+300939#Nordium Golem Card#
+300940#Pickaxe Boulder Dwarf Card#
+300941#Cannon Boulder Dwarf Card#
+300942#Boulder Dwarf Siege Trooper Card#
+300943#Boulder Dwarf Squad Leader Card#
+300944#Boulder Dwarf Captain Card#
+300964#Boulder Dwarf Swordmaster Card#
+310026#Force: Storm Gust Lv.1#
+310027#Force: Meteor Storm Lv.1#
+310028#Force: Lord of Vermilion Lv.1#
+310029#Force: Magnus Exorcismus Lv.1#
+310030#Force: Meteor Assault Lv.1#
+310031#Force: Clashing Spiral Lv.1#
+310032#Force: Acid Bomb Lv.1#
+310033#Force: Pierce Lv.1#
+310034#Force: Bowling Bash Lv.1#
+310035#Force: Waterball Lv.1#
+310036#Force: Sonic Blow Lv.1#
+310037#Force: Rapid Smiting Lv.1#
+310038#Force: Shield Boomerang Lv.1#
+310039#Force: Holy Cross Lv.1#
+310040#Force: Falcon Assault Lv.1#
+310041#Force: Blitz Beat Lv.1#
+310042#Force: Guillotine Fist Lv.1#
+310043#Force: Occult Impaction Lv.1#
+310044#Force: Arrow Vulcan Lv.1#
+310045#Force: Double Strafe Lv.1#
+310047#Force: Focused Arrow Strike Lv.1#
+310048#Force: Napalm Vulcan Lv.1#
+310049#Force: Gravitation Field Lv.1#
+310050#Resist: Storm Gust Lv.1#
+310051#Resist: Meteor Storm Lv.1#
+310052#Resist: Lord of Vermilion Lv.1#
+310053#Resist: Magnus Exorcismus Lv.1#
+310054#Resist: Meteor Assault Lv.1#
+310055#Resist: Clashing Spiral Lv.1#
+310056#Resist: Acid Bomb Lv.1#
+310057#Resist: Pierce Lv.1#
+310058#Resist: Bowling Bash Lv.1#
+310059#Resist: Waterball Lv.1#
+310060#Resist: Sonic Blow Lv.1#
+310061#Resist: Rapid Smiting Lv.1#
+310062#Resist: Shield Boomerang Lv.1#
+310063#Resist: Holy Cross Lv.1#
+310064#Resist: Falcon Assault Lv.1#
+310065#Resist: Blitz Beat Lv.1#
+310066#Resist: Guillotine Fist Lv.1#
+310067#Resist: Occult Impaction Lv.1#
+310068#Resist: Arrow Vulcan Lv.1#
+310069#Resist: Double Strafe Lv.1#
+310071#Resist: Focused Arrow Strike Lv.1#
+310072#Resist: Napalm Vulcan Lv.1#
+310073#Resist: Gravitation Field Lv.1#
+310074#Resist: Critical Lv.1#
+313065#Footprint Effect#
+313066#Whirlwind Footprint#
+313067#Purple Star Footprint#
+313068#Yellow Star Footprint#
+313069#Red Star Footprint#
+313345#Puppy Footprint#
+313558#Dumpling Footprint#
+313559#Panda Footprint#
+313560#Panda Color Footprint#
+313582#Poring Egg Lv.1#
+313583#Poring Egg Lv.2#
+313584#Drops Egg Lv.1#
+313585#Drops Egg Lv.2#
+313586#Poporing Egg Lv.1#
+313587#Poporing Egg Lv.2#
+313588#Lunatic Egg Lv.1#
+313589#Lunatic Egg Lv.2#
+313590#Picky Egg Lv.1#
+313591#Picky Egg Lv.2#
+313592#Chonchon Egg Lv.1#
+313593#Chonchon Egg Lv.2#
+313594#Steel Chonchon Egg Lv.1#
+313595#Steel Chonchon Egg Lv.2#
+313596#Hunter Fly Egg Lv.1#
+313597#Hunter Fly Egg Lv.2#
+313598#Savage Babe Egg Lv.1#
+313599#Savage Babe Egg Lv.2#
+313600#Baby Desert Wolf Egg Lv.1#
+313601#Baby Desert Wolf Egg Lv.2#
+313602#Rocker Egg Lv.1#
+313603#Rocker Egg Lv.2#
+313604#Spore Egg Lv.1#
+313605#Spore Egg Lv.2#
+313606#Poison Spore Egg Lv.1#
+313607#Poison Spore Egg Lv.2#
+313608#Peco Peco Egg Lv.1#
+313609#Peco Peco Egg Lv.2#
+313610#Smokie Egg Lv.1#
+313611#Smokie Egg Lv.2#
+313612#Yoyo Egg Lv.1#
+313613#Yoyo Egg Lv.2#
+313614#Orc Warrior Egg Lv.1#
+313615#Orc Warrior Egg Lv.2#
+313616#Munak Egg Lv.1#
+313617#Munak Egg Lv.2#
+313618#Dokebi Egg Lv.1#
+313619#Dokebi Egg Lv.2#
+313620#Sohee Egg Lv.1#
+313621#Sohee Egg Lv.2#
+313622#Isis Egg Lv.1#
+313623#Isis Egg Lv.2#
+313624#Ground Petite Egg Lv.1#
+313625#Ground Petite Egg Lv.2#
+313626#Deviruchi Egg Lv.1#
+313627#Deviruchi Egg Lv.2#
+313628#Baphomet Jr. Egg Lv.1#
+313629#Baphomet Jr. Egg Lv.2#
+313630#Bongun Egg Lv.1#
+313631#Bongun Egg Lv.2#
+313652#Little Poring Egg Lv.1#
+313653#Little Poring Egg Lv.2#
+314171#Toothless Footprint#
+314172#Bouncing Toothless Footprint#
+314783#Tai-zi Egg Lv.1#
+314784#Fei-chai Egg Lv.1#
+314785#Tai-zi Egg Lv.2#
+314813#Operation Firebird Footprints#
+400020#[Costume] Beach Ball#
+400115#[Costume] Angeling Bread Hat#
+400163#[Costume] Whale Cap#
+400182#[Costume] Hugging Cat#
+400197#[Costume] Sweet Chef Hat#
+400206#[Costume] Dango Twin Tails - Red#
+400209#[Costume] Dango Twin Tails - Black#
+400225#[Costume] Fluffy Bunny Cape#
+400271#[Costume] Papa Shovel Hat#
+400326#[Costume] Taurus Hat#
+400471#[Costume] Angry Fish#
+400480#[Costume] Cat Straw Hat#
+400496#[Costume] White Fox Ears#
+400557#[Costume] Egg Picky Doll#
+400565#[Costume] Small Deviling Hat#
+400585#[Costume] Snowman Hat#
+400664#[Costume] Drooping Fei-chai#
+400704#[Costume] Splashing Cat Shampoo Hat#
+400709#[Costume] Sitting Puppy - White#
+400744#[Costume] Drooping Po#
+400745#[Costume] Dragon Warrior Hat#
+400746#[Costume] Drooping Tigress#
+400747#[Costume] Drooping Shifu#
+400748#[Costume] Drooping Zhen#
+400799#[Costume] Kumamon Mask#
+400823#[Costume] Blue Fish (Bound)#
+400824#[Costume] Claw Hairpin (Bound)#
+400825#[Costume] Happy Summer Ribbon (Bound)#
+400826#[Costume] Peco Peco Cap (Bound)#
+400827#[Costume] Wolf Masquerade (Bound)#
+400828#[Costume] Cute Ribbon (Bound)#
+400829#[Costume] Western Grace (Bound)#
+400830#[Costume] Chick Hat (Bound)#
+400831#[Costume] Egg Picky Doll (Bound)#
+400832#[Costume] Poo Poo Hat (Bound)#
+400833#[Costume] Party Hat (Bound)#
+400834#[Costume] Sprout Hat (Bound)#
+400835#[Costume] Coiled Snake Hat (Bound)#
+400836#[Costume] Bamboo Hat (Bound)#
+400837#[Costume] Poring Mascot (Bound)#
+400838#[Costume] Blue Hairband (Bound)#
+400839#[Costume] Teddy Bear Hat (Bound)#
+400840#[Costume] Butterfly Hairpin (Bound)#
+400841#[Costume] Fancy Flower (Bound)#
+400842#[Costume] Frog Prince Hat (Bound)#
+400843#[Costume] Fedora (Bound)#
+400844#[Costume] Sleeping Eclipse Family (Bound)#
+400845#[Costume] Yoyo Hat (Bound)#
+400846#[Costume] Honey Pancake (Bound)#
+400847#[Costume] Magnolia's Hat (Bound)#
+400848#[Costume] Sales Banner (Bound)#
+400849#[Costume] Green Feeler (Bound)#
+400850#[Costume] Black Ribbon (Bound)#
+400851#[Costume] Corsair (Bound)#
+400852#[Costume] Cute Green Ribbon (Bound)#
+400853#[Costume] Chewy Gelato (Bound)#
+400854#[Costume] Straw Hat (Bound)#
+400855#[Costume] Aqua Ten-Gallon Hat (Bound)#
+400856#[Costume] Wind of the Prairie (Bound)#
+400857#[Costume] Colorful Eggshell (Bound)#
+400858#[Costume] Sweet Chef Hat (Bound)#
+400859#[Costume] Large Hibiscus (Bound)#
+400860#[Costume] Mystic Rose (Bound)#
+400861#[Costume] Baby Dragon (Bound)#
+400862#[Costume] Circlet (Bound)#
+400863#[Costume] Splashing Cat Shampoo Hat (Bound)#
+400864#[Costume] Snake Hat (Bound)#
+400865#[Costume] Drooping Argiope (Bound)#
+400866#[Costume] Mini Propeller (Bound)#
+400867#[Costume] Vampire Hairband (Bound)#
+400868#[Costume] Necktie (Bound)#
+400869#[Costume] Boyfriend Wanted (Bound)#
+400870#[Costume] Majoruros Horns (Bound)#
+400871#[Costume] Funeral Hat (Bound)#
+400872#[Costume] Black Hand of Fate (Bound)#
+400873#[Costume] Beach Ball (Bound)#
+400874#[Costume] Happy Summer Wig (Bound)#
+400875#[Costume] Singing Bird (Bound)#
+400876#[Costume] Trace of Battle (Bound)#
+400877#[Costume] Firinto Scarf (Bound)#
+400878#[Costume] Little Angel Doll (Bound)#
+400879#[Costume] Ribbon Hat (Bound)#
+400880#[Costume] Feather Bonnet (Bound)#
+400881#[Costume] Holiday of the Specter (Bound)#
+400882#[Costume] Fluffy Bunny Cape (Bound)#
+400883#[Costume] White Rabbit Headband (Bound)#
+400884#[Costume] Puppy Hat (Bound)#
+400885#[Costume] Black Shiba Inu Hat (Bound)#
+400886#[Costume] Galapago Hat (Bound)#
+400887#[Costume] Penguin Cap (Bound)#
+400888#[Costume] Hugging Cat (Bound)#
+400889#[Costume] White Cat Ear Hat (Bound)#
+400890#[Costume] Ear Muffs (Bound)#
+400891#[Costume] Garden of Eden (Bound)#
+400892#[Costume] Dango Twin Tails - Red (Bound)#
+400893#[Costume] Dango Twin Tails - Black#
+400894#[Costume] Cat Ear Hat (Bound)#
+400895#[Costume] Black Rabbit Headband (Bound)#
+400896#[Costume] Yellow Hat (Bound)#
+400897#[Costume] Elder Devil Horn (Bound)#
+400913#[Costume] Mini Toothless#
+400914#[Costume] Drooping Toothless#
+400916#[Costume] Pirate Bandana#
+400917#[Costume] Pirate Bandana (Bound)#
+400921#[Costume] Puppy Headband - Brown#
+400922#[Costume] Angry Fish (Bound)#
+400923#[Costume] Starfish Headband (Bound)#
+400924#[Costume] Ice Flake Hat (Bound)#
+400927#[Costume] Poring Beret (Bound)#
+400933#[Costume] Green Frog Hood (Bound)#
+400934#[Costume] Monochrome Cap (Bound)#
+400935#[Costume] Coiled White Snake Hat (Bound)#
+400939#[Costume] Drooping Toothless (Bound)#
+400940#[Costume] Drooping Po (Bound)#
+400941#[Costume] Dragon Warrior Hat (Bound)#
+400942#[Costume] Drooping Tigress (Bound)#
+400943#[Costume] Drooping Shifu (Bound)#
+400944#[Costume] Drooping Zhen (Bound)#
+400945#[Costume] Toothless Hood (Bound)#
+400946#[Costume] Over Protector (Bound)#
+400949#[Costume] Yellow Heart Hat (Bound)#
+400950#[Costume] Archangel's Wing Headband (Bound)#
+400954#[Costume] Evil Wing (Bound)#
+400955#[Costume] Angel Wing (Bound)#
+400966#[Costume] Detective's Cap (Bound)#
+400996#[Costume] King Strawberry (Bound)#
+400997#[Costume] Oliver Wolf Hood (Bound)#
+401003#[Costume] Golden Gear (Bound)#
+401004#[Costume] Student Cap (Bound)#
+401005#[Costume] Tiara (Bound)#
+401006#[Costume] Deviruchi Headphones (Bound)#
+401007#[Costume] Deviruchi Cap (Bound)#
+401008#[Costume] Diabolic Headphones (Bound)#
+401009#[Costume] Helm (Bound)#
+401010#[Costume] Jack be Dandy (Bound)#
+401018#[Costume] Grand Circlet (Bound)#
+401020#[Costume] Pale Moon Hat (Bound)#
+401021#[Costume] Crown (Bound)#
+401022#[Costume] Ghost Bandana (Bound)#
+401023#[Costume] Globe Hat (Bound)#
+401024#[Costume] Eclipse Hat (Bound)#
+401025#[Costume] Rabbit Ribbon (Bound)#
+401026#[Costume] Snow Rabbit Knit Hat (Bound)#
+401027#[Costume] Bunny Band (Bound)#
+401028#[Costume] Pink Rabbit Headband (Bound)#
+401029#[Costume] Bone Helm (Bound)#
+401030#[Costume] Rabbit Headdress (Bound)#
+401031#[Costume] Bunny Headdress (Bound)#
+401032#[Costume] Celestial Circle (Bound)#
+401033#[Costume] Double Tenth Hat (Bound)#
+401035#[Costume] Angel's Mini Silk Hat (Bound)#
+401036#[Costume] White Bear Hat (Bound)#
+401038#[Costume] Cake Hat (Bound)#
+401039#[Costume] Pretty Bear (Bound)#
+401040#[Costume] Always Watching (Bound)#
+401041#[Costume] Golden Bunny Hairband (Bound)#
+401047#[Costume] Strong Hair - Yellow (Bound)#
+401048#[Costume] Strong Hair - Black (Bound)#
+401049#[Costume] Strong Hair - Red (Bound)#
+401050#[Costume] Strong Hair - White (Bound)#
+401051#[Costume] Strong Hair - Blue (Bound)#
+401052#[Costume] Angel of Happiness (Bound)#
+401053#[Costume] Fox Ears (Bound)#
+401054#[Costume] White Fox Ears (Bound)#
+401061#[Costume] Halloween Hat (Bound)#
+401063#[Costume] Sting's Silk Ribbon (Bound)#
+401064#[Costume] White Lily - Black Ribbon (Bound)#
+401065#[Costume] Shining Sun (Bound)#
+401066#[Costume] Rain Cloud (Bound)#
+401067#[Costume] Thundercloud (Bound)#
+401068#[Costume] Monochrome Ribbon Hat (Bound)#
+401069#[Costume] Pumpkin Hat (Bound)#
+401070#[Costume] Black Witch Hat with Earflaps (Bound)#
+401071#[Costume] Gloomy Pumpkin Hat (Bound)#
+401072#[Costume] Abyss Helm (Bound)#
+401073#[Costume] Jester Hat (Bound)#
+401074#[Costume] Sword Master Crown (Bound)#
+401075#[Costume] Evil Druid Hat (Bound)#
+401076#[Costume] Cross Hat (Bound)#
+401077#[Costume] Papa Shovel Hat (Bound)#
+401078#[Costume] Taurus Hat (Bound)#
+401079#[Costume] Ph.D Hat (Bound)#
+401080#[Costume] Guild Recruitment Hat (Bound)#
+401081#[Costume] Khalitzburg Helm (Bound)#
+401082#[Costume] Classic Hat (Bound)#
+401083#[Costume] Sting Hat (Bound)#
+401084#[Costume] Party Member Recruitment Hat (Bound)#
+401085#[Costume] Wizard Hat (Bound)#
+401087#[Costume] Slurp Slurp (Bound)#
+401088#[Costume] Triangle Roof Hat (Bound)#
+401089#[Costume] Blue Brain Hat (Bound)#
+401090#[Costume] Rooster Comb (Bound)#
+401092#[Costume] Drooping Fei-chai (Bound)#
+401093#[Costume] Kitty Band (Bound)#
+401094#[Costume] Sleeping Cat Hat (Bound)#
+401095#[Costume] White Kitten Ears (Bound)#
+401096#[Costume] Drooping Gray Cat (Bound)#
+401097#[Costume] Nyang Straw Hat (Bound)#
+401098#[Costume] Puppy Headband (Bound)#
+401099#[Costume] Husky Hat (Bound)#
+401100#[Costume] Puppy Ear Hat (Bound)#
+401101#[Costume] Angel Stairs (Bound)#
+401102#[Costume] Angeling Hat (Bound)#
+401103#[Costume] Drooping White Cat (Bound)#
+401104#[Costume] Drooping Cat (Bound)#
+401105#[Costume] Brown Cat Ear Headband (Bound)#
+401106#[Costume] Sitting Puppy - White (Bound)#
+401107#[Costume] Puppy Headband - Brown (Bound)#
+401108#[Costume] Angeling Bread Hat (Bound)#
+401109#[Costume] Angel Spirit Guides (Bound)#
+401110#[Costume] Angel's Veil (Bound)#
+401111#[Costume] W Doll Hat (Bound)#
+401123#[Costume] Snowman Hat (Bound)#
+401124#[Costume] Antler Gentleman Hat (Bound)#
+401125#[Costume] Christmas Wreath (Bound)#
+401126#[Costume] Red Wizard Hat (Bound)#
+401127#Costume Sparkler Fountain (Bound)#
+401128#[Costume] Classic Ribbon (Bound)#
+401129#[Costume] Spell Circuit (Bound)#
+401130#[Costume] Shark Hat (Bound)#
+401131#[Costume] Whale Cap (Bound)#
+401132#[Costume] Drooping Pink Dolphin (Bound)#
+401133#[Costume] Antlers (Bound)#
+401134#[Costume] Kettle Hat (Bound)#
+401135#[Costume] Jewel Crown (Bound)#
+401136#[Costume] Spiky Band (Bound)#
+401137#[Costume] Majestic Goat (Bound)#
+401169#[Costume] Goldfish Head Hat (Bound)#
+401182#[Costume] Sorcerer's Hood (Bound)#
+401186#[Costume] Rideword (Bound)#
+401187#[Costume] Owlduke Silk Hat (Bound)#
+401188#[Costume] Orc Helm (Bound)#
+401189#[Costume] Golden Brain Hat (Bound)#
+401207#[Costume] Honorary Gatchaman#
+401234#[Costume] Ice Cream Hat (Bound)#
+401311#[Costume] Ghostring Tall Hat (Bound)#
+401367#[Costume] Baby Shark Mask#
+401372#[Costume] Baby Shark Hood#
+401373#[Costume] Mommy Shark Hood#
+401374#[Costume] Daddy Shark Hood#
+401375#[Costume] Grandma Shark Hood#
+401376#[Costume] Grandpa Shark Hood#
+401406#[Costume] Kumamon Mask (Bound)#
+401445#[Costume] Adventurer's Hat (Bound)#
+401465#[Costume] King's Crown#
+401491#[Costume] Splashing Hat (Bound)#
+401493#[Costume] King's Crown (Bound)#
+401509#Nordfeld Onyx Helm#
+401510#Nordfeld Platinum Helm#
+401511#[Costume] Small Deviling Hat (Bound)#
+401512#[Costume] Soulless Wing (Bound)#
+401516#[Costume] Nordfeld Onyx Helm#
+401517#[Costume] Nordfeld Platinum Helm#
+401518#[Costume] Nordfeld Onyx Helm (Bound)#
+401519#[Costume] Nordfeld Platinum Helm (Bound)#
+401536#[Costume] Rune Helm (Bound)#
+401560#[Costume] Ribbon (Bound)#
+401567#[Costume] Ancient Resonance (Bound)#
+401568#[Costume] Red Ribbon (Bound)#
+401571#[Costume] Golden Majestic Goat (Bound)#
+401583#[Costume] Baby Shark Mask (Bound)#
+401584#[Costume] Baby Shark Hood (Bound)#
+401585#[Costume] Mommy Shark Hood (Bound)#
+401586#[Costume] Daddy Shark Hood (Bound)#
+401587#[Costume] Grandma Shark Hood (Bound)#
+401588#[Costume] Grandpa Shark Hood (Bound)#
+401614#[Costume] Ordinary Black Magician Hat (Bound)#
+401615#[Costume] Crown of Will (Bound)#
+401639#[Costume] Lotus Flower Crown (Bound)#
+401640#[Costume] Cactus Hat (Bound)#
+410047#[Costume] Hero Mask#
+410048#[Costume] Tiger#
+410056#[Costume] Little Chickling#
+410059#[Costume] Ghoul Mask#
+410061#[Costume] Deviruchi Apron#
+410081#[Costume] Released Ground#
+410083#[Costume] Scuba Mask#
+410105#[Costume] Cube Mask (Middle)#
+410108#[Costume] Black Shiba Inu#
+410112#[Costume] Intake - Red#
+410113#[Costume] Intake - Yellow#
+410116#[Costume] Intake - White#
+410118#[Costume] Intake - Purple#
+410131#[Costume] Tiger - White#
+410132#[Costume] Tiger - Black#
+410160#[Costume] Magic Celestial Globe#
+410170#[Costume] Star Eyepatch#
+410193#[Costume] Gularing Doll#
+410198#[Costume] Deviruchi Party#
+410200#[Costume] Rabbit Butler#
+410201#[Costume] Orbiting Skull#
+410226#[Costume] Black Rabbit#
+410252#[Costume] Alien Sunglasses - Red#
+410253#[Costume] Alien Sunglasses - Green#
+410277#[Costume] Ragdoll#
+410279#[Costume] Autumn Evening#
+410296#[Costume] Boozer's Bottle#
+410316#[Costume] Bear Candy Cart#
+410326#[Costume] Happy Walking A-ji#
+410343#[Costume] Injured Bandage Eyepatch#
+410353#[Costume] Phen's Eyes#
+410371#[Costume] Closed Eyes#
+410385#[Costume] Scales of Judgment#
+410395#[Costume] Sun God’s Ornament#
+410399#[Costume] Capybara#
+410400#[Costume] Mermaid Headphones (Bound)#
+410401#[Costume] Persica (Bound)#
+410402#[Costume] Zombie Face (Bound)#
+410403#[Costume] Fin Helm (Bound)#
+410404#[Costume] Gularing Doll (Bound)#
+410405#[Costume] Sunglasses (Bound)#
+410406#[Costume] Savage Babe on Shoulder (Bound)#
+410407#[Costume] Mini Scout Drone (Bound)#
+410408#[Costume] Poring Water Jar (Bound)#
+410409#[Costume] Little Aquarium (Bound)#
+410410#[Costume] Ice Wing Ears (Bound)#
+410411#[Costume] Little Deviling (Bound)#
+410412#[Costume] White Rabbit (Bound)#
+410413#[Costume] Tiger (Bound)#
+410414#[Costume] Shiba Inu (Bound)#
+410415#[Costume] Baby Penguin (Bound)#
+410416#[Costume] American Shorthair Cat (Bound)#
+410417#[Costume] Angel Wing Ears (Bound)#
+410418#[Costume] Rainbow Wing Ears (Bound)#
+410419#[Costume] Fallen Angel's Blessing (Bound)#
+410420#[Costume] Katashiro Flying (Bound)#
+410421#[Costume] Tiger - White (Bound)#
+410422#[Costume] Tiger - Black (Bound)#
+410423#[Costume] Black Rabbit (Bound)#
+410424#[Costume] Black Shiba Inu (Bound)#
+410425#[Costume] Black Cat (Bound)#
+410426#[Costume] Brown Tabby Cat (Bound)#
+410427#[Costume] Panda Rabbit (Bound)#
+410436#[Costume] Bear Candy Cart (Bound)#
+410440#[Costume] Toothless Head#
+410443#[Costume] Poring on Shoulder (Bound)#
+410444#[Costume] Blinking Eyes (Bound)#
+410445#[Costume] Lunatic on Shoulder (Bound)#
+410449#[Costume] Observer (Bound)#
+410450#[Costume] Half-Rim Glasses (Bound)#
+410451#[Costume] Mini Toothless (Bound)#
+410452#[Costume] Black Glasses (Bound)#
+410453#[Costume] Robo Eye (Bound)#
+410454#[Costume] Little Chickling (Bound)#
+410455#[Costume] Baby Panda (Bound)#
+410459#[Costume] Alien Sunglasses - Green (Bound)#
+410460#[Costume] Alien Sunglasses - Red (Bound)#
+410461#[Costume] Hero Mask (Bound)#
+410462#[Costume] One Eyed Glasses (Bound)#
+410463#[Costume] Scales of Judgment (Bound)#
+410465#[Costume] Low Ponytail - Black (Mid) (Bound)#
+410466#[Costume] Low Ponytail - Purple (Mid) (Bound)#
+410467#[Costume] Low Ponytail - White (Mid) (Bound)#
+410468#[Costume] Low Ponytail - Brown (Mid) (Bound)#
+410472#[Costume] Mosaic (Bound)#
+410473#[Costume] Ghoul Mask (Bound)#
+410475#[Costume] Intake - Yellow (Bound)#
+410476#[Costume] Intake - White (Bound)#
+410477#[Costume] Deviruchi Apron (Bound)#
+410478#[Costume] Intake - Red (Bound)#
+410479#[Costume] Intake - Purple (Bound)#
+410480#[Costume] Eyepatch (Bound)#
+410481#[Costume] Monocle (Bound)#
+410482#[Costume] Binoculars (Bound)#
+410483#[Costume] Wall (Bound)#
+410484#[Costume] Elven Ears (Bound)#
+410485#[Costume] Idol Standing Mic#
+410486#[Costume] Idol Standing Mic (Bound)#
+410487#[Costume] Idol's Flower Stage#
+410488#[Costume] Idol's Flower Stage (Bound)#
+410491#[Costume] Violet Starlight#
+410494#[Costume] Moon and Stars (Bound)#
+410495#[Costume] Full Moon (Bound)#
+410497#[Costume] Ear of Devils Wing (Bound)#
+410498#[Costume] Star Eyepatch (Bound)#
+410499#[Costume] Magic Celestial Globe (Bound)#
+410511#[Costume] Demon King's Eye (Bound)#
+410512#[Costume] Phen's Eyes (Bound)#
+410513#[Costume] Round Eyes (Bound)#
+410514#[Costume] Smiling Eyes (Bound)#
+410515#[Costume] Cat Eyes (Bound)#
+410516#[Costume] Rabbit Butler (Bound)#
+410524#[Costume] Ragdoll (Bound)#
+410525#[Costume] Brown Paper Bag Hat (Middle) (Bound)#
+410526#[Costume] Cube Mask (Mid) (Bound)#
+410527#[Costume] Tilted Gothic Ribbon (Bound)#
+410528#[Costume] Fiendish Eye (Bound)#
+410529#[Costume] Blush (Bound)#
+410530#[Costume] Tear (Bound)#
+410535#[Costume] Mermaid's Longing (Bound)#
+410536#[Costume] Boozer's Bottle (Bound)#
+410540#[Costume] Capybara (Bound)#
+410546#[Costume] Happy Walking A-ji (Bound)#
+410547#[Costume] Blessing of Angels (Bound)#
+410548#[Costume] Brazier (Bound)#
+410551#[Costume] Injured Bandage Eyepatch (Bound)#
+410552#[Costume] Crimson Explosion Wave (Bound)#
+410608#[Costume] Bloody’s Ears#
+410619#[Costume] Closed Eyes (Bound)#
+410636#[Costume] Pilot Fish#
+410637#[Costume] Baby Shark Mini-Me#
+410671#[Costume] Violet Starlight (Bound)#
+410679#[Costume] Deviruchi Party (Bound)#
+410700#[Costume] Scuba Mask (Bound)#
+410701#[Costume] 3D Glasses (Bound)#
+410702#[Costume] Type-14 Rainbow Wings (Bound)#
+410711#[Costume] Released Ground (Bound)#
+410735#[Costume] Alchemist's Square Bag (Bound)#
+410736#[Costume] Pilot Fish (Bound)#
+410737#[Costume] Baby Shark Mini-Me (Bound)#
+410739#[Costume] Orbiting Skull (Bound)#
+410753#[Costume] Enhanced Whisper Mask (Bound)#
+410760#[Costume] Type 8 Purgatory Wings (Bound)#
+410761#[Costume] Sun God’s Ornament (Bound)#
+410762#[Costume] Bloody’s Ears (Bound)#
+420010#[Costume] Master of Darkness#
+420016#[Costume] Katashiro Flying#
+420025#[Costume] One-Eyed Jack#
+420053#[Costume] Shadow Devil#
+420057#[Costume] Ponytail Hair - Red#
+420063#[Costume] Sunshade Towel#
+420067#[Costume] Rabbit Ribbon Twintail#
+420078#[Costume] Ghost Bat#
+420085#[Costume] Half-Braided Hair - Blonde#
+420088#[Costume] Heart Angel#
+420095#[Costume] Braided Half Up - White#
+420098#[Costume] Braided Half Up - Black#
+420099#[Costume] Braided Half Up - Blue#
+420100#[Costume] Braided Half Up - Yellow#
+420101#[Costume] Braided Half Up - Red#
+420133#[Costume] Dreamy Rose Long#
+420152#[Costume] Master of Light and Darkness#
+420161#[Costume] Starry Long Wave#
+420163#[Costume] Protect Cloth - Black#
+420171#[Costume] Thorn Scarf#
+420172#[Costume] Three-Braid Hair Ring#
+420209#[Costume] Cookie Ribbon#
+420211#[Costume] Counting Sheep - Red#
+420212#[Costume] Protect Cloth - Red#
+420222#[Costume] Consecrate Fides Aureola#
+420224#[Costume] Ocean Color Long Hair#
+420232#[Costume] Cheese Stick#
+420237#[Costume] Tiger Muffler#
+420241#[Costume] Temari Candy Hair#
+420262#[Costume] Power Release (Lower)#
+420264#[Costume] Cat Long Straight Hair - White#
+420271#[Costume] Cosmic Connection#
+420273#[Costume] Rose Wave - Blonde#
+420274#[Costume] Rose Wave - Blonde Pink#
+420275#[Costume] Rose Wave - Silver#
+420325#[Costume] Chewy Low Twin#
+420337#[Costume] Ancient Rune#
+420338#[Costume] Lazy Cat Luke#
+420341#[Costume] Chignon Loop#
+420349#[Costume] Blue Sunbed#
+420350#[Costume] Green Sunbed#
+420351#[Costume] Auspicious Cloud#
+420352#[Costume] Poring Pool#
+420358#[Costume] Experimental Spirit#
+420377#[Costume] Blaze Wave#
+420423#[Costume] Ink Painting - Day#
+420424#[Costume] Ink Painting - Night#
+420429#[Costume] Symbol of the Guide#
+420445#[Costume] Poncho#
+420446#[Costume] Iguazu Falls#
+420449#[Costume] You of the Abyss#
+420452#[Costume] Poporing Muffler (Bound)#
+420453#[Costume] Lucky Clover (Bound)#
+420454#[Costume] Blue Pencil Bite (Bound)#
+420455#[Costume] Sentimental Flower (Bound)#
+420456#[Costume] Cigarette (Bound)#
+420457#[Costume] Dwarf Beard (Bound)#
+420458#[Costume] Tanghulu in Mouth (Bound)#
+420459#[Costume] Thorn Scarf (Bound)#
+420460#[Costume] Pig Nose (Bound)#
+420461#[Costume] Charlie Beard (Bound)#
+420462#[Costume] Grampa Beard (Bound)#
+420463#[Costume] Whistle (Bound)#
+420464#[Costume] Shaving Foam (Bound)#
+420465#[Costume] Master of Earth (Bound)#
+420466#[Costume] Master of Water (Bound)#
+420467#[Costume] Kasa Wing Feather (Bound)#
+420468#[Costume] Master of Flame (Bound)#
+420469#[Costume] Master of Wind (Bound)#
+420470#[Costume] Master of Darkness (Bound)#
+420471#[Costume] Tiger Muffler (Bound)#
+420472#[Costume] Fallen Angel Beret (Bound)#
+420473#[Costume] Fluttering Blossom (Bound)#
+420474#[Costume] Cat's Mouth (Bound)#
+420475#[Costume] Ponytail Hair - Red (Bound)#
+420476#[Costume] Ponytail Hair - Black (Bound)#
+420477#[Costume] Rose Wave - Blonde (Bound)#
+420478#[Costume] Hair Buns - Purple (Bound)#
+420479#[Costume] Hair Buns - Brown (Bound)#
+420480#[Costume] Rose Wave - Blonde Pink (Bound)#
+420481#[Costume] Long Ponytail - Red (Bound)#
+420482#[Costume] Long Ponytail - Black (Bound)#
+420483#[Costume] Rose Wave - Silver (Bound)#
+420484#[Costume] Side Big Tail - Brown (Bound)#
+420485#[Costume] Side Big Tail - Black (Bound)#
+420486#[Costume] Fairy Long Hair - Silver (Bound)#
+420487#[Costume] Master of Light and Darkness (Bound)#
+420488#[Costume] Chignon Princess Wave - Yellow (Bound)#
+420489#[Costume] Half-Braided Hair - Blonde (Bound)#
+420490#[Costume] Dreamy Rose Long (Bound)#
+420491#[Costume] Fairy Long Hair - Light Pink (Bound)#
+420492#[Costume] Side Big Tail - Yellow (Bound)#
+420493#[Costume] Dripping Venom (Bound)#
+420494#[Costume] Ponytail Hair - Light Purple (Bound)#
+420495#[Costume] Long Ponytail - Yellow (Bound)#
+420496#[Costume] Hair Buns - White (Bound)#
+420497#[Costume] Analyze Eye (Bound)#
+420498#[Costume] Ocean Color Long Hair (Bound)#
+420505#[Costume] Power Release (Lower) (Bound)#
+420506#[Costume] Sweet Coronet (Bound)#
+420511#[Costume] Above the Clouds#
+420512#[Costume] Aurora in the Clouds#
+420520#[Costume] Poring Family Celebration Balloon#
+420521#[Costume] Poring Family Celebration Balloon (Bound)#
+420527#[Costume] Short Haired Cat Ears - White#
+420528#[Costume] Long Haired Cat Ears - Blue#
+420529#[Costume] Cat Long Straight Hair - Black#
+420530#[Costume] Blue Sunbed (Bound)#
+420531#[Costume] Lincoln Beard (Bound)#
+420533#[Costume] Book of Magic (Bound)#
+420535#[Costume] Toothless Head (Bound)#
+420536#[Costume] Above the Clouds (Bound)#
+420537#[Costume] Aurora in the Clouds (Bound)#
+420538#[Costume] Ink Painting - Day (Bound)#
+420539#[Costume] Ink Painting - Night (Bound)#
+420542#[Costume] Captain's Pipe (Bound)#
+420543#[Costume] Green Sunbed (Bound)#
+420544#[Costume] Poring Bubble Pipe (Bound)#
+420548#[Costume] Short Haired Cat Ears - White (Bound)#
+420549#[Costume] Short Haired Cat Ears (Bound)#
+420550#[Costume] Long Haired Cat Ears (Bound)#
+420551#[Costume] Cat Long Straight Hair - White (Bound)#
+420556#[Costume] Symbol of the Guide (Bound)#
+420557#[Costume] Long Haired Cat Ears - Blue (Bound)#
+420558#[Costume] Cat Long Straight Hair - Black (Bound)#
+420559#[Costume] Chewy Low Twin (Bound)#
+420560#[Costume] Side Big Tail - White (Bound)#
+420561#[Costume] Electro Two-Side Up Hair (Bound)#
+420562#[Costume] Neti Heart Bubblegum (Bound)#
+420563#[Costume] Heart Angel (Bound)#
+420564#[Costume] Chignon Loop (Bound)#
+420565#[Costume] Lolita Two Side Up (Bound)#
+420566#[Costume] Side Big Tail - Purple (Bound)#
+420572#[Costume] Cheese Stick (Bound)#
+420573#[Costume] Shadow Devil (Bound)#
+420574#[Costume] Baby Wolf In Mouth (Bound)#
+420577#[Costume] Long Tongue (Bound)#
+420578#[Costume] Wave Perm Hair - Purple (Bound)#
+420579#[Costume] Wave Perm Hair - Green (Bound)#
+420580#[Costume] Deviruchi Balloon (Bound)#
+420581#[Costume] Hair Buns - Red (Bound)#
+420582#[Costume] Hair Buns - Green (Bound)#
+420583#[Costume] Wave Perm Hair - White (Bound)#
+420584#[Costume] Wave Perm Hair - Brown (Bound)#
+420585#[Costume] Hair Buns - Black (Bound)#
+420586#[Costume] Hair Buns - Yellow (Bound)#
+420588#[Costume] Assassin Mask (Bound)#
+420589#[Costume] Experimental Spirit (Bound)#
+420606#[Costume] Moon Herald's Winged Robe (Bound)#
+420607#[Costume] Starry Long Wave (Bound)#
+420610#[Costume] Romantic Leaf (Bound)#
+420611#[Costume] Cosmic Connection (Bound)#
+420612#[Costume] Countless Stars (Bound)#
+420613#[Costume] Rabbit Ribbon Twintail (Bound)#
+420614#[Costume] Autumn Evening (Bound)#
+420615#[Costume] Double Tenth Scarf (Bound)#
+420622#[Costume] Sweet Candy#
+420623#[Costume] Snack Party (Bound)#
+420624#[Costume] One-Eyed Jack (Bound)#
+420625#[Costume] Teddy Bear Balloon (Bound)#
+420626#[Costume] Cookie Ribbon (Bound)#
+420627#[Costume] Tipsy Face (Bound)#
+420630#[Costume] Counting Sheep (Bound)#
+420631#[Costume] Counting Sheep - Red (Bound)#
+420632#[Costume] Three-Braid Hair Ring (Bound)#
+420633#[Costume] Blaze Wave (Bound)#
+420634#[Costume] Braided Half Up - Black (Bound)#
+420635#[Costume] Braided Half Up - Yellow (Bound)#
+420636#[Costume] Braided Half Up - Red (Bound)#
+420637#[Costume] Braided Half Up - White (Bound)#
+420638#[Costume] Braided Half Up - Blue (Bound)#
+420639#[Costume] Protect Cloth (Bound)#
+420640#[Costume] Protect Cloth - Red (Bound)#
+420641#[Costume] Protect Cloth - Black (Bound)#
+420643#[Costume] Large Orange Ribbon Muffler (Bound)#
+420644#[Costume] Auspicious Cloud (Bound)#
+420645#[Costume] Bat Stole (Bound)#
+420675#[Costume] Wave Perm Hair - Red (Bound)#
+420676#[Costume] Wave Perm Hair - Black (Bound)#
+420677#[Costume] Wave Perm Hair - Blue (Bound)#
+420678#[Costume] Wave Perm Hair - Pink (Bound)#
+420679#[Costume] Wave Perm Hair - Yellow (Bound)#
+420680#[Costume] Chicken beak (Bound)#
+420683#[Costume] Straight Long - Green (Bound)#
+420684#[Costume] Straight Long - Orange (Bound)#
+420685#[Costume] Straight Long - Blue (Bound)#
+420686#[Costume] Straight Long - Jet Black (Bound)#
+420687#[Costume] Straight Long - Blonde (Bound)#
+420688#[Costume] Lazy Cat Luke (Bound)#
+420689#[Costume] Angel's Stole (Bound)#
+420692#[Costume] Poring Pool (Bound)#
+420696#[Costume] Spiky Hair - Yellow (Bound)#
+420697#[Costume] Octopus Balloon (Bound)#
+420698#[Costume] Spiky Hair - Green (Bound)#
+420699#[Costume] Spiky Hair - White (Bound)#
+420700#[Costume] Blood Sucker (Bound)#
+420723#[Costume] Soda in Mouth (Bound)#
+420729#[Costume] Farewell Gatchaman!#
+420730#[Costume] Gatchaman! Move Out!#
+420731#[Costume] Doctor's Urgent Transmission#
+420813#[Costume] Fluttering Angel Wings (Bound)#
+420865#[Costume] Hill Shrine#
+420866#[Costume] Fairy Hot Air Balloon#
+420867#[Costume] Light Tower#
+420868#[Costume] Kiwi's Peak#
+420872#[Costume] Sunset Shrine#
+420873#[Costume] Peace Gate#
+420874#[Costume] Sandstone Monolith#
+420876#[Costume] Hill Shrine (Bound)#
+420877#[Costume] Fairy Hot Air Balloon (Bound)#
+420878#[Costume] Light Tower (Bound)#
+420879#[Costume] Kiwi's Peak (Bound)#
+420880#[Costume] Sunset Shrine (Bound)#
+420881#[Costume] Peace Gate (Bound)#
+420882#[Costume] Sandstone Monolith (Bound)#
+420883#[Costume] Blue Poring Balloon (Bound)#
+420900#[Costume] Jubil Clock Tower#
+420901#[Costume] Twin Peaks#
+420902#[Costume] Liberty Fort#
+420903#[Costume] Jubil Clock Tower (Bound)#
+420904#[Costume] Twin Peaks (Bound)#
+420905#[Costume] Liberty Fort (Bound)#
+420907#[Costume] Vibrant Jeepney#
+420908#[Costume] Fancy Bicycle#
+420932#[Costume] Vibrant Jeepney (Bound)#
+420933#[Costume] Fancy Bicycle (Bound)#
+420935#[Costume] Dimensional Portal#
+420936#[Costume] Dimensional Portal (Bound)#
+420937#[Costume] Necklace of Subjugation (Bound)#
+420938#[Costume] Aura of Obsession (Bound)#
+420967#[Costume] Little Mermaid (Bound)#
+420968#[Costume] Temari Candy Hair (Bound)#
+420979#[Costume] Happy Balloon (Bound)#
+420990#[Costume] Consecrate Fides Aureola (Bound)#
+420993#[Costume] You of the Abyss (Bound)#
+421024#[Costume] Witch's Cloak (Bound)#
+421025#[Costume] Eremes Guile's Scarf (Bound)#
+421039#[Costume] Grand Canyon#
+421040#[Costume] Ghost Bat (Bound)#
+421047#[Costume] Poncho (Bound)#
+421048#[Costume] Iguazu Falls (Bound)#
+421049#[Costume] Grand Canyon (Bound)#
+421053#[Costume] Ifrit’s Breath (Bound)#
+421054#[Costume] Sunshade Towel (Bound)#
+430011#[Costume] Giant Golden Bell (Bound)#
+430012#[Costume] Judge Hat (Bound)#
+430013#[Costume] Drooping Wild Rose (Bound)#
+430014#[Costume] Coif (Bound)#
+430015#[Costume] Large Orc Hero Helm (Bound)#
+430017#[Costume] Sun God's Hat (Bound)#
+430018#[Costume] Wanderer's Sakkat (Bound)#
+430019#[Costume] Zealotus Mask (Bound)#
+430020#[Costume] Rainbow Veil (Bound)#
+430021#[Costume] White Cat Hood (Bound)#
+430022#[Costume] Dark Night Veil (Bound)#
+430025#[Costume] Galactor's Leader#
+430026#[Costume] G-1 Ken, the Eagle#
+430027#[Costume] G-2 Joe, the Condor#
+430028#[Costume] G-3 Jun, the Swan#
+430029#[Costume] G-4 Jinpei, the Swallow#
+430030#[Costume] G-5 Ryu, the Owl#
+435001#[Costume] Sphinx Helm (Bound)#
+436008#[Costume] Black Wind Black Tiger#
+436012#[Costume] Poker Face (Bound)#
+436013#[Costume] Mr. Smile (Bound)#
+436014#[Costume] Surprised Mask (Bound)#
+436015#[Costume] Annoyed Mask (Bound)#
+436016#[Costume] Gas Mask (Bound)#
+436017#[Costume] Goblin Leader Mask (Bound)#
+436018#[Costume] Black Wind Black Tiger (Bound)#
+436019#[Costume] Scratching Cat (Bound)#
+436020#[Costume] Opera Masque (Bound)#
+436021#[Costume] Welding Mask (Bound)#
+436022#[Costume] Jack (Bound)#
+436023#[Costume] Tear Drop (Bound)#
+436025#[Costume] Alarm Mask (Bound)#
+436028#[Costume] Blessed Sky Lantern (Bound)#
+440000#[Costume] Shark Hat#
+440010#[Costume] Bear Head#
+440023#[Costume] Munak Hat (Bound)#
+440024#[Costume] Bongun Hat (Bound)#
+440025#[Costume] Pagdaya (Bound)#
+440029#[Costume] Bear Head (Bound)#
+440030#[Costume] Whisper Mask (Bound)#
+440031#[Costume] Dark Knight Mask (Bound)#
+440032#[Costume] Shark Hat (Bound)#
+450012#Advanced Guild Robe#
+450013#Advanced Guild Suit#
+450014#Advanced Guild Plate Armor#
+450310#Chain Mail#
+450311#Adventurer's Suit#
+450312#Puente Robe#
+450313#Tights#
+450314#Silver Robe#
+450315#Plate#
+450317#Thief Clothes#
+450318#Adventurer's Suit#
+450319#Mantle#
+450320#Coat#
+450321#Wooden Mail#
+450322#Armor#
+450323#Chain Mail#
+450324#Plate#
+450325#Silk Robe#
+450326#Scapulare#
+450327#Saint's Robe#
+450328#Tights#
+450329#Silver Robe#
+450330#Thief Clothes#
+450344#Scapulare#
+450345#Silk Robe#
+450346#Coat#
+450347#Jacket#
+450348#Armor#
+450349#Mantle#
+450354#Saint's Robe#
+450539#Shining Chain Mail#
+450540#Shining Formal Dress#
+450541#Shining Long Coat#
+450542#Shining Saint's Robe#
+450543#Shining Thief Clothes#
+450544#Shining Tights#
+450586#Nordium Plate#
+450587#Nordfeld Mantle#
+450588#Nordfeld Soldier's Armor#
+460058#Guard#
+460059#Buckler#
+460060#Shield#
+460061#Mirror Shield#
+460068#Guard#
+460069#Buckler#
+460070#Silver Guard#
+460071#Shield#
+460120#Mirror Shield#
+460154#Shining Shield#
+460155#Shining Buckler#
+460156#Shining Guard#
+470011#Advanced Guild Shoes#
+470012#Advanced Guild Boots#
+470013#Advanced Guild Greaves#
+470229#Shoes#
+470230#Boots#
+470231#Sandals#
+470232#Shoes#
+470233#Boots#
+470257#Sandals#
+470427#Shining Boots#
+470428#Shining Shoes#
+470429#Shining Sandals#
+470464#Guard's Boots#
+470465#Archeologist's Shoes#
+470466#Hill Patrol Boots#
+480007#Advanced Guild Muffler#
+480008#Advanced Guild Manteau#
+480055#[Costume] Fluttering Red Angel Wings#
+480056#[Costume] Fluttering Fallen Angel Wings#
+480057#[Costume] Fluttering Vermilion Wings#
+480058#[Costume] Fluttering Golden Angel Wings#
+480060#[Costume] Fluttering Wings of Nature#
+480069#[Costume] Fluttering Angel Wings#
+480117#[Costume] Phen's Electric Guitar#
+480126#[Costume] Giant Shark#
+480129#[Costume] Triple Ice Cream#
+480130#[Costume] Beer Server#
+480131#[Costume] Swirling Flame#
+480168#[Costume] Melody Wings#
+480169#[Costume] Diabolic Rock Guitar#
+480177#[Costume] Clutch Bouquet#
+480189#[Costume] Valkyrie Curse Bright#
+480221#[Costume] Nine Tails#
+480223#[Costume] Muramasa Blade#
+480252#[Costume] Mystery Wing#
+480289#[Costume] Moonlight Bell#
+480311#[Costume] Kachua's Lucky Key#
+480316#[Costume] Labrys#
+480318#[Costume] Divine Phoenix#
+480321#[Costume] Surfboard#
+480336#[Costume] Summer Forest Vacation#
+480362#[Costume] White Nine Tails#
+480368#[Costume] Giant Lollipop#
+480378#Muffler#
+480379#Ancient Cape#
+480381#Cloak#
+480382#Ragamuffin Manteau#
+480384#Hood#
+480385#Muffler#
+480386#Cloak#
+480414#Hood#
+480429#[Costume] Cat Donut#
+480436#[Costume] Giant Scythe of Baphomet#
+480445#[Costume] Lucky Tights#
+480450#[Costume] Honey Dipper#
+480460#[Costume] Rose Gothic Ribbon#
+480470#[Costume] Summer Beach#
+480473#[Costume] Fallen Bishop Hibram’s Evil Spirit#
+480477#[Costume] Poring Tube#
+480486#[Costume] Shiba Inu Tail#
+480487#[Costume] Meow Jelly Backpack#
+480488#[Costume] Yngkea’s Bone Wings#
+480517#[Costume] Dragon Warrior Cloak#
+480559#[Costume] Kumamon Doll#
+480569#[Costume] Summer Forest Vacation (Bound)#
+480570#[Costume] Veil of Blessing (Bound)#
+480571#[Costume] Diabolic Rock Guitar (Bound)#
+480572#[Costume] Phen's Electric Guitar (Bound)#
+480573#[Costume] Spider Wings (Bound)#
+480574#[Costume] Archangel Wings (Bound)#
+480575#[Costume] Valkyrie Curse Bright (Bound)#
+480576#[Costume] Muramasa Blade (Bound)#
+480577#[Costume] Giant Cat Bag (Bound)#
+480578#[Costume] Fairy of Eden (Bound)#
+480579#[Costume] Swirling Flame (Bound)#
+480580#[Costume] Giant Black Cat (Bound)#
+480582#[Costume] Poring Three-Color Dango (Bound)#
+480587#[Costume] Rudra Wing (Bound)#
+480588#[Costume] Brilliant Golden Wings (Bound)#
+480589#[Costume] Wing of Raguel (Bound)#
+480595#[Costume] Toothless Wings#
+480596#[Costume] Toothless Hood#
+480600#[Costume] Poring Tube (Bound)#
+480612#[Costume] Toothless Wings (Bound)#
+480613#[Costume] Dragon Warrior Cloak (Bound)#
+480623#[Costume] Kachua's Lucky Key (Bound)#
+480624#[Costume] Heart Choco Bag (Bound)#
+480625#[Costume] Popping Poring Aura (Bound)#
+480626#[Costume] Summer Beach (Bound)#
+480633#[Costume] Valkyrie's Wings (Bound)#
+480634#[Costume] Moonlight Bell (Bound)#
+480635#[Costume] Gerhard Von Devi Bag (Bound)#
+480636#[Costume] Magic Circle (Bound)#
+480637#[Costume] Labrys (Bound)#
+480638#[Costume] Bow on Back (Bound)#
+480642#[Costume] Messenger of God#
+480643#[Costume] Messenger of God (Bound)#
+480652#[Costume] Soldier Backpack (Bound)#
+480653#Double Ten Day Guardian Shield (Bound)#
+480654#[Costume] Honey Dipper (Bound)#
+480661#[Costume] Poring Three-Color Dango (Bound)#
+480662#[Costume] Teddy Bear Backpack (Bound)#
+480668#[Costume] Happiness Wings (Bound)#
+480675#[Costume] Gold Shower (Bound)#
+480676#[Costume] Rose Gothic Ribbon (Bound)#
+480677#[Costume] Pumpkin Poring Bag (Bound)#
+480678#[Costume] Sword Wing (Bound)#
+480679#[Costume] Nine-Tailed Fox Tail (Bound)#
+480680#[Costume] Blue Angeling Wing (Bound)#
+480682#[Costume] White Nine-Tailed Fox Tail (Bound)#
+480684#[Costume] Melody Wings (Bound)#
+480685#[Costume] Lucky Tights (Bound)#
+480688#[Costume] Cat Donut (Bound)#
+480689#[Costume] Shiba Inu Tail (Bound)#
+480693#[Costume] Clutch Bouquet (Bound)#
+480694#[Costume] Giant Shark (Bound)#
+480711#[Costume] Leaf Umbrella (Bound)#
+480714#[Costume] Rotating Gears (Bound)#
+480735#[Costume] Mystery Wing (Bound)#
+480739#[Costume] Divine Phoenix (Bound)#
+480777#[Costume] Whisper’s Blessing (Bound)#
+480788#[Costume] Giant Lollipop (Bound)#
+480793#Shining Cloak#
+480794#Shining Muffler#
+480795#Shining Hood#
+480818#[Costume] Baby Shark Bag#
+480819#[Costume] Mommy Shark Bag#
+480820#[Costume] Daddy Shark Bag#
+480821#[Costume] Grandma Shark Bag#
+480822#[Costume] Grandpa Shark Bag#
+480824#Baby Shark Bag#
+480851#[Costume] Kumamon Doll (Bound)#
+480858#[Costume] Giant Scythe of Baphomet (Bound)#
+480859#[Costume] Gabriel's Wings (Bound)#
+480861#[Costume] Triple Ice Cream (Bound)#
+480875#[Costume] Fluttering Angel Wings (Bound)#
+480878#[Costume] Accordion Bag#
+480906#[Costume] Surfboard (Bound)#
+480907#[Costume] Accordion Bag (Bound)#
+480909#[Costume] Fluttering Fallen Angel Wings (Bound)#
+480910#[Costume] Fluttering Golden Angel Wings (Bound)#
+480914#[Costume] Soul's Blessing (Bound)#
+480924#[Costume] Fluttering Red Angel Wings (Bound)#
+480932#[Costume] Meow Jelly Backpack (Bound)#
+480948#[Costume] Fluttering Wings of Nature (Bound)#
+480949#[Costume] Fluttering Vermilion Wings (Bound)#
+480957#[Costume] Sorcerer's Cloak (Bound)#
+480962#[Costume] Baby Shark Bag (Bound)#
+480963#[Costume] Mommy Shark Bag (Bound)#
+480964#[Costume] Daddy Shark Bag (Bound)#
+480965#[Costume] Grandma Shark Bag (Bound)#
+480966#[Costume] Grandpa Shark Bag (Bound)#
+480970#[Costume] Witch's Broom (Bound)#
+480971#[Costume] Uriel's Wings (Bound)#
+480992#[Costume] Fallen Bishop Hibram’s Evil Spirit (Bound)#
+480999#General’s Cape#
+481000#Hunter’s Cape#
+481001#Rotating Gear#
+481002#[Costume] Yngkea’s Bone Wings (Bound)#
+481007#[Costume] Beer Server (Bound)#
+490759#Summer Festival Bracelet#
+490975#Shining Clip#
+500006#Advanced Guild Flamberge#
+500084#Falchion#
+500085#Blade#
+500086#Scimitar#
+500087#Ring Pommel Saber#
+500088#Tsurugi#
+500089#Haedonggum#
+500090#Saber#
+500091#Flamberge#
+500095#Flamberge#
+500096#Sword#
+500097#Town Sword#
+500098#Tsurugi#
+500099#Blade#
+500111#Scimitar#
+500112#Ring Pommel Saber#
+500113#Rapier#
+500116#Saber#
+500124#★ Ring Pommel Saber#
+500127#Haedonggum#
+500142#Shining Ring Pommel Saber#
+510005#Advanced Guild Gladius#
+510046#Beginner New Cutter#
+510129#Main Gauche#
+510130#Dagger#
+510131#Stiletto#
+510132#Damascus#
+510134#Main Gauche#
+510135#Stiletto#
+510136#Gladius#
+510137#Damascus#
+510143#Dirk#
+510144#Cutter#
+510182#Gladius#
+510183#★ Stiletto#
+510214#Shining Stiletto#
+520001#Advanced Guild Cleaver#
+520036#Axe#
+520037#Axe#
+520059#Shining Windhawk#
+530001#Advanced Guild Pike#
+530052#Spear#
+530053#Pike#
+530055#Pike#
+530056#Javelin#
+530078#Short Spear#
+530079#Short Spear#
+530080#★ Short Spear#
+530086#Shining Short Spear#
+540084#Book#
+540104#Bible#
+540105#Tablet#
+540106#Book#
+540107#Bible#
+540108#Tablet#
+540112#Sage's Diary#
+540118#★ Book#
+550004#Advanced Guild Healing Staff#
+550005#Advanced Guild Arc Wand#
+550124#Rod#
+550125#Wand#
+550126#Staff#
+550127#Arc Wand#
+550138#Wand#
+550139#Rod#
+550140#Basic Guild Hypnotist's Staff#
+550164#Arc Wand#
+550165#Staff#
+550175#★ Wand#
+550208#Shining Wand#
+560003#Advanced Guild Fist#
+560053#Hora#
+560054#Waghnak#
+560055#Waghnak#
+560056#Hora#
+560057#Fist#
+560058#Claw#
+560059#Finger#
+560062#Finger#
+560078#Fist#
+560079#Claw#
+560084#Knuckle Duster#
+560087#★ Hora#
+570003#Advanced Guild Guitar#
+570055#Guitar#
+570056#Lute#
+570057#Violin#
+570058#Lute#
+570059#Harp#
+570060#Gumoongoh#
+570061#Guitar#
+570064#Violin#
+570084#Harp#
+570085#Gumoongoh#
+570092#★ Lute#
+580003#Advanced Guild Lariat#
+580055#Rope#
+580056#Rope#
+580057#Wire Whip#
+580058#Tail#
+580059#Whip#
+580060#Rante Whip#
+580063#Wire Whip#
+580066#Rante Whip#
+580084#Tail#
+580085#Whip#
+580092#★ Wire Whip#
+590004#Advanced Guild Morning Star#
+590069#Mace#
+590070#Sword Mace#
+590071#Chain#
+590072#Club#
+590073#Mace#
+590074#Smasher#
+590075#Chain#
+590076#Morning Star#
+590077#Sword Mace#
+590078#Stunner#
+590082#Flail#
+590083#Smasher#
+590098#★ Chain#
+590110#★ Smasher#
+590113#Morning Star#
+590123#Shining Smasher#
+600005#Advanced Guild Claymore#
+600047#Broadsword#
+600048#Katana#
+600049#Bastard Sword#
+600050#Katana#
+600051#Bastard Sword#
+600052#Two-Handed Sword#
+600053#Broadsword#
+600058#Slayer#
+600068#Two-Handed Sword#
+600070#★ Bastard Sword#
+600074#★ Slayer#
+600081#Shining Bastard Sword#
+610004#Advanced Guild Jamadhar#
+610061#Jur#
+610062#Katar#
+610063#Jamadhar#
+610066#Jur#
+610067#Erupting Flame Katar#
+610082#Katar#
+610083#Jamadhar#
+610090#Katar of Piercing Wind#
+610092#★ Jur#
+620001#Advanced Guild Two-Handed Axe#
+620033#Buster#
+620034#Battle Axe#
+620035#Hammer#
+620036#Two-Handed Axe#
+620039#Battle Axe#
+620048#Two-Handed Axe#
+620049#Hammer#
+620053#★ Hammer#
+620067#Shining Hammer#
+630001#Advanced Guild Lance#
+630035#Partizan#
+630036#Lance#
+630037#Trident#
+630038#Partizan#
+630039#Halberd#
+630040#Lance#
+630042#Trident#
+630043#Glaive#
+630044#Guisarme#
+630053#Halberd#
+630065#★ Guisarme#
+630068#Shining Guisarme#
+640001#Advanced Guild Destruction Staff#
+640073#Shining Metal Staff#
+700005#Advanced Guild Hunter Bow#
+700083#Great Bow#
+700084#Gakkung Bow#
+700085#Composite Bow#
+700086#Crossbow#
+700087#Arbalest#
+700088#Gakkung Bow#
+700089#Hunter Bow#
+700090#Ballista#
+700096#Hunter Bow#
+700098#Composite Bow#
+700099#Bow#
+700113#Arbalest#
+700116#Crossbow#
+700118#★ Crossbow#
+700123#★ Great Bow#
+700137#Shining Great Bow#
+1000030#Guild Medal#
+1000031#Boost: Storm Gust Lv.1#
+1000032#Boost: Meteor Storm Lv.1#
+1000033#Boost: Lord of Vermilion Lv.1#
+1000034#Boost: Magnus Exorcismus Lv.1#
+1000035#Boost: Meteor Assault Lv.1#
+1000036#Boost: Clashing Spiral Lv.1#
+1000037#Boost: Acid Bomb Lv.1#
+1000038#Boost: Pierce Lv.1#
+1000039#Boost: Bowling Bash Lv.1#
+1000040#Boost: Waterball Lv.1#
+1000041#Boost: Sonic Blow Lv.1#
+1000042#Boost: Rapid Smiting Lv.1#
+1000043#Boost: Shield Boomerang Lv.1#
+1000044#Boost: Holy Cross Lv.1#
+1000045#Boost: Falcon Assault Lv.1#
+1000046#Boost: Blitz Beat Lv.1#
+1000047#Boost: Guillotine Fist Lv.1#
+1000048#Boost: Occult Impaction Lv.1#
+1000049#Boost: Arrow Vulcan Lv.1#
+1000050#Boost: Double Strafe Lv.1#
+1000052#Boost: Focused Arrow Strike Lv.1#
+1000053#Boost: Napalm Vulcan Lv.1#
+1000054#Boost: Gravitation Field Lv.1#
+1000055#Tolerance: Storm Gust Lv.1#
+1000056#Tolerance: Meteor Storm Lv.1#
+1000057#Tolerance: Lord of Vermilion Lv.1#
+1000058#Tolerance: Magnus Exorcismus Lv.1#
+1000059#Tolerance: Meteor Assault Lv.1#
+1000060#Tolerance: Clashing Spiral Lv.1#
+1000061#Tolerance: Acid Bomb Lv.1#
+1000062#Tolerance: Pierce Lv.1#
+1000063#Tolerance: Bowling Bash Lv.1#
+1000064#Tolerance: Waterball Lv.1#
+1000065#Tolerance: Sonic Blow Lv.1#
+1000066#Tolerance: Rapid Smiting Lv.1#
+1000067#Tolerance: Shield Boomerang Lv.1#
+1000068#Tolerance: Holy Cross Lv.1#
+1000069#Tolerance: Falcon Assault Lv.1#
+1000070#Tolerance: Blitz Beat Lv.1#
+1000071#Tolerance: Guillotine Fist Lv.1#
+1000072#Tolerance: Occult Impaction Lv.1#
+1000073#Tolerance: Arrow Vulcan Lv.1#
+1000074#Tolerance: Double Strafe Lv.1#
+1000076#Tolerance: Focused Arrow Strike Lv.1#
+1000077#Tolerance: Napalm Vulcan Lv.1#
+1000078#Tolerance: Gravitation Field Lv.1#
+1000079#Tolerance: Critical Lv.1#
+1000551#Shining Solid Ore#
+1000562#Recovery Potion#
+1000646#Correlation Between Magic and Power#
+1000647#Lacandra's Marvelous Spellbook#
+1000648#How to Enhance Magical Ability#
+1000649#Necklace Box#
+1000650#Letter from D#
+1000651#Queen's Letter#
+1000652#Elder's Letter#
+1000653#Contaminated Shell Meat#
+1000654#Contaminated Claw Meat#
+1000655#Galapago Cell#
+1000656#Furseal Cell#
+1000658#Sea-Otter Cell#
+1000659#Half-Written Letter#
+1000660#Dusky Herb#
+1000661#Healing Potion#
+1000662#Damaged Letter#
+1001205#HD Oridecon#
+1001206#HD Elunium#
+1001207#Gym Membership Card#
+1001209#HD Carnium#
+1001210#HD Bradium#
+1001615#Footprint Effect (Garment)#
+1001616#Whirlwind Footprint (Garment)#
+1001617#Purple Star Footprint (Garment)#
+1001650#Yellow Star Footprint (Garment)#
+1001651#Red Star Footprint (Garment)#
+1001740#Ocean Week Commemorative Ticket#
+1001772#Puppy Footprint (Garment)#
+1001907#Dumpling Footprint (Garment)#
+1001908#Panda Basic Footprint (Garment)#
+1001909#Panda Color Footprint (Garment)#
+1002147#Battle Lunatic Doll#
+1002148#Battle Poring Doll#
+1002149#Battle ChonChon Doll#
+1002150#Battle Spore Doll#
+1002151#Battle Rocker Doll#
+1002152#Battle Yoyo Doll#
+1002153#Battle Tanuki Doll#
+1002167#Battle Munak Doll#
+1002168#Costume Unbinding Injector#
+1002169#Costume Binding Injector#
+1002170#2026 Commemorative Coin#
+1002239#Toothless Footprint (Garment)#
+1002240#Bouncing Toothless Footprint (Garment)#
+1002241#Battle Pass (Summer)#
+1002287#Battle Angeling Doll#
+1002288#Battle Deviling Doll#
+1002312#★ Chain Forging Token#
+1002313#★ Stiletto Forging Token#
+1002314#★ Crossbow Forging Token#
+1002315#★ Bastard Sword Forging Token#
+1002316#★ Hammer Forging Token#
+1002317#★ Wand Forging Token#
+1002344#Impure Stone#
+1002346#Goblin Coin Shard#
+1002357#Blacksmith Blessing Powder#
+1002358#Battle Golden Thief Bug Doll#
+1002359#Battle Phreeoni Doll#
+1002360#Battle Eddga Doll#
+1002361#Battle Maya Doll#
+1002362#Battle Moonlight Flower Doll#
+1002381#Mid Powder#
+1002382#Mid Missile Button#
+1002383#Battle Orc Hero Doll#
+1002384#Battle Orc Lord Doll#
+1002385#[Golden Thief Bug] Energy Fragment#
+1002386#[Phreeoni] Energy Fragment#
+1002387#[Orc Hero] Energy Fragment#
+1002388#[Orc Lord] Energy Fragment#
+1002389#[Moonlight Flower] Energy Fragment#
+1002390#[Maya] Energy Fragment#
+1002391#[Eddga] Energy Fragment#
+1002432#Jeremy's Beauty Coupon III#
+1002443#Horn Wrapped in Flames#
+1002444#Mask Wrapped in Flames#
+1002445#Wood Wrapped in Flames#
+1002446#Crystal Wrapped in Flames#
+1002447#Rope Wrapped in Flames#
+1002448#Liquid Wrapped in Flames#
+1002449#Ore Wrapped in Flames#
+1002450#Snake Hair Wrapped in Flames#
+1002451#Runestone Wrapped in Flames#
+1002452#Feather Wrapped in Flames#
+1002453#★ Book Crafting Token#
+1002454#★ Slayer Forging Token#
+1002455#★ Ring Pommel Saber Forging Token#
+1002456#★ Great Bow Forging Token#
+1002457#★ Smasher Forging Token#
+1002458#Battle Osiris Doll#
+1002459#Battle Amon Ra Doll#
+1002460#[Osiris] Energy Fragment#
+1002461#[Amon Ra] Energy Fragment#
+1002493#Battle Drake Doll#
+1002494#Battle Tao Gunka Doll#
+1002495#[Drake] Energy Fragment#
+1002496#[Tao Gunka] Energy Fragment#
+1002504#Card Coin#
+1002505#Guild Emblem#
+1002507#[Quest] Slightly Worn Poring Doll#
+1002512#[Dark Lord] Energy Fragment#
+1002513#Battle Dark Lord Doll#
+1002522#2026 Commemorative Coin#
+1002523#Land Pass (Winter)#
+1002537#★ Jur Crafting Token#
+1002538#★ Lute Crafting Token#
+1002539#★ Wire Whip Crafting Token#
+1002540#★ Guisarme Crafting Token#
+1002542#★ Hora Crafting Token#
+1002546#★ Short Spear Crafting Token#
+1002547#[Pharaoh] Energy Fragment#
+1002548#[Baphomet] Energy Fragment#
+1002549#[Doppelganger] Energy Fragment#
+1002550#[Dracula] Energy Fragment#
+1002551#Battle Pharaoh Doll#
+1002552#Battle Baphomet Doll#
+1002553#Battle Doppelganger Doll#
+1002554#Battle Dracula Doll#
+1002642#Operation Firebird Footprints (Garment)#
+1002727#Costume Enchant Transfer Ticket#
+1002878#[Event] Attendance Check Certificate#
+1002959#Baby Shark Coin#
+1002995#Gleaming Pebble#
+1002996#Nordium Fragment#
+1002997#Boulder Dwarf Token#
+1002998#Advanced Boulder Dwarf Token#
+1003108#Old Paper Scrap#
+1003109#Battle Coin 2026#
+1003110#Guild Flame (Red)#
+1003111#Guild Flame (Blue)#
+1003112#Guild Flame (Green)#
+1003113#Guild Flame (Yellow)#
+1003137#[Event] HD Oridecon#
+1003138#[Event] HD Elunium#
+1003139#[Event] HD Carnium#
+1003140#[Event] HD Bradium#
+1003143#Ribello's Toy#
+1003217#Scribbled Diary Fragment#
+1003223#Al Noma's Relic Box#
+1003224#Purified Relic Box#
+1003309#[Event] Bloodstained Standard-Issue Bandage#
+1003364#[Event] Warrior Token#
+1003365#[Event] Insect Token#
+1100001#Large Siege Purple Potion#
+1100060#Baby Shark Bread#
+1100061#Baby Shark Singing Candy#
+1100065#[Event] Washed Standard-Issue Bandage#
+1240000#[GetPoring] Pecoring Device#
+1240001#[GetPoring] Baphoring Jr. Device#
+1240002#[GetPoring] Snowring Device#
+1240003#[GetPoring] Kapparing Device#
+1240004#[GetPoring] Poodle Poring Device#
+1240005#[GetPoring] Takoring Device#
+1240006#[GetPoring] Parfait Nyang Device#
+1240007#[GetPoring] Onigiring Device#
+1240008#[GetPoring] Nutsring Device#
+1240009#[GetPoring] Withering Device#
+1240010#[GetPoring] Baby Deviruchi Device#
+1240011#[GetPoring] Trapring Device#
+1240012#[GetPoring] Kiwiring Device#
+1240013#[GetPoring] Zomboring Device#
+1240014#[GetPoring] UFOring Device#
+1240015#[GetPoring] Banarina Device#
+1240016#[GetPoring] Loli Ruring Device#
+1240017#[GetPoring] Sporeing Device#
+1240018#[GetPoring] Passionate Pecopecoring Device#
+1240019#[GetPoring] Hopeful Pecopecoring Device#
+1240020#[GetPoring] Peaceful Pecopecoring Device#
+1240021#[GetPoring] Plague Pecopecoring Device#
+1240022#[GetPoring] Crimson Baby Ruchi Device#
+1240023#[GetPoring] Void Baby Ruchi Device#
+1240024#[GetPoring] Ghost Baby Ruchi Device#
+1240025#[GetPoring] Popsicle Baby Ruchi Device#
+1240026#[GetPoring] Toxic Baphoring Jr. Device#
+1240027#[GetPoring] Verdant Baphoring Jr. Device#
+1240028#[GetPoring] Eerie Baphoring Jr. Device#
+1240029#[GetPoring] Infernal Baphoring Jr. Device#
+1240030#[GetPoring] Citrus Snowring Device#
+1240031#[GetPoring] Alpine Snowring Device#
+1240032#[GetPoring] Marimo Snowring Device#
+1240033#[GetPoring] Midnight Snowring Device#
+1240034#[GetPoring] Diver Kapparing Device#
+1240035#[GetPoring] Eerie Kapparing Device#
+1240036#[GetPoring] Sweetheart Kapparing Device#
+1240037#[GetPoring] Polar Kapparing Device#
+1240038#[GetPoring] Ion Poodle Poring Device#
+1240039#[GetPoring] Muscat Poodle Poring Device#
+1240040#[GetPoring] Raindrop Poodle Poring Device#
+1240041#[GetPoring] Sheep Poodle Poring Device#
+1240042#[GetPoring] Grape Trapring Device#
+1240043#[GetPoring] Dewdrop Trapring Device#
+1240044#[GetPoring] Mercury Trapring Device#
+1240045#[GetPoring] Hellfire Trapring Device#
+1240046#[GetPoring] Mentaiko Takoring Device#
+1240047#[GetPoring] Cheese Takoring Device#
+1240048#[GetPoring] Wasabi Takoring Device#
+1240049#[GetPoring] Cosmic Takoring Device#
+1240050#[GetPoring] Gold Kiwiring Device#
+1240051#[GetPoring] Pippin Kiwiring Device#
+1240052#[GetPoring] Red Kiwiring Device#
+1240053#[GetPoring] Mango Kiwiring Device#
+1240054#[GetPoring] Soda Parfait Nyang Device#
+1240055#[GetPoring] Melon Parfait Nyang Device#
+1240056#[GetPoring] Mango Parfait Nyang Device#
+1240057#[GetPoring] Snowberry Parfait Nyang Device#
+1240058#[GetPoring] Egg White Onigiring Device#
+1240059#[GetPoring] Fishcake Onigiring Device#
+1240060#[GetPoring] Cheese Onigiring Device#
+1240061#[GetPoring] Buldak Onigiring Device#
+1240062#[GetPoring] Pickle Nutsring Device#
+1240063#[GetPoring] Roasted Nutsring Device#
+1240064#[GetPoring] Ube Nutsring Device#
+1240065#[GetPoring] Cyborg Nutsring Device#
+1240066#[GetPoring] Toxic Zombiring Device#
+1240067#[GetPoring] Algae Zombiring Device#
+1240068#[GetPoring] Fluorescent Zombiring Device#
+1240069#[GetPoring] Lava Zombiring Device#
+1240070#[GetPoring] Lagoon Withering Device#
+1240071#[GetPoring] Sunset Withering Device#
+1240072#[GetPoring] Chestnut Withering Device#
+1240073#[GetPoring] Noel Withering Device#
+1240074#[GetPoring] Uranus UFOring Device#
+1240075#[GetPoring] Neptune UFOring Device#
+1240076#[GetPoring] Pluto UFOring Device#
+1240077#[GetPoring] Nebula UFOring Device#
+1240078#[GetPoring] Unripe Banarina Device#
+1240079#[GetPoring] Overripe Banarina Device#
+1240080#[GetPoring] Spicy Banarina Device#
+1240081#[GetPoring] Odile Banarina Device#
+1240082#[GetPoring] Cream Soda Loliruring Device#
+1240083#[GetPoring] Cheddar Loliruring Device#
+1240084#[GetPoring] Pippin Loliruring Device#
+1240085#[GetPoring] Blue Moon Loliruring Device#
+1240086#[GetPoring] Milk Sporing Device#
+1240087#[GetPoring] Blue Sporing Device#
+1240088#[GetPoring] Cheese Sporing Device#
+1240089#[GetPoring] Toadstool Sporing Device#
+1270260#Guild Parma#
+1270291#Guild Shield (Passion)#
+1270292#Guild Shield (Calm)#
+1270293#Guild Shield (Embrace)#
+1270294#Guild Shield (Wisdom)#
