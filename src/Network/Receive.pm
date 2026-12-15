@@ -1773,7 +1773,7 @@ sub stat_info {
 		debug "Stat: $args->{type} => $args->{val}\n", "parseMsg",  $_[0]->isa('Actor::You') ? 1 : 2;
 		$stat_info_handlers{$args->{type}}($actor, $value);
 	} elsif ($args->{switch} eq '00B0' && $args->{type} >= 255 && $args->{type} <= 260
-		&& defined($value) && $value == 0) {
+		&& defined($value)) {
 		debug "Ignoring unhandled stat: $args->{type} => $args->{val}\n", 'parseMsg';
 	} else {
 		warning sprintf "Unknown stat (%d => %d) received for %s\n", @{$args}{qw(type val)}, $actor;
