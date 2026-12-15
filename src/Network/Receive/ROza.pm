@@ -21,7 +21,7 @@ sub new {
 		'0ADD' => [ 'item_appeared',       'a4 V v C v2 C2 v C v',   [qw(ID nameID type identified x y subx suby amount show_effect effect_type)] ],
 		'0BA6' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
 		'0BA7' => [ 'npc_talk_responses', 'v a4 Z*',                 [qw(len ID msg)] ],
-		'0BA9' => [ 'roza_npc_monolog',    'v a4 Z*',                [qw(len ID msg)] ],
+		'0BA9' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
 		'0BC7' => [ 'roza_macro_check_result', 'V',                  [qw(result)] ],
 		'0BC9' => [ 'roza_config_notify',  'C4 V',                   [qw(type flag value option remaining)] ],
 		'0BF2' => [ 'roza_runeset_current', 'C v V v2',              [qw(result slot runeID requestID requestType)] ],
@@ -56,11 +56,6 @@ sub roza_auto_hunt {
 sub roza_clear_swap_equip_list {
 	my ($self, $args) = @_;
 	debug "Clear swap equip list\n", 'parseMsg', 2;
-}
-
-sub roza_npc_monolog {
-	my ($self, $args) = @_;
-	debug "NPC monolog: $args->{msg}\n", 'parseMsg', 2;
 }
 
 sub roza_config_notify {
