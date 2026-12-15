@@ -53,6 +53,36 @@ sub roza_auto_hunt {
 	debug "Auto-hunt state: flag $args->{flag}, value $args->{value}\n", 'parseMsg', 2;
 }
 
+sub roza_clear_swap_equip_list {
+	my ($self, $args) = @_;
+	debug "Clear swap equip list\n", 'parseMsg', 2;
+}
+
+sub roza_npc_monolog {
+	my ($self, $args) = @_;
+	debug "NPC monolog: $args->{msg}\n", 'parseMsg', 2;
+}
+
+sub roza_config_notify {
+	my ($self, $args) = @_;
+	debug "Config notify: type $args->{type}, flag $args->{flag}, value $args->{value}, option $args->{option}, remaining $args->{remaining}\n", 'parseMsg', 2;
+}
+
+sub roza_runeset_current {
+	my ($self, $args) = @_;
+	debug "Runeset current: result $args->{result}, slot $args->{slot}, runeID $args->{runeID}\n", 'parseMsg', 2;
+}
+
+sub roza_character_slots {
+	my ($self, $args) = @_;
+	debug "Character slots: normal $args->{normal}, restricted $args->{restricted}, premium $args->{premium}, billing $args->{billing}, producible $args->{producible}, valid $args->{valid}\n", 'parseMsg', 2;
+}
+
+sub roza_login_account_data {
+	my ($self, $args) = @_;
+	debug "Login account data received (" . length($args->{data}) . " bytes)\n", 'parseMsg', 2;
+}
+
 sub roza_macro_check_result {
 	my ($self, $args) = @_;
 	if ($args->{result} == 2) {
