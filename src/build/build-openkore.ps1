@@ -443,6 +443,9 @@ try {
     $parCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MPAR::Packer', '-e', 'print $PAR::Packer::VERSION')
     if ($parCheck.ExitCode -ne 0 -or $parCheck.Output -ne '1.064') { throw "PAR::Packer 1.064 is required (perl: $perlExe)" }
 
+    $wxCheck = Invoke-QuietProbe -FilePath $perlExe -ArgumentList @('-MWx', '-e', 'exit(Wx::wxVERSION() >= 3.003001 ? 0 : 1)')
+    if ($wxCheck.ExitCode -ne 0) { throw "wxWidgets 3.3.1 or newer is required for native dark mode (perl: $perlExe)" }
+
     $dllSearchDirs = Find-PerlLibrarySearchDirs -PerlExe $perlExe -PerlBin $perlBin -PerlDir $perlDir -DistRoot $distRoot
     $sslDlls = Find-SslLinkLibraries -PerlExe $perlExe -SearchDirs $dllSearchDirs
     $sslArguments = @($sslDlls | ForEach-Object { '-l'; $_ })
@@ -469,6 +472,8 @@ try {
     $old = '    rc = _wspawnvp(P_WAIT, w_my_perl, (const wchar_t* const*)w_argv);'
     $replacement = @'
     {
+        if (!par_getenv("wx_msw_dark_mode"))
+            par_setenv("wx_msw_dark_mode", "1");
         intptr_t child = _wspawnvp(P_NOWAIT, w_my_perl, (const wchar_t* const*)w_argv);
         rc = -1;
         if (child != -1) {
