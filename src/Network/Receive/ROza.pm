@@ -19,6 +19,7 @@ sub new {
 		'07FD' => [ 'special_item_obtain', 'v C V c/Z a*',           [qw(len type nameID holder etc)] ],
 		'0AC8' => [ 'roza_clear_swap_equip_list' ],
 		'0ADD' => [ 'item_appeared',       'a4 V v C v2 C2 v C v',   [qw(ID nameID type identified x y subx suby amount show_effect effect_type)] ],
+		'0B4D' => [ 'cash_shop_limited_items', 'v2 a*',                [qw(len flag items)] ],
 		'0BA6' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
 		'0BA7' => [ 'npc_talk_responses', 'v a4 Z*',                 [qw(len ID msg)] ],
 		'0BA9' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
@@ -75,6 +76,11 @@ sub roza_character_slots {
 sub roza_login_account_data {
 	my ($self, $args) = @_;
 	debug "Login account data received (" . length($args->{data}) . " bytes)\n", 'parseMsg', 2;
+}
+
+sub cash_shop_limited_items {
+	my ($self, $args) = @_;
+	debug sprintf("Cash shop limited items: flag %d, %d entries\n", $args->{flag}, int(length($args->{items}) / 24)), 'parseMsg', 2;
 }
 
 sub npc_talk_close {
