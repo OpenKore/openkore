@@ -3,7 +3,7 @@ package Network::Receive::ROza;
 use strict;
 use base qw(Network::Receive::Zero);
 use Globals qw(%ai_v);
-use Log qw(debug error message);
+use Log qw(debug);
 
 sub new {
 	my ($class) = @_;
@@ -22,7 +22,6 @@ sub new {
 		'0BA6' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
 		'0BA7' => [ 'npc_talk_responses', 'v a4 Z*',                 [qw(len ID msg)] ],
 		'0BA9' => [ 'npc_talk',            'v a4 Z*',                [qw(len ID msg)] ],
-		'0BC7' => [ 'roza_macro_check_result', 'V',                  [qw(result)] ],
 		'0BC9' => [ 'roza_config_notify',  'C4 V',                   [qw(type flag value option remaining)] ],
 		'0BF2' => [ 'roza_runeset_current', 'C v V v2',              [qw(result slot runeID requestID requestType)] ],
 		'0C05' => [ 'roza_character_slots', 'v C6 a*',               [qw(len normal restricted premium billing producible valid extension)] ],
@@ -76,17 +75,6 @@ sub roza_character_slots {
 sub roza_login_account_data {
 	my ($self, $args) = @_;
 	debug "Login account data received (" . length($args->{data}) . " bytes)\n", 'parseMsg', 2;
-}
-
-sub roza_macro_check_result {
-	my ($self, $args) = @_;
-	if ($args->{result} == 2) {
-		message "The server's macro check was passed.\n", 'connection';
-	} elsif ($args->{result} == 1) {
-		error "The server's macro check failed: wrong answer. The server will close the session.\n", 'connection';
-	} else {
-		error "The server's macro check timed out. The server will close the session.\n", 'connection';
-	}
 }
 
 sub npc_talk_close {
