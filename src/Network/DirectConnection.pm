@@ -146,13 +146,23 @@ sub serverConnect {
 	return if ($return);
 
 	message TF("Connecting (%s:%s)... ", $host, $port), "connection";
-	$self->{remote_socket} = new IO::Socket::INET(
-			LocalAddr	=> $config{bindIp} || undef,
-			PeerAddr	=> $host,
-			PeerPort	=> $port,
-			Proto		=> 'tcp',
-			Timeout		=> 4);
-	($self->{remote_socket} && inet_aton($self->{remote_socket}->peerhost()) eq inet_aton($host)) ?
+	# The non-blocking connect that IO::Socket::INET does for Timeout can fail
+	# intermittently with EINVAL (error code 22) on some hosts (seen on Linux /
+	# Raspberry Pi). Retry a few times, and verify the result with ->connected
+	# (a getpeername check) instead of re-resolving the hostname via inet_aton,
+	# which added a fragile DNS round-trip that could also false-negative.
+	for (my $attempt = 1; $attempt <= 3; $attempt++) {
+		$self->{remote_socket} = new IO::Socket::INET(
+				LocalAddr	=> $config{bindIp} || undef,
+				PeerAddr	=> $host,
+				PeerPort	=> $port,
+				Proto		=> 'tcp',
+				Timeout		=> 4);
+		last if $self->{remote_socket} && $self->{remote_socket}->connected;
+		warning TF("connect attempt %d to %s:%s failed: %s (error code %d); retrying\n", $attempt, $host, $port, "$!", int($!)), "connection";
+		select(undef, undef, undef, 0.3);
+	}
+	($self->{remote_socket} && $self->{remote_socket}->connected) ?
 		message T("connected\n"), "connection" :
 		error(TF("couldn't connect: %s (error code %d)\n", "$!", int($!)), "connection");
 	if ($self->getState() != Network::NOT_CONNECTED) {

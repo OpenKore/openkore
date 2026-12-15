@@ -1772,6 +1772,9 @@ sub stat_info {
 		# TODO: introduce Actor->something() to determine per-actor configurable verbosity level? (not only here)
 		debug "Stat: $args->{type} => $args->{val}\n", "parseMsg",  $_[0]->isa('Actor::You') ? 1 : 2;
 		$stat_info_handlers{$args->{type}}($actor, $value);
+	} elsif ($args->{switch} eq '00B0' && $args->{type} >= 255 && $args->{type} <= 260
+		&& defined($value)) {
+		debug "Ignoring unhandled stat: $args->{type} => $args->{val}\n", 'parseMsg';
 	} else {
 		warning sprintf "Unknown stat (%d => %d) received for %s\n", @{$args}{qw(type val)}, $actor;
 	}
@@ -4769,8 +4772,12 @@ sub sprite_change {
 			message TF("%s changed Shoes to: %s\n", $player, itemName({nameID => $value1})), "parseMsg_statuslook", 2;
 		}
 		$player->{shoes} = $value1;
+	} elsif ($type == 11) {
+		@{$player->{headgear}}{qw(low mid top)} = (0, 0, 0);
+		$player->{robe} = 0;
 	} elsif ($type == 12) {
  		message TF("%s changed Robe to: SPRITE_ROBE_ID=%d\n", $player, $value1, $value1), "parseMsg_statuslook", 2;
+		$player->{robe} = $value1;
 	} elsif ($type== 7 || $type == 13) {
 		# Type 7 looks like body palette or body color. Type 13 looks like body2
 		debug sprintf("%s changed type= %d. value1=%d, value2=%d\n", $player, $type, $value1, $value2);
