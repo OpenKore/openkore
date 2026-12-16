@@ -198,16 +198,22 @@ sub reconstruct {
 
 	if (my $custom_reconstruct = $self->can('reconstruct_'.$name)) {
 		$self->$custom_reconstruct($args);
+		$switch = $args->{switch} if $args->{switch} && $args->{switch} =~ /^[0-9A-F]{4}$/;
 	}
 
-	if (DEBUG && $config{debugAssertOnNetwork}) {
-		# check if all values we're going to pack are defined
-		for (@$varNames) {
-			assert(defined $args->{$_}, "Argument $_ should be defined for packet $name");
+	my $packet;
+	if (defined $args->{__raw_payload}) {
+		$packet = pack("v a*", hex $switch, $args->{__raw_payload});
+	} else {
+		if (DEBUG && $config{debugAssertOnNetwork}) {
+			# check if all values we're going to pack are defined
+			for (@$varNames) {
+				assert(defined $args->{$_}, "Argument $_ should be defined for packet $name");
+			}
 		}
-	}
 
-	my $packet = pack("v $packString", hex $switch, $packString && @{$args}{@$varNames});
+		$packet = pack("v $packString", hex $switch, $packString && @{$args}{@$varNames});
+	}
 
 	if (exists $rpackets{$switch}) {
 		if ($rpackets{$switch}{length} > 0) {
