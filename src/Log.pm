@@ -217,9 +217,8 @@ sub processMsg {
 		if ($consoleVar->{$domain}) {
 			if ($interface) {
 				$message = "[$domain] " . $message if ($config{showDomain});
-				my (undef, $microseconds) = Time::HiRes::gettimeofday;
-				$microseconds = substr($microseconds, 0, 2);
-				my $message2 = "[".getFormattedDate(int(time)).".$microseconds] ".$message;
+				my ($seconds, $microseconds) = Time::HiRes::gettimeofday;
+				my $message2 = sprintf("[%s.%02d] ", getFormattedDate($seconds), $microseconds / 10000) . $message;
 				if ($config{showTime}) {
 					$interface->writeOutput($type, $message2, $domain);
 				} else {
