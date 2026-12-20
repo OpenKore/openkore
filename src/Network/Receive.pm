@@ -12161,6 +12161,8 @@ sub self_chat {
 		stripLanguageCode(\$chatMsg);
 		my $parsed_msg = solveMessage($chatMsg);
 		$message = $chatMsgUser . " : " . $parsed_msg;
+	} else {
+		$message = solveMessage($message);
 	}
 
 	chatLog("c", "$message\n") if ($config{'logChat'});
