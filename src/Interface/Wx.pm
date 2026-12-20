@@ -1052,9 +1052,9 @@ sub onInputEnter {
 	my $n = $self->{inputType}->GetSelection;
 	if ($n == 0 || $text =~ /^\/(.*)/) {
 		my $command = ($n == 0) ? $text : $1;
-		$self->{console}->add("input", "$command\n");
 		$self->{inputBox}->Remove(0, -1);
 		$self->{input} = $command;
+		$self->{console}->add("input", "$command\n");
 		return;
 	}
 
@@ -1527,7 +1527,7 @@ sub onMapClick {
 #vcl code	my ($self, undef, $args) = @_;
 #vcl code	my ($x, $y) = @{$args};
 	my ($self, $x, $y) = @_;
-	my $checkPortal = 0;
+	my $moveMsg;
 	my $noMove = 0;
 
 	if ($currentChatRoom ne "") {
@@ -1548,8 +1548,7 @@ sub onMapClick {
 				if (distance($portal,{x=>$x,y=>$y}) <= ($config{wx_map_portalSticking} || 5)) {
 					$x = $portal->{x};
 					$y = $portal->{y};#{O}_{O}#
-					$self->writeOutput("message", TF("Moving to Portal %s, %s\n", $x, $y), "info");
-					$checkPortal = 1;
+					$moveMsg = TF("Moving to Portal %s, %s\n", $x, $y);
 					last;
 				}
 			}
@@ -1572,10 +1571,11 @@ sub onMapClick {
 		}
 
 		unless ($noMove) {
-			$self->writeOutput("message", TF("Moving to %s, %s\n", $x, $y), "info") unless $checkPortal;
 			AI::clear("mapRoute", "route", "move");
 			main::ai_route($field->baseName, $x, $y, attackOnRoute => 1);
+			$moveMsg ||= TF("Moving to %s, %s\n", $x, $y);
 		}
+		$self->writeOutput("message", $moveMsg, "info") if defined $moveMsg;
 		$self->{inputBox}->SetFocus;
 	}
 }
