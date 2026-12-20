@@ -80,10 +80,7 @@ if (_original_timeout_sub()) {
                 my $original = _original_timeout_sub();
                 return unless $original;
 
-                unless (defined $r_time) {
-                        warning "[timeoutRandomizer] Utils::timeOut called with undefined r_time.\n";
-                        return;
-                }
+                return 1 unless defined $r_time;
 
                 my $meta = ref($r_time) eq 'HASH' ? $r_time->{timeout_randomizer} : undef;
 
