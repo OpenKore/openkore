@@ -3834,7 +3834,7 @@ sub relog {
 # Send a chat message to a user.
 sub sendMessage {
 	my ($sender, $type, $msg, $user) = @_;
-	my ($j, @msgs, $oldmsg, $amount, $space);
+	my ($j, @msgs, $amount, $space);
 	my $msgMaxLen = $config{'message_length_max'} || 80;
 
 	@msgs = split /\\n/, $msg;
@@ -3849,20 +3849,12 @@ sub sendMessage {
 				$space = 1;
 			}
 			if (length($msg[$i]) > $msgMaxLen) {
-				while (length($msg[$i]) >= $msgMaxLen) {
-					$oldmsg = $msg;
-					if (length($msg)) {
-						$amount = $msgMaxLen;
-						if ($amount - length($msg) > 0) {
-							$amount = $msgMaxLen - 1;
-							$msg .= " " . substr($msg[$i], 0, $amount - length($msg));
-						}
-					} else {
-						$amount = $msgMaxLen;
-						$msg .= substr($msg[$i], 0, $amount);
-					}
+				while (length($msg[$i]) > $msgMaxLen) {
+					$amount = length($msg) ? $msgMaxLen - 1 - length($msg) : $msgMaxLen;
+					$amount = 0 if $amount < 0;
+					$msg .= (length($msg) ? " " : "") . substr($msg[$i], 0, $amount) if $amount;
 					sendMessage_send($sender, $type, $msg, $user);
-					$msg[$i] = substr($msg[$i], $amount - length($oldmsg), length($msg[$i]) - $amount - length($oldmsg));
+					$msg[$i] = substr($msg[$i], $amount);
 					undef $msg;
 				}
 			}
