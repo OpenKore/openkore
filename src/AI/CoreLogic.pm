@@ -2093,11 +2093,11 @@ sub processAutoBuy {
 		Plugins::callHook('AI_buy_auto_completed' => \%plugin_args);
 		return if ($plugin_args{return});
 
-		if ($forcedBySell && $config{storageAuto}) {
+		if ($forcedBySell && $config{storageAuto} && ai_canOpenStorage()) {
 			AI::queue("storageAuto", {forcedBySell => 1});
 			Plugins::callHook('AI_storage_auto_queued');
 
-		} elsif (!$forcedByStorage && $config{storageAuto}) {
+		} elsif (!$forcedByStorage && $config{storageAuto} && ai_canOpenStorage()) {
 			AI::queue("storageAuto", {forcedByBuy => 1});
 			Plugins::callHook('AI_storage_auto_queued');
 		}
