@@ -1944,23 +1944,39 @@ sub writeDataFileIntact {
 sub writeDataFileIntact2 {
 	my $file = shift;
 	my $r_hash = shift;
-	my $data;
-	my $key;
+	my $data = '';
+	my (%inMain, %included);
 
 	my $reader = new Utils::TextReader($file, { hide_includes => 0, hide_comments => 0 });
 	while (!$reader->eof()) {
+		my $main = $reader->currentFile eq $file;
 		my $line = $reader->readLine();
 		$line =~ s/\x{FEFF}//g;
-		if ($line =~ /^#/ || $line =~ /^\n/ || $line =~ /^\r/) {
-			$data .= $line;
+		$line =~ s/[\r\n]+$//;
+		my ($key, $rest) = $line =~ /^(\w+)(.*)/;
+		if (!defined $key || !exists $r_hash->{$key}) {
+			$data .= "$line\n" if $main;
 			next;
 		}
-		($key) = $line =~ /^(\w+)/;
-		$data .= $key;
-		$data .= " $$r_hash{$key}{'timeout'}" if $$r_hash{$key}{'timeout'} ne '';
-		$data .= "\n";
+		my ($value) = $rest =~ /^ ([^ #]*)/;
+		if (!$main) {
+			$included{$key} = $value;
+			next;
+		}
+		$inMain{$key} = 1;
+		my $timeout = $r_hash->{$key}{timeout};
+		if (($value // '') ne ($timeout // '')) {
+			my ($comment) = $rest =~ /(\s*#.*)$/;
+			$line = $key . (defined $timeout && length $timeout ? " $timeout" : '') . ($comment // '');
+		}
+		$data .= "$line\n";
 	}
-	close FILE;
+	foreach my $key (sort grep { !$inMain{$_} } keys %included) {
+		my $timeout = $r_hash->{$key}{timeout};
+		next if ($timeout // '') eq ($included{$key} // '');
+		$data .= $key . (defined $timeout && length $timeout ? " $timeout" : '') . "\n";
+	}
+	undef $reader;
 	open(FILE, ">:utf8", $file);
 	print FILE $data;
 	close FILE;
