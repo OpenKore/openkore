@@ -2177,8 +2177,9 @@ sub processAutoBuy {
 					# (doesnt check validity of _npc if we used _standpoint...)
 					if ($args->{npc}{ok}) {
 						$args->{index} = $i;
+						last;
 					}
-					last;
+					$args->{index_failed}{$i} = 1;
 				}
 			}
 
