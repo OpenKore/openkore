@@ -834,8 +834,8 @@ sub checkMovementDirection {
 
 	my $movementDegree = vectorToDegree($vec);
 	my $obj1ToObj2Degree = vectorToDegree(\%objVec);
-	return abs($obj1ToObj2Degree - $movementDegree) <= $fuzziness ||
-		(($obj1ToObj2Degree - $movementDegree) % 360) <= $fuzziness;
+	my $difference = abs($obj1ToObj2Degree - $movementDegree);
+	return $difference <= $fuzziness || 360 - $difference <= $fuzziness;
 }
 
 ##
