@@ -4995,6 +4995,22 @@ sub percent_weight {
 #######################################
 #######################################
 
+my $invalidGMNamePattern = '';
+
+sub isGMName {
+	my ($name) = @_;
+	my $pattern = $config{avoidGM_namePattern};
+	if ($pattern) {
+		my $match = eval { scalar($name =~ /$pattern/) };
+		return $match if defined $match;
+		if ($invalidGMNamePattern ne $pattern) {
+			$invalidGMNamePattern = $pattern;
+			error TF("Invalid avoidGM_namePattern '%s', using the default pattern\n", $pattern);
+		}
+	}
+	return $name =~ /^([a-z]?ro)?-?(Sub)?-?\[?GM\]?/i;
+}
+
 sub avoidGM_near {
 	for my $player (@$playersList) {
 		# skip this person if we dont know the name
@@ -5004,7 +5020,7 @@ sub avoidGM_near {
 		next if (existsInList($config{avoidGM_ignoreList}, $player->{name}));
 
 		# check if this name matches the GM filter
-		next unless ($config{avoidGM_namePattern} ? $player->{name} =~ /$config{avoidGM_namePattern}/ : $player->{name} =~ /^([a-z]?ro)?-?(Sub)?-?\[?GM\]?/i);
+		next unless isGMName($player->{name});
 
 		my %args = (
 			name => $player->{name},
@@ -5056,7 +5072,7 @@ sub avoidGM_talk {
 	# Check whether this "GM" is on the ignore list in order to prevent false matches
 	return 0 if (existsInList($config{avoidGM_ignoreList}, $player_name));
 
-	return 0 unless ($config{avoidGM_namePattern} ? $player_name =~ /$config{avoidGM_namePattern}/ : $player_name =~ /^([a-z]?ro)?-?(Sub)?-?\[?GM\]?/i);
+	return 0 unless isGMName($player_name);
 
 	my %args = (
 		name => $player_name,
