@@ -12764,7 +12764,7 @@ sub banking_check {
 	message center(T("[Zeny Storage (Bank)]"), 40, '-') ."\n", "info";
 	message TF("In Bank : %s z\n", $args->{zeny}), "info";
 	message TF("On Hand : %s z\n", $char->{zeny}), "info";
-	message ('-'x40) . "\n", "info";
+	message(('-'x40) . "\n", "info");
 
 	Plugins::callHook('banking_opened');
 }
