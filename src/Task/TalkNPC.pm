@@ -305,7 +305,8 @@ sub iterate {
 	my ($self) = @_;
 	$self->SUPER::iterate(); # Do not forget to call this!
 	return unless ($net->getState() == Network::IN_GAME);
-	my $timeResponse = ($config{npcTimeResponse} >= 5) ? $config{npcTimeResponse}:5;
+	my $ai_npc_talk_wait_for_response = $timeout{'ai_npc_talk_wait_for_response'}{'timeout'} > 0 ? $timeout{'ai_npc_talk_wait_for_response'}{'timeout'} : 5;
+	my $timeResponse = ($config{npcTimeResponse} >= 5) ? $config{npcTimeResponse} : $ai_npc_talk_wait_for_response;
 	my $ai_npc_talk_wait_to_answer = $timeout{'ai_npc_talk_wait_to_answer'}{'timeout'} ? $timeout{'ai_npc_talk_wait_to_answer'}{'timeout'} : 1.5;
 	my $ai_npc_talk_wait_after_close_to_cancel = $timeout{'ai_npc_talk_wait_after_close_to_cancel'}{'timeout'} ? $timeout{'ai_npc_talk_wait_after_close_to_cancel'}{'timeout'} : 0.5;
 	my $ai_npc_talk_wait_after_cancel_to_destroy = $timeout{'ai_npc_talk_wait_after_cancel_to_destroy'}{'timeout'} ? $timeout{'ai_npc_talk_wait_after_cancel_to_destroy'}{'timeout'} : 0.5;
@@ -370,6 +371,7 @@ sub iterate {
 
 		} elsif (!actorFinishedMovement($char, undef, 0.2, 1)) {
 			# Wait for us to stop moving before talking.
+			$self->{time} = time;
 			return;
 
 		} elsif (timeOut($self->{time}, $timeResponse)) {
@@ -442,7 +444,7 @@ sub iterate {
 		}
 
 	# This is where things may bug in npcs which have no chat (private healers)
-	} elsif (!$ai_v{'npc_talk'}{'time'} && timeOut($self->{time}, $timeResponse)
+	} elsif (($self->{stage} == TALKING_TO_NPC || %talk) && !$ai_v{'npc_talk'}{'time'} && timeOut($self->{time}, $timeResponse)
 		&& (!defined $self->{wait_after_close_until} || time >= $self->{wait_after_close_until})) {
 		# If NPC does not respond before timing out, then by default, it's
 		# a failure.
@@ -917,7 +919,7 @@ sub cancelTalk {
 		$messageSender->sendTalkResponse($talk{ID}, 255);
 		$self->{sent_talk_response_cancel} = 1;
 		$self->{sent_talk_resp_cancel_time}{time} = time;
-		$self->{sent_talk_resp_cancel_time}{timeout} = 5;
+		$self->{sent_talk_resp_cancel_time}{timeout} = $timeout{'ai_npc_talk_wait_after_cancel_chat'}{'timeout'} > 0 ? $timeout{'ai_npc_talk_wait_after_cancel_chat'}{'timeout'} : 5;
 
 	} elsif ($ai_v{'npc_talk'}{'talk'} eq 'next') {
 		$messageSender->sendTalkContinue($talk{ID});
