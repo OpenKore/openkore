@@ -200,6 +200,8 @@ ai_route_npcTalk 10
 ai_npc_talk_wait_to_answer 1.5
 ai_npc_talk_wait_after_close_to_cancel 0.5
 ai_npc_talk_wait_after_cancel_to_destroy 0.5
+ai_npc_talk_wait_for_response 5
+ai_npc_talk_wait_after_cancel_chat 5
 
 # Wait x seconds before sending the next "continue" step in an NPC dialog.
 ai_npc_talk_wait_before_continue 0.7
