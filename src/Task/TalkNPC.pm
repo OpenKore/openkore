@@ -471,9 +471,11 @@ sub iterate {
 
 		#This will try to get out of this conversation as much as possible
 		} elsif ($self->{trying_to_cancel}) {
+			return if $self->{wait_for_answer} && !timeOut($ai_v{'npc_talk'}{'time'}, $timeResponse);
 			$ai_v{'npc_talk'}{'time'} = time + $timeResponse;
 			$self->{time} = time;
 			$self->cancelTalk;
+			$self->{wait_for_answer} = 1;
 			return;
 		}
 
