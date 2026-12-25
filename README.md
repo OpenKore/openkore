@@ -85,6 +85,7 @@ _(or `perl openkore.pl --interface=Wx`)_
 | [kRO Zero](http://roz.gnjoy.com/) | Korea RO | nProtect | Not working | N/A |
 | [laRO](https://rola.maxion.gg/) | Latam (Landverse America) | Custom | Not working | N/A |
 | [ROla](https://www.gnjoylatam.com/) | Latam RO | nProtect | Not working | N/A |
+| [ROza](https://roz.gnjoyamericas.com/) | RO Zero Americas | nProtect | Not working | N/A |
 | [ruRO Prime](https://ru.4game.com/roprime/) | Russia RO | Frost Security | Not Working | ya4ept |
 | [tRO Chaos/Thor](https://ro.gnjoy.in.th/) | Thailand RO (Online) | nProtect | Not Working | N/A |
 | [tRO Classic](https://roc.gnjoy.in.th/) | Thailand RO (Classic) | nProtect | Not Working | N/A |
