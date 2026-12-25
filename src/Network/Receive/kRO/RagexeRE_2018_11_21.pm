@@ -29,6 +29,12 @@ sub new {
 	$self->{packet_list}{$_} = $packets{$_} for keys %packets;
 	$self->{cash_shop_list_pack} = "V V";
 
+	my %handlers = qw(
+		inventory_expansion_result 0B18
+	);
+
+	$self->{packet_lut}{$_} = $handlers{$_} for keys %handlers;
+
 	return $self;
 }
 
