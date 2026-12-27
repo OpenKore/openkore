@@ -1859,7 +1859,7 @@ sub writeDataFileIntact {
 		my $current_file = $reader->currentFile;
 		my $lines = $reader->readLine;
 		$lines =~ s/[\r\n]//g;	# Remove line endings
-		if ($lines =~ /^[\s\t]*#/ || $lines =~ /^[\s\t]*$/ || $lines =~ /^\s*\!include( |$)/) {
+		if ($lines =~ /^[\s\t]*#/ || $lines =~ /^[\s\t]*$/ || $lines =~ /^\s*!include(?:_create_if_missing)?(?:\s|$)/) {
 			push @lines, $lines if $current_file eq $file;
 			next;
 		}

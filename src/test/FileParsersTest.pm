@@ -238,6 +238,20 @@ sub start {
 			done_testing();
 		};
 
+		subtest 'writeDataFileIntact preserves optional includes' => sub {
+			my ($fh, $filename) = tempfile(DIR => 'data', UNLINK => 1);
+			print {$fh} "!include_create_if_missing child.txt\n";
+			close $fh;
+
+			my %config;
+			parseConfigFile($filename, \%config);
+			writeDataFileIntact($filename, \%config);
+			open my $saved, '<', $filename or die $!;
+			is(<$saved>, "!include_create_if_missing child.txt\n", 'keeps the optional include path');
+			close $saved;
+			done_testing();
+		};
+
 		subtest 'writeDataFileIntact' => sub {
 			my $config = {};
 			parseConfigFile('data/write_config.txt', $config);
