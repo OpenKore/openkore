@@ -5938,7 +5938,7 @@ sub character_moves {
 	if (AI::action() eq "mapRoute" && $config{route_escape_reachedNoPortal} && $dist eq "0.0"){
 	   if (!$portalsID[0]) {
 		if ($config{route_escape_shout} ne "" && !defined($timeout{ai_route_escape}{time})){
-			sendMessage("c", $config{route_escape_shout});
+			sendMessage($messageSender, "c", $config{route_escape_shout});
 		}
  	   	 $timeout{ai_route_escape}{time} = time;
 	   	 AI::queue("escape");
