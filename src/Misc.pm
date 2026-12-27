@@ -2895,11 +2895,14 @@ sub itemNameToID {
 	return if !$itemName;
 	$itemName =~ s/^[\t\s]*//;	# Remove leading tabs and whitespace
 	$itemName =~ s/\s+$//g;	# Remove trailing whitespace
+	# Several items can have the same name: always return the same one, the lowest ID.
+	my $found;
 	for my $hashID (keys %items_lut) {
-		if ($itemName eq lc($items_lut{$hashID})) {
-			return $hashID;
+		if ($itemName eq lc($items_lut{$hashID}) && (!defined $found || $hashID < $found)) {
+			$found = $hashID;
 		}
 	}
+	return $found;
 }
 
 sub itemNameToIDList {
