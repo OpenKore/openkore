@@ -5661,21 +5661,20 @@ sub item_list_stackable {
 		class => 'Actor::Item',
 		debug_str => 'Stackable Item List',
 		items => [$self->parse_items_stackable($args)],
-		callback => sub {
-			my ($local_item) = @_;
-
-			if (defined $char->{arrow} && $local_item->{ID} eq $char->{arrow}) {
-				$local_item->{equipped} = 32768;
-				$char->{equipment}{arrow} = $local_item;
-			}
-
-		}
 	};
 
 	if ( $args->{type} == INVTYPE_INVENTORY ) {
 		$arguments->{hook} = 'packet_inventory';
 		$arguments->{getter} = sub { $char->inventory->getByID($_[0]{ID}) };
 		$arguments->{adder} = sub { $char->inventory->add($_[0]) };
+		$arguments->{callback} = sub {
+			my ($local_item) = @_;
+
+			if (defined $char->{arrow} && $local_item->{ID} eq $char->{arrow}) {
+				$local_item->{equipped} = 32768;
+				$char->{equipment}{arrow} = $local_item;
+			}
+		};
 	} elsif ( $args->{type} == INVTYPE_CART ) {
 		$arguments->{hook} = 'packet_cart',
 		$arguments->{getter} = sub { $char->cart->getByID($_[0]{ID}) },
@@ -5690,6 +5689,7 @@ sub item_list_stackable {
 		$arguments->{adder} = sub { $char->storage->add($_[0]) };
 	} else {
 		warning TF("Unsupported item_list_stackable type (%s)", $args->{type}), "info";
+		return;
 	}
 
 	$self->_items_list($arguments);
@@ -5703,7 +5703,13 @@ sub item_list_nonstackable {
 		class => 'Actor::Item',
 		debug_str => 'Non-Stackable Item List',
 		items => [$self->parse_items_nonstackable($args)],
-		callback => sub {
+	};
+
+	if ( $args->{type} == INVTYPE_INVENTORY ) {
+		$arguments->{hook} = 'packet_inventory';
+		$arguments->{getter} = sub { $char->inventory->getByID($_[0]{ID}) };
+		$arguments->{adder} = sub { $char->inventory->add($_[0]) };
+		$arguments->{callback} = sub {
 			my ($local_item) = @_;
 
 			if ($local_item->{equipped}) {
@@ -5715,13 +5721,7 @@ sub item_list_nonstackable {
 					}
 				}
 			}
-		}
-	};
-
-	if ( $args->{type} == INVTYPE_INVENTORY ) {
-		$arguments->{hook} = 'packet_inventory';
-		$arguments->{getter} = sub { $char->inventory->getByID($_[0]{ID}) };
-		$arguments->{adder} = sub { $char->inventory->add($_[0]) };
+		};
 		for my $item (@{$arguments->{items}}) {
 			my $existing = $char->inventory->getByID($item->{ID});
 			$item->{amount} = $existing->{amount} if $existing && $existing->{nameID} == $item->{nameID}
@@ -5745,6 +5745,7 @@ sub item_list_nonstackable {
 
 	} else {
 		warning TF("Unsupported item_list_nonstackable type (%s)", $args->{type}), "info";
+		return;
 	}
 
 	$self->_items_list($arguments);
