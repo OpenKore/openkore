@@ -620,13 +620,13 @@ sub getRandom {
 # returns given argument from a comma separated list
 # returns -1 if no such listID exists or when the list is empty or wrong
 sub getArgFromList {
-	my ($listID, $list) = split(/, \s*/, $_[0]);
+	my ($listID, $list) = split(/,\s*/, $_[0], 2);
 	my @items = split(/,\s*/, $list);
 	unless (@items) {
 		warning "[eventMacro] wrong syntax in \@listItem\n", "eventMacro";
 		return -1
 	}
-	if ($items[$listID]) {
+	if (defined $items[$listID] && $items[$listID] ne '') {
 	return $items[$listID]
 		} else {
 		warning "[eventMacro] the $listID number item does not exist in the list\n", "eventMacro";

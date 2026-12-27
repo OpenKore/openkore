@@ -6,7 +6,7 @@ use strict;
 require Exporter;
 our @ISA = qw(Exporter);
 our @EXPORT_OK = qw(ai_isIdle q4rx q4rx2 between cmpr match getArgs refreshGlobal getnpcID getPlayerID
-	getMonsterID getVenderID getItemIDs getItemPrice getInventoryIDs getStorageIDs getSoldOut getInventoryAmount
+	getMonsterID getVenderID getItemIDs getItemPrice getInventoryIDs getCartIDs getStorageIDs getSoldOut getInventoryAmount
 	getCartAmount getShopAmount getStorageAmount getVendAmount getRandom getRandomRange getConfig
 	getWord callMacro getArgFromList getListLenght sameParty);
 
@@ -141,7 +141,13 @@ sub match {
 	}
 
 	if ($kw =~ /^\/(.*?)\/(\w?)$/) {
-		if ($text =~ /$1/ || ($2 eq 'i' && $text =~ /$1/i)) {
+		my ($pattern, $flag) = ($1, $2);
+		my $re = eval { $flag eq 'i' ? qr/$pattern/i : qr/$pattern/ };
+		unless (defined $re) {
+			error "match: wrong regular expression $kw\n", "macro";
+			return 0
+		}
+		if ($text =~ $re) {
 			if (!defined $cmpr) {
 				no strict;
 				foreach my $idx (1..$#+) {$varStack{".lastMatch$idx"} = ${$idx}}
@@ -299,6 +305,13 @@ sub getInventoryIDs {
 	return @ids
 }
 
+# get cart item ids
+sub getCartIDs {
+	my $find = lc($_[0]);
+	my @ids = map { $_->{binID} } grep { lc($_->name) eq $find } @{$char->cart->getItems};
+	return @ids ? @ids : -1
+}
+
 # get item array index
 sub getItemIDs {
 	my ($item, $pool) = (lc($_[0]), $_[1]);
@@ -418,13 +431,13 @@ sub getRandom {
 # returns given argument from a comma separated list
 # returns -1 if no such listID exists or when the list is empty or wrong
 sub getArgFromList {
-	my ($listID, $list) = split(/, \s*/, $_[0]);
+	my ($listID, $list) = split(/,\s*/, $_[0], 2);
 	my @items = split(/,\s*/, $list);
 	unless (@items) {
 		warning "[macro] wrong syntax in \@listItem\n", "macro";
 		return -1
 	}
-	if ($items[$listID]) {
+	if (defined $items[$listID] && $items[$listID] ne '') {
 	return $items[$listID]
 		} else {
 		warning "[macro] the $listID number item does not exist in the list\n", "macro";
