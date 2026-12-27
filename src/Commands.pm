@@ -4259,6 +4259,7 @@ sub cmdMove {
 			"Usage: move <x> <y> [<map> [<distance from coordinates>]]\n" .
 			"       move <map> [<x> <y> [<distance from coordinates>]]\n" .
 			"       move <portal#>\n");
+		return;
 	}
 
 	# if (($args_split[0] =~ /^\d+$/) && ($args_split[1] =~ /^\d+$/) && ($args_split[2] =~ /^\d+$/)) {
