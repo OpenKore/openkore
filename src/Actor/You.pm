@@ -365,7 +365,7 @@ sub attack {
 				if ($config{"autoSwitch_${i}_leftHand"}) {
 					if ($config{"autoSwitch_${i}_leftHand"} eq "[NONE]" && $char->{equipment}{leftHand}) {
 						if (!($Runeq && $char->{equipment}{rightHand} == $char->{equipment}{leftHand})) {
-							message TF("Auto UnEquiping [L]: %s\n", $config{"autoSwitch_${i}_rightHand"}), "equip";
+							message TF("Auto UnEquiping [L]: %s\n", $config{"autoSwitch_${i}_leftHand"}), "equip";
 							$char->{equipment}{leftHand}->unequip();
 						}
 					}
@@ -397,12 +397,13 @@ sub attack {
 					$arrow->equip();
 				}
 				if ($config{"autoSwitch_$i"."_distance"} && $config{"autoSwitch_$i"."_distance"} != $config{'attackDistance'}) {
-					$ai_v{'attackDistance'} = $config{'attackDistance'};
+					# Keep the user's own setting, not the one of the previous autoSwitch block
+					$ai_v{'attackDistance'} = $config{'attackDistance'} if (!defined $ai_v{'attackDistance'});
 					$config{'attackDistance'} = $config{"autoSwitch_$i"."_distance"};
 					message TF("Change Attack Distance to : %s\n", $config{'attackDistance'}), "equip";
 				}
 				if ($config{"autoSwitch_$i"."_useWeapon"} ne "") {
-					$ai_v{'attackUseWeapon'} = $config{'attackUseWeapon'};
+					$ai_v{'attackUseWeapon'} = $config{'attackUseWeapon'} || 0 if (!defined $ai_v{'attackUseWeapon'});
 					$config{'attackUseWeapon'} = $config{"autoSwitch_$i"."_useWeapon"};
 					message TF("Change Attack useWeapon to : %s\n", $config{'attackUseWeapon'}), "equip";
 				}
@@ -468,13 +469,19 @@ sub attack {
 				$arrow->equip();
 			}
 		}
-		if ($ai_v{'attackDistance'} && $config{'attackDistance'} != $ai_v{'attackDistance'}) {
-			$config{'attackDistance'} = $ai_v{'attackDistance'};
-			message TF("Change Attack Distance to Default : %s\n", $config{'attackDistance'}), "equip";
+		if (defined $ai_v{'attackDistance'}) {
+			if ($config{'attackDistance'} != $ai_v{'attackDistance'}) {
+				$config{'attackDistance'} = $ai_v{'attackDistance'};
+				message TF("Change Attack Distance to Default : %s\n", $config{'attackDistance'}), "equip";
+			}
+			delete $ai_v{'attackDistance'};
 		}
-		if ($ai_v{'attackUseWeapon'} ne "" && $config{'attackUseWeapon'} != $ai_v{'attackUseWeapon'}) {
-			$config{'attackUseWeapon'} = $ai_v{'attackUseWeapon'};
-			message TF("Change Attack useWeapon to default : %s\n", $config{'attackUseWeapon'}), "equip";
+		if (defined $ai_v{'attackUseWeapon'}) {
+			if ($config{'attackUseWeapon'} != $ai_v{'attackUseWeapon'}) {
+				$config{'attackUseWeapon'} = $ai_v{'attackUseWeapon'};
+				message TF("Change Attack useWeapon to default : %s\n", $config{'attackUseWeapon'}), "equip";
+			}
+			delete $ai_v{'attackUseWeapon'};
 		}
 	} #END OF BLOCK AUTOEQUIP
 }
