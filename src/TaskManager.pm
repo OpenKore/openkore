@@ -298,7 +298,7 @@ sub iterate {
 				$task);
 
 			# Remove the callbacks that we registered in this task.
-			my $IDs = $self->{events}{$task};
+			my $IDs = delete $self->{events}{$task};
 			$task->onMutexesChanged->remove($IDs->[0]);
 			$task->onStop->remove($IDs->[1]);
 
