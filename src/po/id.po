@@ -103,7 +103,7 @@ msgstr "Me-load %s...\n"
 #: ../functions.pl:298
 #, perl-format
 msgid "The file %s must be in UTF-8 encoding."
-msgstr ""
+msgstr "File %s harus menggunakan encoding UTF-8."
 
 #: ../functions.pl:302
 #, perl-format
@@ -191,7 +191,7 @@ msgstr "Master server"
 #: ../functions.pl:458
 #, perl-format
 msgid "Server you've selected (%s) is now marked as dead."
-msgstr ""
+msgstr "Server yang dipilih (%s) sekarang ditandai mati."
 
 #: ../functions.pl:471
 #, perl-format
@@ -2426,13 +2426,14 @@ msgid "Cannot use pause command now.\n"
 msgstr "Tidak dapat menggunakan command pause sekarang.\n"
 
 #: ../Commands.pm:772
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Unknown command '%s'. Please read the documentation for a list of commands.\n"
 "http://openkore.com/index.php/Category:Console_Command\n"
 msgstr ""
-"Perintah '%s' tidak diketahui. Silahkan membaca dokumentasi untuk kumpulan "
+"Perintah tidak dikenal '%s'. Harap baca dokumentasi untuk melihat daftar "
 "perintah.\n"
+"http://openkore.com/index.php/Category:Console_Command\n"
 
 #: ../Commands.pm:807
 #, perl-format
@@ -2444,9 +2445,8 @@ msgid "AI sequences cleared\n"
 msgstr "Urutan AI sudah dibersihkan\n"
 
 #: ../Commands.pm:947
-#, fuzzy
 msgid " AI Sequence "
-msgstr "Urutan AI sudah dibersihkan\n"
+msgstr " Urutan AI "
 
 #: ../Commands.pm:962
 msgid "AI is already set to auto mode\n"
@@ -2538,14 +2538,13 @@ msgstr "Aktifitas yang tidak aktif: %s\n"
 #: ../Commands.pm:7285 ../Commands.pm:7390 ../Commands.pm:7418
 #: ../Commands.pm:7506 ../Commands.pm:7533 ../Commands.pm:7725
 #: ../Commands.pm:7771 ../Commands.pm:7829
-#, fuzzy, perl-format
+#, perl-format
 msgid "You must be logged in the game to use this command '%s'\n"
-msgstr ""
-"Anda harus sudah login di game untuk dapat menggunakan command ini (%s)\n"
+msgstr "Harus login ke dalam game untuk menggunakan perintah '%s' ini\n"
 
 #: ../Commands.pm:1030
 msgid " Item To Craft "
-msgstr ""
+msgstr " Item untuk Dibuat "
 
 #: ../Commands.pm:1040
 msgid ""
@@ -2617,13 +2616,12 @@ msgid "Initiating auto-buy.\n"
 msgstr "Memulai membeli secara otomatis.\n"
 
 #: ../Commands.pm:1126
-#, fuzzy
 msgid " Items to sell (simulation) "
-msgstr "----------------- Item yang Di-Craft -----------------\n"
+msgstr " Item untuk dijual (simulasi) "
 
 #: ../Commands.pm:1127
 msgid "Amount  Item Name\n"
-msgstr ""
+msgstr "Jumlah  Nama Item\n"
 
 #: ../Commands.pm:1145
 msgid "Initiating auto-sell.\n"
@@ -2641,13 +2639,12 @@ msgid ""
 msgstr ""
 
 #: ../Commands.pm:1192
-#, fuzzy
 msgid ""
 "Syntax Error in function 'buy' (Buy Store Item)\n"
 "Usage: buy <item #> [<amount>][, <item #> [<amount>]]...\n"
 msgstr ""
 "Sintaks Error pada function 'buy' (Membeli Item Toko)\n"
-"Penggunaan: buy <item #> [<Jumlah>]\n"
+"Penggunaan: buy <item #> [<jumlah>][, <item #> [<jumlah>]]...\n"
 
 #: ../Commands.pm:1197
 #, perl-format
@@ -2680,9 +2677,8 @@ msgstr ""
 "Anda sekarang tidak pada sesi penggabungan card.\n"
 
 #: ../Commands.pm:1237
-#, fuzzy
 msgid " Card Merge Candidates "
-msgstr "-----Kandidat Penggabungan Card-----\n"
+msgstr " Kandidat Pemasangan Card "
 
 #: ../Commands.pm:1247
 msgid ""
@@ -2750,9 +2746,8 @@ msgstr ""
 "<nomer item> - nomer inventory card. ketik 'i' untuk mendapatkan nomer.\n"
 
 #: ../Commands.pm:1287
-#, fuzzy
 msgid " Card List "
-msgstr "Skill point"
+msgstr " Daftar Card "
 
 #: ../Commands.pm:1310
 msgid ""
@@ -2791,7 +2786,7 @@ msgstr "Penggunaan: aua (<item #>|<nama item>) <jumlah>\n"
 
 #: ../Commands.pm:1355
 msgid "Trying to released the cart...\n"
-msgstr ""
+msgstr "Mencoba melepas cart...\n"
 
 #: ../Commands.pm:1361
 msgid "Usage: cart change <1-5>\n"
@@ -2833,14 +2828,12 @@ msgid "Not Identified"
 msgstr "Belum Di-identifikasi"
 
 #: ../Commands.pm:1412
-#, fuzzy
 msgid " Cart "
-msgstr "Cart"
+msgstr " Cart "
 
 #: ../Commands.pm:1413
-#, fuzzy
 msgid "#  Name\n"
-msgstr "Nama"
+msgstr "#  Nama\n"
 
 #. Translation Comment: List of usable items
 #: ../Commands.pm:1416 ../Commands.pm:3573 ../Commands.pm:6601
@@ -2849,18 +2842,20 @@ msgid "-- Usable --\n"
 msgstr "-- Dapat Digunakan --\n"
 
 #: ../Commands.pm:1429 ../Commands.pm:6614 ../Commands.pm:6868
-#, fuzzy
 msgid ""
 "\n"
 "-- Equipment --\n"
-msgstr "-- Equipment --\n"
+msgstr ""
+"\n"
+"-- Equipment --\n"
 
 #: ../Commands.pm:1440 ../Commands.pm:6625 ../Commands.pm:6877
-#, fuzzy
 msgid ""
 "\n"
 "-- Non-Usable --\n"
-msgstr "-- Tidak Dapat Digunakan --\n"
+msgstr ""
+"\n"
+"-- Tidak Bisa Dipakai --\n"
 
 #: ../Commands.pm:1452
 #, perl-format
@@ -2910,6 +2905,8 @@ msgid ""
 "Error in function 'cash buy': invalid item name or tables needs to be "
 "updated \n"
 msgstr ""
+"Error pada function 'cash buy': nama item tidak valid atau file tables perlu "
+"diperbarui \n"
 
 #: ../Commands.pm:1558
 #, perl-format
@@ -2925,64 +2922,61 @@ msgstr ""
 #: ../Commands.pm:1573
 #, perl-format
 msgid "Buying %s from cash shop \n"
-msgstr ""
+msgstr "Membeli %s dari cash shop \n"
 
 #: ../Commands.pm:1580
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'cash buy': item %s not found or shop list is not ready "
 "yet."
 msgstr ""
-"Error pada function 'talk num' (Respon pada NPC)\n"
-"%s bukan merupakan nomor yang benar.\n"
+"Error pada function 'cash buy': item %s tidak ditemukan atau daftar toko "
+"belum siap."
 
 #: ../Commands.pm:1586 ../Network/Receive.pm:3656
 #, perl-format
 msgid "Cash Points: %sC - Kafra Points: %sC\n"
-msgstr ""
+msgstr "Cash Point: %sC - Kafra Point: %sC\n"
 
 #: ../Commands.pm:1592
 msgid "New"
-msgstr ""
+msgstr "Baru"
 
 #: ../Commands.pm:1593
 msgid "Popular"
-msgstr ""
+msgstr "Populer"
 
 #: ../Commands.pm:1594
 msgid "Limited"
-msgstr ""
+msgstr "Terbatas"
 
 #: ../Commands.pm:1595
 msgid "Rental"
-msgstr ""
+msgstr "Sewa"
 
 #: ../Commands.pm:1596
 msgid "Perpetuity"
-msgstr ""
+msgstr "Permanen"
 
 #: ../Commands.pm:1597
 msgid "Buff"
-msgstr ""
+msgstr "Buff"
 
 #: ../Commands.pm:1598
 msgid "Recovery"
-msgstr ""
+msgstr "Pemulihan"
 
 #: ../Commands.pm:1599
 msgid "Etc"
-msgstr ""
+msgstr "Lain-lain"
 
 #: ../Commands.pm:1604
 msgid " Tab: "
-msgstr ""
+msgstr " Tab: "
 
 #: ../Commands.pm:1605
-#, fuzzy
 msgid "ID      Item Name                            Price\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "ID      Nama Item                            Harga\n"
 
 #: ../Commands.pm:1618
 #, fuzzy
@@ -3114,19 +3108,16 @@ msgstr ""
 "Anda sudah berada dalam ruang chat.\n"
 
 #: ../Commands.pm:1777
-#, fuzzy
 msgid " Chat Room List "
-msgstr "Ruang Chat Dibuat\n"
+msgstr " Daftar Ruang Chat "
 
 #: ../Commands.pm:1778
-#, fuzzy
 msgid ""
 "#   Title                                  Owner                Users   "
 "Type\n"
 msgstr ""
-"%s\n"
-"#  Nama                                       Tipe           Jumlah       "
-"Harga\n"
+"#   Judul                                  Pemilik              User    "
+"Tipe\n"
 
 #: ../Commands.pm:1793
 msgid "There is no chat room info - you are not in a chat room\n"
@@ -3135,14 +3126,11 @@ msgstr ""
 
 #: ../Commands.pm:1795
 msgid " Chat Room Info "
-msgstr ""
+msgstr " Info Ruang Chat "
 
 #: ../Commands.pm:1796
-#, fuzzy
 msgid "Title                                  Users   Pub/Priv\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "Judul                                  User    Pub/Priv\n"
 
 #. Translation Comment: Users in chat room
 #: ../Commands.pm:1803
@@ -3167,7 +3155,7 @@ msgstr ""
 
 #: ../Commands.pm:1832
 msgid " Chat History "
-msgstr ""
+msgstr " Riwayat Chat "
 
 #: ../Commands.pm:1841 ../Commands.pm:3455
 #, perl-format
@@ -3175,9 +3163,8 @@ msgid "Unable to open %s\n"
 msgstr "Tidak dapat membuka %s\n"
 
 #: ../Commands.pm:1859
-#, fuzzy
 msgid "Buying shop closed.\n"
-msgstr "Toko tutup.\n"
+msgstr "Toko pembelian ditutup.\n"
 
 #: ../Commands.pm:1897
 #, fuzzy
@@ -3197,9 +3184,9 @@ msgid ""
 msgstr ""
 
 #: ../Commands.pm:1905
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config variables matching %s do not exist\n"
-msgstr "Config dengan variabel %s tidak ada\n"
+msgstr "Tidak ada variabel config yang cocok dengan %s\n"
 
 #: ../Commands.pm:1906 ../Commands.pm:1917
 #, perl-format
@@ -3249,7 +3236,7 @@ msgstr ""
 #: ../Commands.pm:1976
 #, perl-format
 msgid "Unknown player [%s]. Player not nearby?\n"
-msgstr ""
+msgstr "Player tidak dikenal [%s]. Mungkin player tidak ada di sekitar?\n"
 
 #: ../Commands.pm:1983
 msgid ""
@@ -3374,7 +3361,7 @@ msgstr "Tidak ada list transaksi - Anda tidak sedang melakukan transaksi\n"
 
 #: ../Commands.pm:2083
 msgid " Current Deal "
-msgstr ""
+msgstr " Transaksi Saat Ini "
 
 #: ../Commands.pm:2085 ../Actor/You.pm:76 ../Actor/You.pm:94
 msgid "You"
@@ -3382,20 +3369,19 @@ msgstr "Anda"
 
 #: ../Commands.pm:2087 ../Commands.pm:2090
 msgid " - Finalized"
-msgstr ""
+msgstr " - Final"
 
 #: ../Commands.pm:2113 ../Commands.pm:2121
-#, fuzzy
 msgid "Unknown "
-msgstr "Unknown #"
+msgstr "Tidak diketahui "
 
 #: ../Commands.pm:2135
 msgid "zeny: @<<<<<<<<<<<<<<<<<<<<<<<   zeny: @<<<<<<<<<<<<<<<<<<<<<<<"
-msgstr ""
+msgstr "zeny: @<<<<<<<<<<<<<<<<<<<<<<<   zeny: @<<<<<<<<<<<<<<<<<<<<<<<"
 
 #: ../Commands.pm:2161
 msgid " Debug information "
-msgstr ""
+msgstr " Informasi debug "
 
 #: ../Commands.pm:2162
 #, fuzzy, perl-format, perl-brace-format
@@ -3481,12 +3467,11 @@ msgid "Exp report not yet ready\n"
 msgstr "Laporan Exp belum siap\n"
 
 #: ../Commands.pm:2405
-#, fuzzy
 msgid " Exp Report "
-msgstr "&Laporan EXP"
+msgstr " Laporan Exp "
 
 #: ../Commands.pm:2406
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Botting time : %s\n"
 "BaseExp      : %s %s\n"
@@ -3501,30 +3486,26 @@ msgid ""
 "Bytes Sent   : %s\n"
 "Bytes Rcvd   : %s\n"
 msgstr ""
-"------------Laporan Exp------------\n"
-"Lama waktu Bot : %s\n"
+"Lama botting : %s\n"
 "BaseExp      : %s %s\n"
 "JobExp       : %s %s\n"
-"BaseExp/Jam : %s %s\n"
-"JobExp/Jam  : %s %s\n"
-"Zeny        : %s\n"
-"Zeny/Jam   : %s\n"
-"Waktu Perkiraan Level Base Naik: %s\n"
-"Waktu Perkiraan Level Job Naik: %s\n"
+"BaseExp/Jam  : %s %s\n"
+"JobExp/Jam   : %s %s\n"
+"zeny         : %s\n"
+"zeny/Jam     : %s\n"
+"Perkiraan Waktu Naik Base Level : %s\n"
+"Perkiraan Waktu Naik Job Level  : %s\n"
 "Mati : %s\n"
-"Bytes dikirimkan   : %s\n"
-"Bytes diterima   : %s\n"
+"Byte Dikirim : %s\n"
+"Byte Diterima: %s\n"
 
 #: ../Commands.pm:2434
 msgid " Monster Killed Count "
-msgstr ""
+msgstr " Jumlah Monster Terbunuh "
 
 #: ../Commands.pm:2435
-#, fuzzy
 msgid "#   ID     Name                    Count\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#   ID     Nama                    Jumlah\n"
 
 #: ../Commands.pm:2444
 #, perl-format
@@ -3533,14 +3514,11 @@ msgstr "Total angka dari monster yang dibunuh: %s\n"
 
 #: ../Commands.pm:2454
 msgid " Item Change Count "
-msgstr ""
+msgstr " Jumlah Perubahan Item "
 
 #: ../Commands.pm:2455
-#, fuzzy
 msgid "Name                           Count\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "Nama                           Jumlah\n"
 
 #: ../Commands.pm:2472
 msgid ""
@@ -3585,14 +3563,11 @@ msgstr ""
 
 #: ../Commands.pm:2532
 msgid " Friends "
-msgstr ""
+msgstr " Teman "
 
 #: ../Commands.pm:2533
-#, fuzzy
 msgid "#   Name                      Online\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#   Nama                      Online\n"
 
 #: ../Commands.pm:2550
 #, perl-format
@@ -3676,54 +3651,51 @@ msgstr "Error: Tidak ada slave yang terdeteksi.\n"
 #: ../Commands.pm:2639
 #, perl-format
 msgid "Homunculus is in rest, use skills '%s' (ss %d).\n"
-msgstr ""
+msgstr "Homunculus sedang istirahat, gunakan skill '%s' (ss %d).\n"
 
 #: ../Commands.pm:2643
 #, perl-format
 msgid "Homunculus is dead, use skills '%s' (ss %d).\n"
-msgstr ""
+msgstr "Homunculus mati, gunakan skill '%s' (ss %d).\n"
 
 #: ../Commands.pm:2650 ../Interface/Wx.pm:678
 msgid "Exp: "
 msgstr "Exp: "
 
 #: ../Commands.pm:2653
-#, fuzzy
 msgid "Kills: "
-msgstr "Kill"
+msgstr "Kill: "
 
 #: ../Commands.pm:2660
-#, fuzzy
 msgid "Intimacy:"
-msgstr "Keakraban"
+msgstr "Keakraban:"
 
 #: ../Commands.pm:2663
 msgid "Faith:"
-msgstr ""
+msgstr "Faith:"
 
 #: ../Commands.pm:2668 ../Commands.pm:2669 ../Commands.pm:2670
 #: ../Commands.pm:2671 ../Commands.pm:2672 ../Commands.pm:2673
 msgid "N/A"
-msgstr ""
+msgstr "T/A"
 
 #: ../Commands.pm:2676
 msgid " Slave Status "
 msgstr "Status Slave"
 
 #: ../Commands.pm:2677
-#, fuzzy
 msgid ""
 "Name: @<<<<<<<<<<<<<<<<<<<<<<<<<  HP: @>>>>>>>>>>>>>>>>>>\n"
 "Type: @<<<<<<<<<<<<<<<<<<<<<<<<<  SP: @>>>>>>>>>>>>>>>>>>\n"
 "Job:  @<<<<<<<<<<<<<<<\n"
 "Level: @<<  @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
 msgstr ""
-"Nama: @<<<<<<<<<<<<<<<<<<<<<<<<< HP: @>>>>>>>>>>>>>>>>>>\n"
-"Tipe: @<<<<<<<<<<<<<<<<<<<<<<<<< SP: @>>>>>>>>>>>>>>>>>>\n"
-"Level: @<<   @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
+"Nama: @<<<<<<<<<<<<<<<<<<<<<<<<<  HP: @>>>>>>>>>>>>>>>>>>\n"
+"Tipe: @<<<<<<<<<<<<<<<<<<<<<<<<<  SP: @>>>>>>>>>>>>>>>>>>\n"
+"Job:  @<<<<<<<<<<<<<<<\n"
+"Level: @<<  @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
 
 #: ../Commands.pm:2682
-#, fuzzy
 msgid ""
 "Atk:  @>>>     Matk:     @>>>     Hunger:       @>>>\n"
 "Hit:  @>>>     Critical: @>>>     @<<<<<<<<<    @>>>\n"
@@ -3731,11 +3703,11 @@ msgid ""
 "Flee: @>>>     Aspd:     @>>>     Summons:      @>>>\n"
 "Range: @>>     Skill pt: @>>>     Contract End:  @<<<<<<<<<<\n"
 msgstr ""
-"Atk: @>>>    Matk:     @>>>    Kelaparan:      @>>>\n"
-"Hit: @>>>    Critical: @>>>    @<<<<<<<<<   @>>>\n"
-"Def: @>>>    Mdef:     @>>>    Accessory:   @>>>\n"
-"Flee:@>>>    Aspd:     @>>>    Summons:     @>>>\n"
-"Jarak: @<<   Skill pt: @>>>    Kontak Selesai: @>>>>>>>>>>\n"
+"Atk:  @>>>     Matk:     @>>>     Kelaparan:    @>>>\n"
+"Hit:  @>>>     Critical: @>>>     @<<<<<<<<<    @>>>\n"
+"Def:  @>>>     Mdef:     @>>>     Aksesori:     @>>>\n"
+"Flee: @>>>     Aspd:     @>>>     Summon:       @>>>\n"
+"Jarak: @>>     Skill pt: @>>>     Akhir Kontrak: @<<<<<<<<<<\n"
 
 #: ../Commands.pm:2697 ../Commands.pm:3732
 #, perl-format
@@ -3771,9 +3743,8 @@ msgid "Slave AI sequences cleared\n"
 msgstr "Urutan Slave AI sudah dibersihkan\n"
 
 #: ../Commands.pm:2756
-#, fuzzy
 msgid " Slave AI Sequence "
-msgstr "Urutan Slave AI sudah dibersihkan\n"
+msgstr " Urutan AI Slave "
 
 #: ../Commands.pm:2768
 msgid "Slave AI is already set to auto mode\n"
@@ -3809,16 +3780,12 @@ msgstr ""
 "Penggunaan: %s ai [ clear | print | auto | manual | off ]\n"
 
 #: ../Commands.pm:2826
-#, fuzzy
 msgid " Slave Skill List "
-msgstr "Skill point"
+msgstr " Daftar Skill Slave "
 
 #: ../Commands.pm:2827
-#, fuzzy
 msgid "   # Skill Name                     Lv      SP\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "   # Nama Skill                     Lv      SP\n"
 
 #: ../Commands.pm:2835 ../Commands.pm:4949
 #, perl-format
@@ -3861,14 +3828,13 @@ msgid "Error: No description available.\n"
 msgstr "Error: Tidak ada deskripsi yang tersedia.\n"
 
 #: ../Commands.pm:2862 ../Commands.pm:4979
-#, fuzzy
 msgid " Skill Description "
-msgstr "Skill point"
+msgstr " Deskripsi Skill "
 
 #: ../Commands.pm:2863
-#, fuzzy, perl-format
+#, perl-format
 msgid "Skill: %s"
-msgstr "S&kills"
+msgstr "Skill: %s"
 
 #: ../Commands.pm:2869
 #, perl-format
@@ -3880,105 +3846,105 @@ msgstr ""
 "Penggunaan: %s skills [(<add | desc>) [<skill #>]]\n"
 
 #: ../Commands.pm:2879
-#, fuzzy
 msgid "The name can not exceed 24 characters\n"
-msgstr "Membuat character baru"
+msgstr "Nama tidak boleh lebih dari 24 karakter\n"
 
 #: ../Commands.pm:2882
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Syntax Error in function 'slave rename' (Slave Rename)\n"
 "Usage: %s rename <new name>\n"
 msgstr ""
-"Sintaks Error pada function 'guild create' (Membuat Guild)\n"
-"Penggunaan: guild create <nama>\n"
+"Sintaks Error pada function 'slave rename' (Mengganti Nama Slave)\n"
+"Penggunaan: %s rename <nama baru>\n"
 
 #: ../Commands.pm:2886
 msgid "His homunculus has been named or not under conditions to be renamed!\n"
 msgstr ""
+"Homunculus ini sudah pernah diberi nama atau belum memenuhi syarat untuk "
+"diganti namanya!\n"
 
 #: ../Commands.pm:2890
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Usage: %s <feed | s | status | move | standby | ai | aiv | skills | delete | "
 "rename>\n"
 msgstr ""
 "Penggunaan: %s <feed | s | status | move | standby | ai | aiv | skills | "
-"fire>\n"
+"delete | rename>\n"
 
 #: ../Commands.pm:2927
-#, fuzzy, perl-format
+#, perl-format
 msgid "Usage: %s <MESSAGE>\n"
-msgstr "Usage: aus 5 <teks>\n"
+msgstr "Penggunaan: %s <PESAN>\n"
 
 #: ../Commands.pm:2951
 msgid ""
 "Usage: gmmapmove <FIELD>\n"
 "FIELD is a field name including .gat extension, like: gef_fild01.gat\n"
 msgstr ""
+"Penggunaan: gmmapmove <FIELD>\n"
+"FIELD adalah nama field termasuk ekstensi .gat, contoh: gef_fild01.gat\n"
 
 #: ../Commands.pm:2968
 msgid ""
 "Usage: gmsummon <player name>\n"
 "Summon a player.\n"
 msgstr ""
+"Penggunaan: gmsummon <nama player>\n"
+"Memanggil seorang player.\n"
 
 #: ../Commands.pm:2984
-#, fuzzy
 msgid "Usage: gmdc <player_AID>\n"
-msgstr "Penggunaan: md <mail #>\n"
+msgstr "Penggunaan: gmdc <player_AID>\n"
 
 #: ../Commands.pm:3008
 msgid "Usage: gmcreate (<MONSTER_NAME> || <Item_Name>) \n"
-msgstr ""
+msgstr "Penggunaan: gmcreate (<NAMA_MONSTER> || <Nama_Item>) \n"
 
 #: ../Commands.pm:3050
-#, fuzzy
 msgid "Usage: gmmute <ID> <minutes>\n"
-msgstr "Penggunaan: aue <indeks>\n"
+msgstr "Penggunaan: gmmute <ID> <menit>\n"
 
 #: ../Commands.pm:3065
-#, fuzzy
 msgid "Usage: gmunmute <ID> <minutes>\n"
-msgstr "Penggunaan: aue <indeks>\n"
+msgstr "Penggunaan: gmunmute <ID> <menit>\n"
 
 #: ../Commands.pm:3080
-#, fuzzy
 msgid "Usage: gmwarpto <Player Name>\n"
-msgstr "Penggunaan: mo <mail #>\n"
+msgstr "Penggunaan: gmwarpto <Nama Player>\n"
 
 #: ../Commands.pm:3095
 msgid "Usage: gmrecall [<Character Name> | <User Name>]\n"
-msgstr ""
+msgstr "Penggunaan: gmrecall [<Nama Karakter> | <Nama User>]\n"
 
 #: ../Commands.pm:3110
 msgid "Usage: gmremove [<Character Name> | <User Name>]\n"
-msgstr ""
+msgstr "Penggunaan: gmremove [<Nama Karakter> | <Nama User>]\n"
 
 #: ../Commands.pm:3124
 msgid "You must be logged in the game to request guild information\n"
 msgstr "Anda harus sudah login di game untuk dapat meminta informasi guild\n"
 
 #: ../Commands.pm:3126
-#, fuzzy
 msgid ""
 "Guild information is not yet available. You must login to the game and use "
 "the 'guild' command first\n"
 msgstr ""
-"Informasi Guild belum tersedia. Anda harus login ke game dan menggunakan "
-"command '%s' terlebih dahulu\n"
+"Informasi guild belum tersedia. Login dulu ke dalam game dan gunakan "
+"perintah 'guild'\n"
 
 #: ../Commands.pm:3130
 msgid "Requesting guild information...\n"
 msgstr "Meminta informasi guild...\n"
 
 #: ../Commands.pm:3149
-#, fuzzy
 msgid ""
 "Enter command to view guild information: guild <info | member | request | "
 "join | leave | kick | ally | create | break>\n"
 msgstr ""
-"Masukkan perintah untuk melihat informasi guild: guild <info | member>\n"
+"Masukkan perintah untuk melihat informasi guild: guild <info | member | "
+"request | join | leave | kick | ally | create | break>\n"
 
 #: ../Commands.pm:3151
 #, perl-format
@@ -3986,9 +3952,8 @@ msgid "Type 'guild %s' again to view the information.\n"
 msgstr "ketik 'guild %s' lagi untuk melihat informasi.\n"
 
 #: ../Commands.pm:3155
-#, fuzzy
 msgid " Guild Information "
-msgstr "Meminta informasi guild...\n"
+msgstr " Informasi Guild "
 
 #: ../Commands.pm:3156
 #, perl-format
@@ -3999,6 +3964,11 @@ msgid ""
 "Master  : %s\n"
 "Connect : %d/%d\n"
 msgstr ""
+"Nama    : %s\n"
+"Lv      : %d\n"
+"Exp     : %d/%d\n"
+"Master  : %s\n"
+"Online  : %d/%d\n"
 
 #. Translation Comment: List of allies. Keep the same spaces of the - Guild Information - tag.
 #: ../Commands.pm:3165
@@ -4017,19 +3987,16 @@ msgid "No guild member information available.\n"
 msgstr "Tidak ada informasi anggota guild yang tersedia.\n"
 
 #: ../Commands.pm:3180
-#, fuzzy
 msgid " Guild  Member "
-msgstr "Anggota Guild %s telah masuk.\n"
+msgstr " Anggota Guild "
 
 #: ../Commands.pm:3181
-#, fuzzy
 msgid ""
 "#  Name                       Job           Lv  Title                    "
 "Online\n"
 msgstr ""
-"%s\n"
-"#  Nama                                       Tipe           Jumlah       "
-"Harga\n"
+"#  Nama                       Job           Lv  Jabatan                  "
+"Online\n"
 
 #. Translation Comment: Guild member online
 #. Translation Comment: Is the party user on list online?
@@ -4144,7 +4111,7 @@ msgstr ""
 
 #: ../Commands.pm:3305
 msgid " Available commands "
-msgstr ""
+msgstr " Perintah yang tersedia "
 
 #: ../Commands.pm:3330
 #, perl-format
@@ -4166,9 +4133,8 @@ msgid " Help for '%s' "
 msgstr " Bantuan untuk '%s'"
 
 #: ../Commands.pm:3389
-#, fuzzy
 msgid " Identify List "
-msgstr "Belum Di-identifikasi"
+msgstr " Daftar Identifikasi "
 
 #: ../Commands.pm:3399
 msgid ""
@@ -4214,7 +4180,7 @@ msgstr ""
 
 #: ../Commands.pm:3445
 msgid " Item History "
-msgstr ""
+msgstr " Riwayat Item "
 
 #: ../Commands.pm:3496
 msgid "Inventory is empty\n"
@@ -4263,16 +4229,12 @@ msgstr ""
 "Item %s di Inventory tidak ada\n"
 
 #: ../Commands.pm:3612
-#, fuzzy
 msgid " Item List "
-msgstr "Skill point"
+msgstr " Daftar Item "
 
 #: ../Commands.pm:3613
-#, fuzzy
 msgid "   # Name                           Coord\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "   # Nama                           Koord\n"
 
 #: ../Commands.pm:3627
 msgid "Item log cleared.\n"
@@ -4313,9 +4275,8 @@ msgstr ""
 "Penggunaan: %s [distance]\n"
 
 #: ../Commands.pm:3727
-#, fuzzy
 msgid " Monster Info "
-msgstr "&Monster"
+msgstr " Info Monster "
 
 #: ../Commands.pm:3728
 #, perl-format
@@ -4323,6 +4284,8 @@ msgid ""
 "%s (%d)\n"
 "Walk speed: %s secs per block\n"
 msgstr ""
+"%s (%d)\n"
+"Kecepatan jalan: %s detik per blok\n"
 
 #: ../Commands.pm:3736
 #, perl-format
@@ -4330,21 +4293,18 @@ msgid "Monster \"%s\" does not exist.\n"
 msgstr "Mosnter \"%s\" tidak ada.\n"
 
 #: ../Commands.pm:3740
-#, fuzzy
 msgid " Monster List "
-msgstr "&Monster"
+msgstr " Daftar Monster "
 
 #: ../Commands.pm:3741
-#, fuzzy
 msgid ""
 "#   Name                        ID      DmgTo DmgFrom  Distance    "
 "Coordinates\n"
 msgstr ""
-"-----------List Monster-----------\n"
-"#   Nama                        ID      DmgKe DmgDari  Jarak    Koordinat\n"
+"#   Nama                        ID      DmgKe DmgDari  Jarak       "
+"Koordinat\n"
 
 #: ../Commands.pm:3793
-#, fuzzy
 msgid ""
 "Syntax Error in function 'move' (Move Player)\n"
 "Usage: move <x> <y> [<map> [<distance from coordinates>]]\n"
@@ -4352,8 +4312,8 @@ msgid ""
 "       move <portal#>\n"
 msgstr ""
 "Sintaks Error pada function 'move' (Menggerakkan Player)\n"
-"Penggunaan: move <x> <y> [<map>]\n"
-"       move <map> [<x> <y>]\n"
+"Penggunaan: move <x> <y> [<map> [<jarak dari koordinat>]]\n"
+"       move <map> [<x> <y> [<jarak dari koordinat>]]\n"
 "       move <portal#>\n"
 
 #: ../Commands.pm:3811 ../Task/MapRoute.pm:208
@@ -4366,6 +4326,9 @@ msgid ""
 "Unable to walk while inside a chat room!\n"
 "Use the command: chat leave\n"
 msgstr ""
+"Error pada function 'move' (Menggerakkan Player)\n"
+"Tidak bisa berjalan selama berada di ruang chat!\n"
+"Gunakan perintah: chat leave\n"
 
 #: ../Commands.pm:3819 ../Interface/Wx.pm:1458
 msgid ""
@@ -4373,6 +4336,9 @@ msgid ""
 "Unable to walk while the shop is open!\n"
 "Use the command: closeshop\n"
 msgstr ""
+"Error pada function 'move' (Menggerakkan Player)\n"
+"Tidak bisa berjalan selama toko dibuka!\n"
+"Gunakan perintah: closeshop\n"
 
 #: ../Commands.pm:3825
 #, perl-format
@@ -4394,14 +4360,13 @@ msgid "Coordinates %s %s are not walkable on the map %s\n"
 msgstr ""
 
 #: ../Commands.pm:3850
-#, fuzzy
 msgid "Unknown Map"
-msgstr "Unknown #"
+msgstr "Map Tidak Diketahui"
 
 #: ../Commands.pm:3852
-#, fuzzy, perl-format
+#, perl-format
 msgid "Calculating route to: %s(%s): %s, %s (Distance: %s)\n"
-msgstr "Mengkalkulasi rute ke:  %s(%s): %s, %s\n"
+msgstr "Menghitung rute ke: %s(%s): %s, %s (Jarak: %s)\n"
 
 #: ../Commands.pm:3855
 #, perl-format
@@ -4409,16 +4374,12 @@ msgid "Calculating route to: %s(%s): %s, %s\n"
 msgstr "Mengkalkulasi rute ke:  %s(%s): %s, %s\n"
 
 #: ../Commands.pm:3877
-#, fuzzy
 msgid " NPC List "
-msgstr "Skill point"
+msgstr " Daftar NPC "
 
 #: ../Commands.pm:3878
-#, fuzzy
 msgid "#    Name                         Coordinates   ID\n"
-msgstr ""
-"-----------List NPC-----------\n"
-"#    Nama                         Koordinat   ID\n"
+msgstr "#    Nama                         Koordinat     ID\n"
 
 #: ../Commands.pm:3891
 msgid ""
@@ -4489,7 +4450,7 @@ msgstr ""
 
 #: ../Commands.pm:3996
 msgid " Party Information "
-msgstr ""
+msgstr " Informasi Party "
 
 #: ../Commands.pm:3997
 #, fuzzy, perl-format
@@ -4518,23 +4479,22 @@ msgid "A"
 msgstr ""
 
 #: ../Commands.pm:4048
-#, fuzzy
 msgid "You are the party leader.\n"
-msgstr "Anda meninggalkan grup\n"
+msgstr "Karakter ini adalah ketua party.\n"
 
 #: ../Commands.pm:4055
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'party %s'\n"
 "You must be the party leader in order to use this !\n"
 msgstr ""
-"Error pada function 'party leave' (Meninggalkan Grup)\n"
-"Tidak dapat meninggalkan grup - anda tidak berada dalam sebuah grup.\n"
+"Error pada function 'party %s'\n"
+"Harus menjadi ketua party untuk menggunakan ini !\n"
 
 #: ../Commands.pm:4063
-#, fuzzy, perl-format
+#, perl-format
 msgid "Requesting player %s to join your party.\n"
-msgstr "Meminta %s untuk menjadi teman anda\n"
+msgstr "Mengajak player %s bergabung ke party.\n"
 
 #: ../Commands.pm:4067
 #, perl-format
@@ -4564,13 +4524,13 @@ msgid "Party item is set to '%s Take'\n"
 msgstr "Pembagian EXP grup secara Rata\n"
 
 #: ../Commands.pm:4090
-#, fuzzy
 msgid ""
 "Syntax Error in function 'party shareitem' (Set Party Share Item)\n"
 "Usage: party shareitem <flag>\n"
 msgstr ""
-"Sintaks Error pada function 'party share' (Mengatur Pembagian EXP Grup)\n"
-"Penggunaan: party share <flag>\n"
+"Sintaks Error pada function 'party shareitem' (Mengatur Pembagian Item "
+"Party)\n"
+"Penggunaan: party shareitem <flag>\n"
 
 #: ../Commands.pm:4100
 #, fuzzy, perl-format
@@ -4614,13 +4574,13 @@ msgstr ""
 "Penggunaan: party create <nama grup>\n"
 
 #: ../Commands.pm:4151 ../Commands.pm:4156
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'party leader' (Change Party Leader)\n"
 "Can't change party leader - member %s doesn't exist.\n"
 msgstr ""
-"Error pada function 'party kick' (Mengeluarkan Anggota Grup)\n"
-"Tidak dapat mengeluarkan anggota - anggota %s tidak ada.\n"
+"Error pada function 'party leader' (Mengganti Ketua Party)\n"
+"Tidak bisa mengganti ketua party - anggota %s tidak ada.\n"
 
 #: ../Commands.pm:4163
 #, fuzzy
@@ -4673,13 +4633,13 @@ msgstr ""
 "%s haruslah monster dalam index.\n"
 
 #: ../Commands.pm:4224
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'pet [hatch|h] #' (Hatch Pet)\n"
 "Egg: %s could not be found.\n"
 msgstr ""
-"Error pada function 'pet [hatch|h]' (Menetaskan Pet)\n"
-"Egg: %s tidak dapat ditemukan.\n"
+"Error pada function 'pet [hatch|h] #' (Menetaskan Pet)\n"
+"Telur: %s tidak ditemukan.\n"
 
 #: ../Commands.pm:4229
 msgid ""
@@ -4690,31 +4650,28 @@ msgstr ""
 "Anda tidak memiliki pet.\n"
 
 #: ../Commands.pm:4233
-#, fuzzy
 msgid " Pet Status "
-msgstr "Status Slave"
+msgstr " Status Pet "
 
 #: ../Commands.pm:4234
 #, perl-format
 msgid "Name: %-24s Renameable: %s\n"
-msgstr ""
+msgstr "Nama: %-24s Bisa ganti nama: %s\n"
 
 #: ../Commands.pm:4235
 #, perl-format
 msgid "Type: %-24s Level: %s\n"
-msgstr ""
+msgstr "Tipe: %-24s Level: %s\n"
 
 #: ../Commands.pm:4236
 #, perl-format
 msgid "Accessory: %-19s Hungry: %s\n"
-msgstr ""
+msgstr "Aksesori:  %-19s Lapar: %s\n"
 
 #: ../Commands.pm:4237
-#, fuzzy, perl-format
+#, perl-format
 msgid "                               Friendly: %s\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "                               Keakraban: %s\n"
 
 #: ../Commands.pm:4262
 #, fuzzy, perl-format
@@ -4735,35 +4692,27 @@ msgstr ""
 "name <nama>]\n"
 
 #: ../Commands.pm:4273
-#, fuzzy
 msgid " Pet List "
-msgstr "List Quest"
+msgstr " Daftar Pet "
 
 #: ../Commands.pm:4274
-#, fuzzy
 msgid "#   Name                      Type             Distance  Coordinates\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#   Nama                      Tipe             Jarak     Koordinat\n"
 
 #: ../Commands.pm:4296
-#, fuzzy
 msgid " Guild Player List "
-msgstr "Skill point"
+msgstr " Daftar Player Guild "
 
 #: ../Commands.pm:4297 ../Commands.pm:4332 ../Commands.pm:4445
-#, fuzzy
 msgid ""
 "#    Name                                Sex   Lv   Job         Dist Coord\n"
 msgstr ""
-"-----------List player-----------\n"
-"#    Nama                                J.Klmn   Lv  Job         Jarak  "
-"koordinat\n"
+"#    Nama                                JK    Lv   Job         Jrk  Koord\n"
 
 #: ../Commands.pm:4318
-#, fuzzy, perl-format
+#, perl-format
 msgid "Total guild players: %s\n"
-msgstr "Total guild player: %s \n"
+msgstr "Total player guild: %s\n"
 
 #: ../Commands.pm:4320 ../Commands.pm:4355 ../Commands.pm:4460
 #, perl-format
@@ -4775,14 +4724,13 @@ msgid "There are no players near you.\n"
 msgstr "Tidak ada plater yang dekat dengan anda.\n"
 
 #: ../Commands.pm:4331
-#, fuzzy
 msgid " Party Player List "
-msgstr "Total player: %s \n"
+msgstr " Daftar Player Party "
 
 #: ../Commands.pm:4353
-#, fuzzy, perl-format
+#, perl-format
 msgid "Total party players: %s \n"
-msgstr "Total player: %s \n"
+msgstr "Total player party: %s \n"
 
 #: ../Commands.pm:4367
 #, perl-format
@@ -4790,9 +4738,8 @@ msgid "Player \"%s\" does not exist.\n"
 msgstr "Player \"%s\" tidak ada.\n"
 
 #: ../Commands.pm:4400
-#, fuzzy
 msgid " Player Info "
-msgstr "Player Diacuhkan\n"
+msgstr " Info Player "
 
 #: ../Commands.pm:4402
 #, fuzzy, perl-format
@@ -4843,27 +4790,25 @@ msgid "Player is facing towards you.\n"
 msgstr "Player menghadap anda.\n"
 
 #: ../Commands.pm:4437
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "\n"
 "Statuses: %s \n"
-msgstr "Status: %s \n"
+msgstr ""
+"\n"
+"Status: %s \n"
 
 #: ../Commands.pm:4444
-#, fuzzy
 msgid " Player List "
-msgstr "Player telah meninggal.\n"
+msgstr " Daftar Player "
 
 #: ../Commands.pm:4473
 msgid " Currently loaded plugins "
-msgstr ""
+msgstr " Plugin yang sedang dimuat "
 
 #: ../Commands.pm:4474
-#, fuzzy
 msgid "#   Name                 Description\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#   Nama                 Deskripsi\n"
 
 #: ../Commands.pm:4493
 msgid ""
@@ -4908,14 +4853,10 @@ msgstr ""
 "Penggunaan: plugin unload <nama plugin|plugin nomor#|\"all\">\n"
 
 #: ../Commands.pm:4570
-#, fuzzy
 msgid " Plugin command syntax "
-msgstr ""
-"Plugin mengandung sintaks error:\n"
-"%s"
+msgstr " Sintaks perintah plugin "
 
 #: ../Commands.pm:4571
-#, fuzzy
 msgid ""
 "Command:                                              Description:\n"
 " plugin                                                List loaded plugins\n"
@@ -4925,52 +4866,45 @@ msgid ""
 " plugin reload <plugin name|plugin number#|\"all\">      Reload a loaded "
 "plugin\n"
 msgstr ""
-"--------------- Sintaks Perintah Plugin ---------------\n"
-"Perintah:                                              Deskripsi:\n"
-" plugin                                                List plugins yang "
-"diload\n"
-" plugin load <filename>                                Load plugin\n"
-" plugin unload <nama plugin|nomor plugin#|\"all\">      Membatalkan plugin "
-"yang diload\n"
-" plugin reload <nama plugin|nomor plugin#|\"all\">      me-load ulang plugin "
-"yang diload\n"
-"-----------------------------------------------------\n"
+"Perintah:                                             Deskripsi:\n"
+" plugin                                                Tampilkan plugin yang "
+"dimuat\n"
+" plugin load <namafile>                                Muat sebuah plugin\n"
+" plugin unload <nama plugin|nomor plugin#|\"all\">       Lepas plugin yang "
+"sudah dimuat\n"
+" plugin reload <nama plugin|nomor plugin#|\"all\">       Muat ulang plugin "
+"yang sudah dimuat\n"
 
 #: ../Commands.pm:4580
 msgid "Syntax Error in function 'plugin' (Control Plugins)\n"
 msgstr "Sintaks Error pada function 'plugin' (Control Plugin)\n"
 
 #: ../Commands.pm:4587
-#, fuzzy
 msgid " PM List "
-msgstr "Skill point"
+msgstr " Daftar PM "
 
 #: ../Commands.pm:4601
-#, fuzzy
 msgid " Portal List "
-msgstr "Tidak ada portal.\n"
+msgstr " Daftar Portal "
 
 #: ../Commands.pm:4602
-#, fuzzy
 msgid "#    Name                                Coordinates\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#    Nama                                Koordinat\n"
 
 #: ../Commands.pm:4627
-#, fuzzy, perl-format
+#, perl-format
 msgid "Files '%s' or '%s' does not exist.\n"
-msgstr "Player %s tidak ada.\n"
+msgstr "File '%s' atau '%s' tidak ada.\n"
 
 #: ../Commands.pm:4631
 #, perl-format
 msgid "Recorded new portal (destination): %s (%s, %s) -> %s (%s, %s) [%s]\n"
-msgstr ""
+msgstr "Portal baru dicatat (tujuan): %s (%s, %s) -> %s (%s, %s) [%s]\n"
 
 #: ../Commands.pm:4638
-#, fuzzy, perl-format
+#, perl-format
 msgid "Recorded new portal (destination): %s (%s, %s) -> %s (%s, %s)\n"
-msgstr "Terdapat Portal : %s (%s, %s) - (%s)\n"
+msgstr "Portal baru dicatat (tujuan): %s (%s, %s) -> %s (%s, %s)\n"
 
 #: ../Commands.pm:4646
 #, fuzzy
@@ -5018,7 +4952,7 @@ msgstr ""
 
 #: ../Commands.pm:4732
 msgid "Invalid range in function 'relog'\n"
-msgstr ""
+msgstr "Rentang tidak valid pada function 'relog'\n"
 
 #: ../Commands.pm:4739
 msgid ""
@@ -5055,16 +4989,12 @@ msgid "Your sell list is empty.\n"
 msgstr "List penjualan anda habis/kosong.\n"
 
 #: ../Commands.pm:4790
-#, fuzzy
 msgid " Sell List "
-msgstr "Skill point"
+msgstr " Daftar Jual "
 
 #: ../Commands.pm:4791
-#, fuzzy
 msgid "#   Item                           Amount\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#   Item                           Jumlah\n"
 
 #: ../Commands.pm:4802
 #, perl-format
@@ -5125,67 +5055,55 @@ msgid "You do not have a shop open.\n"
 msgstr "Anda tidak memiliki toko yang dibuka.\n"
 
 #: ../Commands.pm:4865
-#, fuzzy
 msgid ""
 "#  Name                               Type            Amount        Price  "
 "Sold\n"
 msgstr ""
-"%s\n"
-"#  Nama                                       Tipe           Jumlah       "
-"Harga\n"
+"#  Nama                               Tipe            Jumlah        Harga  "
+"Terjual\n"
 
 #: ../Commands.pm:4876
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "You have earned: %sz.\n"
 "Current zeny:    %sz.\n"
 "Maximum earned:  %sz.\n"
 "Maximum zeny:    %sz.\n"
 msgstr ""
-"%s\n"
-"Anda menerima: %sz.\n"
-"Zeny sekarang:    %sz.\n"
-"Maximum yang diterima:  %sz.\n"
-"Maximum zeny:    %sz.\n"
+"Pendapatan:      %sz.\n"
+"Zeny saat ini:   %sz.\n"
+"Pendapatan maks: %sz.\n"
+"Zeny maks:       %sz.\n"
 
 #: ../Commands.pm:4888
-#, fuzzy
 msgid "You do not have a buying shop open.\n"
-msgstr "Anda tidak memiliki toko yang dibuka.\n"
+msgstr "Tidak ada toko pembelian yang sedang dibuka.\n"
 
 #: ../Commands.pm:4894
-#, fuzzy
 msgid ""
 "#   Name                               Type           Amount       Price\n"
 msgstr ""
-"%s\n"
-"#  Nama                                       Tipe           Jumlah       "
-"Harga\n"
+"#   Nama                               Tipe           Jumlah       Harga\n"
 
 #: ../Commands.pm:4912 ../Task/SitStand.pm:100
 msgid "Basic Skill level 3 is required in order to sit or stand."
 msgstr "Basic Skill level 3 dibutuhkan jikalau ingin duduk atau berdiri."
 
 #: ../Commands.pm:4936
-#, fuzzy
 msgid ""
 "Syntax Error in function 'skills' (Skills Functions)\n"
 "Skills list is not ready yet.\n"
 msgstr ""
-"Error pada function 'skills desc' (Deskripsi Skill)\n"
-"Skill %s tidak ada.\n"
+"Sintaks Error pada function 'skills' (Function Skill)\n"
+"Daftar skill belum siap.\n"
 
 #: ../Commands.pm:4940
-#, fuzzy
 msgid " Skill List "
-msgstr "Skill point"
+msgstr " Daftar Skill "
 
 #: ../Commands.pm:4941
-#, fuzzy
 msgid "   # Skill Name                          Lv      SP\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "   # Nama Skill                          Lv      SP\n"
 
 #: ../Commands.pm:4960
 #, perl-format
@@ -5206,13 +5124,13 @@ msgstr ""
 "Tidak cukup skill point untuk menaikkan %s\n"
 
 #: ../Commands.pm:4966
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'skills add' (Add Skill Point)\n"
 "Skill %s reached its maximum level or prerequisite not reached\n"
 msgstr ""
 "Error pada function 'skills add' (Menambahkan Skill Point)\n"
-"Skill %s tidak ada.\n"
+"Skill %s sudah mencapai level maksimum atau syaratnya belum terpenuhi\n"
 
 #: ../Commands.pm:4975
 #, perl-format
@@ -5224,11 +5142,13 @@ msgstr ""
 "Skill %s tidak ada.\n"
 
 #: ../Commands.pm:4980
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Skill: %s\n"
 "\n"
-msgstr "S&kills"
+msgstr ""
+"Skill: %s\n"
+"\n"
 
 #: ../Commands.pm:4986
 msgid ""
@@ -5239,22 +5159,20 @@ msgstr ""
 "Penggunaan: skills [<add | desc>] [<skill #>]\n"
 
 #: ../Commands.pm:4993
-#, fuzzy
 msgid " Slave List "
-msgstr "Skill point"
+msgstr " Daftar Slave "
 
 #: ../Commands.pm:4994
-#, fuzzy
 msgid ""
 "#   Name                                   Type         Distance    "
 "Coordinates\n"
 msgstr ""
-"-----------List Slave-----------\n"
-"#    Nama                                   Tipe        Jarak    Koordinat\n"
+"#   Nama                                   Tipe         Jarak       "
+"Koordinat\n"
 
 #: ../Commands.pm:5013
 msgid " Area Effects List "
-msgstr ""
+msgstr " Daftar Efek Area "
 
 #: ../Commands.pm:5014
 #, fuzzy
@@ -5305,12 +5223,11 @@ msgid "None"
 msgstr "Tidak ada"
 
 #: ../Commands.pm:5094
-#, fuzzy
 msgid " Char Stats "
-msgstr "Status Slave"
+msgstr " Stat Karakter "
 
 #: ../Commands.pm:5096
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Str: @<<+@<< #@< Atk:  @<<+@<< Def:  @<<+@<<\n"
 "Agi: @<<+@<< #@< Matk: @<<@@<< Mdef: @<<+@<<\n"
@@ -5322,17 +5239,15 @@ msgid ""
 "Hair color: @<<<<<<<<<<<<<<<<<\n"
 "Walk speed: %.2f secs per block"
 msgstr ""
-"---------- Status Char ----------\n"
 "Str: @<<+@<< #@< Atk:  @<<+@<< Def:  @<<+@<<\n"
 "Agi: @<<+@<< #@< Matk: @<<@@<< Mdef: @<<+@<<\n"
 "Vit: @<<+@<< #@< Hit:  @<<     Flee: @<<+@<<\n"
 "Int: @<<+@<< #@< Critical: @<< Aspd: @<<\n"
-"Dex: @<<+@<< #@< Status Points: @<<<\n"
-"Luk: @<<+@<< #@< Guild: @<<<<<<<<<<<<<<<<<<<<<\n"
-"--------------------------------\n"
-"Warna Rambut: @<<<<<<<<<<<<<<<<<\n"
-"Kec.berjalan: %.2f detik per block\n"
-"--------------------------------"
+"Dex: @<<+@<< #@< Status Point: @<<<\n"
+"Luk: @<<+@<< #@< Guild: @<<<<<<<<<<<<<<<<<<<<<<<\n"
+"\n"
+"Warna rambut: @<<<<<<<<<<<<<<<<<\n"
+"Kecepatan jalan: %.2f detik per blok"
 
 #: ../Commands.pm:5112 ../Network/Receive.pm:2178
 msgid "You are sitting.\n"
@@ -5343,12 +5258,11 @@ msgid "Character status information not yet available.\n"
 msgstr "Informasi status karakter belum tersedia.\n"
 
 #: ../Commands.pm:5170
-#, fuzzy
 msgid " Status "
-msgstr "Status"
+msgstr " Status "
 
 #: ../Commands.pm:5172
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "@<<<<<<<<<<<<<<<<<<<<<<<         HP: @>>>>>>>>>>>>>>>>>>\n"
 "@<<<<<<<<<<<<<<<<<<<<<<<         SP: @>>>>>>>>>>>>>>>>>>\n"
@@ -5362,23 +5276,22 @@ msgid ""
 "Total Time spent (sec): @>>>>>>>>\n"
 "Last Monster took (sec): @>>>>>>>"
 msgstr ""
-"----------------------- Status -------------------------\n"
 "@<<<<<<<<<<<<<<<<<<<<<<<         HP: @>>>>>>>>>>>>>>>>>>\n"
 "@<<<<<<<<<<<<<<<<<<<<<<<         SP: @>>>>>>>>>>>>>>>>>>\n"
 "Base: @<<    @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
 "Job : @<<    @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
-"Zeny: @<<<<<<<<<<<<<<<<<     Berat: @>>>>>>>>>>>>>>>>>>\n"
+"Zeny: @<<<<<<<<<<<<<<<<<     Berat:  @>>>>>>>>>>>>>>>>>>\n"
 "Status: %s\n"
-"Spirit/Coin: %s\n"
-"--------------------------------------------------------\n"
-"Total Serangan: @>>>>>>>>>>>>> Serangan/detik: @<<<<<<<<<<<<<<\n"
-"Total Waktu dihabiskan (detik): @>>>>>>>>\n"
-"Monster Terakhir menghabiskan (detik): @>>>>>>>\n"
-"--------------------------------------------------------"
+"Spirit/Koin/Amulet: %s\n"
+"\n"
+"Total Damage: @<<<<<<<<<<<<< Dmg/dtk: @<<<<<<<<<<<<<<\n"
+"Total waktu terpakai (dtk): @>>>>>>>>\n"
+"Waktu monster terakhir (dtk): @>>>>>>>"
 
 #: ../Commands.pm:5223
 msgid "Cannot get/add/close storage because storage is not opened\n"
 msgstr ""
+"Tidak bisa mengambil/menambah/menutup storage karena storage belum dibuka\n"
 
 #: ../Commands.pm:5226
 msgid ""
@@ -5410,13 +5323,12 @@ msgstr ""
 "sesi ini\n"
 
 #: ../Commands.pm:5257 ../Commands.pm:5286
-#, fuzzy
 msgid ""
 "Error in function 'storage_gettocart' (Cart Management)\n"
 "You do not have a cart.\n"
 msgstr ""
-"Error pada function 'cart' (Pengaturan Cart)\n"
-"Anda tidak meiliki sebuah cart.\n"
+"Error pada function 'storage_gettocart' (Pengelolaan Cart)\n"
+"Tidak memiliki cart.\n"
 
 #: ../Commands.pm:5275 ../Commands.pm:5292
 #, fuzzy, perl-format
@@ -5435,14 +5347,11 @@ msgstr ""
 #: ../Commands.pm:5324
 #, perl-format
 msgid " Store List (%s) "
-msgstr ""
+msgstr " Daftar Toko (%s) "
 
 #: ../Commands.pm:5325
-#, fuzzy
 msgid "#  Name                    Type                  Price\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#  Nama                    Tipe                  Harga\n"
 
 #: ../Commands.pm:5340
 #, perl-format
@@ -5518,12 +5427,11 @@ msgstr ""
 
 #: ../Commands.pm:5398
 msgid " Responses ("
-msgstr ""
+msgstr " Respon ("
 
 #: ../Commands.pm:5399
-#, fuzzy
 msgid "#  Response\n"
-msgstr "Pilih sebuah respon"
+msgstr "#  Respon\n"
 
 #: ../Commands.pm:5414 ../Commands.pm:5516
 #, fuzzy
@@ -5618,11 +5526,9 @@ msgstr ""
 "Player/Slave %s tidak ada.\n"
 
 #: ../Commands.pm:5611
-#, fuzzy
 msgid "Name                                           Amount           Price\n"
 msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+"Nama                                           Jumlah           Harga\n"
 
 #: ../Commands.pm:5616
 #, perl-format
@@ -5675,7 +5581,7 @@ msgstr ""
 
 #: ../Commands.pm:5700
 msgid "undefined"
-msgstr ""
+msgstr "tidak terdefinisi"
 
 #: ../Commands.pm:5701 ../Actor/Item.pm:469
 #, perl-format
@@ -5882,70 +5788,64 @@ msgstr ""
 
 #: ../Commands.pm:5943
 msgid " Vender List "
-msgstr ""
+msgstr " Daftar Penjual "
 
 #: ../Commands.pm:5944 ../Commands.pm:5960
-#, fuzzy
 msgid "#    Title                                 Coords      Owner\n"
-msgstr ""
-"-----------List Vendor Toko-----------\n"
-"#   Judul                                Koordinat     Pemilik\n"
+msgstr "#    Judul                                 Koord       Pemilik\n"
 
 #: ../Commands.pm:5959
-#, fuzzy
 msgid " Buyer List "
-msgstr "List Quest"
+msgstr " Daftar Pembeli "
 
 #: ../Commands.pm:5999
 msgid ""
 "Syntax Error in function 'booking recruit' (Booking recruit)\n"
 "Usage: booking recruit \"<level>\" \"<MapID>\" \"<job 1 ~ 6x>\"\n"
 msgstr ""
+"Sintaks Error pada function 'booking recruit' (Rekrut lewat Booking)\n"
+"Penggunaan: booking recruit \"<level>\" \"<MapID>\" \"<job 1 ~ 6x>\"\n"
 
 #: ../Commands.pm:6030
-#, fuzzy
 msgid ""
 "Syntax error in function 'booking'\n"
 "Usage: booking [<search | recruit | update | delete>]\n"
 msgstr ""
-"Sintaks error pada function 'exp' (Laporan Exp)\n"
-"Penggunaan: exp [<report | monster | item | reset>]\n"
+"Sintaks Error pada function 'booking'\n"
+"Penggunaan: booking [<search | recruit | update | delete>]\n"
 
 #: ../Commands.pm:6045
-#, fuzzy
 msgid ""
 "Syntax error in function 'buyer' (Buyer Shop)\n"
 "Usage: buyer <buyer # | end> [<item #> <amount>]\n"
 msgstr ""
-"Sintaks error pada function 'vender' (Toko Penjual)\n"
-"Penggunaan: vender <vender # | end> [<item #> <jumlah>]\n"
+"Sintaks Error pada function 'buyer' (Toko Pembeli)\n"
+"Penggunaan: buyer <pembeli # | end> [<item #> <jumlah>]\n"
 
 #: ../Commands.pm:6052
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'buyer' (Buyer Shop)\n"
 "buyer %s does not exist.\n"
 msgstr ""
-"Error pada function 'vender' (Toko Penjual)\n"
-"Vender %s tidak ada.\n"
+"Error pada function 'buyer' (Toko Pembeli)\n"
+"Pembeli %s tidak ada.\n"
 
 #: ../Commands.pm:6061
-#, fuzzy
 msgid ""
 "Error in function 'buyer' (Buyer Shop)\n"
 "Buyer ID is wrong.\n"
 msgstr ""
-"Error pada function 'vender' (Toko Penjual)\n"
-"ID Penjual ada kesalahan.\n"
+"Error pada function 'buyer' (Toko Pembeli)\n"
+"ID pembeli salah.\n"
 
 #: ../Commands.pm:6093
-#, fuzzy
 msgid ""
 "Error in function 'warp' (Open/List Warp Portal)\n"
 "Usage: warp <map name | map number# | list | cancel>\n"
 msgstr ""
-"Error pada function 'warp' (Membuka/List Warp Portal)\n"
-"Penggunaan: warp <nama map | nomor map# | list>\n"
+"Error pada function 'warp' (Membuka/Menampilkan Warp Portal)\n"
+"Penggunaan: warp <nama map | nomor map# | list | cancel>\n"
 
 #: ../Commands.pm:6098 ../Commands.pm:6114
 msgid "You didn't cast warp portal.\n"
@@ -5963,19 +5863,15 @@ msgstr "Akan membuka sebuah warp portal ke %s (%s)\n"
 
 #: ../Commands.pm:6118 ../Network/Receive.pm:2765
 msgid " Warp Portal "
-msgstr ""
+msgstr " Warp Portal "
 
 #: ../Commands.pm:6119 ../Network/Receive.pm:2766
-#, fuzzy
 msgid "#  Place                           Map\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#  Tempat                          Map\n"
 
 #: ../Commands.pm:6129
-#, fuzzy
 msgid "Attempting to cancel the warp portal\n"
-msgstr "Akan membuka sebuah warp portal ke %s (%s)\n"
+msgstr "Mencoba membatalkan warp portal\n"
 
 #: ../Commands.pm:6133
 #, perl-format
@@ -6255,9 +6151,8 @@ msgstr ""
 "Penggunaan: guild create <nama>\n"
 
 #: ../Commands.pm:6598
-#, fuzzy
 msgid " Storage "
-msgstr "Storage"
+msgstr " Storage "
 
 #. Translation Comment: Storage Capacity
 #: ../Commands.pm:6637 ../Misc.pm:3633
@@ -6271,12 +6166,11 @@ msgstr ""
 
 #: ../Commands.pm:6649
 msgid " Dead Time Record "
-msgstr ""
+msgstr " Catatan Waktu Kematian "
 
 #: ../Commands.pm:6656
-#, fuzzy
 msgid "You have not died yet.\n"
-msgstr "Anda baru saja meninggal.\n"
+msgstr "Belum pernah mati.\n"
 
 #: ../Commands.pm:6667
 msgid ""
@@ -7212,14 +7106,14 @@ msgid "Revoked admin privilages for user '%s'\n"
 msgstr "Membatalkan kemampuan admin untuk user '%s'\n"
 
 #: ../Misc.pm:323
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config '%s' is already %s\n"
-msgstr "Config '%s' adalah %s\n"
+msgstr "Config '%s' sudah bernilai %s\n"
 
 #: ../Misc.pm:325
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config '%s' is already *None*\n"
-msgstr "Config '%s' adalah %s\n"
+msgstr "Config '%s' sudah bernilai *None*\n"
 
 #: ../Misc.pm:331
 #, perl-format
@@ -7331,6 +7225,8 @@ msgid ""
 "\n"
 "     -> Deleting is possible since %s."
 msgstr ""
+"\n"
+"     -> Bisa dihapus sejak %s."
 
 #: ../Misc.pm:1415
 #, perl-format
@@ -7338,6 +7234,8 @@ msgid ""
 "\n"
 "     -> It will be deleted lefting %s!"
 msgstr ""
+"\n"
+"     -> Akan dihapus, tersisa %s!"
 
 #: ../Misc.pm:1431
 #, fuzzy, perl-format
@@ -7352,16 +7250,15 @@ msgstr "Skill point"
 #: ../Misc.pm:1457 ../Misc.pm:1495
 #, perl-format
 msgid "Cannot select character \"%s\" that requested for deletion.\n"
-msgstr ""
+msgstr "Tidak bisa memilih karakter \"%s\" yang sudah diminta untuk dihapus.\n"
 
 #: ../Misc.pm:1469
 msgid "Create a new character"
 msgstr "Membuat character baru"
 
 #: ../Misc.pm:1472
-#, fuzzy
 msgid "Delete or cancel the deletion a character"
-msgstr "Menghapus sebuah character"
+msgstr "Hapus karakter atau batalkan penghapusannya"
 
 #: ../Misc.pm:1474
 msgid "Delete a character"
@@ -7376,6 +7273,7 @@ msgid ""
 "Please use the : \"conf char switch\" command, if you are switching your "
 "account.\n"
 msgstr ""
+"Harap gunakan perintah : \"conf char switch\" jika ingin berganti akun.\n"
 
 #: ../Misc.pm:1486
 msgid "Please choose a character or an action."
@@ -7408,15 +7306,12 @@ msgid "Sex should be one of 'M' or 'F' (default is 'F').\n"
 msgstr ""
 
 #: ../Misc.pm:1524
-#, fuzzy
 msgid ""
 "Please enter the desired properties for your characters, in this form:\n"
 "(slot) \"(name)\" [ (hairstyle) [(haircolor)] ]"
 msgstr ""
-"Silahkan memilih property yang diinginkan untuk character anda, pada form "
-"ini:\n"
-"(slot) \"(name)\" [ (str) (agi) (vit) (int) (dex) (luk) [ (hairstyle) "
-"[(haircolor)] ] ]"
+"Harap masukkan data karakter yang diinginkan dengan format ini:\n"
+"(slot) \"(nama)\" [ (gaya rambut) [(warna rambut)] ]"
 
 #: ../Misc.pm:1527
 msgid ""
@@ -7457,7 +7352,7 @@ msgstr ""
 
 #: ../Misc.pm:1563
 msgid "Back"
-msgstr ""
+msgstr "Kembali"
 
 #: ../Misc.pm:1563 ../Misc.pm:1581 ../Misc.pm:1606
 msgid "No, don't delete"
@@ -7472,9 +7367,9 @@ msgid "Confirm delete"
 msgstr "konfirmasi penghapusan"
 
 #: ../Misc.pm:1571
-#, fuzzy, perl-format
+#, perl-format
 msgid "Canceling delete request for character %s...\n"
-msgstr "Mengirimkan list permintaan penggabungan untuk %s...\n"
+msgstr "Membatalkan permintaan hapus untuk karakter %s...\n"
 
 #: ../Misc.pm:1574
 msgid "Enter your birthdate, deletion code or e-mail."
@@ -7486,9 +7381,9 @@ msgid "Deleting character %s...\n"
 msgstr "Menghapus character %s...\n"
 
 #: ../Misc.pm:1592
-#, fuzzy, perl-format
+#, perl-format
 msgid "Character %s cannot be deleted yet. Please wait until %s\n"
-msgstr "Karakter tidak dapat dihapus. Alamat e-mail anda mungkin salah.\n"
+msgstr "Karakter %s belum bisa dihapus. Harap tunggu sampai %s\n"
 
 #: ../Misc.pm:1640
 #, perl-format
@@ -7515,9 +7410,9 @@ msgid "Slot \"%s\" is not a valid number."
 msgstr "Slot \"%s\" bukan merupakan nomor yang benar."
 
 #: ../Misc.pm:1784 ../Misc.pm:1787
-#, fuzzy, perl-format
+#, perl-format
 msgid "The slot must be comprised between 0 and %s."
-msgstr "slot harus berada diantara 0 dan 4."
+msgstr "Slot harus antara 0 dan %s."
 
 #: ../Misc.pm:1790
 #, perl-format
@@ -7552,9 +7447,9 @@ msgid "Inventory Item Removed: %s (%d) x %d\n"
 msgstr "Item Inventory Dipindahkan: %s (%d) x %d\n"
 
 #: ../Misc.pm:2077
-#, fuzzy, perl-format
+#, perl-format
 msgid "Run out of Arrow/Bullet: %s (%d)\n"
-msgstr "Arrow/Bullet diequipkan: %s (%d)\n"
+msgstr "Arrow/Bullet habis: %s (%d)\n"
 
 #: ../Misc.pm:2101
 #, perl-format
@@ -7588,16 +7483,15 @@ msgstr ""
 
 #: ../Misc.pm:2246
 msgid "BROKEN "
-msgstr ""
+msgstr "RUSAK "
 
 #: ../Misc.pm:2360 ../Misc.pm:4180
 msgid "Nothing"
-msgstr ""
+msgstr "Tidak ada"
 
 #: ../Misc.pm:2365
-#, fuzzy
 msgid "Unknown lookID"
-msgstr "Unknown #"
+msgstr "lookID tidak diketahui"
 
 #: ../Misc.pm:2653
 #, fuzzy
@@ -7632,6 +7526,7 @@ msgid ""
 "Openkore will stay disconnected. Type \"connect\" in order to connect "
 "again.\n"
 msgstr ""
+"Openkore akan tetap disconnect. Ketik \"connect\" untuk terhubung kembali.\n"
 
 #: ../Misc.pm:2725
 #, perl-format
@@ -7964,7 +7859,7 @@ msgstr "Anda tidak memiliki skill Vending.\n"
 
 #: ../Misc.pm:4855
 msgid "You need this with a cart in order to create a shop!\n"
-msgstr ""
+msgstr "Harus memiliki cart untuk membuat toko!\n"
 
 #: ../Misc.pm:4860
 msgid "Your shop does not have a title.\n"
@@ -7975,9 +7870,8 @@ msgid "There are no items to sell.\n"
 msgstr "Tidak ada item utnuk dijual.\n"
 
 #: ../Misc.pm:4915
-#, fuzzy
 msgid "Trying to set up shop...\n"
-msgstr "mecoba untuk mendapatkan dia kembali\n"
+msgstr "Mencoba membuka toko...\n"
 
 #: ../Misc.pm:4923
 msgid "A shop has not been opened.\n"
@@ -8020,9 +7914,8 @@ msgid "Buyer Shop closed.\n"
 msgstr "Toko tutup.\n"
 
 #: ../Misc.pm:5074
-#, fuzzy
 msgid "All files were loaded\n"
-msgstr "Tidak ada item yang dijatuhkan.\n"
+msgstr "Semua file sudah dimuat\n"
 
 #: ../Misc.pm:5078
 #, perl-format
@@ -8038,7 +7931,7 @@ msgstr ""
 #: ../Misc.pm:5102
 #, perl-format
 msgid "Invalid char in specified slot %d\n"
-msgstr ""
+msgstr "Karakter tidak valid di slot %d yang ditentukan\n"
 
 #: ../Misc.pm:5163
 msgid " Search Store Result "
@@ -8182,7 +8075,7 @@ msgstr "Selamat Datang di %s."
 #: ../Skill.pm:215
 #, perl-format
 msgid "Attempt to get SP required for a passive skill (%s)\n"
-msgstr ""
+msgstr "Mencoba mendapatkan SP yang dibutuhkan untuk skill pasif (%s)\n"
 
 #: ../Actor/Elemental.pm:31
 #, fuzzy
@@ -8195,6 +8088,8 @@ msgid ""
 "Error in use item %s\n"
 "This item is not usable\n"
 msgstr ""
+"Gagal memakai item %s\n"
+"Item ini tidak bisa dipakai\n"
 
 #: ../Actor/Item.pm:443 ../Actor/Item.pm:464
 msgid "Wrong equip slot specified\n"
@@ -8216,9 +8111,8 @@ msgid "NPC"
 msgstr "&NPC"
 
 #: ../Actor/Party.pm:33 ../Interface/Wx.pm:557
-#, fuzzy
 msgid "Party"
-msgstr "Chat Party"
+msgstr "Party"
 
 #: ../Actor/Pet.pm:31 ../Interface/Wx.pm:479 ../Interface/Wx.pm:1254
 msgid "Pet"
@@ -8441,9 +8335,8 @@ msgid "Moving to %s\n"
 msgstr "Berjalan ke %s\n"
 
 #: ../AI/CoreLogic.pm:986
-#, fuzzy
 msgid "Auto disconnecting on death!\n"
-msgstr "Disconnecting saat meninggal!\n"
+msgstr "Disconnect otomatis karena mati!\n"
 
 #: ../AI/CoreLogic.pm:987
 msgid "*** You died, auto disconnect! ***\n"
@@ -8539,7 +8432,7 @@ msgstr "Memberi makan secara otomatis pada %s (%d tingkat kelaparan).\n"
 
 #: ../AI/Slave/Homunculus.pm:40
 msgid "Homunculus hunger reaches the return value.\n"
-msgstr ""
+msgstr "Rasa lapar homunculus mencapai batas untuk dikembalikan.\n"
 
 #: ../Interface/Socket.pm:160
 msgid "Enter 'e' or 'q' to exit this program.\n"
@@ -8673,11 +8566,11 @@ msgstr "&Laporan EXP"
 
 #: ../Interface/Wx.pm:461
 msgid "&Item Change Report"
-msgstr ""
+msgstr "Laporan Perubahan &Item"
 
 #: ../Interface/Wx.pm:462
 msgid "&Monsiter Kill Report"
-msgstr ""
+msgstr "Laporan &Monster Terbunuh"
 
 #: ../Interface/Wx.pm:463
 msgid "I&nfo"
@@ -8749,20 +8642,19 @@ msgstr "Bersihkan konten dari console"
 
 #: ../Interface/Wx.pm:501
 msgid "Clear Chat History"
-msgstr ""
+msgstr "Hapus Riwayat Chat"
 
 #: ../Interface/Wx.pm:501
 msgid "Clear chat history"
-msgstr ""
+msgstr "Hapus riwayat chat"
 
 #: ../Interface/Wx.pm:502
-#, fuzzy
 msgid "Clear Item History"
-msgstr "Skill point"
+msgstr "Hapus Riwayat Item"
 
 #: ../Interface/Wx.pm:502
 msgid "Clear item history"
-msgstr ""
+msgstr "Hapus riwayat item"
 
 #: ../Interface/Wx.pm:504
 msgid "&View"
@@ -8770,222 +8662,203 @@ msgstr "&Lihat"
 
 #: ../Interface/Wx.pm:508
 msgid "&Merchant"
-msgstr ""
+msgstr "&Merchant"
 
 #: ../Interface/Wx.pm:509
 msgid "Accept deal"
-msgstr ""
+msgstr "Terima transaksi"
 
 #: ../Interface/Wx.pm:509
 msgid "Accept/Finalise current deal"
-msgstr ""
+msgstr "Terima/selesaikan transaksi saat ini"
 
 #: ../Interface/Wx.pm:510
 msgid "Reject deal"
-msgstr ""
+msgstr "Tolak transaksi"
 
 #: ../Interface/Wx.pm:510
 msgid "Reject current deal"
-msgstr ""
+msgstr "Tolak transaksi saat ini"
 
 #: ../Interface/Wx.pm:511
-#, fuzzy
 msgid "Deal information"
-msgstr "Meminta informasi guild...\n"
+msgstr "Informasi transaksi"
 
 #: ../Interface/Wx.pm:511
 msgid "View the information of current deal"
-msgstr ""
+msgstr "Lihat informasi transaksi saat ini"
 
 #: ../Interface/Wx.pm:514
 msgid "Ignore all deals (0)"
-msgstr ""
+msgstr "Abaikan semua transaksi (0)"
 
 #: ../Interface/Wx.pm:514
 msgid "Ignore all incoming deal requests"
-msgstr ""
+msgstr "Abaikan semua permintaan transaksi yang masuk"
 
 #: ../Interface/Wx.pm:515
 msgid "Reject all deals (1)"
-msgstr ""
+msgstr "Tolak semua transaksi (1)"
 
 #: ../Interface/Wx.pm:515
 msgid "Reject all incoming deal requests"
-msgstr ""
+msgstr "Tolak semua permintaan transaksi yang masuk"
 
 #: ../Interface/Wx.pm:516
 msgid "Accept all deals (2)"
-msgstr ""
+msgstr "Terima semua transaksi (2)"
 
 #: ../Interface/Wx.pm:516
-#, fuzzy
 msgid "Accept all incoming deal requests"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Terima semua permintaan transaksi yang masuk"
 
 #: ../Interface/Wx.pm:519
 msgid "Open shop"
-msgstr ""
+msgstr "Buka toko"
 
 #: ../Interface/Wx.pm:520
-#, fuzzy
 msgid "Close shop"
-msgstr "Tutup"
+msgstr "Tutup toko"
 
 #: ../Interface/Wx.pm:521
 msgid "Current shop status"
-msgstr ""
+msgstr "Status toko saat ini"
 
 #: ../Interface/Wx.pm:521
 msgid "View your shop status"
-msgstr ""
+msgstr "Lihat status toko sendiri"
 
 #: ../Interface/Wx.pm:522
 msgid "Nearby shop list"
-msgstr ""
+msgstr "Daftar toko sekitar"
 
 #: ../Interface/Wx.pm:522
 msgid "View shops nearby"
-msgstr ""
+msgstr "Lihat toko di sekitar"
 
 #: ../Interface/Wx.pm:525
 msgid "Reload shop.txt"
-msgstr ""
+msgstr "Muat ulang shop.txt"
 
 #: ../Interface/Wx.pm:526
 msgid "Test your shop"
-msgstr ""
+msgstr "Uji toko sendiri"
 
 #: ../Interface/Wx.pm:531
-#, fuzzy
 msgid "&Command"
-msgstr "Perintah"
+msgstr "Per&intah"
 
 #: ../Interface/Wx.pm:532
-#, fuzzy
 msgid "Teleport"
-msgstr "Laporan"
+msgstr "Teleport"
 
 #: ../Interface/Wx.pm:533
 msgid "Memo position"
-msgstr ""
+msgstr "Memo posisi"
 
 #: ../Interface/Wx.pm:533
 msgid "Memorise the current coordinate for teleport"
-msgstr ""
+msgstr "Simpan koordinat saat ini untuk teleport"
 
 #: ../Interface/Wx.pm:535
 msgid "Sit down"
-msgstr ""
+msgstr "Duduk"
 
 #: ../Interface/Wx.pm:536
 msgid "Stand up"
-msgstr ""
+msgstr "Berdiri"
 
 #: ../Interface/Wx.pm:538
-#, fuzzy
 msgid "Auto storage"
-msgstr "Storage"
+msgstr "Storage otomatis"
 
 #: ../Interface/Wx.pm:539
 msgid "Auto buying"
-msgstr ""
+msgstr "Beli otomatis"
 
 #: ../Interface/Wx.pm:540
 msgid "Auto selling"
-msgstr ""
+msgstr "Jual otomatis"
 
 #: ../Interface/Wx.pm:545
-#, fuzzy
 msgid "Party information"
-msgstr "Meminta informasi guild...\n"
+msgstr "Informasi party"
 
 #: ../Interface/Wx.pm:547
 msgid "Disable party share (0)"
-msgstr ""
+msgstr "Nonaktifkan pembagian party (0)"
 
 #: ../Interface/Wx.pm:547
 msgid "Disable sharing party EXP"
-msgstr ""
+msgstr "Nonaktifkan pembagian EXP party"
 
 #: ../Interface/Wx.pm:548
 msgid "Enable party share (1)"
-msgstr ""
+msgstr "Aktifkan pembagian party (1)"
 
 #: ../Interface/Wx.pm:548
 msgid "Enable sharing party EXP"
-msgstr ""
+msgstr "Aktifkan pembagian EXP party"
 
 #: ../Interface/Wx.pm:550
-#, fuzzy
 msgid "Auto ignore party request (0)"
-msgstr "Menolak secara otomatis permintaan grup\n"
+msgstr "Abaikan permintaan party otomatis (0)"
 
 #: ../Interface/Wx.pm:550
-#, fuzzy
 msgid "Ignore all incoming party request"
-msgstr "Menolak secara otomatis permintaan grup\n"
+msgstr "Abaikan semua permintaan party yang masuk"
 
 #: ../Interface/Wx.pm:551
-#, fuzzy
 msgid "Auto reject party request (1)"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Tolak permintaan party otomatis (1)"
 
 #: ../Interface/Wx.pm:551
-#, fuzzy
 msgid "Reject all incoming party request"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Tolak semua permintaan party yang masuk"
 
 #: ../Interface/Wx.pm:552
-#, fuzzy
 msgid "Auto accept party request (2)"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Terima permintaan party otomatis (2)"
 
 #: ../Interface/Wx.pm:552
-#, fuzzy
 msgid "Accept all incoming party request"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Terima semua permintaan party yang masuk"
 
 #: ../Interface/Wx.pm:554
-#, fuzzy
 msgid "Accept party request"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Terima permintaan party"
 
 #: ../Interface/Wx.pm:554
-#, fuzzy
 msgid "Accept incoming party request"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Terima permintaan party yang masuk"
 
 #: ../Interface/Wx.pm:555
-#, fuzzy
 msgid "Reject party request"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Tolak permintaan party"
 
 #: ../Interface/Wx.pm:555
-#, fuzzy
 msgid "Reject incoming party request"
-msgstr "Menolak secara otomatis permintaan grup\n"
+msgstr "Tolak permintaan party yang masuk"
 
 #: ../Interface/Wx.pm:556
 msgid "Leave party"
-msgstr ""
+msgstr "Keluar dari party"
 
 #: ../Interface/Wx.pm:556
 msgid "Leave the current party"
-msgstr ""
+msgstr "Keluar dari party saat ini"
 
 #: ../Interface/Wx.pm:557
-#, fuzzy
 msgid "&Party"
-msgstr "Chat Party"
+msgstr "&Party"
 
 #: ../Interface/Wx.pm:561
 msgid "Friend list"
-msgstr ""
+msgstr "Daftar teman"
 
 #: ../Interface/Wx.pm:563
-#, fuzzy
 msgid "Auto accept friend request"
-msgstr "Menerima secara otomatis permintaan grup\n"
+msgstr "Terima permintaan teman otomatis"
 
 #: ../Interface/Wx.pm:563
 #, fuzzy
@@ -8993,9 +8866,8 @@ msgid "Auto accept all incoming friend requests"
 msgstr "Menerima secara otomatis permintaan grup\n"
 
 #: ../Interface/Wx.pm:564
-#, fuzzy
 msgid "Auto reject friend request"
-msgstr "Menolak permintaan teman dari %s\n"
+msgstr "Tolak permintaan teman otomatis"
 
 #: ../Interface/Wx.pm:564
 #, fuzzy
@@ -9004,21 +8876,19 @@ msgstr "Menolak permintaan teman dari %s\n"
 
 #: ../Interface/Wx.pm:565
 msgid "&Friend"
-msgstr ""
+msgstr "&Teman"
 
 #: ../Interface/Wx.pm:565
 msgid "Friend"
-msgstr ""
+msgstr "Teman"
 
 #: ../Interface/Wx.pm:569
-#, fuzzy
 msgid "Guild information"
-msgstr "Meminta informasi guild...\n"
+msgstr "Informasi guild"
 
 #: ../Interface/Wx.pm:570
-#, fuzzy
 msgid "Guild member"
-msgstr "Anggota Guild %s telah masuk.\n"
+msgstr "Anggota guild"
 
 #: ../Interface/Wx.pm:570
 #, fuzzy
@@ -9026,9 +8896,8 @@ msgid "Guild memberinformation"
 msgstr "Meminta informasi guild...\n"
 
 #: ../Interface/Wx.pm:572
-#, fuzzy
 msgid "Auto accept guild request"
-msgstr "Anda menerima permintaan bergabung guild.\n"
+msgstr "Terima permintaan guild otomatis"
 
 #: ../Interface/Wx.pm:572
 #, fuzzy
@@ -9036,9 +8905,8 @@ msgid "Auto accept all incoming guild requests"
 msgstr "Menerima secara otomatis permintaan grup\n"
 
 #: ../Interface/Wx.pm:573
-#, fuzzy
 msgid "Auto reject guild request"
-msgstr "Anda menolak permintaan bergabung guild.\n"
+msgstr "Tolak permintaan guild otomatis"
 
 #: ../Interface/Wx.pm:573
 #, fuzzy
@@ -9046,122 +8914,116 @@ msgid "Auto reject all incoming guild requests"
 msgstr "Anda menolak permintaan bergabung guild.\n"
 
 #: ../Interface/Wx.pm:574
-#, fuzzy
 msgid "&Guild"
-msgstr "Chat Guild"
+msgstr "&Guild"
 
 #: ../Interface/Wx.pm:574
-#, fuzzy
 msgid "Guild"
-msgstr "Chat Guild"
+msgstr "Guild"
 
 #: ../Interface/Wx.pm:578
 msgid "&Alias"
 msgstr "&Alias"
 
 #: ../Interface/Wx.pm:578
-#, fuzzy
 msgid "Alias"
-msgstr "&Alias"
+msgstr "Alias"
 
 #: ../Interface/Wx.pm:583
 msgid "Reload config.txt"
-msgstr ""
+msgstr "Muat ulang config.txt"
 
 #: ../Interface/Wx.pm:584
 msgid "Reload All Configs"
-msgstr ""
+msgstr "Muat Ulang Semua Config"
 
 #: ../Interface/Wx.pm:586
 msgid "Close All PM"
-msgstr ""
+msgstr "Tutup Semua PM"
 
 #: ../Interface/Wx.pm:586
 msgid "Ignore all PM from all people"
-msgstr ""
+msgstr "Abaikan semua PM dari semua orang"
 
 #: ../Interface/Wx.pm:587
 msgid "Open All PM"
-msgstr ""
+msgstr "Buka Semua PM"
 
 #: ../Interface/Wx.pm:587
 msgid "Accept all PM from all people"
-msgstr ""
+msgstr "Terima semua PM dari semua orang"
 
 #: ../Interface/Wx.pm:589
 msgid "Turn off random routing"
-msgstr ""
+msgstr "Matikan rute acak"
 
 #: ../Interface/Wx.pm:589
 msgid "Not randomly walking in the map"
-msgstr ""
+msgstr "Tidak berjalan acak di dalam map"
 
 #: ../Interface/Wx.pm:590
 msgid "Turn on random routing (1)"
-msgstr ""
+msgstr "Nyalakan rute acak (1)"
 
 #: ../Interface/Wx.pm:590
 msgid "Randomly walking in the map"
-msgstr ""
+msgstr "Berjalan acak di dalam map"
 
 #: ../Interface/Wx.pm:591
 msgid "Turn on random routing (2)"
-msgstr ""
+msgstr "Nyalakan rute acak (2)"
 
 #: ../Interface/Wx.pm:591
 msgid "Randomly walking in the map without walking into portals"
-msgstr ""
+msgstr "Berjalan acak di dalam map tanpa masuk ke portal"
 
 #: ../Interface/Wx.pm:593
 msgid "Turn off auto attacking"
-msgstr ""
+msgstr "Matikan serangan otomatis"
 
 #: ../Interface/Wx.pm:593
 msgid "Not attacking no matter being attacked"
-msgstr ""
+msgstr "Tidak menyerang walaupun diserang"
 
 #: ../Interface/Wx.pm:594
-#, fuzzy
 msgid "Turn on auto attacking (1)"
-msgstr "%s sekarang menyerang %s\n"
+msgstr "Nyalakan serangan otomatis (1)"
 
 #: ../Interface/Wx.pm:594
 msgid "Attack the enemy when the enemy is attacking you"
-msgstr ""
+msgstr "Menyerang musuh saat musuh menyerang"
 
 #: ../Interface/Wx.pm:595
-#, fuzzy
 msgid "Turn on auto attacking (2)"
-msgstr "%s sekarang menyerang %s\n"
+msgstr "Nyalakan serangan otomatis (2)"
 
 #: ../Interface/Wx.pm:595
 msgid "Auto attack enemies nearby"
-msgstr ""
+msgstr "Otomatis menyerang musuh di sekitar"
 
 #: ../Interface/Wx.pm:597
 msgid "Turn off item picking"
-msgstr ""
+msgstr "Matikan pengambilan item"
 
 #: ../Interface/Wx.pm:597
-#, fuzzy
 msgid "Not picking any items"
-msgstr "terlalu banyak item"
+msgstr "Tidak mengambil item apa pun"
 
 #: ../Interface/Wx.pm:598
 msgid "Turn on item picking (1)"
-msgstr ""
+msgstr "Nyalakan pengambilan item (1)"
 
 #: ../Interface/Wx.pm:598
 msgid "Picking items after killing all the enemies"
-msgstr ""
+msgstr "Mengambil item setelah semua musuh terbunuh"
 
 #: ../Interface/Wx.pm:599
 msgid "Turn on item picking (2)"
-msgstr ""
+msgstr "Nyalakan pengambilan item (2)"
 
 #: ../Interface/Wx.pm:599
 msgid "Picking items each time killing an enemy"
-msgstr ""
+msgstr "Mengambil item setiap kali musuh terbunuh"
 
 #: ../Interface/Wx.pm:601
 msgid "&Advanced..."
@@ -9328,17 +9190,17 @@ msgstr "Koordinat Anda : %s, %s"
 #: ../Interface/Wx.pm:1421
 #, perl-format
 msgid "Portal at %s %s  -  Destination: %s, at %s %s"
-msgstr ""
+msgstr "Portal di %s %s  -  Tujuan: %s, di %s %s"
 
 #: ../Interface/Wx.pm:1426 ../Interface/Wx.pm:1436
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s at %s, %s"
-msgstr "%s sedang %s: %s%s\n"
+msgstr "%s di %s, %s"
 
 #: ../Interface/Wx.pm:1431
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s at %s, %s  -  Class: %s"
-msgstr "%s %s %s pada %s (Delay: %sms)\n"
+msgstr "%s di %s, %s  -  Class: %s"
 
 #: ../Interface/Wx.pm:1471
 #, perl-format
@@ -9378,9 +9240,9 @@ msgid "Downloading"
 msgstr "Downloading"
 
 #: ../Interface/Wx/ConfigEditor.pm:198
-#, fuzzy, perl-format
+#, perl-format
 msgid "Downloading help for '%s', please wait..."
-msgstr "Mendownload manual, mohon tunggu sebentar..."
+msgstr "Mengunduh bantuan untuk '%s', harap tunggu..."
 
 #: ../Interface/Wx/ConfigEditor.pm:337
 #, perl-format
@@ -9389,33 +9251,32 @@ msgstr "Tidak ada bantuan yang tersedia untuk \"%s\"."
 
 #: ../Interface/Wx/ItemList.pm:40
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: ../Interface/Wx/ItemList.pm:41
 msgid "Actors"
-msgstr ""
+msgstr "Aktor"
 
 #: ../Interface/Wx/ItemList.pm:211
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s (equipped as %s)"
-msgstr " (Digunakan)"
+msgstr "%s (dipakai sebagai %s)"
 
 #: ../Interface/Wx/ItemList.pm:215
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s (not identified)"
-msgstr " (Belum di-identifikasi)"
+msgstr "%s (belum diidentifikasi)"
 
 #. Translation Comment: Item with amount ("10 x Blue Herb...")
 #: ../Interface/Wx/ItemList.pm:220
 #, perl-format
 msgid "%d x %s"
-msgstr ""
+msgstr "%d x %s"
 
 #: ../Interface/Wx/List.pm:21 ../Interface/Wx/List/ItemList/Cart.pm:15
 #: ../Interface/Wx/List/ItemList/Storage.pm:16
-#, fuzzy
 msgid "Items"
-msgstr "Skill point"
+msgstr "Item"
 
 #: ../Interface/Wx/MapViewer.pm:360
 #, perl-format
@@ -9498,7 +9359,7 @@ msgstr "Tutup tab"
 #: ../Interface/Wx/List/ItemList.pm:22
 #, perl-format
 msgid "%d x %s..."
-msgstr ""
+msgstr "%d x %s..."
 
 #: ../Interface/Wx/List/ItemList/Cart.pm:16
 #: ../Interface/Wx/List/ItemList/Storage.pm:17
@@ -9517,9 +9378,8 @@ msgid "Move all to storage"
 msgstr "Pindahkan semua ke storage"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:53
-#, fuzzy
 msgid "Use one on self"
-msgstr "Gunakan 1 pada diri sendiri"
+msgstr "Pakai satu pada diri sendiri"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:58
 #: ../Interface/Wx/StatView/Pet.pm:23
@@ -9535,9 +9395,8 @@ msgid "Start card merging"
 msgstr "Mulai menggabungkan card"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:69
-#, fuzzy
 msgid "Drop one"
-msgstr "Jatuhkan 1"
+msgstr "Buang satu"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:71
 #: ../Interface/Wx/List/ItemList/Storage.pm:67
@@ -9755,9 +9614,9 @@ msgid "Map loaded\n"
 msgstr "Map telah di-load\n"
 
 #: ../Network/ClientReceive.pm:206
-#, fuzzy, perl-format
+#, perl-format
 msgid "Packet Tokenizer: Unknown outgoing switch: %s\n"
-msgstr "Potongan Packet: Switch tidak diketahui: %s\n"
+msgstr "Packet Tokenizer: Switch keluar tidak diketahui: %s\n"
 
 #: ../Network/DirectConnection.pm:148
 #, perl-format
@@ -9775,7 +9634,7 @@ msgstr "Tidak dapat connect: %s (error code %d)\n"
 
 #: ../Network/DirectConnection.pm:226
 msgid "Incoming data left in the buffer:\n"
-msgstr ""
+msgstr "Data masuk yang tersisa di buffer:\n"
 
 #: ../Network/DirectConnection.pm:232
 #, perl-format
@@ -9783,6 +9642,8 @@ msgid ""
 "Only %d bytes in the buffer, when %s's packet length is supposed to be %d "
 "(wrong recvpackets?)\n"
 msgstr ""
+"Hanya ada %d byte di buffer, padahal panjang packet %s seharusnya %d "
+"(recvpackets salah?)\n"
 
 #: ../Network/DirectConnection.pm:239
 #, perl-format
@@ -9811,51 +9672,50 @@ msgstr "Login Keamanan...\n"
 
 #: ../Network/DirectConnection.pm:411
 msgid "The Game Guard Authorization Request\n"
-msgstr ""
+msgstr "Permintaan otorisasi Game Guard\n"
 
 #: ../Network/DirectConnection.pm:412
 msgid "has timed out, please check your poseidon server !!\n"
-msgstr ""
+msgstr "mengalami timeout, harap periksa server poseidon !!\n"
 
 #: ../Network/DirectConnection.pm:413
 #, perl-format
 msgid "Address poseidon server: %s\n"
-msgstr ""
+msgstr "Alamat server poseidon: %s\n"
 
 #: ../Network/DirectConnection.pm:414
 #, perl-format
 msgid "Port poseidon: %s\n"
-msgstr ""
+msgstr "Port poseidon: %s\n"
 
 #: ../Network/DirectConnection.pm:463
 msgid "Sending encoded password...\n"
 msgstr "Mengirimkan password yang di-encode...\n"
 
 #: ../Network/DirectConnection.pm:471
-#, fuzzy
 msgid "Auto disconnecting on MaxReconnections!\n"
-msgstr "Mengakhiri koneksi saat kehabisan %s!\n"
+msgstr "Disconnect otomatis karena MaxReconnections!\n"
 
 #: ../Network/DirectConnection.pm:472
-#, fuzzy
 msgid ""
 "*** Exceeded the maximum number attempts to reconnect, auto disconnect! ***\n"
 msgstr ""
-"*** %s baru saja dibisukan selama %d menit, disconnect secara otomatis! ***\n"
+"*** Jumlah maksimum percobaan koneksi ulang terlampaui, disconnect otomatis! "
+"***\n"
 
 #: ../Network/DirectConnection.pm:476
-#, fuzzy, perl-format
+#, perl-format
 msgid "Timeout on Account Server, reconnecting. Wait %s seconds...\n"
-msgstr "Terputus dari Character Server, Berusaha untuk terhubung ulang...\n"
+msgstr "Timeout di Account Server, menghubungkan ulang. Tunggu %s detik...\n"
 
 #: ../Network/DirectConnection.pm:499
 msgid "Connecting to Character Server...\n"
 msgstr "Melakukan koneksi ke Character Server...\n"
 
 #: ../Network/DirectConnection.pm:506 ../Network/Receive/ServerType17.pm:98
-#, fuzzy, perl-format
+#, perl-format
 msgid "Selected server: %s\n"
-msgstr "Pilih Login Server"
+msgstr "Server yang dipilih: %s\n"
 
 #: ../Network/DirectConnection.pm:509
 #, perl-format
@@ -9873,9 +9733,9 @@ msgid "Select Login Server"
 msgstr "Pilih Login Server"
 
 #: ../Network/DirectConnection.pm:551
-#, fuzzy, perl-format
+#, perl-format
 msgid "Timeout on Character Server, reconnecting. Wait %s seconds...\n"
-msgstr "Terputus dari Character Server, Berusaha untuk terhubung ulang...\n"
+msgstr "Timeout di Character Server, menghubungkan ulang. Tunggu %s detik...\n"
 
 #: ../Network/DirectConnection.pm:560
 msgid "Connecting to Character Select Server...\n"
@@ -9896,15 +9756,13 @@ msgstr "Timeout di Map Server, melakukan koneksi ke Account Server...\n"
 
 #: ../Network/DirectConnection.pm:624 ../Network/DirectConnection.pm:639
 #: ../Network/Receive.pm:4994 ../Network/XKore.pm:245
-#, fuzzy
 msgid "Auto disconnecting on Disconnect!\n"
-msgstr "Disconnecting saat meninggal!\n"
+msgstr "Berhenti otomatis karena disconnect!\n"
 
 #: ../Network/DirectConnection.pm:625 ../Network/DirectConnection.pm:640
 #: ../Network/Receive.pm:4995 ../Network/XKore.pm:246
-#, fuzzy
 msgid "*** You disconnected, auto disconnect! ***\n"
-msgstr "*** Anda meninggal, disconnect secara otomatis! ***\n"
+msgstr "*** Koneksi terputus, disconnect otomatis! ***\n"
 
 #: ../Network/DirectConnection.pm:628
 #, perl-format
@@ -10011,7 +9869,7 @@ msgstr "Menerima karakter dari Character Server\n"
 
 #: ../Network/Receive.pm:774
 msgid "Waiting for PIN code request\n"
-msgstr ""
+msgstr "Menunggu permintaan kode PIN\n"
 
 #: ../Network/Receive.pm:845
 #, perl-format
@@ -10020,7 +9878,7 @@ msgstr "Karakter %s (%d) dibuat.\n"
 
 #: ../Network/Receive.pm:982
 msgid " Account Info "
-msgstr ""
+msgstr " Info Akun "
 
 #: ../Network/Receive.pm:984
 #, fuzzy
@@ -10038,16 +9896,12 @@ msgstr ""
 "-----------------------------------"
 
 #: ../Network/Receive.pm:994
-#, fuzzy
 msgid " Servers "
-msgstr "Master server"
+msgstr " Server "
 
 #: ../Network/Receive.pm:995
-#, fuzzy
 msgid "#   Name                  Users  IP              Port\n"
-msgstr ""
-"%s\n"
-"Nama                                      Jumlah  Harga\n"
+msgstr "#   Nama                  User   IP              Port\n"
 
 #: ../Network/Receive.pm:1005 ../Network/XKoreProxy.pm:530
 #: ../Network/Receive/ServerType17.pm:77
@@ -10060,9 +9914,9 @@ msgid "Forcing connect to char server %s: %s\n"
 msgstr "Memaksa untuk melakukan koneksi ke char server %s: %s\n"
 
 #: ../Network/Receive.pm:1037
-#, fuzzy, perl-format
+#, perl-format
 msgid "The server has denied your connection (error: %d).\n"
-msgstr "Server telah menolak hubungan koneksi anda.\n"
+msgstr "Server menolak koneksi (error: %d).\n"
 
 #: ../Network/Receive.pm:1124
 #, perl-format
@@ -10090,9 +9944,9 @@ msgid "%s is no longer muted."
 msgstr "%s tidak lagi dibisukan."
 
 #: ../Network/Receive.pm:1152
-#, fuzzy, perl-format
+#, perl-format
 msgid "Auto disconnecting, %s have been muted for %s minutes!\n"
-msgstr "%s baru saja dibisukan selama %d menit\n"
+msgstr "Disconnect otomatis, %s dibisukan selama %s menit!\n"
 
 #: ../Network/Receive.pm:1153
 #, perl-format
@@ -10126,14 +9980,13 @@ msgid "%s lost %s zeny.\n"
 msgstr "%s kehilangan %s zeny.\n"
 
 #: ../Network/Receive.pm:1221
-#, fuzzy, perl-format
+#, perl-format
 msgid "Auto disconnecting due to zeny lower than %s!\n"
-msgstr "Mengakhiri koneksi dikarenakan zeny lebih rendah dari %s."
+msgstr "Disconnect otomatis karena zeny kurang dari %s!\n"
 
 #: ../Network/Receive.pm:1222
-#, fuzzy
 msgid "*** You have no money, auto disconnect! ***\n"
-msgstr "*** Anda meninggal, disconnect secara otomatis! ***\n"
+msgstr "*** Tidak punya uang lagi, disconnect otomatis! ***\n"
 
 #: ../Network/Receive.pm:1290 ../Network/Receive.pm:1291
 #, perl-format
@@ -10211,31 +10064,31 @@ msgstr "Pembayaran per jam : %s hari %s jam dan %s menit\n"
 
 #: ../Network/Receive.pm:2460
 msgid "minimap indicator"
-msgstr ""
+msgstr "penanda minimap"
 
 #: ../Network/Receive.pm:2463
-#, fuzzy, perl-format
+#, perl-format
 msgid " (unknown type %d)"
-msgstr "Unknown #"
+msgstr " (tipe tidak diketahui %d)"
 
 #: ../Network/Receive.pm:2467
 msgid "*Quest!*"
-msgstr ""
+msgstr "*Quest!*"
 
 #: ../Network/Receive.pm:2469
-#, fuzzy, perl-format
+#, perl-format
 msgid "unknown effect %d"
-msgstr "Field tidak diketahui,"
+msgstr "efek tidak diketahui %d"
 
 #: ../Network/Receive.pm:2474
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s shown %s at location %d, %d with the color %s\n"
-msgstr "Indikator minimap di lokasi %d, %d dengan warna %s telah dibersihkan\n"
+msgstr "%s menampilkan %s di lokasi %d, %d dengan warna %s\n"
 
 #: ../Network/Receive.pm:2478
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s cleared %s at location %d, %d with the color %s\n"
-msgstr "Indikator minimap di lokasi %d, %d dengan warna %s telah dibersihkan\n"
+msgstr "%s menghapus %s di lokasi %d, %d dengan warna %s\n"
 
 #: ../Network/Receive.pm:2501
 #, fuzzy, perl-format
@@ -10249,24 +10102,24 @@ msgstr "Unknown #"
 
 #: ../Network/Receive.pm:2557
 msgid "Auto Spell"
-msgstr ""
+msgstr "Auto Spell"
 
 #: ../Network/Receive.pm:2558
 msgid "   # Skill\n"
-msgstr ""
+msgstr "   # Skill\n"
 
 #: ../Network/Receive.pm:2579
-#, fuzzy, perl-format
+#, perl-format
 msgid "Configured autoSpell (%s) not available.\n"
-msgstr "Inventory Cart tidak tersedia.\n"
+msgstr "autoSpell yang dikonfigurasi (%s) tidak tersedia.\n"
 
 #: ../Network/Receive.pm:2580
 msgid "Disable autoSpell_safe to use it anyway.\n"
-msgstr ""
+msgstr "Nonaktifkan autoSpell_safe untuk tetap memakainya.\n"
 
 #: ../Network/Receive.pm:2582
 msgid "Configure autoSpell to automatically select skill for Auto Spell.\n"
-msgstr ""
+msgstr "Atur autoSpell agar skill untuk Auto Spell dipilih otomatis.\n"
 
 #: ../Network/Receive.pm:2657
 msgid "Allowed to view the other player's Equipment.\n"
@@ -10286,40 +10139,40 @@ msgstr "Tidak memperbolehkan player lain melihat equipment anda.\n"
 
 #: ../Network/Receive.pm:2709
 msgid "[WoE]"
-msgstr ""
+msgstr "[WoE]"
 
 #: ../Network/Receive.pm:2712 ../Network/Receive.pm:2715
 #: ../Network/Receive.pm:2717 ../Network/Receive.pm:2720
 #: ../Network/Receive.pm:2722
 msgid "[S]"
-msgstr ""
+msgstr "[S]"
 
 #: ../Network/Receive.pm:2790
-#, fuzzy, perl-format
+#, perl-format
 msgid "Your character will be delete, left %s\n"
-msgstr "Anda sekarang job level %s\n"
+msgstr "Karakter ini akan dihapus, tersisa %s\n"
 
 #: ../Network/Receive.pm:2792
 msgid "That character already planned to be erased!\n"
-msgstr ""
+msgstr "Karakter itu sudah dijadwalkan untuk dihapus!\n"
 
 #: ../Network/Receive.pm:2794 ../Network/Receive.pm:2865
-#, fuzzy
 msgid "Error in database of the server!\n"
-msgstr "Error : Adanya Perbedaan waktu antara anda dengan server\n"
+msgstr "Error pada database server!\n"
 
 #: ../Network/Receive.pm:2796
 msgid "To delete a character you must withdraw from the guild!\n"
-msgstr ""
+msgstr "Untuk menghapus karakter, keluar dulu dari guild!\n"
 
 #: ../Network/Receive.pm:2798
 msgid "To delete a character you must withdraw from the party!\n"
-msgstr ""
+msgstr "Untuk menghapus karakter, keluar dulu dari party!\n"
 
 #: ../Network/Receive.pm:2800
 #, perl-format
 msgid "Unknown error when trying to delete the character! (Error number: %s)\n"
 msgstr ""
+"Error tidak diketahui saat mencoba menghapus karakter! (Nomor error: %s)\n"
 
 #: ../Network/Receive.pm:2814 ../Network/Receive.pm:4549
 #, perl-format
@@ -10332,39 +10185,39 @@ msgstr "Karakter dihapus.\n"
 
 #: ../Network/Receive.pm:2832
 msgid "Enter your 6-digit birthday (YYMMDD) (e.g: 801122).\n"
-msgstr ""
+msgstr "Masukkan 6 digit tanggal lahir (YYMMDD) (contoh: 801122).\n"
 
 #: ../Network/Receive.pm:2834
 msgid "Due to system settings, can not be deleted.\n"
-msgstr ""
+msgstr "Tidak bisa dihapus karena pengaturan sistem.\n"
 
 #: ../Network/Receive.pm:2836
 msgid "A database error has occurred.\n"
-msgstr ""
+msgstr "Terjadi error pada database.\n"
 
 #: ../Network/Receive.pm:2838
-#, fuzzy
 msgid "You cannot delete this character at the moment.\n"
-msgstr "Anda tidak dapat meletakkan lebih dari 5 bid dalam suatu waktu.\n"
+msgstr "Karakter ini tidak bisa dihapus saat ini.\n"
 
 #: ../Network/Receive.pm:2840
 msgid "Your entered birthday does not match.\n"
-msgstr ""
+msgstr "Tanggal lahir yang dimasukkan tidak cocok.\n"
 
 #: ../Network/Receive.pm:2842
 msgid ""
 "Character Deletion has failed because you have entered an incorrect e-mail "
 "address.\n"
 msgstr ""
+"Penghapusan karakter gagal karena alamat e-mail yang dimasukkan salah.\n"
 
 #: ../Network/Receive.pm:2844
 #, perl-format
 msgid "An unknown error has occurred. Error number %d\n"
-msgstr ""
+msgstr "Terjadi error yang tidak diketahui. Nomor error %d\n"
 
 #: ../Network/Receive.pm:2862
 msgid "Character is no longer scheduled to be deleted\n"
-msgstr ""
+msgstr "Karakter tidak lagi dijadwalkan untuk dihapus\n"
 
 #: ../Network/Receive.pm:2867
 #, perl-format
@@ -10372,11 +10225,13 @@ msgid ""
 "Unknown error when trying to cancel the deletion of the character! (Error "
 "number: %s)\n"
 msgstr ""
+"Error tidak diketahui saat mencoba membatalkan penghapusan karakter! (Nomor "
+"error: %s)\n"
 
 #: ../Network/Receive.pm:2885
-#, fuzzy, perl-format
+#, perl-format
 msgid "Arrow/Bullet equipped: %s (%d) x %s\n"
-msgstr "Arrow/Bullet diequipkan: %s (%d)\n"
+msgstr "Arrow/Bullet dipakai: %s (%d) x %s\n"
 
 #: ../Network/Receive.pm:2925
 #, perl-format
@@ -10406,44 +10261,45 @@ msgid "Cannot pickup item (failure code %d)\n"
 msgstr "Tidak dapat mengambil item (failure code %d)\n"
 
 #: ../Network/Receive.pm:2970
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s was used to cast the skill\n"
-msgstr "%s gagal untuk cast %s\n"
+msgstr "%s digunakan untuk melakukan casting skill\n"
 
 #: ../Network/Receive.pm:2972
 #, perl-format
 msgid "%s broke due to the refinement failed\n"
-msgstr ""
+msgstr "%s hancur karena refine gagal\n"
 
 #: ../Network/Receive.pm:2974
 #, perl-format
 msgid "%s used in a chemical reaction\n"
-msgstr ""
+msgstr "%s digunakan dalam reaksi kimia\n"
 
 #: ../Network/Receive.pm:2976
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s was moved to the storage\n"
-msgstr "%s bergabung dalam Ruang Chat\n"
+msgstr "%s dipindahkan ke storage\n"
 
 #: ../Network/Receive.pm:2978
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s was moved to the cart\n"
-msgstr "%s meninggalkan grup\n"
+msgstr "%s dipindahkan ke cart\n"
 
 #: ../Network/Receive.pm:2980
 #, perl-format
 msgid "%s was sold\n"
-msgstr ""
+msgstr "%s terjual\n"
 
 #: ../Network/Receive.pm:2982
 #, perl-format
 msgid "%s was consumed by Four Spirit Analysis skill\n"
-msgstr ""
+msgstr "%s habis dipakai oleh skill Four Spirit Analysis\n"
 
 #: ../Network/Receive.pm:2984
 #, perl-format
 msgid "%s was consumed by an unknown reason (reason number %s)\n"
 msgstr ""
+"%s habis dipakai karena alasan yang tidak diketahui (nomor alasan %s)\n"
 
 #: ../Network/Receive.pm:2998
 #, perl-format
@@ -10481,27 +10337,25 @@ msgstr "%s %s %s pada %s (Delay: %sms)\n"
 #: ../Network/Receive.pm:3135
 #, perl-format
 msgid "Shop '%s' opened!\n"
-msgstr ""
+msgstr "Toko '%s' dibuka!\n"
 
 #: ../Network/Receive.pm:3143
-#, fuzzy
 msgid ""
 "#  Name                                       Type        Amount          "
 "Price\n"
 msgstr ""
-"%s\n"
-"#  Nama                                       Tipe           Jumlah       "
+"#  Nama                                       Tipe        Jumlah          "
 "Harga\n"
 
 #: ../Network/Receive.pm:3176
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "%s\n"
 "#   Name                                      Type        Amount          "
 "Price\n"
 msgstr ""
 "%s\n"
-"#  Nama                                       Tipe           Jumlah       "
+"#   Nama                                      Tipe        Jumlah          "
 "Harga\n"
 
 #. Translation Comment: Spirit sphere of the monks
@@ -10517,18 +10371,17 @@ msgstr "koin"
 #. Translation Comment: Amulet of the warlock
 #: ../Network/Receive.pm:3223
 msgid "amulet"
-msgstr ""
+msgstr "amulet"
 
 #: ../Network/Receive.pm:3225
-#, fuzzy
 msgid "entity unknown"
-msgstr "unknown"
+msgstr "entity tidak diketahui"
 
 #. Translation Comment: Message displays following: quantity, the name of the entity and its element
 #: ../Network/Receive.pm:3234
-#, fuzzy, perl-format
+#, perl-format
 msgid "You have %s %s(s) of %s now\n"
-msgstr "Anda memiliki %s %s(s) sekarang\n"
+msgstr "Sekarang memiliki %s %s elemen %s\n"
 
 #. Translation Comment: Message displays following: quantity and the name of the entity
 #: ../Network/Receive.pm:3236 ../Network/Receive.pm:3403
@@ -10538,9 +10391,9 @@ msgstr "Anda memiliki %s %s(s) sekarang\n"
 
 #. Translation Comment: Message displays following: actor, quantity, the name of the entity and its element
 #: ../Network/Receive.pm:3243
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s has %s %s(s) of %s now\n"
-msgstr "%s memiliki %s %s(s) sekarang\n"
+msgstr "%s sekarang memiliki %s %s elemen %s\n"
 
 #. Translation Comment: Message displays following: actor, quantity and the name of the entity
 #: ../Network/Receive.pm:3245 ../Network/Receive.pm:3405
@@ -10549,58 +10402,52 @@ msgid "%s has %s %s(s) now\n"
 msgstr "%s memiliki %s %s(s) sekarang\n"
 
 #: ../Network/Receive.pm:3257
-#, fuzzy
 msgid "Monster %s has hp %s/%s (%s%)\n"
-msgstr "%s berubah profesi jadi: %s\n"
+msgstr "Monster %s memiliki hp %s/%s (%s%)\n"
 
 #: ../Network/Receive.pm:3280
 #, perl-format
 msgid "Marriage partner name: %s\n"
-msgstr ""
+msgstr "Nama pasangan: %s\n"
 
 #: ../Network/Receive.pm:3301 ../Network/Receive/RMS.pm:42
-#, fuzzy
 msgid "PIN code is correct.\n"
-msgstr "Angka Bid tidak benar.\n"
+msgstr "Kode PIN benar.\n"
 
 #: ../Network/Receive.pm:3313 ../Network/Receive/RMS.pm:54
 msgid "Server requested PIN password in order to select your character.\n"
-msgstr ""
+msgstr "Server meminta kode PIN untuk memilih karakter.\n"
 
 #: ../Network/Receive.pm:3318 ../Network/Receive/RMS.pm:59
-#, fuzzy
 msgid "PIN password is not set for this account.\n"
-msgstr "Tidak ada character pada account ini.\n"
+msgstr "Kode PIN belum diatur untuk akun ini.\n"
 
 #: ../Network/Receive.pm:3323 ../Network/Receive.pm:3333
 #: ../Network/Receive.pm:3382 ../Network/Receive/RMS.pm:64
 #: ../Network/Receive/RMS.pm:74
 msgid "Your PIN should never contain anything but exactly 4 numbers.\n"
-msgstr ""
+msgstr "PIN harus terdiri dari tepat 4 angka, tanpa karakter lain.\n"
 
 #: ../Network/Receive.pm:3328 ../Network/Receive/RMS.pm:69
-#, fuzzy
 msgid "PIN password expired.\n"
-msgstr "Periode dibisukan sudah lewat.\n"
+msgstr "Kode PIN sudah kedaluwarsa.\n"
 
 #: ../Network/Receive.pm:3338 ../Network/Receive.pm:3372
 #: ../Network/Receive.pm:3374
 msgid "PIN code is invalid, don't use sequences or repeated numbers.\n"
-msgstr ""
+msgstr "Kode PIN tidak valid, jangan memakai angka berurutan atau berulang.\n"
 
 #: ../Network/Receive.pm:3340
-#, fuzzy
 msgid ""
 "The login PIN code that you entered is invalid. Please re-enter your login "
 "PIN code."
 msgstr ""
-"Kode login PIN yang anda masukkan salah. Silahkan masukkan kembali kode "
-"login PIN anda."
+"Kode login PIN yang dimasukkan tidak valid. Harap masukkan kembali kode "
+"login PIN."
 
 #: ../Network/Receive.pm:3356 ../Network/Receive/RMS.pm:79
-#, fuzzy
 msgid "PIN code is incorrect.\n"
-msgstr "Angka Bid tidak benar.\n"
+msgstr "Kode PIN salah.\n"
 
 #: ../Network/Receive.pm:3358 ../Network/Receive/mRO.pm:94
 #: ../Network/Receive/RMS.pm:81
@@ -10623,23 +10470,23 @@ msgid "%s has scribbled: %s on (%d, %d)\n"
 msgstr "%s telah menulis: %s pada (%d, %d)\n"
 
 #: ../Network/Receive.pm:3638
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "%s\n"
 "#   Name                               Price\n"
 msgstr ""
 "%s\n"
-"Nama                                      Jumlah  Harga\n"
+"#   Nama                               Harga\n"
 
 #: ../Network/Receive.pm:3676
 #, perl-format
 msgid "Error while buying %s from cash shop. Error code: %s\n"
-msgstr ""
+msgstr "Error saat membeli %s dari cash shop. Kode error: %s\n"
 
 #: ../Network/Receive.pm:3678
 #, perl-format
 msgid "Bought %s from cash shop. Current CASH: %s\n"
-msgstr ""
+msgstr "Membeli %s dari cash shop. CASH saat ini: %s\n"
 
 #: ../Network/Receive.pm:3699
 #, perl-format
@@ -10659,11 +10506,11 @@ msgstr "%s merubah sepatu jadi %s\n"
 #: ../Network/Receive.pm:3722
 #, perl-format
 msgid "Progress bar loading (time: %d).\n"
-msgstr ""
+msgstr "Progress bar berjalan (waktu: %d).\n"
 
 #: ../Network/Receive.pm:3728 ../Network/Receive.pm:3736
 msgid "Progress bar finished.\n"
-msgstr ""
+msgstr "Progress bar selesai.\n"
 
 #: ../Network/Receive.pm:3930
 #, perl-format
@@ -10711,14 +10558,14 @@ msgid "Storage closed.\n"
 msgstr "Storage ditutup.\n"
 
 #: ../Network/Receive.pm:4216
-#, fuzzy, perl-format
+#, perl-format
 msgid "Storage Item Added: %s (%d) x %d - %s"
-msgstr "Menambahkan Item pada Storage : %s (%d) x %s\n"
+msgstr "Item ditambahkan ke Storage: %s (%d) x %d - %s"
 
 #: ../Network/Receive.pm:4285
-#, fuzzy, perl-format
+#, perl-format
 msgid "Cart Item Added: %s (%d) x %d - %s"
-msgstr "Menambahkan Item ke Cart : %s (%d) x %s\n"
+msgstr "Item ditambahkan ke Cart: %s (%d) x %d - %s"
 
 #: ../Network/Receive.pm:4315
 msgid "overweight"
@@ -10754,18 +10601,18 @@ msgid "Ending Item List. ID: %s\n"
 msgstr "Skill point"
 
 #: ../Network/Receive.pm:4451
-#, fuzzy, perl-format
+#, perl-format
 msgid "Account name [%s] doesn't exist\n"
-msgstr "Nama account tidak pernah ada\n"
+msgstr "Nama akun [%s] tidak ada\n"
 
 #: ../Network/Receive.pm:4453
 msgid "Enter your Ragnarok Online username again."
 msgstr "Masukkan username Ragnarok Online anda lagi:"
 
 #: ../Network/Receive.pm:4464 ../Network/Receive.pm:4511
-#, fuzzy, perl-format
+#, perl-format
 msgid "Password Error for account [%s]\n"
-msgstr "Password Error\n"
+msgstr "Password salah untuk akun [%s]\n"
 
 #: ../Network/Receive.pm:4467 ../Network/Receive.pm:4514
 msgid "Enter your Ragnarok Online password again."
@@ -10793,9 +10640,9 @@ msgstr ""
 "serverType: %s\n"
 
 #: ../Network/Receive.pm:4490
-#, fuzzy, perl-format
+#, perl-format
 msgid "The server is temporarily blocking your connection until %s\n"
-msgstr "Server ini sementara memblokir koneksi anda\n"
+msgstr "Server memblokir koneksi ini untuk sementara sampai %s\n"
 
 #: ../Network/Receive.pm:4492
 msgid "Please dial to activate the login procedure.\n"
@@ -10805,6 +10652,7 @@ msgstr "Silahkan tekan untuk mengaktifkan prosedure login.\n"
 msgid ""
 "Mobile Authentication: Max number of simultaneous IP addresses reached.\n"
 msgstr ""
+"Autentikasi Mobile: jumlah maksimum alamat IP bersamaan sudah tercapai.\n"
 
 #: ../Network/Receive.pm:4498
 msgid "Account email address not confirmed.\n"
@@ -10837,9 +10685,9 @@ msgid "Account [%s] doesn't have access to Premium Server\n"
 msgstr "Nama account tidak pernah ada\n"
 
 #: ../Network/Receive.pm:4529
-#, fuzzy, perl-format
+#, perl-format
 msgid "The server has denied your connection for unknown reason (%d).\n"
-msgstr "Server telah menolak hubungan koneksi anda.\n"
+msgstr "Server menolak koneksi karena alasan yang tidak diketahui (%d).\n"
 
 #: ../Network/Receive.pm:4539
 msgid "Error logging into Character Server (invalid character specified)...\n"
@@ -10905,9 +10753,8 @@ msgid "Engaged Deal with %s\n"
 msgstr "Melakukan Transaksi dengan %s.\n"
 
 #: ../Network/Receive.pm:4837
-#, fuzzy
 msgid "That person is opening storage.\n"
-msgstr "Orang tersebut masih dalam proses Kafra storage.\n"
+msgstr "Orang itu sedang membuka storage.\n"
 
 #: ../Network/Receive.pm:4840
 #, perl-format
@@ -10942,13 +10789,12 @@ msgstr ""
 "Ketik 'deal' untuk mulai Transaksi, atau 'deal no' untuk menolak Transaksi.\n"
 
 #: ../Network/Receive.pm:4909
-#, fuzzy
 msgid " Egg Hatch Candidates "
-msgstr "----- Kandidat Penetasan Telur -----\n"
+msgstr " Kandidat Penetasan Telur "
 
 #: ../Network/Receive.pm:4916
 msgid "Ready to use command 'pet [hatch|h] #'\n"
-msgstr ""
+msgstr "Siap menggunakan perintah 'pet [hatch|h] #'\n"
 
 #. Translation Comment: "[dist=$dist] $name ($player->{binID}): $emotion\n"
 #: ../Network/Receive.pm:4936
@@ -10972,49 +10818,43 @@ msgid "[dist=%s] %s: %s\n"
 msgstr "[jarak=%s] %s: %s\n"
 
 #: ../Network/Receive.pm:5010
-#, fuzzy
 msgid "Auto disconnecting on ServerShutDown!\n"
-msgstr "Disconnecting saat level %s!\n"
+msgstr "Disconnect otomatis karena server dimatikan!\n"
 
 #: ../Network/Receive.pm:5011
-#, fuzzy
 msgid "*** Server shutting down , auto disconnect! ***\n"
-msgstr "*** Anda di-PM, disconnect secara otomatis! ***\n"
+msgstr "*** Server sedang dimatikan, disconnect otomatis! ***\n"
 
 #: ../Network/Receive.pm:5014
 msgid "Server shutting down\n"
 msgstr "Server dimatikan\n"
 
 #: ../Network/Receive.pm:5018
-#, fuzzy
 msgid "Auto disconnecting on ServerClose!\n"
-msgstr "Disconnecting saat level %s!\n"
+msgstr "Disconnect otomatis karena server ditutup!\n"
 
 #: ../Network/Receive.pm:5019
-#, fuzzy
 msgid "*** Server is closed , auto disconnect! ***\n"
-msgstr "*** Anda meninggal, disconnect secara otomatis! ***\n"
+msgstr "*** Server ditutup, disconnect otomatis! ***\n"
 
 #: ../Network/Receive.pm:5022
 msgid "Error: Server is closed\n"
 msgstr "Error: Server ditutup\n"
 
 #: ../Network/Receive.pm:5026
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Critical Error: Dual login prohibited - Someone trying to login!\n"
 "\n"
 "%s will now immediately \tdisconnect.\n"
 msgstr ""
-"Critical Error: Tidak diperbolehkan Dual Login - Seseorang mencoba untuk "
-"login!\n"
+"Error Kritis: Login ganda dilarang - Ada orang lain yang mencoba login!\n"
 "\n"
-"%s sekarang akan segera \tdisconnect."
+"%s akan segera \tdisconnect.\n"
 
 #: ../Network/Receive.pm:5028
-#, fuzzy
 msgid "*** DualLogin, auto disconnect! ***\n"
-msgstr "*** Anda meninggal, disconnect secara otomatis! ***\n"
+msgstr "*** Login ganda, disconnect otomatis! ***\n"
 
 #: ../Network/Receive.pm:5031 ../Network/Receive.pm:5035
 msgid "Critical Error: Dual login prohibited - Someone trying to login!\n"
@@ -11023,9 +10863,9 @@ msgstr ""
 "login!\n"
 
 #: ../Network/Receive.pm:5032
-#, fuzzy, perl-format
+#, perl-format
 msgid "Reconnecting, wait %s seconds...\n"
-msgstr "Disconnect dalam %s detik...\n"
+msgstr "Menghubungkan ulang, tunggu %s detik...\n"
 
 #: ../Network/Receive.pm:5039
 msgid "Error: Out of sync with server\n"
@@ -11163,20 +11003,20 @@ msgstr "Ada permintaan untuk menjadi Aliansi Guild '%s'\n"
 
 #: ../Network/Receive.pm:5224
 msgid "Guild can not be undone: there are still members in the guild\n"
-msgstr ""
+msgstr "Guild tidak bisa dibubarkan: masih ada anggota di dalam guild\n"
 
 #: ../Network/Receive.pm:5226
 msgid "Guild can not be undone: invalid key\n"
-msgstr ""
+msgstr "Guild tidak bisa dibubarkan: kunci tidak valid\n"
 
 #: ../Network/Receive.pm:5228
 msgid "Guild broken.\n"
 msgstr "Guild bubar.\n"
 
 #: ../Network/Receive.pm:5233
-#, fuzzy, perl-format
+#, perl-format
 msgid "Guild can not be undone: unknown reason (flag: %s)\n"
-msgstr "Pembuatan Guild: Error tidak diketahui %s\n"
+msgstr "Guild tidak bisa dibubarkan: alasan tidak diketahui (flag: %s)\n"
 
 #: ../Network/Receive.pm:5242
 msgid "Guild create successful.\n"
@@ -11372,19 +11212,18 @@ msgid "Map Change: %s (%s, %s)\n"
 msgstr "Berpindah Map : %s (%s, %s)\n"
 
 #: ../Network/Receive.pm:5785
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s are no longer: %s\n"
-msgstr "%2$s sekarang sedang bermain: %s\n"
+msgstr "%s tidak lagi memakai efek: %s\n"
 
 #: ../Network/Receive.pm:5785
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s is no longer: %s\n"
-msgstr "%s tidak lagi dibisukan\n"
+msgstr "%s tidak lagi memakai efek: %s\n"
 
 #: ../Network/Receive.pm:5869
-#, fuzzy
 msgid "Cancel Chat"
-msgstr "Cancel"
+msgstr "Batalkan Chat"
 
 #: ../Network/Receive.pm:5951
 msgid "That person is overweight; you cannot trade.\n"
@@ -11552,29 +11391,25 @@ msgid "Error setting party option\n"
 msgstr "Error setting option grup\n"
 
 #: ../Network/Receive.pm:6384
-#, fuzzy
 msgid "Party item set to Individual Take\n"
-msgstr "Pembagian EXP grup secara Masing-masing\n"
+msgstr "Pengambilan item party diatur ke Masing-masing\n"
 
 #: ../Network/Receive.pm:6386
-#, fuzzy
 msgid "Party item set to Even Share\n"
-msgstr "Pembagian EXP grup secara Rata\n"
+msgstr "Pengambilan item party diatur ke Dibagi Rata\n"
 
 #: ../Network/Receive.pm:6391
-#, fuzzy
 msgid "Party item division set to Individual Take\n"
-msgstr "Pembagian EXP grup secara Masing-masing\n"
+msgstr "Pembagian item party diatur ke Masing-masing\n"
 
 #: ../Network/Receive.pm:6393
-#, fuzzy
 msgid "Party item division set to Even Share\n"
-msgstr "Pembagian EXP grup secara Rata\n"
+msgstr "Pembagian item party diatur ke Dibagi Rata\n"
 
 #: ../Network/Receive.pm:6408
-#, fuzzy, perl-format
+#, perl-format
 msgid "New party leader: %s\n"
-msgstr "Total party player: %s \n"
+msgstr "Ketua party baru: %s\n"
 
 #: ../Network/Receive.pm:6425
 #, perl-format
@@ -11666,9 +11501,9 @@ msgid "Party member %s has picked up item %s.\n"
 msgstr "Anggota grup %s telah mengambil item %s.\n"
 
 #: ../Network/Receive.pm:6571 ../Network/Receive/Zero.pm:110
-#, fuzzy, perl-format
+#, perl-format
 msgid "Party Member: %s (%s)\n"
-msgstr "Anggota Grup: %s\n"
+msgstr "Anggota Party: %s (%s)\n"
 
 #: ../Network/Receive.pm:6707
 #, fuzzy
@@ -11733,30 +11568,27 @@ msgid "You have deleted the mail of ID %s.\n"
 msgstr "Anda telah mengakhiri Auction.\n"
 
 #: ../Network/Receive.pm:6858
-#, fuzzy
 msgid "Booking successfully created!\n"
-msgstr "%s berhasil menempa sebuah senjata!\n"
+msgstr "Booking berhasil dibuat!\n"
 
 #: ../Network/Receive.pm:6860
 msgid "You already got a reservation group active!\n"
-msgstr ""
+msgstr "Sudah ada grup booking yang aktif!\n"
 
 #: ../Network/Receive.pm:6862
 #, perl-format
 msgid "Unknown error in creating the group booking (Error %s)\n"
-msgstr ""
+msgstr "Error tidak diketahui saat membuat grup booking (Error %s)\n"
 
 #: ../Network/Receive.pm:6871
 msgid "Without results!\n"
-msgstr ""
+msgstr "Tidak ada hasil!\n"
 
 #: ../Network/Receive.pm:6875
-#, fuzzy
 msgid "-------------- Booking Search ---------------\n"
-msgstr "----------------- Item yang Di-Craft -----------------\n"
+msgstr "-------------- Pencarian Booking ------------\n"
 
 #: ../Network/Receive.pm:6879
-#, fuzzy
 msgid ""
 "Name: @<<<<<<<<<<<<<<<<<<<<<<<<\tIndex: @>>>>\n"
 "Created: @<<<<<<<<<<<<<<<<<<<<<\tLevel: @>>>\n"
@@ -11764,41 +11596,39 @@ msgid ""
 "Job: @<<<< @<<<< @<<<< @<<<< @<<<<\n"
 "---------------------------------------------"
 msgstr ""
-"-----------Info Account------------\n"
-"Account ID: @<<<<<<<<< @<<<<<<<<<<\n"
-"J.Kelamin:        @<<<<<<<<<<<<<<<<<<<<<\n"
-"Session ID: @<<<<<<<<< @<<<<<<<<<<\n"
-"            @<<<<<<<<< @<<<<<<<<<<\n"
-"-----------------------------------"
+"Nama: @<<<<<<<<<<<<<<<<<<<<<<<<\tIndex: @>>>>\n"
+"Dibuat:  @<<<<<<<<<<<<<<<<<<<<<\tLevel: @>>>\n"
+"MapID: @<<<<<\n"
+"Job: @<<<< @<<<< @<<<< @<<<< @<<<<\n"
+"---------------------------------------------"
 
 #: ../Network/Receive.pm:6894
-#, fuzzy
 msgid "Reserve deleted successfully!\n"
-msgstr "Mail berhasil dikirimkan.\n"
+msgstr "Booking berhasil dihapus!\n"
 
 #: ../Network/Receive.pm:6896
 msgid "You're not with a group booking active!\n"
-msgstr ""
+msgstr "Tidak ada grup booking yang aktif!\n"
 
 #: ../Network/Receive.pm:6898
 #, perl-format
 msgid "Unknown error in deletion of group booking (Error %s)\n"
-msgstr ""
+msgstr "Error tidak diketahui saat menghapus grup booking (Error %s)\n"
 
 #: ../Network/Receive.pm:6906
 #, perl-format
 msgid "%s has created a new group booking (index: %s)\n"
-msgstr ""
+msgstr "%s membuat grup booking baru (index: %s)\n"
 
 #: ../Network/Receive.pm:6913
 #, perl-format
 msgid "Reserve index of %s has changed its settings\n"
-msgstr ""
+msgstr "Pengaturan booking dengan index %s telah berubah\n"
 
 #: ../Network/Receive.pm:6920
 #, perl-format
 msgid "Deleted reserve group index %s\n"
-msgstr ""
+msgstr "Grup booking dengan index %s dihapus\n"
 
 #. Translation Comment: Guild Chat
 #: ../Network/Receive.pm:6974
@@ -11932,20 +11762,20 @@ msgstr "Anda kekurangan item %s untuk melakukan upgrade weapon.\n"
 
 #: ../Network/Receive.pm:7217
 msgid "Failed to open Purchasing Store.\n"
-msgstr ""
+msgstr "Gagal membuka toko pembelian.\n"
 
 #: ../Network/Receive.pm:7219
 msgid ""
 "The total weight of the item exceeds your weight limit. Please reconfigure.\n"
-msgstr ""
+msgstr "Total berat item melebihi batas berat. Harap atur ulang.\n"
 
 #: ../Network/Receive.pm:7221
 msgid "Shop information is incorrect and cannot be opened.\n"
-msgstr ""
+msgstr "Informasi toko salah sehingga toko tidak bisa dibuka.\n"
 
 #: ../Network/Receive.pm:7223
 msgid "Failed opening your buying store.\n"
-msgstr ""
+msgstr "Gagal membuka toko pembelian sendiri.\n"
 
 #: ../Network/Receive.pm:7231
 #, perl-format
@@ -12163,41 +11993,37 @@ msgstr "S&kills"
 #: ../Network/Receive.pm:7604
 #, perl-format
 msgid "Your buying store can buy %d items \n"
-msgstr ""
+msgstr "Toko pembelian ini bisa membeli %d item \n"
 
 #: ../Network/Receive.pm:7641
 msgid "Buying Shop opened!\n"
-msgstr ""
+msgstr "Toko pembelian dibuka!\n"
 
 #: ../Network/Receive.pm:7707
-#, fuzzy
 msgid " Buyer: "
-msgstr "List Quest"
+msgstr " Pembeli: "
 
 #: ../Network/Receive.pm:7708
-#, fuzzy
 msgid ""
 "#   Name                                      Type        Amount          "
 "Price\n"
 msgstr ""
-"%s\n"
-"#  Nama                                       Tipe           Jumlah       "
+"#   Nama                                      Tipe        Jumlah          "
 "Harga\n"
 
 #: ../Network/Receive.pm:7738
 #, perl-format
 msgid "Price limit: %s Zeny\n"
-msgstr ""
+msgstr "Batas harga: %s Zeny\n"
 
 #: ../Network/Receive.pm:7756
 #, perl-format
 msgid "You have sold %s. Amount: %s. Total zeny: %sz\n"
-msgstr ""
+msgstr "Berhasil menjual %s. Jumlah: %s. Total zeny: %sz\n"
 
 #: ../Network/Receive.pm:7762
-#, fuzzy
 msgid "The deal has failed.\n"
-msgstr "Penaksiran item gagal.\n"
+msgstr "Transaksi gagal.\n"
 
 #: ../Network/Receive.pm:7764
 #, perl-format
@@ -12205,31 +12031,30 @@ msgid ""
 "%s item could not be sold because you do not have the wanted amount of "
 "items.\n"
 msgstr ""
+"Item %s tidak bisa dijual karena jumlah yang dimiliki kurang dari yang "
+"diminta.\n"
 
 #: ../Network/Receive.pm:7766
-#, fuzzy
 msgid "Failed to deal because you have not enough Zeny.\n"
-msgstr "Anda tidak memiliki cukup Zeny.\n"
+msgstr "Transaksi gagal karena Zeny tidak cukup.\n"
 
 #: ../Network/Receive.pm:7768
 #, perl-format
 msgid "Unknown 'buying_store_fail' result: %s.\n"
-msgstr ""
+msgstr "Hasil 'buying_store_fail' tidak diketahui: %s.\n"
 
 #: ../Network/Receive.pm:7806
-#, fuzzy
 msgid "Failed to buying (insufficient zeny).\n"
-msgstr "Pembelian gagal (tidak cukup zeny).\n"
+msgstr "Gagal membeli (zeny tidak cukup).\n"
 
 #: ../Network/Receive.pm:7808
-#, fuzzy
 msgid "Buying up complete.\n"
 msgstr "Pembelian selesai.\n"
 
 #: ../Network/Receive.pm:7810
-#, fuzzy, perl-format
+#, perl-format
 msgid "Failed to buying (unknown error: %s).\n"
-msgstr "Permintaan Transaksi gagal (error yang tidak diketahui %s).\n"
+msgstr "Gagal membeli (error tidak diketahui: %s).\n"
 
 #: ../Network/Receive.pm:7834 ../Network/Receive.pm:7843
 #, perl-format
@@ -12242,14 +12067,14 @@ msgid "%s has got %s (from Unknown type %d).\n"
 msgstr "%s telah mendapatkan %s (dari Unknown type %d).\n"
 
 #: ../Network/Receive.pm:7866
-#, fuzzy, perl-format
+#, perl-format
 msgid "Inventory Item removed from favorite tab: %s\n"
-msgstr "Item Inventory Dipindahkan: %s (%d) x %d\n"
+msgstr "Item Inventory dikeluarkan dari tab favorit: %s\n"
 
 #: ../Network/Receive.pm:7868
-#, fuzzy, perl-format
+#, perl-format
 msgid "Inventory Item move to favorite tab: %s\n"
-msgstr "Item Inventory Dipindahkan: %s (%d) x %d\n"
+msgstr "Item Inventory dipindahkan ke tab favorit: %s\n"
 
 #: ../Network/Receive.pm:7875 ../Network/Receive/kRO/Sakexe_0.pm:1710
 #, perl-format
@@ -12262,14 +12087,14 @@ msgid "%s is not online\n"
 msgstr "%s sedang tidak online\n"
 
 #: ../Network/Receive.pm:7886 ../Network/Receive/kRO/Sakexe_0.pm:1721
-#, fuzzy, perl-format
+#, perl-format
 msgid "Player %s ignored your message\n"
-msgstr "Player mengacuhkan pesan anda\n"
+msgstr "Player %s mengabaikan pesan ini\n"
 
 #: ../Network/Receive.pm:7888 ../Network/Receive/kRO/Sakexe_0.pm:1723
-#, fuzzy, perl-format
+#, perl-format
 msgid "Player %s doesn't want to receive messages\n"
-msgstr "Player tidak mau menerima pesan apapun\n"
+msgstr "Player %s tidak ingin menerima pesan\n"
 
 #: ../Network/Receive.pm:7897
 #, fuzzy, perl-format
@@ -12389,14 +12214,12 @@ msgstr ""
 "sebanyak %s point.\n"
 
 #: ../Network/Receive.pm:8054
-#, fuzzy
 msgid "Auto disconnecting on EmptyArrow!\n"
-msgstr "Mengakhiri koneksi saat kehabisan %s!\n"
+msgstr "Disconnect otomatis karena arrow habis!\n"
 
 #: ../Network/Receive.pm:8055
-#, fuzzy
 msgid "*** Your Arrows is ended, auto disconnect! ***\n"
-msgstr "*** Anda meninggal, disconnect secara otomatis! ***\n"
+msgstr "*** Arrow sudah habis, disconnect otomatis! ***\n"
 
 #: ../Network/Receive.pm:8059
 msgid "Please equip arrow first.\n"
@@ -12726,9 +12549,9 @@ msgid "Stars"
 msgstr "Stars"
 
 #: ../Network/Receive.pm:8597
-#, fuzzy, perl-format
+#, perl-format
 msgid "Unknown (%d)"
-msgstr "Unknown #"
+msgstr "Tidak diketahui (%d)"
 
 #: ../Network/Receive.pm:8599
 #, perl-format
@@ -12835,21 +12658,23 @@ msgid ""
 "Unknown message_string: %s. Need to update the file msgstringtable.txt (from "
 "data.grf)\n"
 msgstr ""
+"message_string tidak diketahui: %s. File msgstringtable.txt perlu diperbarui "
+"(dari data.grf)\n"
 
 #: ../Network/Receive.pm:8784 ../Network/Receive.pm:8785
 #, perl-format
 msgid "Get MVP item %s\n"
-msgstr ""
+msgstr "Mendapat item MVP %s\n"
 
 #: ../Network/Receive.pm:8791 ../Network/Receive.pm:8792
 #, perl-format
 msgid "%s become MVP!\n"
-msgstr ""
+msgstr "%s menjadi MVP!\n"
 
 #: ../Network/Receive.pm:8797
 #, perl-format
 msgid "Congratulations, you are the MVP! Your reward is %s exp!\n"
-msgstr ""
+msgstr "Selamat, MVP berhasil diraih! Hadiahnya %s exp!\n"
 
 #: ../Network/Receive.pm:8807
 msgid "Unavailable Area To Teleport\n"
@@ -12870,9 +12695,8 @@ msgid "(From: %s) : %s\n"
 msgstr "(Dari: %s) : %s\n"
 
 #: ../Network/Receive.pm:8850
-#, fuzzy
 msgid "Auto disconnecting on PM!\n"
-msgstr "Disconnecting saat PM!\n"
+msgstr "Disconnect otomatis karena ada PM!\n"
 
 #: ../Network/Receive.pm:8851
 msgid "*** You were PM'd, auto disconnect! ***\n"
@@ -12998,9 +12822,9 @@ msgid "Blue Gem Needed"
 msgstr "Dibutuhkan Blue Gem"
 
 #: ../Network/Receive.pm:9251
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s Overweight"
-msgstr "Anda sedang kelebihan berat"
+msgstr "%s kelebihan berat"
 
 #: ../Network/Receive.pm:9252
 msgid "Requirement"
@@ -13008,16 +12832,16 @@ msgstr "Kebutuhan"
 
 #: ../Network/Receive.pm:9253
 msgid "Need this within the water"
-msgstr ""
+msgstr "Harus berada di dalam air"
 
 #: ../Network/Receive.pm:9254
 msgid "Full Amulet"
-msgstr ""
+msgstr "Amulet penuh"
 
 #: ../Network/Receive.pm:9255
 #, perl-format
 msgid "Must have at least %s of base XP"
-msgstr ""
+msgstr "Harus punya minimal %s base XP"
 
 #: ../Network/Receive.pm:9256
 msgid "Missing Required Item"
@@ -13029,7 +12853,7 @@ msgstr ""
 
 #: ../Network/Receive.pm:9258
 msgid "Location not allowed to create chatroom/market"
-msgstr ""
+msgstr "Lokasi ini tidak boleh untuk membuat ruang chat/toko"
 
 #: ../Network/Receive.pm:9259
 msgid "Need more bullet"
@@ -13041,9 +12865,9 @@ msgid "Unknown error"
 msgstr "Error yang tidak diketahui %s\n"
 
 #: ../Network/Receive.pm:9271
-#, fuzzy, perl-format
+#, perl-format
 msgid "Skill %s failed: %s (error number %s)\n"
-msgstr "Skill %s gagal (%s)\n"
+msgstr "Skill %s gagal: %s (nomor error %s)\n"
 
 #: ../Network/Receive.pm:9283
 #, fuzzy
@@ -13082,44 +12906,46 @@ msgid "Please start the Ragnarok Online client (%s)\n"
 msgstr "Silahkan menjalankan client Ragnarok Online (%s)\n"
 
 #: ../Network/XKore.pm:284
-#, fuzzy, perl-format
+#, perl-format
 msgid "Ragnarok Online client found, pid = %i\n"
-msgstr "client Ragnarok Online ditemukan\n"
+msgstr "Client Ragnarok Online ditemukan, pid = %i\n"
 
 #: ../Network/XKore.pm:291
 msgid ""
 "Found Ragnarok Online client(s), select one: (enter to rescan, quit to "
 "quit)\n"
 msgstr ""
+"Client Ragnarok Online ditemukan, pilih salah satu: (enter untuk memindai "
+"ulang, quit untuk keluar)\n"
 
 #: ../Network/XKore.pm:295
 #, perl-format
 msgid "[%i] pid = %i (%s)\n"
-msgstr ""
+msgstr "[%i] pid = %i (%s)\n"
 
 #: ../Network/XKore.pm:307
-#, fuzzy, perl-format
+#, perl-format
 msgid "Please enter a number between 0 and %i\n"
-msgstr "Silahkan masukkan password character yang baru:\n"
+msgstr "Harap masukkan angka antara 0 dan %i\n"
 
 #: ../Network/XKore.pm:311
 #, perl-format
 msgid "Selected pid = %i\n"
-msgstr ""
+msgstr "pid yang dipilih = %i\n"
 
 #: ../Network/XKore.pm:333
 msgid "You can login with the Ragnarok Online client now.\n"
 msgstr "Anda dapat login dengan client Ragnarok Online sekarang.\n"
 
 #: ../Network/XKore.pm:358
-#, fuzzy, perl-format
+#, perl-format
 msgid "Cannot find %s. Please check your installation."
-msgstr "Tidak dapat menemukanNetRedirect.dll. Silahkan periksa instalasi anda."
+msgstr "Tidak bisa menemukan %s. Harap periksa instalasi."
 
 #: ../Network/XKore.pm:364
-#, fuzzy, perl-format
+#, perl-format
 msgid "Unable to inject %s"
-msgstr "tidak dapat menulis di %s\n"
+msgstr "Tidak bisa melakukan inject %s"
 
 #: ../Network/XKore.pm:379
 msgid "Waiting for the Ragnarok Online client to connect to X-Kore..."
@@ -13375,26 +13201,25 @@ msgstr "Diijinkan menggunakan %s (%d), level %d\n"
 
 #: ../Network/Receive/ServerType0.pm:1596
 #: ../Network/Receive/kRO/Sakexe_0.pm:1583
-#, fuzzy, perl-format
+#, perl-format
 msgid "Monster %s (%d) changed to %s\n"
-msgstr "%s berubah profesi jadi: %s\n"
+msgstr "Monster %s (%d) berubah menjadi %s\n"
 
 #: ../Network/Receive/ServerType0.pm:1604
 #: ../Network/Receive/kRO/Sakexe_0.pm:1594
-#, fuzzy
 msgid "You can sell:\n"
-msgstr "Anda dapat menjual %s item!\n"
+msgstr "Yang bisa dijual:\n"
 
 #: ../Network/Receive/ServerType0.pm:1609
 #: ../Network/Receive/kRO/Sakexe_0.pm:1599
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s x %s for %sz each. \n"
-msgstr "%s %s dalam keadaan %s.\n"
+msgstr "%s x %s seharga %sz per buah. \n"
 
 #: ../Network/Receive/ServerType0.pm:1618
 #: ../Network/Receive/kRO/Sakexe_0.pm:1608
 msgid "Ready to start selling items\n"
-msgstr ""
+msgstr "Siap untuk mulai menjual item\n"
 
 #: ../Network/Receive/ServerType0.pm:1733
 #: ../Network/Receive/kRO/Sakexe_0.pm:1731
@@ -13452,14 +13277,13 @@ msgid "Your Accuracy and Flee Rate will stay increased for the next minute.\n"
 msgstr "Akurasi dan penghindaran meningkat selama 1 menit.\n"
 
 #: ../Network/Receive/ServerType0.pm:2104
-#, fuzzy
 msgid "---------Equipment List--------\n"
-msgstr "---------List Identifikasi--------\n"
+msgstr "--------Daftar Equipment-------\n"
 
 #: ../Network/Receive/ServerType0.pm:2105
-#, fuzzy, perl-format
+#, perl-format
 msgid "Name: %s\n"
-msgstr "Pesan: %s\n"
+msgstr "Nama: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2134
 #: ../Network/Receive/kRO/Sakexe_0.pm:2071
@@ -13486,19 +13310,19 @@ msgid "%s successfully refined a weapon!\n"
 msgstr "%s berhasil menempa sebuah senjata!\n"
 
 #: ../Network/Receive/ServerType0.pm:2144
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s successfully created a potion!\n"
-msgstr "%s berhasil menempa sebuah senjata!\n"
+msgstr "%s berhasil membuat potion!\n"
 
 #: ../Network/Receive/ServerType0.pm:2146
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s failed to create a potion!\n"
-msgstr "%s gagal untuk menempa sebuah senjata!\n"
+msgstr "%s gagal membuat potion!\n"
 
 #: ../Network/Receive/ServerType0.pm:2148
 #, perl-format
 msgid "%s unknown unit_levelup effect (%d)\n"
-msgstr ""
+msgstr "%s: efek unit_levelup tidak diketahui (%d)\n"
 
 #: ../Network/Receive/ServerType0.pm:2159
 #: ../Network/Receive/kRO/Sakexe_0.pm:2090
@@ -13563,7 +13387,7 @@ msgstr "Anda Kehilangan %s zeny.\n"
 #: ../Network/Receive/ServerType0.pm:2239
 #: ../Network/Receive/ServerType0.pm:2279
 msgid "=========================== Server Infos ===========================\n"
-msgstr ""
+msgstr "=========================== Info Server ============================\n"
 
 #: ../Network/Receive/ServerType0.pm:2240
 #: ../Network/Receive/ServerType0.pm:2280
@@ -13673,9 +13497,9 @@ msgid "Now playing: %s\n"
 msgstr "Jumlah yang bermain: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2450
-#, fuzzy, perl-format
+#, perl-format
 msgid "Guild member added: %s\n"
-msgstr "Anggota Guild %s telah masuk.\n"
+msgstr "Anggota guild ditambahkan: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2494
 #, fuzzy, perl-format
@@ -13707,13 +13531,12 @@ msgstr ""
 "-----------------------------------"
 
 #: ../Network/Receive/ServerType17.pm:66
-#, fuzzy
 msgid ""
 "---------------------- Servers -----------------------\n"
 "#   Name                  Users  IP              Port\n"
 msgstr ""
-"--------- Server ----------\n"
-"#   Nama                  Pemain  IP              Port\n"
+"----------------------- Server -----------------------\n"
+"#   Nama                  User   IP              Port\n"
 
 #: ../Network/Receive/kRO/Sakexe_0.pm:1773
 msgid "Unknown buff from Gospel: "
@@ -13840,9 +13663,9 @@ msgid "No LOS from %s (%s,%s) to Portal at (%s,%s).\n"
 msgstr "Tidak ada LOS dari %s (%s,%s) ke Portal di (%s,%s).\n"
 
 #: ../Task/Route.pm:232
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s reached the destination.\n"
-msgstr "Tujuan %s telah sampai.\n"
+msgstr "%s sampai di tujuan.\n"
 
 #: ../Task/Route.pm:270
 msgid " Teleporting to unstuck."
@@ -13891,9 +13714,9 @@ msgid "%s: Type 'cashbuy' to start buying\n"
 msgstr ""
 
 #: ../Task/TalkNPC.pm:323
-#, fuzzy, perl-format
+#, perl-format
 msgid "Could not find an NPC with id (%d)."
-msgstr "Tidak dapat menemukan NPC pada lokasi (%d,%d)."
+msgstr "Tidak bisa menemukan NPC dengan id (%d)."
 
 #: ../Task/TalkNPC.pm:326
 #, perl-format
@@ -13905,13 +13728,13 @@ msgid "The NPC did not respond."
 msgstr "NPC tidak merespon."
 
 #: ../Task/TalkNPC.pm:485
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "According to the given NPC instructions, a menu item matching '%s' must now "
 "be selected, but no such menu item exists."
 msgstr ""
-"Didasarkan dari instruksi NPC yang diberikan, menu item %d sekarang sudah "
-"dipilih, tetapi hanya ada %d menu items."
+"Menurut instruksi NPC yang diberikan, pilihan menu yang cocok dengan '%s' "
+"harus dipilih sekarang, tetapi pilihan menu itu tidak ada."
 
 #: ../Task/TalkNPC.pm:506
 #, perl-format
@@ -13958,9 +13781,9 @@ msgid ""
 msgstr ""
 
 #: ../Task/TalkNPC.pm:599
-#, fuzzy, perl-format
+#, perl-format
 msgid "Shop item %s not found.\n"
-msgstr "Shop item %d tidak ditemukan."
+msgstr "Item toko %s tidak ditemukan.\n"
 
 #: ../Task/TalkNPC.pm:630
 #, perl-format
@@ -14054,6 +13877,123 @@ msgstr ""
 msgid "File [%s] does not exist."
 msgstr "Player %s tidak ada.\n"
 
+#, perl-format
+msgid "Invalid avoidGM_namePattern '%s', using the default pattern\n"
+msgstr "avoidGM_namePattern '%s' tidak valid, memakai pola bawaan\n"
+
+msgid "Coordinate lockmap is used; randomWalk disabled\n"
+msgstr "Koordinat lockMap digunakan; randomWalk dinonaktifkan\n"
+
+msgid ""
+"Invalid coordinates specified for randomWalk (coordinates are unwalkable); "
+"randomWalk disabled\n"
+msgstr ""
+"Koordinat yang dispesifikasikan untuk randomWalk salah(Koordinat tidak dapat "
+"dijalani); randomWalk dinonaktifkan\n"
+
+#, perl-format
+msgid "Found my master - %s\n"
+msgstr "Menemukan master - %s\n"
+
+msgid "Found my master!\n"
+msgstr "Menemukan master!\n"
+
+msgid "Master died. I'll wait here.\n"
+msgstr "Master meninggal. Saya akan menunggu disini .\n"
+
+msgid "I lost my master\n"
+msgstr "Saya kehilangan master\n"
+
+msgid "Trying to get him back\n"
+msgstr "mecoba untuk mendapatkan dia kembali\n"
+
+msgid "My master disconnected\n"
+msgstr "Master telah disconnect\n"
+
+msgid "My master teleported\n"
+msgstr "Master telah teleport\n"
+
+msgid "Trying to find lost master\n"
+msgstr "Mencoba untuk menemukan master yang hilang\n"
+
+msgid "Don't know what happened to Master\n"
+msgstr "Tidak tahu apa yang terjadi pada Master\n"
+
+msgid "Couldn't find master, giving up\n"
+msgstr "Tidak dapat menemukan master, menyerah\n"
+
+#, perl-format
+msgid "My master warped at (%s, %s) - moving to warp point\n"
+msgstr "Master warp ke (%s, %s) - berjalan ke warp point\n"
+
+#, perl-format
+msgid "Gathering: %s (%s)\n"
+msgstr "Mengumpulkan: %s (%s)\n"
+
+#, perl-format
+msgid "Failed to gather %s (%s) : Lost target\n"
+msgstr "Gagal untuk mengumpulkan %s (%s) : Kehilangan target\n"
+
+#, perl-format
+msgid "Failed to gather %s (%s) : Timeout\n"
+msgstr "gagal untuk mengumpulkan %s (%s) : Timeout\n"
+
+msgid "Teleporting to avoid all players\n"
+msgstr "Melakukan Teleport untuk menghindari semua player\n"
+
+msgid "Teleporting due to insufficient HP/SP or too many aggressives\n"
+msgstr ""
+"Melakukan Teleport dikarenakan tidak cukup HP/SP atau terlalu banyak "
+"aggressive\n"
+
+#, perl-format
+msgid "Teleporting to avoid %s\n"
+msgstr "Melakukan Teleport untuk menghindari %s\n"
+
+#, perl-format
+msgid "Teleporting due to monster being too close %s\n"
+msgstr "Melakukan Teleport dikarenakan jarak monster terlalu dekat %s\n"
+
+msgid "Teleporting due to idle\n"
+msgstr "Melakukan Teleport dikarenakan diam(tidak bergerak)\n"
+
+msgid "Teleporting to avoid portal\n"
+msgstr "Melakukan Teleport untuk menghindari portal\n"
+
+msgid "Respawning to save point.\n"
+msgstr "Spawn kembali ke simpan posisi.\n"
+
+msgid "** Respawning to save point.\n"
+msgstr "**Spawn kembali ke simpan posisi.\n"
+
+#, perl-format
+msgid "Disconnecting for 30 secs to avoid %s\n"
+msgstr "Disconnecting selama 30 detik untuk menghindari %s\n"
+
+#, perl-format
+msgid "Disconnecting for %s secs to avoid %s\n"
+msgstr "Disconnect selama %s detik untuk menghindari %s\n"
+
+msgid "Auto disconnecting on Player!\n"
+msgstr "Disconnect otomatis karena ada player!\n"
+
+msgid "*** Nearby is another player, auto disconnect! ***\n"
+msgstr "*** Ada player lain di sekitar, disconnect otomatis! ***\n"
+
+msgid "Pet hunger reaches the return value.\n"
+msgstr "Rasa lapar pet mencapai batas untuk dikembalikan.\n"
+
+msgid "Pet hunger reaches the feed value.\n"
+msgstr "Rasa lapar pet mencapai batas untuk diberi makan.\n"
+
+#, perl-format
+msgid "Inventory Item '%s' does not exist.\n"
+msgstr "Item Inventory '%s' tidak ada.\n"
+
+#, perl-format
+msgid "%s tried too long to move"
+msgstr "%s terlalu lama mencoba bergerak"
+
 #, fuzzy
 #~ msgid "================================\n"
 #~ msgstr ""
@@ -14081,10 +14021,6 @@ msgstr "Player %s tidak ada.\n"
 
 #~ msgid "You lost %s!\n"
 #~ msgstr "Anda Kehilangan %s!.\n"
-
-#, fuzzy
-#~ msgid "%s tried too long to move"
-#~ msgstr "%s tidak lagi dibisukan."
 
 #~ msgid ""
 #~ "------------- Character List -------------\n"
@@ -14269,95 +14205,8 @@ msgstr "Player %s tidak ada.\n"
 #~ "Error pada function 'party leave' (Meninggalkan Grup)\n"
 #~ "Tidak dapat meninggalkan grup - anda tidak berada dalam sebuah grup.\n"
 
-#~ msgid ""
-#~ "Invalid coordinates specified for randomWalk (coordinates are "
-#~ "unwalkable); randomWalk disabled\n"
-#~ msgstr ""
-#~ "Koordinat yang dispesifikasikan untuk randomWalk salah(Koordinat tidak "
-#~ "dapat dijalani); randomWalk dinonaktifkan\n"
-
-#~ msgid "Found my master - %s\n"
-#~ msgstr "Menemukan master - %s\n"
-
-#~ msgid "Found my master!\n"
-#~ msgstr "Menemukan master!\n"
-
-#~ msgid "Master died. I'll wait here.\n"
-#~ msgstr "Master meninggal. Saya akan menunggu disini .\n"
-
-#~ msgid "I lost my master\n"
-#~ msgstr "Saya kehilangan master\n"
-
-#~ msgid "Trying to get him back\n"
-#~ msgstr "mecoba untuk mendapatkan dia kembali\n"
-
-#~ msgid "My master disconnected\n"
-#~ msgstr "Master telah disconnect\n"
-
-#~ msgid "My master teleported\n"
-#~ msgstr "Master telah teleport\n"
-
-#~ msgid "Trying to find lost master\n"
-#~ msgstr "Mencoba untuk menemukan master yang hilang\n"
-
-#~ msgid "Don't know what happened to Master\n"
-#~ msgstr "Tidak tahu apa yang terjadi pada Master\n"
-
-#~ msgid "Couldn't find master, giving up\n"
-#~ msgstr "Tidak dapat menemukan master, menyerah\n"
-
-#~ msgid "My master warped at (%s, %s) - moving to warp point\n"
-#~ msgstr "Master warp ke (%s, %s) - berjalan ke warp point\n"
-
-#~ msgid "Gathering: %s (%s)\n"
-#~ msgstr "Mengumpulkan: %s (%s)\n"
-
-#~ msgid "Failed to gather %s (%s) : Lost target\n"
-#~ msgstr "Gagal untuk mengumpulkan %s (%s) : Kehilangan target\n"
-
 #~ msgid "Failed to gather %s (%s) : No looting!\n"
 #~ msgstr "Gagal untuk mengumpulkan %s (%s) : Tidak memungut!\n"
-
-#~ msgid "Failed to gather %s (%s) : Timeout\n"
-#~ msgstr "gagal untuk mengumpulkan %s (%s) : Timeout\n"
-
-#~ msgid "Teleporting to avoid all players\n"
-#~ msgstr "Melakukan Teleport untuk menghindari semua player\n"
-
-#~ msgid "Teleporting due to insufficient HP/SP or too many aggressives\n"
-#~ msgstr ""
-#~ "Melakukan Teleport dikarenakan tidak cukup HP/SP atau terlalu banyak "
-#~ "aggressive\n"
-
-#~ msgid "Teleporting to avoid %s\n"
-#~ msgstr "Melakukan Teleport untuk menghindari %s\n"
-
-#~ msgid "Teleporting due to monster being too close %s\n"
-#~ msgstr "Melakukan Teleport dikarenakan jarak monster terlalu dekat %s\n"
-
-#~ msgid "Teleporting due to idle\n"
-#~ msgstr "Melakukan Teleport dikarenakan diam(tidak bergerak)\n"
-
-#~ msgid "Teleporting to avoid portal\n"
-#~ msgstr "Melakukan Teleport untuk menghindari portal\n"
-
-#~ msgid "** Respawning to save point.\n"
-#~ msgstr "**Spawn kembali ke simpan posisi.\n"
-
-#~ msgid "Disconnecting for 30 secs to avoid %s\n"
-#~ msgstr "Disconnecting selama 30 detik untuk menghindari %s\n"
-
-#, fuzzy
-#~ msgid "Disconnecting for %s secs to avoid %s\n"
-#~ msgstr "Disconnecting selama 30 detik untuk menghindari %s\n"
-
-#, fuzzy
-#~ msgid "Auto disconnecting on Player!\n"
-#~ msgstr "Disconnecting saat PM!\n"
-
-#, fuzzy
-#~ msgid "*** Nearby is another player, auto disconnect! ***\n"
-#~ msgstr "*** Anda meninggal, disconnect secara otomatis! ***\n"
 
 #~ msgid "%s: Auto-continuing talking\n"
 #~ msgstr "%s: Secara otomatis melanjutkan pembicaraan\n"
