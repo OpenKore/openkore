@@ -4791,6 +4791,7 @@ sub progress_bar {
 	my($self, $args) = @_;
 	message TF("Progress bar loading (time: %d).\n", $args->{time}), 'info';
 	$char->{progress_bar} = 1;
+	$ai_v{'npc_talk'}{'time'} += $args->{time};
 	$taskManager->add(
 		new Task::Chained(tasks => [new Task::Wait(seconds => $args->{time}),
 		new Task::Function(function => sub {
