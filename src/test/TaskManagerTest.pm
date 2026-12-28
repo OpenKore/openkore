@@ -14,6 +14,7 @@ sub start {
 	testImmediateStop();
 	testDeferredStop();
 	testMisc();
+	testFinishedTaskIsForgotten();
 }
 
 # Test a case in which task mutexes are static (do not change during the task's life time).
@@ -215,6 +216,18 @@ sub testMisc {
 
 	$taskA = createTask(name => "A");
 	my $taskB = createTask(name => "B");
+}
+
+# The callback IDs of a finished task must not stay in the task manager.
+sub testFinishedTaskIsForgotten {
+	my $tm = new TaskManager();
+	for (1..3) {
+		my $task = createTask(name => "Finished $_");
+		$tm->add($task);
+		$task->markDone();
+		$tm->iterate();
+	}
+	is(scalar(keys %{$tm->{events}}), 0, "Nothing is kept of finished tasks");
 }
 
 ##########################
