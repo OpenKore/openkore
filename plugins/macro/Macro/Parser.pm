@@ -14,7 +14,7 @@ use List::Util qw(max min sum);
 use Log qw(message warning error);
 use Text::Balanced qw/extract_bracketed/;
 use Macro::Data;
-use Macro::Utilities qw(refreshGlobal getnpcID getItemIDs getItemPrice getStorageIDs getInventoryIDs
+use Macro::Utilities qw(refreshGlobal getnpcID getItemIDs getItemPrice getStorageIDs getInventoryIDs getCartIDs
 	getPlayerID getMonsterID getVenderID getRandom getRandomRange getInventoryAmount getCartAmount getShopAmount
 	getStorageAmount getVendAmount getConfig getWord q4rx q4rx2 getArgFromList getListLenght);
 
@@ -302,8 +302,8 @@ sub parseCmd {
 		my $randomized = 0;
 
 		if ($kw eq 'npc')           {$ret = getnpcID($arg)}
-		elsif ($kw eq 'cart')       {($ret) = getItemIDs($arg, $char->cart->getItems)}
-		elsif ($kw eq 'Cart')       {$ret = join ',', getItemIDs($arg, $char->cart->getItems)}
+		elsif ($kw eq 'cart')       {($ret) = getCartIDs($arg)}
+		elsif ($kw eq 'Cart')       {$ret = join ',', getCartIDs($arg)}
 		elsif ($kw eq 'inventory')  {($ret) = getInventoryIDs($arg)}
 		elsif ($kw eq 'Inventory')  {$ret = join ',', getInventoryIDs($arg)}
 		elsif ($kw eq 'store')      {($ret) = getItemIDs($arg, $storeList->getItems)}
