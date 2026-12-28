@@ -1745,7 +1745,8 @@ sub processAutoStorage {
 					if ($control->{storage} == 2 && $item->{amount} > $control->{keep}) {
 						if ($args->{cartLastIndex} eq $item->{ID} &&
 						    timeOut($timeout{'ai_storageAuto_giveup'})) {
-							return;
+							error TF("Unable to store %s.\n", $item->{name});
+							next;
 						} elsif ($args->{cartLastIndex} ne $item->{ID}) {
 							$timeout{ai_storageAuto_giveup}{time} = time;
 						}
