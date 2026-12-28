@@ -23,6 +23,7 @@ BEGIN {
 for (@ARGV || qw(
 	VariableTest
 	AutomacroTest
+	ScriptTest
 )) {
 	subtest $_ => sub {
 		require_ok($_) or BAIL_OUT("cannot load $_");

@@ -43,5 +43,6 @@ package AutomacroTest::Field;
 
 sub new { bless \$_[1] }
 sub name { ${$_[0]} }
+sub baseName { ${$_[0]} }
 
 1;
