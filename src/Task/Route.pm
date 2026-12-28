@@ -455,7 +455,7 @@ sub iterate {
 			while (@cells) {
 				$index = int(rand(@cells));
 				my $cell = $cells[$index];
-				next if ((!$field->isWalkable($cell->{x}, $cell->{y})) || ($field->isCellOccupied($cell)));
+				next if ((!$field->isWalkable($cell->{x}, $cell->{y})) || (isCellOccupied($cell, $self->{actor})));
 				
 				$walk_pos = $cell;
 				last;
