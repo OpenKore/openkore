@@ -17,6 +17,7 @@ my @tests = qw(
 	CallbackListTest ObjectListTest ActorListTest WhirlpoolTest RijndaelTest
 	SetTest SkillTest InventoryListTest
 	ItemsTest
+	AutoSwitchTest
 	HandConditionsTest
 	CastConditionsTest
 	AttackSkillDeferTest
