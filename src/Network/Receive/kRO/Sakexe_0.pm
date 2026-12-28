@@ -1106,6 +1106,8 @@ sub guild_chat {
 sub inventory_items_nonstackable {
 	my ($self, $args) = @_;
 	return unless changeToInGameState();
+	$self->{packet_lut}{inventory_items_nonstackable} = $args->{switch};
+	$char->{xkore2_inventory_nonstackable_packet} = $args->{RAW_MSG};
 
 	$self->_items_list({
 		class => 'Actor::Item',
@@ -1233,6 +1235,11 @@ sub private_message_sent {
 
 sub map_property {
 	my ($self, $args) = @_;
+	$field->{map_property} = {
+		switch     => $args->{switch},
+		type       => $args->{type},
+		info_table => $args->{info_table},
+	} if $field;
 
 	$char->setStatus(@$_) for map {[$_->[1], $args->{type} == $_->[0]]}
 	grep { $args->{type} == $_->[0] || $char->{statuses}{$_->[1]} }
@@ -1257,6 +1264,10 @@ sub map_property {
 
 sub map_property2 {
 	my ($self, $args) = @_;
+	$field->{map_property} = {
+		switch => $args->{switch},
+		type   => $args->{type},
+	} if $field;
 
 	$char->setStatus(@$_) for map {[$_->[1], $args->{type} == $_->[0]]}
 	grep { $args->{type} == $_->[0] || $char->{statuses}{$_->[1]} }
