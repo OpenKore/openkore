@@ -3166,7 +3166,15 @@ sub homunculus_info {
 			$char->{homunculus_info}{dead} = 0;
 		}
 
-		$char->{homunculus} = Actor::get($args->{ID}) if ($char->{homunculus}{ID} ne $args->{ID});
+		if ($char->{homunculus}{ID} ne $args->{ID}) {
+			my $actor = Actor::get($args->{ID});
+			if ($actor->isa('Actor::Unknown')) {
+				# It is not on the screen: it is dead, or its appearance comes later.
+				$actor = new Actor::Slave::Homunculus();
+				$actor->{ID} = $args->{ID};
+			}
+			$char->{homunculus} = $actor;
+		}
 		$char->{homunculus}{map} = $field->baseName if $field;
 		unless ($char->{slaves}{$char->{homunculus}{ID}}) {
 			if ($char->{homunculus}->isa('AI::Slave::Homunculus')) {
