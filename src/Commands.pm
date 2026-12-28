@@ -3900,7 +3900,7 @@ sub cmdIhist {
 		error T("Syntax Error in function 'ihist' (Show Item History)\n" .
 			"Usage: ihist [<number of entries #>]\n");
 
-	} elsif (open(ITEM, "<", $Settings::item_log_file)) {
+	} elsif (open(ITEM, "<:utf8", $Settings::item_log_file)) {
 		my @item = <ITEM>;
 		close(ITEM);
 		my $msg = center(T(" Item History "), 79, '-') ."\n";
