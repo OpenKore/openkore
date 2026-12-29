@@ -12,6 +12,9 @@ use Cwd qw(abs_path);
 if ($^O ne 'MSWin32') {
 	plan skip_all => 'Windows console lifecycle test';
 }
+if (!eval { require Win32::Console; require Win32::Process; 1 }) {
+	plan skip_all => 'Win32::Console and Win32::Process are required';
+}
 
 if (@ARGV && $ARGV[0] eq '--child') {
 	my $dir = $ARGV[1];
