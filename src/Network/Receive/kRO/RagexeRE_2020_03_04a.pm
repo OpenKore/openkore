@@ -37,6 +37,7 @@ sub new {
 	$self->{npc_store_info_pack} = "V V C V";
 	$self->{cash_dealer_item_pack} = "V2 C V";
 	$self->{vender_items_list_item_pack} = 'V v2 C V C3 a16 a25 V v';
+	$self->{vender_items_list_item_pack_self} = 'V v2 C V C3 a16 a25';
 
 	return $self;
 }
