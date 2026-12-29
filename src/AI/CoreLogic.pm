@@ -3386,8 +3386,7 @@ sub processAutoEquip {
 		my %eq_list;
 
 		for (my $i = 0; exists $config{"equipAuto_$i"}; $i++) {
-			if ((!$config{"equipAuto_${i}_weight"} || $char->{percent_weight} >= $config{"equipAuto_$i" . "_weight"})
-			 && (!$config{"equipAuto_${i}_whileSitting"} || ($config{"equipAuto_${i}_whileSitting"} && $char->{sitting}))
+			if ((!$config{"equipAuto_${i}_whileSitting"} || ($config{"equipAuto_${i}_whileSitting"} && $char->{sitting}))
 			 && (!$config{"equipAuto_${i}_target"} || (defined $monster && existsInList($config{"equipAuto_$i" . "_target"}, $monster->{name})))
 			 && (!$monster || (defined $monster && checkMonsterCondition("equipAuto_${i}_target", $monster)))
 			 && checkSelfCondition("equipAuto_$i")
