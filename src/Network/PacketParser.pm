@@ -26,30 +26,17 @@ use Carp::Assert;
 use Scalar::Util;
 use Time::HiRes qw(time);
 
-use Globals;
-#use Settings;
-use Log qw(message warning error debug);
-#use FileParsers;
-use I18N qw(bytesToString stringToBytes);
-use Interface;
-use Network;
-use Network::MessageTokenizer;
-use Misc;
-use Plugins;
-use Utils;
-use Utils::Exceptions;
-use Utils::Benchmark;
-use Utils::Crypton;
-use Translation;
-
-our @EXPORT = qw(
-	ACTION_ATTACK ACTION_ITEMPICKUP ACTION_SIT ACTION_STAND
-	ACTION_ATTACK_NOMOTION ACTION_SPLASH ACTION_SKILL ACTION_ATTACK_REPEAT
-	ACTION_ATTACK_MULTIPLE ACTION_ATTACK_MULTIPLE_NOMOTION
-	ACTION_ATTACK_CRITICAL ACTION_ATTACK_LUCKY ACTION_TOUCHSKILL
-	STATUS_STR STATUS_AGI STATUS_VIT STATUS_INT STATUS_DEX STATUS_LUK
-	STATUS_POW STATUS_STA STATUS_WIS STATUS_SPL STATUS_CON STATUS_CRT
-);
+our @EXPORT;
+BEGIN {
+	@EXPORT = qw(
+		ACTION_ATTACK ACTION_ITEMPICKUP ACTION_SIT ACTION_STAND
+		ACTION_ATTACK_NOMOTION ACTION_SPLASH ACTION_SKILL ACTION_ATTACK_REPEAT
+		ACTION_ATTACK_MULTIPLE ACTION_ATTACK_MULTIPLE_NOMOTION
+		ACTION_ATTACK_CRITICAL ACTION_ATTACK_LUCKY ACTION_TOUCHSKILL
+		STATUS_STR STATUS_AGI STATUS_VIT STATUS_INT STATUS_DEX STATUS_LUK
+		STATUS_POW STATUS_STA STATUS_WIS STATUS_SPL STATUS_CON STATUS_CRT
+	);
+}
 
 ### CATEGORY: Ragnarok Online constants
 
@@ -80,6 +67,22 @@ use constant {
 	STATUS_CON => 0xdf,
 	STATUS_CRT => 0xe0,
 };
+
+use Globals;
+#use Settings;
+use Log qw(message warning error debug);
+#use FileParsers;
+use I18N qw(bytesToString stringToBytes);
+use Interface;
+use Network;
+use Network::MessageTokenizer;
+use Misc;
+use Plugins;
+use Utils;
+use Utils::Exceptions;
+use Utils::Benchmark;
+use Utils::Crypton;
+use Translation;
 
 ### CATEGORY: Hash members
 
