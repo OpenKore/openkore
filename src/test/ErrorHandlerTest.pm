@@ -3,7 +3,8 @@ package ErrorHandlerTest;
 use strict;
 use warnings;
 
-use Cwd qw(getcwd);
+use Cwd qw(abs_path getcwd);
+use File::Basename qw(dirname);
 use File::Spec;
 use File::Temp qw(tempdir);
 use Test::More;
@@ -170,8 +171,7 @@ END_STUB
 		delete $ENV{INTERPRETER};
 		delete $ENV{BUILDING_WX};
 
-		my $start_pl = File::Spec->catfile($orig_cwd, '..', '..', 'start.pl');
-		$start_pl = File::Spec->catfile($orig_cwd, 'start.pl') unless -f $start_pl;
+		my $start_pl = File::Spec->catfile(dirname(abs_path(__FILE__)), '..', '..', 'start.pl');
 		my $rc = system($^X, $start_pl, '!', $stub, $out_file);
 		is($rc, 0, 'start.pl exited cleanly');
 		my $out = -f $out_file ? _slurp($out_file) : '';

@@ -3,6 +3,9 @@ package FieldTest;
 use strict;
 
 use Test::More;
+use Cwd qw(abs_path);
+use File::Basename qw(dirname);
+use File::Spec;
 use List::MoreUtils qw(mesh);
 use Field;
 use FileParsers;
@@ -13,12 +16,16 @@ use Task::CalcMapRoute;
 sub start {
 	print "### Starting FieldTest\n";
 	
-	($Settings::fields_folder) = grep -d, qw(../../../../fieldpack/trunk/fields ../../fields);
+	my $test_dir = dirname(abs_path(__FILE__));
+	($Settings::fields_folder) = grep -d, (
+		File::Spec->catdir($test_dir, '..', '..', '..', '..', 'fieldpack', 'trunk', 'fields'),
+		File::Spec->catdir($test_dir, '..', '..', 'fields'),
+	);
 	
-	parseROLUT('resnametable.txt', \%mapAlias_lut, 1, ".gat");
-	parseROLUT('maps.txt', \%maps_lut);
-	parseROLUT('cities.txt', \%cities_lut);
-	parsePortals('portals.txt', \%portals_lut);
+	parseROLUT(File::Spec->catfile($test_dir, 'resnametable.txt'), \%mapAlias_lut, 1, ".gat");
+	parseROLUT(File::Spec->catfile($test_dir, 'maps.txt'), \%maps_lut);
+	parseROLUT(File::Spec->catfile($test_dir, 'cities.txt'), \%cities_lut);
+	parsePortals(File::Spec->catfile($test_dir, 'portals.txt'), \%portals_lut);
 	{ local *Misc::writePortalsLOS = sub {} and compilePortals }
 	
 	for (new Field(name => 'prontera')) {

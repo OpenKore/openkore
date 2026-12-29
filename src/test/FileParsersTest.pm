@@ -3,6 +3,10 @@ package FileParsersTest;
 use strict;
 
 use Test::More;
+use Cwd qw(abs_path);
+use File::Basename qw(dirname);
+use File::Spec;
+use List::MoreUtils;
 use FileParsers;
 use Globals;
 use Misc;
@@ -12,6 +16,8 @@ use File::Temp qw(tempfile);
 use constant NOT_CONFIGURED_ITEM => 'Random Item';
 
 sub start {
+	my $test_dir = dirname(abs_path(__FILE__));
+	my $data_dir = File::Spec->catdir($test_dir, 'data');
 	subtest 'FileParsers' => sub { SKIP: {
 		binmode STDOUT, ':utf8';
 		binmode STDERR, ':utf8';
@@ -37,12 +43,12 @@ sub start {
 
 		subtest 'tables' => sub {
 			for ('items.txt') {
-				parseROLUT($_, \%items_lut);
+				parseROLUT(File::Spec->catfile($test_dir, $_), \%items_lut);
 				is_deeply(\%items_lut, $items, 'items.txt');
 			}
 
 			for ('itemslotcounttable.txt') {
-				parseROLUT($_, \%itemSlotCount_lut);
+				parseROLUT(File::Spec->catfile($test_dir, $_), \%itemSlotCount_lut);
 				is_deeply(\%itemSlotCount_lut, $itemSlotCount, $_);
 			}
 			done_testing();
@@ -102,7 +108,7 @@ sub start {
 		my @item_names_part = map {[map {$item_names{$_}} @$_]} List::MoreUtils::part {$_ == 1208} keys %item_names;
 
 		subtest 'items_control.txt' => sub {
-			parseItemsControl('items_control.txt', \%items_control);
+			parseItemsControl(File::Spec->catfile($test_dir, 'items_control.txt'), \%items_control);
 
 			is(items_control(NOT_CONFIGURED_ITEM)->{keep}, 9, 'all');
 			is(items_control($_,$_)->{keep}, 2, $_) for @{$item_names_part[0]};
@@ -113,7 +119,7 @@ sub start {
 
 		subtest 'teleport_items.txt' => sub {
 			my %teleport_items;
-			parseTeleportItems('teleport_items.txt', \%teleport_items);
+			parseTeleportItems(File::Spec->catfile($test_dir, 'teleport_items.txt'), \%teleport_items);
 			is_deeply([sort keys %teleport_items], ['list'], 'stores only list structure for teleport items');
 			is(scalar @{$teleport_items{list}}, 4, 'parses entries');
 			is($teleport_items{list}[0]{itemID}, 22508, 'itemID');
@@ -134,7 +140,7 @@ sub start {
 
 		subtest 'teleport_items_invalid.txt' => sub {
 			my %teleport_items;
-			parseTeleportItems('teleport_items_invalid.txt', \%teleport_items);
+			parseTeleportItems(File::Spec->catfile($test_dir, 'teleport_items_invalid.txt'), \%teleport_items);
 			is_deeply([sort keys %teleport_items], ['list'], 'invalid file still keeps list-only structure');
 			is(scalar @{$teleport_items{list}}, 1, 'ignores malformed entries and keeps only valid ones');
 			is($teleport_items{list}[0]{itemID}, 602, 'valid control line itemID');
@@ -217,7 +223,7 @@ sub start {
 		};
 
 		subtest 'pickupitems.txt' => sub {
-			parseDataFile_lc('pickupitems.txt', \%pickupitems);
+			parseDataFile_lc(File::Spec->catfile($test_dir, 'pickupitems.txt'), \%pickupitems);
 
 			is(pickupitems(NOT_CONFIGURED_ITEM), 1, 'all');
 			is(pickupitems($_), 2, $_) for grep {!/Bowman Scroll 1/} @{$item_names_part[0]};
@@ -226,7 +232,7 @@ sub start {
 		};
 
 		subtest 'priority.txt' => sub {
-			parsePriority('data/priority.txt', \%priority);
+			parsePriority(File::Spec->catfile($data_dir, 'priority.txt'), \%priority);
 
 			is($priority{hydra}, 4, 'stores named monsters');
 			is($priority{1096}, 3, 'stores monster IDs');
@@ -239,7 +245,7 @@ sub start {
 		};
 
 		subtest 'writeDataFileIntact preserves optional includes' => sub {
-			my ($fh, $filename) = tempfile(DIR => 'data', UNLINK => 1);
+			my ($fh, $filename) = tempfile(DIR => $data_dir, UNLINK => 1);
 			print {$fh} "!include_create_if_missing child.txt\n";
 			close $fh;
 
@@ -254,7 +260,9 @@ sub start {
 
 		subtest 'writeDataFileIntact' => sub {
 			my $config = {};
-			parseConfigFile('data/write_config.txt', $config);
+			my $write_config = File::Spec->catfile($data_dir, 'write_config.txt');
+			my $write_config_out = File::Spec->catfile($data_dir, 'write_config.out.txt');
+			parseConfigFile($write_config, $config);
 
 			my $expected = {
 				parent_child_unchanged => 2,
@@ -281,10 +289,10 @@ sub start {
 			$config->{no_val_changed}++;
 			$config->{child_changed}++;
 
-            File::Copy::cp 'data/write_config.txt' => 'data/write_config.out.txt';
-			writeDataFileIntact('data/write_config.out.txt', $config);
+            File::Copy::cp $write_config => $write_config_out;
+			writeDataFileIntact($write_config_out, $config);
 
-			my $reader = Utils::TextReader->new( 'data/write_config.out.txt', { hide_includes => 0 } );
+			my $reader = Utils::TextReader->new( $write_config_out, { hide_includes => 0 } );
 			is( $reader->readLine, "parent_child_unchanged 2\n" );
 			is( $reader->readLine, "parent_child_changed 3\n" );
 			is( $reader->readLine, "block A {\n" );
@@ -307,7 +315,7 @@ sub start {
 			is( $reader->readLine, "parent_child_changed 3\n" );
 			is( $reader->eof, 1 );
 
-			unlink 'data/write_config.out.txt';
+			unlink $write_config_out;
 			done_testing();
 		};
 	}

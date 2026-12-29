@@ -53,3 +53,6 @@ test_makefile_python.sh
 test_windows_launchers.ps1
 XConfTest.pm
 XSToolsCompileTest.pl
+AreaSpellReceiveTest.pm
+AttackSkillDeferTest.pm
+AutoSwitchTest.pm

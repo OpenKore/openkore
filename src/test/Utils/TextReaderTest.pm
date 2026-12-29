@@ -4,11 +4,15 @@ use strict;
 use warnings;
 
 use Test::More;
+use Cwd qw(abs_path);
+use File::Basename qw(dirname);
+use File::Spec;
 use Utils::TextReader;
 
 sub start {
+	my $data_dir = File::Spec->catdir(dirname(abs_path(__FILE__)), '..', 'data');
 	subtest '!include support' => sub {
-		my $reader = Utils::TextReader->new( 'data/parent.txt' );
+		my $reader = Utils::TextReader->new( File::Spec->catfile($data_dir, 'parent.txt') );
 
 		is( $reader->readLine, "parent A\n" );
 		is( $reader->readLine, "child\n" );
@@ -23,7 +27,7 @@ sub start {
 	};
 
 	subtest 'hide_includes=0' => sub {
-		my $reader = Utils::TextReader->new( 'data/parent.txt', { hide_includes => 0 } );
+		my $reader = Utils::TextReader->new( File::Spec->catfile($data_dir, 'parent.txt'), { hide_includes => 0 } );
 
 		is( $reader->readLine, "parent A\n" );
 		is( $reader->readLine, "!include child.txt\n" );
@@ -41,7 +45,7 @@ sub start {
 	};
 
 	subtest 'process_includes=0' => sub {
-		my $reader = Utils::TextReader->new( 'data/parent.txt', { process_includes => 0 } );
+		my $reader = Utils::TextReader->new( File::Spec->catfile($data_dir, 'parent.txt'), { process_includes => 0 } );
 
 		is( $reader->readLine, "parent A\n" );
 		is( $reader->readLine, "!include child.txt\n" );
@@ -55,15 +59,16 @@ sub start {
 	};
 
 	subtest '!include_create_if_missing support' => sub {
-		my $reader = Utils::TextReader->new( 'data/create_if_missing.txt' );
+		my $reader = Utils::TextReader->new( File::Spec->catfile($data_dir, 'create_if_missing.txt') );
 
 		# Make sure the referenced child doesn't exist.
-		unlink 'data/create_if_missing_child.txt';
-		ok( !-e 'data/create_if_missing_child.txt' );
+		my $missing_child = File::Spec->catfile($data_dir, 'create_if_missing_child.txt');
+		unlink $missing_child;
+		ok( !-e $missing_child );
 
 		# Processing the file should create the referenced child.
 		$reader->readLine while !$reader->eof;
-		ok( -e 'data/create_if_missing_child.txt' );
+		ok( -e $missing_child );
 		done_testing();
 	};
 }
