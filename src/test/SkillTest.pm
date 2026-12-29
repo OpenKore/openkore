@@ -3,13 +3,17 @@ package SkillTest;
 use strict;
 
 use Test::More;
+use Cwd qw(abs_path);
+use File::Basename qw(dirname);
+use File::Spec;
 use Skill;
 
 sub start {
 	print "### Starting SkillTest\n";
-	Skill::StaticInfo::parseSkillsDatabase_id2handle('SKILL_id_handle.txt');
-	Skill::StaticInfo::parseSkillsDatabase_handle2name('skillnametable.txt');
-	Skill::StaticInfo::parseSPDatabase("skillssp.txt");
+	my $test_dir = dirname(abs_path(__FILE__));
+	Skill::StaticInfo::parseSkillsDatabase_id2handle(File::Spec->catfile($test_dir, 'SKILL_id_handle.txt'));
+	Skill::StaticInfo::parseSkillsDatabase_handle2name(File::Spec->catfile($test_dir, 'skillnametable.txt'));
+	Skill::StaticInfo::parseSPDatabase(File::Spec->catfile($test_dir, 'skillssp.txt'));
 	testStaticInfo();
 	testStaticSPInfo();
 	testDynamicInfo();
