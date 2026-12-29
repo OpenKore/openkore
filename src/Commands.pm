@@ -2376,17 +2376,20 @@ sub cmdDeal {
 	} elsif ($arg[0] eq "add" && $currentDeal{'you_finalize'}) {
 		error T("Error in function 'deal_add' (Add Item to Deal)\n" .
 			"Can't add any Items - You already finalized the deal\n");
-	} elsif ($arg[0] eq "add" && $arg[1] =~ /\d+/ && !$char->inventory->get($arg[1])) {
+	} elsif ($arg[0] eq "add" && defined $arg[1] && $arg[1] =~ /^\d+$/ && !$char->inventory->get($arg[1])) {
 		error TF("Error in function 'deal_add' (Add Item to Deal)\n" .
 			"Inventory Item %s does not exist.\n", $arg[1]);
-	} elsif ($arg[0] eq "add" && $arg[2] && $arg[2] !~ /\d+/) {
+	} elsif ($arg[0] eq "add" && defined $arg[2] && $arg[2] ne '' && $arg[2] !~ /^\d+$/) {
 		error T("Error in function 'deal_add' (Add Item to Deal)\n" .
 			"Amount must either be a number, or not specified.\n");
-	} elsif ($arg[0] eq "add" && $arg[1] =~ /^(\d+(?:-\d+)?,?)+$/) {
+	} elsif ($arg[0] eq "add" && defined $arg[1] && $arg[1] =~ /^(\d+(?:-\d+)?,?)+$/) {
 		my $max_items = $config{dealMaxItems} || 10;
 		my @items = Actor::Item::getMultiple($arg[1]);
-		my $n = $currentDeal{you_items};
-		if ($n >= $max_items) {
+		my $n = $currentDeal{you_items} || 0;
+		if (!@items) {
+			error TF("Error in function 'deal_add' (Add Item to Deal)\n" .
+				"Inventory Item %s does not exist.\n", $arg[1]);
+		} elsif ($n >= $max_items) {
 			error T("You can't add any more items to the deal\n"), "deal";
 		}
 		while (@items && $n < $max_items) {
@@ -2395,20 +2398,23 @@ sub cmdDeal {
 			dealAddItem( $item, min( $item->{amount}, $arg[2] || $item->{amount} ) );
 			$n++;
 		}
-	} elsif ($arg[0] eq "add" && $arg[1] eq "z") {
+	} elsif ($arg[0] eq "add" && defined $arg[1] && $arg[1] eq "z") {
 		if (!$arg[2] && !($arg[2] eq "0") || $arg[2] > $char->{'zeny'}) {
 			$arg[2] = $char->{'zeny'};
 		}
 		$currentDeal{'you_zeny'} = $arg[2];
 		message TF("You put forward %sz to Deal\n", formatNumber($arg[2])), "deal";
 
-	} elsif ($arg[0] eq "add" && $arg[1] !~ /^\d+$/) {
+	} elsif ($arg[0] eq "add" && defined $arg[1] && $arg[1] ne '' && $arg[1] !~ /^\d+$/) {
 		my $max_items = $config{dealMaxItems} || 10;
-		if ($currentDeal{you_items} > $max_items) {
+		my $items = [ grep { $_ && lc( $_->{name} ) eq lc( $arg[1] ) && !$_->{equipped} } @{$char->inventory} ];
+		my $n = $currentDeal{you_items} || 0;
+		if (!@$items) {
+			error TF("Error in function 'deal_add' (Add Item to Deal)\n" .
+				"Inventory Item %s does not exist.\n", $arg[1]);
+		} elsif ($n >= $max_items) {
 			error T("You can't add any more items to the deal\n"), "deal";
 		}
-		my $items = [ grep { $_ && lc( $_->{name} ) eq lc( $arg[1] ) && !$_->{equipped} } @$char->inventory ];
-		my $n = $currentDeal{you_items};
 		my $a = $arg[2] || 1;
 		my $c = 0;
 		while ($n < $max_items && $c < $a && @$items) {
