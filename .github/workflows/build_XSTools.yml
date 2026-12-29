@@ -466,7 +466,7 @@ jobs:
     - name: Running tests
       run: |
         cd src\test
-        perl unittests.pl
+        perl -S prove -r .
 
     - name: Running eventMacro tests
       run: perl plugins/eventMacro/test/unit_tests.pl

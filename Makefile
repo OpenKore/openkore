@@ -78,7 +78,7 @@ doc:
 endif
 
 test:
-	cd src/test/ && perl unittests.pl
+	cd src/test/ && perl -S prove -r .
 
 clean:
 	$(call run_scons,-c)
