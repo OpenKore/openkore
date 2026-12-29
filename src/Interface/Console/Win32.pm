@@ -128,7 +128,7 @@ sub openConsole {
 	# Startup prompts can open a console before functions.pl is loaded.
 	my $title = defined(&main::buildInterfaceTitle)
 		? main::buildInterfaceTitle()
-		: $Settings::NAME;
+		: (defined $self->{currentTitle} ? $self->{currentTitle} : $Settings::NAME);
 	# A freshly allocated console must receive its title even when its
 	# cached title string is unchanged from the prior console window.
 	Utils::Win32::setConsoleTitle($title);
