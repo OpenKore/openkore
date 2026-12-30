@@ -4796,6 +4796,7 @@ sub getBestTarget {
 # Returns 1 if there is a player nearby (except party and homunculus) or 0 if not
 sub isSafe {
 	foreach (@playersID) {
+		next if (!defined $_ || $_ eq '');
 		if (!$char->{party}{users}{$_}) {
 			return 0;
 		}
