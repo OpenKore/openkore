@@ -30,6 +30,8 @@ sub new {
 	my %handlers = qw(
 		master_login 0ACF
 		token_login 0064
+		rodex_open_mailbox 0AC0
+		rodex_refresh_maillist 0AC1
 	);
 
 	$self->{packet_lut}{$_} = $handlers{$_} for keys %handlers;
