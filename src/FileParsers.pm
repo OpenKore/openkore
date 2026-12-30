@@ -27,6 +27,7 @@ use base qw(Exporter);
 #use utf8;
 use Carp;
 use Text::Balanced qw(extract_delimited);
+use Scalar::Util qw(refaddr weaken);
 
 use Utils;
 use Utils::TextReader;
@@ -632,10 +633,60 @@ sub parseDataFile {
 	return 1;
 }
 
+my %control_regexes;
+our $has_control_regex = 0;
+
+sub _clearControlRegexes {
+	my ($r_hash) = @_;
+	delete $control_regexes{refaddr($r_hash)};
+	$has_control_regex = %control_regexes ? 1 : 0;
+}
+
+sub _addControlRegex {
+	my ($r_hash, $raw_key, $value) = @_;
+	my ($pattern) = $raw_key =~ m{^/(.*)/i?$};
+	return unless defined $pattern;
+	my $compiled = eval { qr/$pattern/i };
+	if (!defined $compiled) {
+		error TF("Invalid regex '%s' in control file: %s\n", $raw_key, $@);
+		return;
+	}
+	my $addr = refaddr($r_hash);
+	my $entry = $control_regexes{$addr};
+	if (!$entry || !$entry->{hash} || refaddr($entry->{hash}) != $addr) {
+		$entry = { hash => $r_hash, list => [], cache => {} };
+		weaken($entry->{hash});
+		$control_regexes{$addr} = $entry;
+	}
+	push @{$entry->{list}}, [$compiled, $value];
+	%{$entry->{cache}} = ();
+	$has_control_regex = 1;
+}
+
+sub matchControlRegex {
+	my ($r_hash, $name) = @_;
+	return undef unless defined $name;
+	my $addr = refaddr($r_hash);
+	my $entry = $control_regexes{$addr};
+	return undef unless $entry && $entry->{hash} && refaddr($entry->{hash}) == $addr;
+	my $lc_name = lc($name);
+	return $entry->{cache}{$lc_name} if exists $entry->{cache}{$lc_name};
+	my $matched;
+	for my $rule (@{$entry->{list}}) {
+		if ($name =~ $rule->[0]) {
+			$matched = $rule->[1];
+			last;
+		}
+	}
+	%{$entry->{cache}} = () if keys %{$entry->{cache}} >= 4096;
+	return $entry->{cache}{$lc_name} = $matched;
+}
+
 sub parseDataFile_lc {
 	my $file = shift;
 	my $r_hash = shift;
 	undef %{$r_hash};
+	_clearControlRegexes($r_hash);
 	my ($key,$value);
 	my $reader = new Utils::TextReader($file);
 	while (!$reader->eof()) {
@@ -644,6 +695,13 @@ sub parseDataFile_lc {
 		next if ($line =~ /^#/);
 		$line =~ s/[\r\n]//g;
 		$line =~ s/\s+$//g;
+		if ($line =~ m{^\s*(/(?:\\.|[^/\\])+/[i]?)\s+(.+)$}) {
+			my ($regex_key, $regex_val) = ($1, $2);
+			$regex_val =~ s/\s*#.*//;
+			$regex_val =~ s/\s+$//;
+			_addControlRegex($r_hash, $regex_key, $regex_val) if length $regex_val;
+			next;
+		}
 		$line =~ s/\s*#.*// if ($file eq Settings::getControlFilename('pickupitems.txt') or $file eq Settings::getControlFilename("arrowcraft.txt"));
 		next unless length $line;
 		($key, $value) = $line =~ /([\s\S]*) ([\s\S]*?)$/;
@@ -807,13 +865,27 @@ sub parseShopControl {
 sub parseItemsControl {
 	my ($file, $r_hash) = @_;
 	undef %{$r_hash};
+	_clearControlRegexes($r_hash);
 	my ($key, $args_text, %cache);
 
 	my $reader = new Utils::TextReader($file);
 	until ($reader->eof) {
-		my $line = lc $reader->readLine;
-		chomp $line;
-		next if $line =~ /^\s*#/;
+		my $raw_line = $reader->readLine;
+		$raw_line =~ s/\x{FEFF}//g;
+		$raw_line =~ s/[\r\n]+$//;
+		next if $raw_line =~ /^\s*#/;
+		if ($raw_line =~ m{^\s*(/(?:\\.|[^/\\])+/[i]?)\s+(.*)$}) {
+			my ($regex_key, $regex_args) = ($1, $2);
+			$regex_args =~ s/#.*//;
+			$regex_args =~ s/^\s+//;
+			$regex_args =~ s/\s+$//;
+			next unless length $regex_args;
+			my @args = split /\s+/, $regex_args;
+			my $val = $cache{$regex_args} ||= { map {$_ => shift @args} qw(keep storage sell cart_add cart_get) };
+			_addControlRegex($r_hash, $regex_key, $val);
+			next;
+		}
+		my $line = lc $raw_line;
 
 		if($line =~ /^[\s0-9]+/) {
 			($key, $args_text) = $line =~ /^(\d+)\s(.*)$/;
@@ -935,6 +1007,7 @@ sub parseMonControl {
 	my $file = shift;
 	my $r_hash = shift;
 	undef %{$r_hash};
+	_clearControlRegexes($r_hash);
 	my ($key,@args,$args);
 
 	my $reader = new Utils::TextReader($file);
@@ -944,6 +1017,26 @@ sub parseMonControl {
 		next if ($line =~ /^#/);
 		$line =~ s/[\r\n]//g;
 		$line =~ s/\s+$//g;
+		if ($line =~ m{^\s*(/(?:\\.|[^/\\])+/[i]?)\s+(.+)$}) {
+			my ($regex_key, $regex_args) = ($1, $2);
+			$regex_args =~ s/\s*#.*//;
+			$regex_args =~ s/\s+$//;
+			next unless length $regex_args;
+			my @rargs = split /\s+/, $regex_args;
+			my %entry = (
+				attack_auto => $rargs[0],
+				teleport_auto => $rargs[1],
+				teleport_search => $rargs[2],
+				skillcancel_auto => $rargs[3],
+				attack_lvl => $rargs[4],
+				attack_jlvl => $rargs[5],
+				attack_hp => $rargs[6],
+				attack_sp => $rargs[7],
+				weight => $rargs[8],
+			);
+			_addControlRegex($r_hash, $regex_key, \%entry);
+			next;
+		}
 		$line =~ s/\s*#.*//;
 		next unless length $line;
 
