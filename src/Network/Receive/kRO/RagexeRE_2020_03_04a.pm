@@ -27,6 +27,7 @@ sub new {
 		'0A0B' => ['cart_item_added', 'a2 V2 C4 a16 a25', [qw(ID amount nameID type identified broken upgrade cards options)]], # 57
 		'0A37' => ['inventory_item_added', 'a2 v V C3 a16 V C2 a4 v a25 C v', [qw(ID amount nameID identified broken upgrade cards type_equip type fail expire unknown options favorite viewID)]], # 69
 		'0A05' => ['rodex_add_item', 'C a2 v V C4 a16 a25 v C V', [qw(fail ID amount nameID type identified broken upgrade cards options weight favorite type_equip)]],
+		'02B8' => ['party_show_picker', 'a4 V C3 a16 v C', [qw(sourceID nameID identified broken upgrade cards location type)]],
 	);
 
 	foreach my $switch (keys %packets) {
