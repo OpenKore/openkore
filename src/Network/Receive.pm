@@ -9215,9 +9215,11 @@ sub rodex_mail_list {
 	}
 
 	my $previousMails;
+	my $previousCurrentRead;
 	if ($args->{switch} eq '0A7D' || $args->{switch} eq '0AC2'  || $args->{switch} eq '0B5F') {
-		$previousMails = $rodexList->{mails};
-		my $getall = $rodexList->{getall};
+		$previousMails = $rodexList && $rodexList->{mails};
+		$previousCurrentRead = $rodexList ? $rodexList->{current_read} : undef;
+		my $getall = $rodexList && $rodexList->{getall};
 		$rodexList = { current_page => 0, mails => {} };
 		$rodexList->{getall} = $getall if $getall;
 	} else {
@@ -9253,6 +9255,12 @@ sub rodex_mail_list {
 			&& (!defined $previous->{openType} || !defined $mail->{openType} || $previous->{openType} == $mail->{openType})) {
 			$mail->{getall_pending_items} = $previous->{getall_pending_items} if $previous->{getall_pending_items};
 			$mail->{getall_pending_zeny} = $previous->{getall_pending_zeny} if $previous->{getall_pending_zeny};
+			$mail->{body} = $previous->{body} if exists $previous->{body};
+			$mail->{items} = $previous->{items} if exists $previous->{items} && ($mail->{attach} & 4);
+			if (exists $previous->{zeny1} && ($mail->{attach} & 2)) {
+				$mail->{zeny1} = $previous->{zeny1};
+				$mail->{zeny2} = $previous->{zeny2};
+			}
 		}
 		$rodexList->{mails}{$mail->{mailID1}} = $mail;
 		$rodexList->{current_page_last_mailID} = $mail->{mailID1};
@@ -9271,6 +9279,14 @@ sub rodex_mail_list {
 		$msg .= swrite("@>  @<<<<<<< @<<<<<<<<<<<<<<<<<<<<<< @<<< @<<  @>>>>>>>  @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<", [$index, $mail->{mailID1}, $mail->{sender}, $mail->{attach} ? $mail->{attach} : "-", $mail->{isRead} ? T("No") : T("Yes"), $mail->{expireDay} ." ".T("Days"), $mail->{title}]);
 
 		$index++;
+	}
+	if (defined $previousCurrentRead && exists $rodexList->{mails}{$previousCurrentRead}) {
+		my $previous = $previousMails->{$previousCurrentRead};
+		my $current = $rodexList->{mails}{$previousCurrentRead};
+		if ($previous && $previous->{mailID2} == $current->{mailID2}
+			&& (!defined $previous->{openType} || !defined $current->{openType} || $previous->{openType} == $current->{openType})) {
+			$rodexList->{current_read} = $previousCurrentRead;
+		}
 	}
 	$msg .= ('-'x119) . "\n";
 	message $msg, "list";
@@ -9559,6 +9575,7 @@ sub rodex_delete {
 	});
 
 	delete $rodexList->{mails}{$args->{mailID1}};
+	delete $rodexList->{current_read} if defined $rodexList->{current_read} && $rodexList->{current_read} == $args->{mailID1};
 }
 
 # 0x803
