@@ -365,6 +365,9 @@ showDomain 0
 showDomain_NPC parseMsg_presence
 showDomain_Shop list
 squelchDomains
+# Comma-separated status handles to hide entirely or only on refresh.
+squelchStatuses MAPPROPERTY_INFO_USECART, MAPPROPERTY_INFO_SUNMOONSTAR_MIRACLE
+squelchStatusesAgain EFST_WEIGHTOVER50, EFST_WEIGHTOVER90
 verboseDomains
 beepDomains
 beepDomains_notInTown

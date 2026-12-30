@@ -635,12 +635,7 @@ sub setStatus {
 		delete $self->{statuses}{$handle};
 		delete $char->{party}{users}{$self->{ID}}{statuses}{$handle} if ($char->{party}{joined} && $char->{party}{users}{$self->{ID}} && $char->{party}{users}{$self->{ID}}{name});
 	}
-	my $msg = Misc::status_string($self, defined $statusName{$handle} ? $statusName{$handle} : $handle, $again, $flag ? $tick/1000 : 0);
-	if ($self->{ID} eq $accountID or $char->{slaves} && $char->{slaves}{$self->{ID}}) {
-		message $msg, "parseMsg_statuslook";
-	} else {
-		debug $msg, "parseMsg_statuslook", 1;
-	}
+	Misc::statusMessage($self, $handle, $again, $flag && $tick ? $tick / 1000 : 0);
 
 	Plugins::callHook('Actor::setStatus::change', {
 		handle => $handle,

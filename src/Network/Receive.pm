@@ -652,6 +652,16 @@ sub exp {
 ### CATEGORY: Class methods
 ######################################
 
+sub process {
+	my $self = shift;
+	return $self->SUPER::process(@_) unless $Settings::sys{groupStatusMessages} // 1;
+
+	local $Misc::statusMessages = bless [], 'Misc::StatusMessages';
+	my @packets = $self->SUPER::process(@_);
+	$Misc::statusMessages->flush;
+	return @packets;
+}
+
 # Just a wrapper for SUPER::parse.
 sub parse {
 	my $self = shift;
