@@ -14471,6 +14471,118 @@ msgstr "%sNão conectado - %s"
 msgid "%sConnecting - %s"
 msgstr "%sConectando-se - %s"
 
+#, perl-format
+msgid "Invalid avoidGM_namePattern '%s', using the default pattern\n"
+msgstr "avoidGM_namePattern '%s' inválido, usando o padrão original\n"
+
+msgid "Coordinate lockmap is used; randomWalk disabled\n"
+msgstr "Há coordenadas definidas para o lockMap; randomWalk desativado\n"
+
+msgid ""
+"Invalid coordinates specified for randomWalk (coordinates are unwalkable); "
+"randomWalk disabled\n"
+msgstr ""
+"Coordenadas especificadas no randomWalk inválidas (coordenadas não "
+"andáveis); randomWalk desabilitado.\n"
+
+#, perl-format
+msgid "Found my master - %s\n"
+msgstr "Encontrei meu mestre - %s\n"
+
+msgid "Found my master!\n"
+msgstr "Encontrei meu mestre!\n"
+
+msgid "Master died. I'll wait here.\n"
+msgstr "O mestre morreu. Esperarei aqui.\n"
+
+msgid "I lost my master\n"
+msgstr "Perdi meu mestre.\n"
+
+msgid "Trying to get him back\n"
+msgstr "Tentando achá-lo de volta.\n"
+
+msgid "My master disconnected\n"
+msgstr "Meu mestre desconectou-se.\n"
+
+msgid "My master teleported\n"
+msgstr "Meu mestre teleportou.\n"
+
+msgid "Trying to find lost master\n"
+msgstr "Tentando encontrar o mestre.\n"
+
+msgid "Don't know what happened to Master\n"
+msgstr "Não sei o que houve com o Mestre.\n"
+
+msgid "Couldn't find master, giving up\n"
+msgstr "Não consegui encontar meu mestre, desistindo.\n"
+
+#, perl-format
+msgid "My master warped at (%s, %s) - moving to warp point\n"
+msgstr "Meu mestre entrou num portal em (%s, %s) - movendo-se ao Portal.\n"
+
+#, perl-format
+msgid "Gathering: %s (%s)\n"
+msgstr "Coletando: %s (%s)\n"
+
+#, perl-format
+msgid "Failed to gather %s (%s) : Lost target\n"
+msgstr "Falha ao coletar %s (%s) : Alvo perdido.\n"
+
+#, perl-format
+msgid "Failed to gather %s (%s) : Timeout\n"
+msgstr "Falha ao coletar %s (%s) : Tempo esgotado.\n"
+
+msgid "Teleporting to avoid all players\n"
+msgstr "Teleportando para evitar todos os jogadores.\n"
+
+msgid "Teleporting due to insufficient HP/SP or too many aggressives\n"
+msgstr ""
+"Teleportando por causa de HP/SP insuficiente ou muitos monstros agressivos.\n"
+
+#, perl-format
+msgid "Teleporting to avoid %s\n"
+msgstr "Teleportando para evitar %s\n"
+
+#, perl-format
+msgid "Teleporting due to monster being too close %s\n"
+msgstr "Teleportando devido o monstro %s estar muito perto.\n"
+
+msgid "Teleporting due to idle\n"
+msgstr "Teleportando por estar parado.\n"
+
+msgid "Teleporting to avoid portal\n"
+msgstr "Teleportando para evitar um portal.\n"
+
+msgid "Respawning to save point.\n"
+msgstr "Renascendo no Ponto de Retorno.\n"
+
+msgid "** Respawning to save point.\n"
+msgstr "** Renascendo no Ponto de Retorno.\n"
+
+#, perl-format
+msgid "Disconnecting for 30 secs to avoid %s\n"
+msgstr "Desconectando por 30 segundos para evitar %s\n"
+
+#, perl-format
+msgid "Disconnecting for %s secs to avoid %s\n"
+msgstr "Desconectando por %s segundos para evitar %s\n"
+
+msgid "Auto disconnecting on Player!\n"
+msgstr "Desconectando automaticamente por causa de jogador!\n"
+
+msgid "*** Nearby is another player, auto disconnect! ***\n"
+msgstr "*** Há outro jogador por perto, desconectando automaticamente! ***\n"
+
+msgid "Pet hunger reaches the return value.\n"
+msgstr "A fome do bicho de estimação atingiu o valor para recolhê-lo.\n"
+
+msgid "Pet hunger reaches the feed value.\n"
+msgstr "A fome do bicho de estimação atingiu o valor para alimentá-lo.\n"
+
+#, perl-format
+msgid "Bought %s from cash shop. Current CASH: %s\n"
+msgstr "%s comprado na loja de cash. CASH atual: %s\n"
+
 #~ msgid ""
 #~ "\n"
 #~ "Auto-generating Admin Password due to default...\n"
@@ -14934,96 +15046,8 @@ msgstr "%sConectando-se - %s"
 #~ "Erro na função 'party leader' (Muda Liderança do Grupo)\n"
 #~ "Impossível alterar líder do grupo - você não está em um grupo.\n"
 
-#~ msgid "Coordinate lockmap is used; randomWalk disabled\n"
-#~ msgstr "Coordenadas fornecidas para o 'lockMap'; desabilitando o 'randomWalk'\n"
-
-#~ msgid ""
-#~ "Invalid coordinates specified for randomWalk (coordinates are unwalkable); randomWalk "
-#~ "disabled\n"
-#~ msgstr ""
-#~ "Coordenadas especificadas no randomWalk inválidas (coordenadas não andáveis); randomWalk "
-#~ "desabilitado.\n"
-
-#~ msgid "Found my master - %s\n"
-#~ msgstr "Encontrei meu mestre - %s\n"
-
-#~ msgid "Found my master!\n"
-#~ msgstr "Encontrei meu mestre!\n"
-
-#~ msgid "Master died. I'll wait here.\n"
-#~ msgstr "O mestre morreu. Esperarei aqui.\n"
-
-#~ msgid "I lost my master\n"
-#~ msgstr "Perdi meu mestre.\n"
-
-#~ msgid "Trying to get him back\n"
-#~ msgstr "Tentando achá-lo de volta.\n"
-
-#~ msgid "My master disconnected\n"
-#~ msgstr "Meu mestre desconectou-se.\n"
-
-#~ msgid "My master teleported\n"
-#~ msgstr "Meu mestre teleportou.\n"
-
-#~ msgid "Don't know what happened to Master\n"
-#~ msgstr "Não sei o que houve com o Mestre.\n"
-
-#~ msgid "Couldn't find master, giving up\n"
-#~ msgstr "Não consegui encontar meu mestre, desistindo.\n"
-
-#~ msgid "My master warped at (%s, %s) - moving to warp point\n"
-#~ msgstr "Meu mestre entrou num portal em (%s, %s) - movendo-se ao Portal.\n"
-
-#~ msgid "Gathering: %s (%s)\n"
-#~ msgstr "Coletando: %s (%s)\n"
-
-#~ msgid "Failed to gather %s (%s) : Lost target\n"
-#~ msgstr "Falha ao coletar %s (%s) : Alvo perdido.\n"
-
 #~ msgid "Failed to gather %s (%s) : No looting!\n"
 #~ msgstr "Falha ao coletar %s (%s) : Sem loot!\n"
-
-#~ msgid "Failed to gather %s (%s) : Timeout\n"
-#~ msgstr "Falha ao coletar %s (%s) : Tempo esgotado.\n"
-
-#~ msgid "Teleporting to avoid all players\n"
-#~ msgstr "Teleportando para evitar todos os jogadores.\n"
-
-#~ msgid "Teleporting due to insufficient HP/SP or too many aggressives\n"
-#~ msgstr "Teleportando por causa de HP/SP insuficiente ou muitos monstros agressivos.\n"
-
-#~ msgid "Teleporting to avoid %s\n"
-#~ msgstr "Teleportando para evitar %s\n"
-
-#~ msgid "Teleporting due to monster being too close %s\n"
-#~ msgstr "Teleportando devido o monstro %s estar muito perto.\n"
-
-#~ msgid "Teleporting due to idle\n"
-#~ msgstr "Teleportando por estar parado.\n"
-
-#~ msgid "Teleporting to avoid portal\n"
-#~ msgstr "Teleportando para evitar um portal.\n"
-
-#~ msgid "** Respawning to save point.\n"
-#~ msgstr "** Renascendo no Ponto de Retorno.\n"
-
-#~ msgid "Disconnecting for 30 secs to avoid %s\n"
-#~ msgstr "Desconectando-se por 30 segundos para evitar %s\n"
-
-#~ msgid "Disconnecting for %s secs to avoid %s\n"
-#~ msgstr "Desconectando-se por %s segundos para evitar %s\n"
-
-#~ msgid "Auto disconnecting on Player!\n"
-#~ msgstr "Desconectando por causa de jogadores!\n"
-
-#~ msgid "*** Nearby is another player, auto disconnect! ***\n"
-#~ msgstr "*** Outro jogador está por perto, desconectando automaticamente! ***\n"
-
-#~ msgid "Pet hunger reaches the return value.\n"
-#~ msgstr "A fome do mascote atingiu o limite para retornar para o ovo.\n"
-
-#~ msgid "Pet hunger reaches the feed value.\n"
-#~ msgstr "A fome do mascote atingiu o limite para ser alimentado.\n"
 
 #~ msgid "%s: Auto-continuing talking\n"
 #~ msgstr "%s: Continuando a conversa automaticamente.\n"

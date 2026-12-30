@@ -33,40 +33,40 @@ msgstr ""
 "请删除您的 Openkore 代码文件夹,并且重新下载."
 
 #: ../../openkore.pl:171 ../../openkore.pl:191
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Your version of the XSTools library is too old.\n"
 "Please upgrade it from %s"
 msgstr ""
-"你的 XSTools库 太旧了.\n"
-"请查看 %s"
+"你的 XSTools 库版本太旧。\n"
+"请从 %s 升级"
 
 #: ../../openkore.pl:177
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Your version of (wx)start.exe is incompatible.\n"
 "Please upgrade it from %s"
 msgstr ""
-"你的 (wx)start.exe 不是正确的版本.\n"
-"请查看 %s"
+"你的 (wx)start.exe 版本不兼容。\n"
+"请从 %s 升级"
 
 #: ../../openkore.pl:180
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Your version of XSTools library is incompatible.\n"
 "Please upgrade it from %s"
 msgstr ""
-"你的 XSTools库 不是正确的版本.\n"
-"请查看 %s"
+"你的 XSTools 库版本不兼容。\n"
+"请从 %s 升级"
 
 #: ../../openkore.pl:188
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Your version of (wx)start.exe is too old.\n"
 "Please upgrade it from %s"
 msgstr ""
-"你的 (wx)start.exe 太旧了.\n"
-"请查看 %s"
+"你的 (wx)start.exe 版本太旧。\n"
+"请从 %s 升级"
 
 #: ../../openkore.pl:209
 msgid "Bye!\n"
@@ -95,7 +95,7 @@ msgstr "读取 %s...\n"
 #: ../functions.pl:298
 #, perl-format
 msgid "The file %s must be in UTF-8 encoding."
-msgstr ""
+msgstr "文件 %s 必须使用 UTF-8 编码。"
 
 #: ../functions.pl:302
 #, perl-format
@@ -181,12 +181,12 @@ msgstr "主服务器"
 #: ../functions.pl:458
 #, perl-format
 msgid "Server you've selected (%s) is now marked as dead."
-msgstr ""
+msgstr "你选择的服务器 (%s) 现已标记为不可用。"
 
 #: ../functions.pl:471
 #, perl-format
 msgid "Required server options are not set: %s\n"
-msgstr ""
+msgstr "未设置必需的服务器选项: %s\n"
 
 #: ../functions.pl:572
 #, perl-format
@@ -231,27 +231,26 @@ msgstr "%s连接 - %s"
 
 #: ../Actor.pm:363
 msgid "Your "
-msgstr ""
+msgstr "你的 "
 
 #: ../Actor.pm:375
 msgid "itself"
-msgstr ""
+msgstr "自己"
 
 #: ../Actor.pm:385 ../Misc.pm:1980 ../Misc.pm:2156 ../Network/Receive.pm:4830
 #: ../Network/Receive.pm:5327 ../Network/Receive.pm:5773
-#, fuzzy
 msgid "Unknown #"
-msgstr "未知错误,"
+msgstr "未知 #"
 
 #: ../Actor.pm:718
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s are now attacking %s\n"
-msgstr "攻击: %s\n"
+msgstr "%s 正在攻击 %s\n"
 
 #: ../Actor.pm:718
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s is now attacking %s\n"
-msgstr "攻击: %s\n"
+msgstr "%s 正在攻击 %s\n"
 
 #: ../AI.pm:276
 #, perl-format
@@ -2378,14 +2377,16 @@ msgstr ""
 
 #: ../Commands.pm:757
 msgid "Cannot use pause command now.\n"
-msgstr ""
+msgstr "现在无法使用 pause 命令。\n"
 
 #: ../Commands.pm:772
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Unknown command '%s'. Please read the documentation for a list of commands.\n"
 "http://openkore.com/index.php/Category:Console_Command\n"
-msgstr "未知的命令 '%s'. 请仔细阅读命令文档.\n"
+msgstr ""
+"未知命令 '%s'。请阅读文档查看命令列表。\n"
+"http://openkore.com/index.php/Category:Console_Command\n"
 
 #: ../Commands.pm:807
 #, perl-format
@@ -2397,9 +2398,8 @@ msgid "AI sequences cleared\n"
 msgstr "AI 列表被清除\n"
 
 #: ../Commands.pm:947
-#, fuzzy
 msgid " AI Sequence "
-msgstr "AI 列表被清除\n"
+msgstr " AI 序列 "
 
 #: ../Commands.pm:962
 msgid "AI is already set to auto mode\n"
@@ -2493,11 +2493,11 @@ msgstr "非正常工作: %s\n"
 #: ../Commands.pm:7771 ../Commands.pm:7829
 #, perl-format
 msgid "You must be logged in the game to use this command '%s'\n"
-msgstr ""
+msgstr "你必须登录游戏才能使用命令 '%s'\n"
 
 #: ../Commands.pm:1030
 msgid " Item To Craft "
-msgstr ""
+msgstr " 可制作的道具 "
 
 #: ../Commands.pm:1040
 msgid ""
@@ -2569,13 +2569,12 @@ msgid "Initiating auto-buy.\n"
 msgstr "开始自动购买物品\n"
 
 #: ../Commands.pm:1126
-#, fuzzy
 msgid " Items to sell (simulation) "
-msgstr "----------------- 制作列表 -----------------\n"
+msgstr " 待售道具（模拟） "
 
 #: ../Commands.pm:1127
 msgid "Amount  Item Name\n"
-msgstr ""
+msgstr "数量    道具名称\n"
 
 #: ../Commands.pm:1145
 msgid "Initiating auto-sell.\n"
@@ -2593,13 +2592,12 @@ msgid ""
 msgstr ""
 
 #: ../Commands.pm:1192
-#, fuzzy
 msgid ""
 "Syntax Error in function 'buy' (Buy Store Item)\n"
 "Usage: buy <item #> [<amount>][, <item #> [<amount>]]...\n"
 msgstr ""
-"语法错误在 'buy' (购买东西)\n"
-"用法: buy <item #> [<amount>]\n"
+"语法错误 'buy'（购买商店道具）\n"
+"用法: buy <item #> [<数量>][, <item #> [<数量>]]...\n"
 
 #: ../Commands.pm:1197
 #, perl-format
@@ -2615,6 +2613,8 @@ msgid ""
 "Error in function 'bingbing' (Change look direction)\n"
 "Can't use command while not connected to server.\n"
 msgstr ""
+"命令错误 'bingbing'（改变朝向）\n"
+"未连接到服务器时无法使用该命令。\n"
 
 #: ../Commands.pm:1229
 msgid "Cancelling card merge.\n"
@@ -2629,9 +2629,8 @@ msgstr ""
 "你没有开始组合卡片.\n"
 
 #: ../Commands.pm:1237
-#, fuzzy
 msgid " Card Merge Candidates "
-msgstr "-----可用的卡片-----\n"
+msgstr " 可镶嵌卡片的道具 "
 
 #: ../Commands.pm:1247
 msgid ""
@@ -2694,11 +2693,8 @@ msgstr ""
 "<item number> - 卡片编号. 输入 'i' 得到编号.\n"
 
 #: ../Commands.pm:1287
-#, fuzzy
 msgid " Card List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 卡片列表 "
 
 #: ../Commands.pm:1310
 msgid ""
@@ -2734,11 +2730,11 @@ msgstr ""
 
 #: ../Commands.pm:1355
 msgid "Trying to released the cart...\n"
-msgstr ""
+msgstr "正在尝试卸下手推车...\n"
 
 #: ../Commands.pm:1361
 msgid "Usage: cart change <1-5>\n"
-msgstr ""
+msgstr "用法: cart change <1-5>\n"
 
 #: ../Commands.pm:1365
 #, perl-format
@@ -2776,11 +2772,11 @@ msgstr "没识别"
 
 #: ../Commands.pm:1412
 msgid " Cart "
-msgstr ""
+msgstr " 手推车 "
 
 #: ../Commands.pm:1413
 msgid "#  Name\n"
-msgstr ""
+msgstr "#  名称\n"
 
 #. Translation Comment: List of usable items
 #: ../Commands.pm:1416 ../Commands.pm:3573 ../Commands.pm:6601
@@ -2789,18 +2785,20 @@ msgid "-- Usable --\n"
 msgstr "-- 能使用的 --\n"
 
 #: ../Commands.pm:1429 ../Commands.pm:6614 ../Commands.pm:6868
-#, fuzzy
 msgid ""
 "\n"
 "-- Equipment --\n"
-msgstr "-- 装备 --\n"
+msgstr ""
+"\n"
+"-- 装备 --\n"
 
 #: ../Commands.pm:1440 ../Commands.pm:6625 ../Commands.pm:6877
-#, fuzzy
 msgid ""
 "\n"
 "-- Non-Usable --\n"
-msgstr "-- 不能使用的 --\n"
+msgstr ""
+"\n"
+"-- 不可使用 --\n"
 
 #: ../Commands.pm:1452
 #, perl-format
@@ -2849,7 +2847,7 @@ msgstr ""
 msgid ""
 "Error in function 'cash buy': invalid item name or tables needs to be "
 "updated \n"
-msgstr ""
+msgstr "命令错误 'cash buy': 道具名称无效，或需要更新 tables \n"
 
 #: ../Commands.pm:1558
 #, perl-format
@@ -2865,64 +2863,59 @@ msgstr ""
 #: ../Commands.pm:1573
 #, perl-format
 msgid "Buying %s from cash shop \n"
-msgstr ""
+msgstr "正在从现金商店购买 %s \n"
 
 #: ../Commands.pm:1580
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'cash buy': item %s not found or shop list is not ready "
 "yet."
-msgstr ""
-"功能错误 'talk num' (回答 NPC)\n"
-"%s 不是有效的数字.\n"
+msgstr "命令错误 'cash buy': 找不到道具 %s，或商店列表尚未就绪。"
 
 #: ../Commands.pm:1586 ../Network/Receive.pm:3656
 #, perl-format
 msgid "Cash Points: %sC - Kafra Points: %sC\n"
-msgstr ""
+msgstr "现金点数: %sC - 卡普拉点数: %sC\n"
 
 #: ../Commands.pm:1592
 msgid "New"
-msgstr ""
+msgstr "新品"
 
 #: ../Commands.pm:1593
 msgid "Popular"
-msgstr ""
+msgstr "热门"
 
 #: ../Commands.pm:1594
 msgid "Limited"
-msgstr ""
+msgstr "限量"
 
 #: ../Commands.pm:1595
 msgid "Rental"
-msgstr ""
+msgstr "租用"
 
 #: ../Commands.pm:1596
 msgid "Perpetuity"
-msgstr ""
+msgstr "永久"
 
 #: ../Commands.pm:1597
 msgid "Buff"
-msgstr ""
+msgstr "增益"
 
 #: ../Commands.pm:1598
 msgid "Recovery"
-msgstr ""
+msgstr "恢复"
 
 #: ../Commands.pm:1599
 msgid "Etc"
-msgstr ""
+msgstr "其他"
 
 #: ../Commands.pm:1604
 msgid " Tab: "
-msgstr ""
+msgstr " 标签: "
 
 #: ../Commands.pm:1605
-#, fuzzy
 msgid "ID      Item Name                            Price\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "ID      道具名称                             价格\n"
 
 #: ../Commands.pm:1618
 #, fuzzy
@@ -2934,13 +2927,13 @@ msgstr ""
 "用法: c <message>\n"
 
 #: ../Commands.pm:1645
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Syntax Error in function '%1$s' (Chat)\n"
 "Usage: %1$s <message>\n"
 msgstr ""
-"语法错误 'c' (Chat)\n"
-"用法: c <message>\n"
+"语法错误 '%1$s'（聊天）\n"
+"用法: %1$s <消息>\n"
 
 #: ../Commands.pm:1654
 msgid "Chat log cleared.\n"
@@ -3054,19 +3047,16 @@ msgstr ""
 "你已经在聊天室里了.\n"
 
 #: ../Commands.pm:1777
-#, fuzzy
 msgid " Chat Room List "
-msgstr "聊天室已经开启\n"
+msgstr " 聊天室列表 "
 
 #: ../Commands.pm:1778
-#, fuzzy
 msgid ""
 "#   Title                                  Owner                Users   "
 "Type\n"
 msgstr ""
-"%s\n"
-"#  名字                                       类型           数量       价"
-"格\n"
+"#   标题                                   房主                 人数    类"
+"型\n"
 
 #: ../Commands.pm:1793
 msgid "There is no chat room info - you are not in a chat room\n"
@@ -3074,14 +3064,11 @@ msgstr "没有聊天室信息 - 你不在一个聊天室中\n"
 
 #: ../Commands.pm:1795
 msgid " Chat Room Info "
-msgstr ""
+msgstr " 聊天室信息 "
 
 #: ../Commands.pm:1796
-#, fuzzy
 msgid "Title                                  Users   Pub/Priv\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "标题                                   人数    公开/私人\n"
 
 #. Translation Comment: Users in chat room
 #: ../Commands.pm:1803
@@ -3106,7 +3093,7 @@ msgstr ""
 
 #: ../Commands.pm:1832
 msgid " Chat History "
-msgstr ""
+msgstr " 聊天历史 "
 
 #: ../Commands.pm:1841 ../Commands.pm:3455
 #, perl-format
@@ -3114,9 +3101,8 @@ msgid "Unable to open %s\n"
 msgstr "不能打开 %s\n"
 
 #: ../Commands.pm:1859
-#, fuzzy
 msgid "Buying shop closed.\n"
-msgstr "停止关闭.\n"
+msgstr "收购商店已关闭。\n"
 
 #: ../Commands.pm:1897
 #, fuzzy
@@ -3136,9 +3122,9 @@ msgid ""
 msgstr ""
 
 #: ../Commands.pm:1905
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config variables matching %s do not exist\n"
-msgstr "Config 变量 %s 不存在\n"
+msgstr "没有与 %s 匹配的配置变量\n"
 
 #: ../Commands.pm:1906 ../Commands.pm:1917
 #, perl-format
@@ -3156,9 +3142,9 @@ msgid "Config '%s' is not displayed\n"
 msgstr "Config '%s' 没有显示\n"
 
 #: ../Commands.pm:1919
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config '%s' is not set\n"
-msgstr "Config '%s' 没有显示\n"
+msgstr "配置 '%s' 未设置\n"
 
 #: ../Commands.pm:1943
 msgid "Damage Taken Report:\n"
@@ -3188,7 +3174,7 @@ msgstr ""
 #: ../Commands.pm:1976
 #, perl-format
 msgid "Unknown player [%s]. Player not nearby?\n"
-msgstr ""
+msgstr "未知玩家 [%s]。玩家不在附近？\n"
 
 #: ../Commands.pm:1983
 msgid ""
@@ -3313,28 +3299,27 @@ msgstr "没有交易列表 - 你没在交易中\n"
 
 #: ../Commands.pm:2083
 msgid " Current Deal "
-msgstr ""
+msgstr " 当前交易 "
 
 #: ../Commands.pm:2085 ../Actor/You.pm:76 ../Actor/You.pm:94
 msgid "You"
-msgstr ""
+msgstr "你"
 
 #: ../Commands.pm:2087 ../Commands.pm:2090
 msgid " - Finalized"
-msgstr ""
+msgstr " - 已确认"
 
 #: ../Commands.pm:2113 ../Commands.pm:2121
-#, fuzzy
 msgid "Unknown "
-msgstr "未知错误,"
+msgstr "未知 "
 
 #: ../Commands.pm:2135
 msgid "zeny: @<<<<<<<<<<<<<<<<<<<<<<<   zeny: @<<<<<<<<<<<<<<<<<<<<<<<"
-msgstr ""
+msgstr "zeny: @<<<<<<<<<<<<<<<<<<<<<<<   zeny: @<<<<<<<<<<<<<<<<<<<<<<<"
 
 #: ../Commands.pm:2161
 msgid " Debug information "
-msgstr ""
+msgstr " 调试信息 "
 
 #: ../Commands.pm:2162
 #, fuzzy, perl-format, perl-brace-format
@@ -3382,7 +3367,7 @@ msgstr "Slots:\n"
 #: ../Commands.pm:2280
 #, perl-format
 msgid "No such non-equipped Inventory Item: %s\n"
-msgstr ""
+msgstr "没有这件未装备的携带道具: %s\n"
 
 #: ../Commands.pm:2285
 #, perl-format
@@ -3390,9 +3375,8 @@ msgid "Inventory Item %s (%s) can't be equipped.\n"
 msgstr "携带道具 %s (%s) 无法装备.\n"
 
 #: ../Commands.pm:2298 ../Commands.pm:2314
-#, fuzzy
 msgid "Character equipment not yet ready\n"
-msgstr "人物已经删除.\n"
+msgstr "角色装备信息尚未就绪\n"
 
 #: ../Commands.pm:2301
 #, fuzzy
@@ -3417,14 +3401,14 @@ msgstr "Exp 重新计算.\n"
 
 #: ../Commands.pm:2374
 msgid "Exp report not yet ready\n"
-msgstr ""
+msgstr "经验报告尚未就绪\n"
 
 #: ../Commands.pm:2405
 msgid " Exp Report "
-msgstr ""
+msgstr " 经验报告 "
 
 #: ../Commands.pm:2406
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Botting time : %s\n"
 "BaseExp      : %s %s\n"
@@ -3439,30 +3423,26 @@ msgid ""
 "Bytes Sent   : %s\n"
 "Bytes Rcvd   : %s\n"
 msgstr ""
-"------------Exp 报告------------\n"
-"战斗时间 : %s\n"
-"基本经验      : %s %s\n"
-"职业经验       : %s %s\n"
-"基本经验/小时 : %s %s\n"
-"职业经验/小时  : %s %s\n"
-"Zenny        : %s\n"
-"Zenny/小时   : %s\n"
-"基本等级提升时间判断 : %s\n"
-"职业等级提升时间判断  : %s\n"
-"死亡 : %s\n"
-"发送字节   : %s\n"
-"收到字节   : %s\n"
+"挂机时间     : %s\n"
+"基础经验     : %s %s\n"
+"职业经验     : %s %s\n"
+"基础经验/时  : %s %s\n"
+"职业经验/时  : %s %s\n"
+"zeny         : %s\n"
+"zeny/小时    : %s\n"
+"预计基础升级时间             : %s\n"
+"预计职业升级时间             : %s\n"
+"死亡次数 : %s\n"
+"发送字节     : %s\n"
+"接收字节     : %s\n"
 
 #: ../Commands.pm:2434
 msgid " Monster Killed Count "
-msgstr ""
+msgstr " 怪物击杀数 "
 
 #: ../Commands.pm:2435
-#, fuzzy
 msgid "#   ID     Name                    Count\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#   ID     名称                    数量\n"
 
 #: ../Commands.pm:2444
 #, perl-format
@@ -3471,14 +3451,11 @@ msgstr "杀怪总数: %s\n"
 
 #: ../Commands.pm:2454
 msgid " Item Change Count "
-msgstr ""
+msgstr " 道具变化数 "
 
 #: ../Commands.pm:2455
-#, fuzzy
 msgid "Name                           Count\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "名称                           数量\n"
 
 #: ../Commands.pm:2472
 msgid ""
@@ -3523,14 +3500,11 @@ msgstr ""
 
 #: ../Commands.pm:2532
 msgid " Friends "
-msgstr ""
+msgstr " 好友 "
 
 #: ../Commands.pm:2533
-#, fuzzy
 msgid "#   Name                      Online\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#   名称                      在线\n"
 
 #: ../Commands.pm:2550
 #, perl-format
@@ -3599,52 +3573,50 @@ msgstr ""
 
 #: ../Commands.pm:2620
 msgid "Error: Can't detect slaves - character is not yet ready\n"
-msgstr ""
+msgstr "错误: 无法检测随从 - 角色尚未就绪\n"
 
 #: ../Commands.pm:2630
 msgid "Error: Unknown command in cmdSlave\n"
-msgstr ""
+msgstr "错误: cmdSlave 中的未知命令\n"
 
 #: ../Commands.pm:2635
-#, fuzzy
 msgid "Error: No slave detected.\n"
-msgstr "错误: 没有检测到生命体.\n"
+msgstr "错误: 未检测到随从。\n"
 
 #: ../Commands.pm:2639
 #, perl-format
 msgid "Homunculus is in rest, use skills '%s' (ss %d).\n"
-msgstr ""
+msgstr "生命体正在安息，请使用技能 '%s' (ss %d)。\n"
 
 #: ../Commands.pm:2643
 #, perl-format
 msgid "Homunculus is dead, use skills '%s' (ss %d).\n"
-msgstr ""
+msgstr "生命体已死亡，请使用技能 '%s' (ss %d)。\n"
 
 #: ../Commands.pm:2650 ../Interface/Wx.pm:678
 msgid "Exp: "
-msgstr ""
+msgstr "Exp: "
 
 #: ../Commands.pm:2653
 msgid "Kills: "
-msgstr ""
+msgstr "击杀数: "
 
 #: ../Commands.pm:2660
 msgid "Intimacy:"
-msgstr ""
+msgstr "亲密度:"
 
 #: ../Commands.pm:2663
 msgid "Faith:"
-msgstr ""
+msgstr "信任度:"
 
 #: ../Commands.pm:2668 ../Commands.pm:2669 ../Commands.pm:2670
 #: ../Commands.pm:2671 ../Commands.pm:2672 ../Commands.pm:2673
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 #: ../Commands.pm:2676
-#, fuzzy
 msgid " Slave Status "
-msgstr "目标死亡\n"
+msgstr " 随从状态 "
 
 #: ../Commands.pm:2677
 msgid ""
@@ -3653,9 +3625,12 @@ msgid ""
 "Job:  @<<<<<<<<<<<<<<<\n"
 "Level: @<<  @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
 msgstr ""
+"名称: @<<<<<<<<<<<<<<<<<<<<<<<<<  HP: @>>>>>>>>>>>>>>>>>>\n"
+"类型: @<<<<<<<<<<<<<<<<<<<<<<<<<  SP: @>>>>>>>>>>>>>>>>>>\n"
+"职业: @<<<<<<<<<<<<<<<\n"
+"等级:  @<<  @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
 
 #: ../Commands.pm:2682
-#, fuzzy
 msgid ""
 "Atk:  @>>>     Matk:     @>>>     Hunger:       @>>>\n"
 "Hit:  @>>>     Critical: @>>>     @<<<<<<<<<    @>>>\n"
@@ -3663,16 +3638,11 @@ msgid ""
 "Flee: @>>>     Aspd:     @>>>     Summons:      @>>>\n"
 "Range: @>>     Skill pt: @>>>     Contract End:  @<<<<<<<<<<\n"
 msgstr ""
-"----------------- 生命体状态 --------------------\n"
-"名字: @<<<<<<<<<<<<<<<<<<<<<<<<< HP: @>>>>>>>>>>>>>>>>>>\n"
-"                                 SP: @>>>>>>>>>>>>>>>>>>\n"
-"等级: @<<   @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
-"--------------------------------------------------------\n"
-"Atk: @>>>    Matk:     @>>>    饥饿:    @>>>\n"
-"Hit: @>>>    Critical: @>>>    亲密:  @>>>\n"
-"Def: @>>>    Mdef:     @>>>    装备: @>>>\n"
-"Flee:@>>>    Aspd:     @>>>\n"
-"--------------------------------------------------------"
+"攻击: @>>>     魔攻:     @>>>     饥饿度:       @>>>\n"
+"命中: @>>>     暴击:     @>>>     @<<<<<<<<<    @>>>\n"
+"防御: @>>>     魔防:     @>>>     饰品:         @>>>\n"
+"回避: @>>>     攻速:     @>>>     召唤次数:     @>>>\n"
+"射程:  @>>     技能点:   @>>>     合同到期:      @<<<<<<<<<<\n"
 
 #: ../Commands.pm:2697 ../Commands.pm:3732
 #, perl-format
@@ -3680,9 +3650,8 @@ msgid "Statuses: %s \n"
 msgstr "状态: %s \n"
 
 #: ../Commands.pm:2704
-#, fuzzy
 msgid "This slave can not be feeded\n"
-msgstr "这个物品无法添加.\n"
+msgstr "该随从无法喂食\n"
 
 #: ../Commands.pm:2712
 msgid ""
@@ -3694,76 +3663,62 @@ msgid "Feeding your homunculus.\n"
 msgstr "饲养生命体.\n"
 
 #: ../Commands.pm:2734
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function '%s move' (Slave Move)\n"
 "Invalid coordinates (%s, %s) specified.\n"
 msgstr ""
-"功能错误 'homun move' (生命体移动)\n"
-"指定了错误的坐标 (%s, %s) .\n"
+"命令错误 '%s move'（随从移动）\n"
+"指定的坐标 (%s, %s) 无效。\n"
 
 #: ../Commands.pm:2752
-#, fuzzy
 msgid "Slave AI sequences cleared\n"
-msgstr "AI 列表被清除\n"
+msgstr "随从 AI 序列已清除\n"
 
 #: ../Commands.pm:2756
-#, fuzzy
 msgid " Slave AI Sequence "
-msgstr "AI 列表被清除\n"
+msgstr " 随从 AI 序列 "
 
 #: ../Commands.pm:2768
-#, fuzzy
 msgid "Slave AI is already set to auto mode\n"
-msgstr "AI 已经被设定为自动模式\n"
+msgstr "随从 AI 已经是自动模式\n"
 
 #: ../Commands.pm:2772 ../Commands.pm:2806
-#, fuzzy
 msgid "Slave AI set to auto mode\n"
-msgstr "AI 设置为自动模式\n"
+msgstr "随从 AI 已设为自动模式\n"
 
 #: ../Commands.pm:2777
-#, fuzzy
 msgid "Slave AI is already set to manual mode\n"
-msgstr "AI 已经被设置为人工模式\n"
+msgstr "随从 AI 已经是手动模式\n"
 
 #: ../Commands.pm:2781 ../Commands.pm:2802
-#, fuzzy
 msgid "Slave AI set to manual mode\n"
-msgstr "AI 设置为人工模式\n"
+msgstr "随从 AI 已设为手动模式\n"
 
 #: ../Commands.pm:2788 ../Commands.pm:2798
-#, fuzzy
 msgid "Slave AI turned off\n"
-msgstr "AI 关闭\n"
+msgstr "随从 AI 已关闭\n"
 
 #: ../Commands.pm:2790
-#, fuzzy
 msgid "Slave AI is already off\n"
-msgstr "AI 已经关闭\n"
+msgstr "随从 AI 已经是关闭状态\n"
 
 #: ../Commands.pm:2810
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Syntax Error in function 'slave ai' (Slave AI Commands)\n"
 "Usage: %s ai [ clear | print | auto | manual | off ]\n"
 msgstr ""
-"查询错误在 'homun ai' (生命体 AI 命令)\n"
-"用法: homun ai [ clear | print | auto | manual | off ]\n"
+"语法错误 'slave ai'（随从 AI 命令）\n"
+"用法: %s ai [ clear | print | auto | manual | off ]\n"
 
 #: ../Commands.pm:2826
-#, fuzzy
 msgid " Slave Skill List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 随从技能列表 "
 
 #: ../Commands.pm:2827
-#, fuzzy
 msgid "   # Skill Name                     Lv      SP\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "   # 技能名称                       Lv      SP\n"
 
 #: ../Commands.pm:2835 ../Commands.pm:4949
 #, perl-format
@@ -3775,150 +3730,150 @@ msgstr ""
 "技能点数: %d\n"
 
 #: ../Commands.pm:2846
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function '%s skills add' (Add Skill Point)\n"
 "Skill %s does not exist.\n"
 msgstr ""
-"功能错误 'skills add' (添加技能点)\n"
-"技能 %s 不存在.\n"
+"命令错误 '%s skills add'（增加技能点）\n"
+"技能 %s 不存在。\n"
 
 #: ../Commands.pm:2849
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function '%s skills add' (Add Skill Point)\n"
 "Not enough skill points to increase %s\n"
 msgstr ""
-"功能错误 'skills add' (添加技能点)\n"
-"点数不够 %s\n"
+"命令错误 '%s skills add'（增加技能点）\n"
+"技能点不足，无法提升 %s\n"
 
 #: ../Commands.pm:2858
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function '%s skills desc' (Skill Description)\n"
 "Skill %s does not exist.\n"
 msgstr ""
-"功能错误 'skills desc' (技能说明)\n"
-"技能l %s 不存在.\n"
+"命令错误 '%s skills desc'（技能说明）\n"
+"技能 %s 不存在。\n"
 
 #: ../Commands.pm:2861 ../Commands.pm:4978 ../Misc.pm:2652
 msgid "Error: No description available.\n"
 msgstr "错误: 没有说明内容.\n"
 
 #: ../Commands.pm:2862 ../Commands.pm:4979
-#, fuzzy
 msgid " Skill Description "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 技能说明 "
 
 #: ../Commands.pm:2863
-#, fuzzy, perl-format
+#, perl-format
 msgid "Skill: %s"
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr "技能: %s"
 
 #: ../Commands.pm:2869
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Syntax Error in function 'slave skills' (Slave Skills Functions)\n"
 "Usage: %s skills [(<add | desc>) [<skill #>]]\n"
 msgstr ""
-"语法错误 'homun skills' (技能功能)\n"
-"用法: homun skills [<add | desc>] [<skill #>]\n"
+"语法错误 'slave skills'（随从技能功能）\n"
+"用法: %s skills [(<add | desc>) [<skill #>]]\n"
 
 #: ../Commands.pm:2879
-#, fuzzy
 msgid "The name can not exceed 24 characters\n"
-msgstr "创建一个人物"
+msgstr "名称不能超过 24 个字符\n"
 
 #: ../Commands.pm:2882
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Syntax Error in function 'slave rename' (Slave Rename)\n"
 "Usage: %s rename <new name>\n"
 msgstr ""
-"语法错误 'guild create' (创建公会)\n"
-"用法: guild create <name>\n"
+"语法错误 'slave rename'（随从改名）\n"
+"用法: %s rename <新名称>\n"
 
 #: ../Commands.pm:2886
 msgid "His homunculus has been named or not under conditions to be renamed!\n"
-msgstr ""
+msgstr "生命体已经命名过，或不符合改名条件！\n"
 
 #: ../Commands.pm:2890
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Usage: %s <feed | s | status | move | standby | ai | aiv | skills | delete | "
 "rename>\n"
 msgstr ""
-"用法: homun < feed | s | status | move | standby | ai | aiv | skills>\n"
+"用法: %s <feed | s | status | move | standby | ai | aiv | skills | delete | "
+"rename>\n"
 
 #: ../Commands.pm:2927
 #, perl-format
 msgid "Usage: %s <MESSAGE>\n"
-msgstr ""
+msgstr "用法: %s <消息>\n"
 
 #: ../Commands.pm:2951
 msgid ""
 "Usage: gmmapmove <FIELD>\n"
 "FIELD is a field name including .gat extension, like: gef_fild01.gat\n"
 msgstr ""
+"用法: gmmapmove <FIELD>\n"
+"FIELD 是包含 .gat 扩展名的地图名，例如: gef_fild01.gat\n"
 
 #: ../Commands.pm:2968
 msgid ""
 "Usage: gmsummon <player name>\n"
 "Summon a player.\n"
 msgstr ""
+"用法: gmsummon <玩家名>\n"
+"召唤一名玩家。\n"
 
 #: ../Commands.pm:2984
 msgid "Usage: gmdc <player_AID>\n"
-msgstr ""
+msgstr "用法: gmdc <player_AID>\n"
 
 #: ../Commands.pm:3008
 msgid "Usage: gmcreate (<MONSTER_NAME> || <Item_Name>) \n"
-msgstr ""
+msgstr "用法: gmcreate (<怪物名> || <道具名>) \n"
 
 #: ../Commands.pm:3050
 msgid "Usage: gmmute <ID> <minutes>\n"
-msgstr ""
+msgstr "用法: gmmute <ID> <分钟>\n"
 
 #: ../Commands.pm:3065
 msgid "Usage: gmunmute <ID> <minutes>\n"
-msgstr ""
+msgstr "用法: gmunmute <ID> <分钟>\n"
 
 #: ../Commands.pm:3080
 msgid "Usage: gmwarpto <Player Name>\n"
-msgstr ""
+msgstr "用法: gmwarpto <玩家名>\n"
 
 #: ../Commands.pm:3095
 msgid "Usage: gmrecall [<Character Name> | <User Name>]\n"
-msgstr ""
+msgstr "用法: gmrecall [<角色名> | <用户名>]\n"
 
 #: ../Commands.pm:3110
 msgid "Usage: gmremove [<Character Name> | <User Name>]\n"
-msgstr ""
+msgstr "用法: gmremove [<角色名> | <用户名>]\n"
 
 #: ../Commands.pm:3124
 msgid "You must be logged in the game to request guild information\n"
-msgstr ""
+msgstr "你必须登录游戏才能请求公会信息\n"
 
 #: ../Commands.pm:3126
 msgid ""
 "Guild information is not yet available. You must login to the game and use "
 "the 'guild' command first\n"
-msgstr ""
+msgstr "公会信息尚不可用。你必须先登录游戏并使用 'guild' 命令\n"
 
 #: ../Commands.pm:3130
 msgid "Requesting guild information...\n"
 msgstr "请求公会数据...\n"
 
 #: ../Commands.pm:3149
-#, fuzzy
 msgid ""
 "Enter command to view guild information: guild <info | member | request | "
 "join | leave | kick | ally | create | break>\n"
-msgstr "查看公会数据指令: guild <info | member>\n"
+msgstr ""
+"输入命令查看公会信息: guild <info | member | request | join | leave | kick | "
+"ally | create | break>\n"
 
 #: ../Commands.pm:3151
 #, perl-format
@@ -3926,9 +3881,8 @@ msgid "Type 'guild %s' again to view the information.\n"
 msgstr "输入 'guild %s' 再次查看.\n"
 
 #: ../Commands.pm:3155
-#, fuzzy
 msgid " Guild Information "
-msgstr "请求公会数据...\n"
+msgstr " 公会信息 "
 
 #: ../Commands.pm:3156
 #, perl-format
@@ -3939,6 +3893,11 @@ msgid ""
 "Master  : %s\n"
 "Connect : %d/%d\n"
 msgstr ""
+"名称    : %s\n"
+"等级    : %d\n"
+"经验    : %d/%d\n"
+"会长    : %s\n"
+"在线    : %d/%d\n"
 
 #. Translation Comment: List of allies. Keep the same spaces of the - Guild Information - tag.
 #: ../Commands.pm:3165
@@ -3948,28 +3907,25 @@ msgstr "联盟    : %s (%s)\n"
 
 #. Translation Comment: List of enemies. Keep the same spaces of the - Guild Information - tag.
 #: ../Commands.pm:3169
-#, fuzzy, perl-format
+#, perl-format
 msgid "Enemy   : %s (%s)\n"
-msgstr "联盟    : %s (%s)\n"
+msgstr "敌对    : %s (%s)\n"
 
 #: ../Commands.pm:3176 ../Commands.pm:3277
 msgid "No guild member information available.\n"
 msgstr "没有公会成员数据.\n"
 
 #: ../Commands.pm:3180
-#, fuzzy
 msgid " Guild  Member "
-msgstr "公会成员 %s 已经登陆.\n"
+msgstr " 公会成员 "
 
 #: ../Commands.pm:3181
-#, fuzzy
 msgid ""
 "#  Name                       Job           Lv  Title                    "
 "Online\n"
 msgstr ""
-"%s\n"
-"#  名字                                       类型           数量       价"
-"格\n"
+"#  名称                       职业          Lv  头衔                     在"
+"线\n"
 
 #. Translation Comment: Guild member online
 #. Translation Comment: Is the party user on list online?
@@ -4079,7 +4035,7 @@ msgstr ""
 
 #: ../Commands.pm:3305
 msgid " Available commands "
-msgstr ""
+msgstr " 可用命令 "
 
 #: ../Commands.pm:3330
 #, perl-format
@@ -4098,18 +4054,17 @@ msgstr "输入 'help' 查看指令帮助.\n"
 #: ../Commands.pm:3349
 #, perl-format
 msgid " Help for '%s' "
-msgstr ""
+msgstr " '%s' 的帮助 "
 
 #: ../Commands.pm:3389
-#, fuzzy
 msgid " Identify List "
-msgstr "没识别"
+msgstr " 鉴定列表 "
 
 #: ../Commands.pm:3399
 msgid ""
 "The identify list is empty, please use the identify skill or a magnifier "
 "first.\n"
-msgstr ""
+msgstr "鉴定列表为空，请先使用鉴定技能或 Magnifier。\n"
 
 #: ../Commands.pm:3402
 #, perl-format
@@ -4146,7 +4101,7 @@ msgstr ""
 
 #: ../Commands.pm:3445
 msgid " Item History "
-msgstr ""
+msgstr " 道具历史 "
 
 #: ../Commands.pm:3496
 msgid "Inventory is empty\n"
@@ -4195,18 +4150,12 @@ msgstr ""
 "道具 %s 不存在t\n"
 
 #: ../Commands.pm:3612
-#, fuzzy
 msgid " Item List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 道具列表 "
 
 #: ../Commands.pm:3613
-#, fuzzy
 msgid "   # Name                           Coord\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "   # 名称                           坐标\n"
 
 #: ../Commands.pm:3627
 msgid "Item log cleared.\n"
@@ -4248,7 +4197,7 @@ msgstr ""
 
 #: ../Commands.pm:3727
 msgid " Monster Info "
-msgstr ""
+msgstr " 怪物信息 "
 
 #: ../Commands.pm:3728
 #, perl-format
@@ -4256,35 +4205,36 @@ msgid ""
 "%s (%d)\n"
 "Walk speed: %s secs per block\n"
 msgstr ""
+"%s (%d)\n"
+"移动速度: 每格 %s 秒\n"
 
 #: ../Commands.pm:3736
-#, fuzzy, perl-format
+#, perl-format
 msgid "Monster \"%s\" does not exist.\n"
-msgstr "玩家 \"%s\" 不存在.\n"
+msgstr "怪物 \"%s\" 不存在。\n"
 
 #: ../Commands.pm:3740
 msgid " Monster List "
-msgstr ""
+msgstr " 怪物列表 "
 
 #: ../Commands.pm:3741
-#, fuzzy
 msgid ""
 "#   Name                        ID      DmgTo DmgFrom  Distance    "
 "Coordinates\n"
 msgstr ""
-"-----------怪物列表-----------\n"
-"#    名字                          ID 伤害到    受到伤害    距离    坐标\n"
+"#   名称                        ID      造成  受到     距离        坐标\n"
 
 #: ../Commands.pm:3793
-#, fuzzy
 msgid ""
 "Syntax Error in function 'move' (Move Player)\n"
 "Usage: move <x> <y> [<map> [<distance from coordinates>]]\n"
 "       move <map> [<x> <y> [<distance from coordinates>]]\n"
 "       move <portal#>\n"
 msgstr ""
-"语法错误 'move' (移动玩家)\n"
-"用法: move <x> <y> &| <map>\n"
+"语法错误 'move'（移动角色）\n"
+"用法: move <x> <y> [<地图> [<与坐标的距离>]]\n"
+"       move <地图> [<x> <y> [<与坐标的距离>]]\n"
+"       move <portal#>\n"
 
 #: ../Commands.pm:3811 ../Task/MapRoute.pm:208
 msgid "Stopped all movement\n"
@@ -4296,6 +4246,9 @@ msgid ""
 "Unable to walk while inside a chat room!\n"
 "Use the command: chat leave\n"
 msgstr ""
+"命令错误 'move'（移动角色）\n"
+"在聊天室里无法移动！\n"
+"请使用命令: chat leave\n"
 
 #: ../Commands.pm:3819 ../Interface/Wx.pm:1458
 msgid ""
@@ -4303,6 +4256,9 @@ msgid ""
 "Unable to walk while the shop is open!\n"
 "Use the command: closeshop\n"
 msgstr ""
+"命令错误 'move'（移动角色）\n"
+"开店时无法移动！\n"
+"请使用命令: closeshop\n"
 
 #: ../Commands.pm:3825
 #, perl-format
@@ -4324,14 +4280,13 @@ msgid "Coordinates %s %s are not walkable on the map %s\n"
 msgstr ""
 
 #: ../Commands.pm:3850
-#, fuzzy
 msgid "Unknown Map"
-msgstr "未知错误,"
+msgstr "未知地图"
 
 #: ../Commands.pm:3852
-#, fuzzy, perl-format
+#, perl-format
 msgid "Calculating route to: %s(%s): %s, %s (Distance: %s)\n"
-msgstr "计算锁定地图路径: %s(%s): %s, %s\n"
+msgstr "正在计算路线，目的地: %s(%s): %s, %s（距离: %s）\n"
 
 #: ../Commands.pm:3855
 #, perl-format
@@ -4339,18 +4294,12 @@ msgid "Calculating route to: %s(%s): %s, %s\n"
 msgstr "计算锁定地图路径: %s(%s): %s, %s\n"
 
 #: ../Commands.pm:3877
-#, fuzzy
 msgid " NPC List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " NPC 列表 "
 
 #: ../Commands.pm:3878
-#, fuzzy
 msgid "#    Name                         Coordinates   ID\n"
-msgstr ""
-"-----------NPC 列表-----------\n"
-"#    名字                         坐标   ID\n"
+msgstr "#    名称                         坐标          ID\n"
 
 #: ../Commands.pm:3891
 msgid ""
@@ -4417,7 +4366,7 @@ msgstr ""
 
 #: ../Commands.pm:3996
 msgid " Party Information "
-msgstr ""
+msgstr " 队伍信息 "
 
 #: ../Commands.pm:3997
 #, fuzzy, perl-format
@@ -4446,23 +4395,22 @@ msgid "A"
 msgstr ""
 
 #: ../Commands.pm:4048
-#, fuzzy
 msgid "You are the party leader.\n"
-msgstr "你退出队伍\n"
+msgstr "你是队长。\n"
 
 #: ../Commands.pm:4055
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'party %s'\n"
 "You must be the party leader in order to use this !\n"
 msgstr ""
-"功能错误 'party leave' (离开组队)\n"
-"无法离开 - 你没有组队.\n"
+"命令错误 'party %s'\n"
+"你必须是队长才能使用该命令！\n"
 
 #: ../Commands.pm:4063
-#, fuzzy, perl-format
+#, perl-format
 msgid "Requesting player %s to join your party.\n"
-msgstr "%s 希望加你为好友\n"
+msgstr "正在邀请玩家 %s 加入你的队伍。\n"
 
 #: ../Commands.pm:4067
 #, perl-format
@@ -4492,13 +4440,12 @@ msgid "Party item is set to '%s Take'\n"
 msgstr "组队经验均等分配\n"
 
 #: ../Commands.pm:4090
-#, fuzzy
 msgid ""
 "Syntax Error in function 'party shareitem' (Set Party Share Item)\n"
 "Usage: party shareitem <flag>\n"
 msgstr ""
-"语法错误 'party share' (设置组队经验)\n"
-"用法: party share <flag>\n"
+"语法错误 'party shareitem'（设置队伍道具分享）\n"
+"用法: party shareitem <flag>\n"
 
 #: ../Commands.pm:4100
 #, fuzzy, perl-format
@@ -4542,13 +4489,13 @@ msgstr ""
 "用法: party create <party name>\n"
 
 #: ../Commands.pm:4151 ../Commands.pm:4156
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'party leader' (Change Party Leader)\n"
 "Can't change party leader - member %s doesn't exist.\n"
 msgstr ""
-"功能错误 'party kick' (踢出玩家)\n"
-"无法踢出 - 玩家 %s 不存在.\n"
+"命令错误 'party leader'（更换队长）\n"
+"无法更换队长 - 成员 %s 不存在。\n"
 
 #: ../Commands.pm:4163
 #, fuzzy
@@ -4566,14 +4513,12 @@ msgstr ""
 "用法: party [<create|join|request|leave|share|kick>]\n"
 
 #: ../Commands.pm:4180
-#, fuzzy
 msgid "Your Pecopeco is active\n"
-msgstr "你的大嘴鸟很活跃"
+msgstr "你的 Pecopeco 处于激活状态\n"
 
 #: ../Commands.pm:4182
-#, fuzzy
 msgid "Your Pecopeco is inactive\n"
-msgstr "你的大嘴鸟很不活跃"
+msgstr "你的 Pecopeco 处于未激活状态\n"
 
 #: ../Commands.pm:4190
 msgid ""
@@ -4602,13 +4547,13 @@ msgstr ""
 "你需要输入文字.\n"
 
 #: ../Commands.pm:4224
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'pet [hatch|h] #' (Hatch Pet)\n"
 "Egg: %s could not be found.\n"
 msgstr ""
-"功能错误 'take' (拿道具)\n"
-"道具 %s 不存在.\n"
+"命令错误 'pet [hatch|h] #'（孵化宠物）\n"
+"找不到蛋: %s。\n"
 
 #: ../Commands.pm:4229
 msgid ""
@@ -4619,31 +4564,28 @@ msgstr ""
 "你没有宠物.\n"
 
 #: ../Commands.pm:4233
-#, fuzzy
 msgid " Pet Status "
-msgstr "目标死亡\n"
+msgstr " 宠物状态 "
 
 #: ../Commands.pm:4234
 #, perl-format
 msgid "Name: %-24s Renameable: %s\n"
-msgstr ""
+msgstr "名称: %-24s 可改名: %s\n"
 
 #: ../Commands.pm:4235
 #, perl-format
 msgid "Type: %-24s Level: %s\n"
-msgstr ""
+msgstr "类型: %-24s 等级: %s\n"
 
 #: ../Commands.pm:4236
 #, perl-format
 msgid "Accessory: %-19s Hungry: %s\n"
-msgstr ""
+msgstr "饰品:      %-19s 饥饿度: %s\n"
 
 #: ../Commands.pm:4237
-#, fuzzy, perl-format
+#, perl-format
 msgid "                               Friendly: %s\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "                               亲密度: %s\n"
 
 #: ../Commands.pm:4262
 #, fuzzy, perl-format
@@ -4661,58 +4603,45 @@ msgid ""
 msgstr ""
 
 #: ../Commands.pm:4273
-#, fuzzy
 msgid " Pet List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 宠物列表 "
 
 #: ../Commands.pm:4274
-#, fuzzy
 msgid "#   Name                      Type             Distance  Coordinates\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#   名称                      类型             距离      坐标\n"
 
 #: ../Commands.pm:4296
-#, fuzzy
 msgid " Guild Player List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 公会玩家列表 "
 
 #: ../Commands.pm:4297 ../Commands.pm:4332 ../Commands.pm:4445
-#, fuzzy
 msgid ""
 "#    Name                                Sex   Lv   Job         Dist Coord\n"
 msgstr ""
-"-----------玩家列表-----------\n"
-"#    名字                                Sex   Lv  Job         Dist  坐标\n"
+"#    名称                                性别  Lv   职业        距离 坐标\n"
 
 #: ../Commands.pm:4318
-#, fuzzy, perl-format
+#, perl-format
 msgid "Total guild players: %s\n"
-msgstr "总伤害: %s\n"
+msgstr "公会玩家总数: %s\n"
 
 #: ../Commands.pm:4320 ../Commands.pm:4355 ../Commands.pm:4460
-#, fuzzy, perl-format
+#, perl-format
 msgid "Total players: %s \n"
-msgstr "总伤害: %s\n"
+msgstr "玩家总数: %s \n"
 
 #: ../Commands.pm:4322 ../Commands.pm:4357 ../Commands.pm:4461
-#, fuzzy
 msgid "There are no players near you.\n"
-msgstr "此帐号上没有角色.\n"
+msgstr "你附近没有玩家。\n"
 
 #: ../Commands.pm:4331
-#, fuzzy
 msgid " Party Player List "
-msgstr "总伤害: %s\n"
+msgstr " 队伍玩家列表 "
 
 #: ../Commands.pm:4353
-#, fuzzy, perl-format
+#, perl-format
 msgid "Total party players: %s \n"
-msgstr "总伤害: %s\n"
+msgstr "队伍玩家总数: %s \n"
 
 #: ../Commands.pm:4367
 #, perl-format
@@ -4720,9 +4649,8 @@ msgid "Player \"%s\" does not exist.\n"
 msgstr "玩家 \"%s\" 不存在.\n"
 
 #: ../Commands.pm:4400
-#, fuzzy
 msgid " Player Info "
-msgstr "接受玩家密语\n"
+msgstr " 玩家信息 "
 
 #: ../Commands.pm:4402
 #, fuzzy, perl-format
@@ -4774,27 +4702,25 @@ msgid "Player is facing towards you.\n"
 msgstr "玩家在你的对面.\n"
 
 #: ../Commands.pm:4437
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "\n"
 "Statuses: %s \n"
-msgstr "状态: %s \n"
+msgstr ""
+"\n"
+"状态: %s \n"
 
 #: ../Commands.pm:4444
-#, fuzzy
 msgid " Player List "
-msgstr "玩家已经死亡.\n"
+msgstr " 玩家列表 "
 
 #: ../Commands.pm:4473
 msgid " Currently loaded plugins "
-msgstr ""
+msgstr " 当前已读取的插件 "
 
 #: ../Commands.pm:4474
-#, fuzzy
 msgid "#   Name                 Description\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#   名称                 说明\n"
 
 #: ../Commands.pm:4493
 msgid ""
@@ -4839,14 +4765,10 @@ msgstr ""
 "用法: plugin unload <plugin name|plugin number#|\"all\">\n"
 
 #: ../Commands.pm:4570
-#, fuzzy
 msgid " Plugin command syntax "
-msgstr ""
-"插件语法错误:\n"
-"%s"
+msgstr " plugin 命令语法 "
 
 #: ../Commands.pm:4571
-#, fuzzy
 msgid ""
 "Command:                                              Description:\n"
 " plugin                                                List loaded plugins\n"
@@ -4856,51 +4778,43 @@ msgid ""
 " plugin reload <plugin name|plugin number#|\"all\">      Reload a loaded "
 "plugin\n"
 msgstr ""
-"--------------- 插件命令语法 ---------------\n"
-"命令:                                              描述:\n"
-" plugin                                                列出使用中的插件\n"
-" plugin load <filename>                                读取插件\n"
-" plugin unload <plugin name|plugin number#|\"all\">      卸载插件\n"
-" plugin reload <plugin name|plugin number#|\"all\">      重新读取插件\n"
-"-----------------------------------------------------\n"
+"命令:                                                 说明:\n"
+" plugin                                                列出已读取的插件\n"
+" plugin load <文件名>                                  读取插件\n"
+" plugin unload <插件名|插件编号#|\"all\">                卸载已读取的插件\n"
+" plugin reload <插件名|插件编号#|\"all\">                重新读取已读取的插"
+"件\n"
 
 #: ../Commands.pm:4580
 msgid "Syntax Error in function 'plugin' (Control Plugins)\n"
 msgstr "语法错误 'plugin' (控制插件)\n"
 
 #: ../Commands.pm:4587
-#, fuzzy
 msgid " PM List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " PM 列表 "
 
 #: ../Commands.pm:4601
-#, fuzzy
 msgid " Portal List "
-msgstr "没有传送点.\n"
+msgstr " 传送点列表 "
 
 #: ../Commands.pm:4602
-#, fuzzy
 msgid "#    Name                                Coordinates\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#    名称                                坐标\n"
 
 #: ../Commands.pm:4627
-#, fuzzy, perl-format
+#, perl-format
 msgid "Files '%s' or '%s' does not exist.\n"
-msgstr "文件 %s 不存在."
+msgstr "文件 '%s' 或 '%s' 不存在。\n"
 
 #: ../Commands.pm:4631
 #, perl-format
 msgid "Recorded new portal (destination): %s (%s, %s) -> %s (%s, %s) [%s]\n"
-msgstr ""
+msgstr "已记录新传送点（目的地）: %s (%s, %s) -> %s (%s, %s) [%s]\n"
 
 #: ../Commands.pm:4638
-#, fuzzy, perl-format
+#, perl-format
 msgid "Recorded new portal (destination): %s (%s, %s) -> %s (%s, %s)\n"
-msgstr "存在入口 : %s (%s, %s) - (%s)\n"
+msgstr "已记录新传送点（目的地）: %s (%s, %s) -> %s (%s, %s)\n"
 
 #: ../Commands.pm:4646
 #, fuzzy
@@ -4948,7 +4862,7 @@ msgstr ""
 
 #: ../Commands.pm:4732
 msgid "Invalid range in function 'relog'\n"
-msgstr ""
+msgstr "命令 'relog' 的范围无效\n"
 
 #: ../Commands.pm:4739
 msgid ""
@@ -4959,43 +4873,36 @@ msgstr ""
 "用法: relog [delay]\n"
 
 #: ../Commands.pm:4754
-#, fuzzy, perl-format
+#, perl-format
 msgid "Attempting to repair item: %s\n"
-msgstr "发送 guild leave: %s\n"
+msgstr "正在尝试修理道具: %s\n"
 
 #: ../Commands.pm:4756
 #, perl-format
 msgid ""
 "Item with index: %s does either not exist in the 'Repair List' or the list "
 "is empty.\n"
-msgstr ""
+msgstr "编号为 %s 的道具不在“修理列表”中，或列表为空。\n"
 
 #: ../Commands.pm:4759
-#, fuzzy
 msgid ""
 "Syntax Error in function 'repair' (Repair player's items.)\n"
 "Usage: repair [Repair List index]\n"
 msgstr ""
-"语法错误 'repair' (修理道具.)\n"
-"用法: repair [item number]\n"
+"语法错误 'repair'（修理玩家的道具）\n"
+"用法: repair [修理列表编号]\n"
 
 #: ../Commands.pm:4788
 msgid "Your sell list is empty.\n"
 msgstr "你的出售列表为空.\n"
 
 #: ../Commands.pm:4790
-#, fuzzy
 msgid " Sell List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 出售列表 "
 
 #: ../Commands.pm:4791
-#, fuzzy
 msgid "#   Item                           Amount\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#   道具                           数量\n"
 
 #: ../Commands.pm:4802
 #, perl-format
@@ -5046,76 +4953,62 @@ msgstr ""
 #: ../Commands.pm:4850
 #, perl-format
 msgid "You must be connected to the server to use this command (%s)\n"
-msgstr ""
+msgstr "你必须连接到服务器才能使用该命令 (%s)\n"
 
 #: ../Commands.pm:4859
 msgid "You do not have a shop open.\n"
 msgstr "你还没有开店.\n"
 
 #: ../Commands.pm:4865
-#, fuzzy
 msgid ""
 "#  Name                               Type            Amount        Price  "
 "Sold\n"
 msgstr ""
-"%s\n"
-"#  名字                                       类型           数量       价"
-"格\n"
+"#  名称                               类型            数量          价格   已"
+"售\n"
 
 #: ../Commands.pm:4876
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "You have earned: %sz.\n"
 "Current zeny:    %sz.\n"
 "Maximum earned:  %sz.\n"
 "Maximum zeny:    %sz.\n"
 msgstr ""
-"%s\n"
-"你已经赚了: %sz.\n"
-"现在的 zeny:    %sz.\n"
-"最大值:  %sz.\n"
-"最大的 zeny:    %sz.\n"
+"你已赚取:  %sz。\n"
+"当前 zeny:       %sz。\n"
+"最多可赚:        %sz。\n"
+"最大 zeny:       %sz。\n"
 
 #: ../Commands.pm:4888
-#, fuzzy
 msgid "You do not have a buying shop open.\n"
-msgstr "你还没有开店.\n"
+msgstr "你没有开设收购商店。\n"
 
 #: ../Commands.pm:4894
-#, fuzzy
 msgid ""
 "#   Name                               Type           Amount       Price\n"
 msgstr ""
-"%s\n"
-"#  名字                                       类型           数量       价"
-"格\n"
+"#   名称                               类型           数量         价格\n"
 
 #: ../Commands.pm:4912 ../Task/SitStand.pm:100
 msgid "Basic Skill level 3 is required in order to sit or stand."
 msgstr "基本等级要3级才能座下."
 
 #: ../Commands.pm:4936
-#, fuzzy
 msgid ""
 "Syntax Error in function 'skills' (Skills Functions)\n"
 "Skills list is not ready yet.\n"
 msgstr ""
-"功能错误 'skills desc' (技能说明)\n"
-"技能l %s 不存在.\n"
+"语法错误 'skills'（技能功能）\n"
+"技能列表尚未就绪。\n"
 
 #: ../Commands.pm:4940
-#, fuzzy
 msgid " Skill List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 技能列表 "
 
 #: ../Commands.pm:4941
-#, fuzzy
 msgid "   # Skill Name                          Lv      SP\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "   # 技能名称                            Lv      SP\n"
 
 #: ../Commands.pm:4960
 #, perl-format
@@ -5136,13 +5029,13 @@ msgstr ""
 "点数不够 %s\n"
 
 #: ../Commands.pm:4966
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'skills add' (Add Skill Point)\n"
 "Skill %s reached its maximum level or prerequisite not reached\n"
 msgstr ""
-"功能错误 'skills add' (添加技能点)\n"
-"技能 %s 不存在.\n"
+"命令错误 'skills add'（增加技能点）\n"
+"技能 %s 已达到最高等级，或未满足前置条件\n"
 
 #: ../Commands.pm:4975
 #, perl-format
@@ -5154,13 +5047,13 @@ msgstr ""
 "技能l %s 不存在.\n"
 
 #: ../Commands.pm:4980
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Skill: %s\n"
 "\n"
 msgstr ""
+"技能: %s\n"
 "\n"
-"技能点数: %d\n"
 
 #: ../Commands.pm:4986
 msgid ""
@@ -5171,24 +5064,19 @@ msgstr ""
 "用法: skills [<add | desc>] [<skill #>]\n"
 
 #: ../Commands.pm:4993
-#, fuzzy
 msgid " Slave List "
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr " 随从列表 "
 
 #: ../Commands.pm:4994
-#, fuzzy
 msgid ""
 "#   Name                                   Type         Distance    "
 "Coordinates\n"
 msgstr ""
-"-----------玩家列表-----------\n"
-"#    名字                                Sex   Lv  Job         Dist  坐标\n"
+"#   名称                                   类型         距离        坐标\n"
 
 #: ../Commands.pm:5013
 msgid " Area Effects List "
-msgstr ""
+msgstr " 区域效果列表 "
 
 #: ../Commands.pm:5014
 #, fuzzy
@@ -5198,9 +5086,8 @@ msgstr ""
 "  # Type                 Source                   X   Y\n"
 
 #: ../Commands.pm:5049
-#, fuzzy
 msgid "Character stats information not yet available.\n"
-msgstr "手推车目录无法取得.\n"
+msgstr "角色属性信息尚不可用。\n"
 
 #: ../Commands.pm:5057
 msgid "You must be logged in the game to use this command 'st add'\n"
@@ -5238,12 +5125,11 @@ msgid "None"
 msgstr "无"
 
 #: ../Commands.pm:5094
-#, fuzzy
 msgid " Char Stats "
-msgstr "目标死亡\n"
+msgstr " 角色属性 "
 
 #: ../Commands.pm:5096
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Str: @<<+@<< #@< Atk:  @<<+@<< Def:  @<<+@<<\n"
 "Agi: @<<+@<< #@< Matk: @<<@@<< Mdef: @<<+@<<\n"
@@ -5255,34 +5141,30 @@ msgid ""
 "Hair color: @<<<<<<<<<<<<<<<<<\n"
 "Walk speed: %.2f secs per block"
 msgstr ""
-"---------- 人物状态 ----------\n"
-"Str: @<<+@<< #@< Atk:  @<<+@<< Def:  @<<+@<<\n"
-"Agi: @<<+@<< #@< Matk: @<<@@<< Mdef: @<<+@<<\n"
-"Vit: @<<+@<< #@< Hit:  @<<     Flee: @<<+@<<\n"
-"Int: @<<+@<< #@< Critical: @<< Aspd: @<<\n"
-"Dex: @<<+@<< #@< Status Points: @<<<\n"
-"Luk: @<<+@<< #@< Guild: @<<<<<<<<<<<<<<<<<<<<<\n"
-"--------------------------------\n"
-"发色: @<<<<<<<<<<<<<<<<<\n"
-"移动速度: %.2f 秒区域\n"
-"--------------------------------"
+"力量:@<<+@<< #@< 攻击: @<<+@<< 防御: @<<+@<<\n"
+"敏捷:@<<+@<< #@< 魔攻: @<<@@<< 魔防: @<<+@<<\n"
+"体质:@<<+@<< #@< 命中: @<<     回避: @<<+@<<\n"
+"智力:@<<+@<< #@< 暴击:     @<< 攻速: @<<\n"
+"灵巧:@<<+@<< #@< 状态点:        @<<<\n"
+"幸运:@<<+@<< #@< 公会:  @<<<<<<<<<<<<<<<<<<<<<<<\n"
+"\n"
+"发色:       @<<<<<<<<<<<<<<<<<\n"
+"移动速度: 每格 %.2f 秒"
 
 #: ../Commands.pm:5112 ../Network/Receive.pm:2178
 msgid "You are sitting.\n"
 msgstr "你已经坐下.\n"
 
 #: ../Commands.pm:5123
-#, fuzzy
 msgid "Character status information not yet available.\n"
-msgstr "手推车目录无法取得.\n"
+msgstr "角色状态信息尚不可用。\n"
 
 #: ../Commands.pm:5170
-#, fuzzy
 msgid " Status "
-msgstr "状态: %s \n"
+msgstr " 状态 "
 
 #: ../Commands.pm:5172
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "@<<<<<<<<<<<<<<<<<<<<<<<         HP: @>>>>>>>>>>>>>>>>>>\n"
 "@<<<<<<<<<<<<<<<<<<<<<<<         SP: @>>>>>>>>>>>>>>>>>>\n"
@@ -5296,26 +5178,23 @@ msgid ""
 "Total Time spent (sec): @>>>>>>>>\n"
 "Last Monster took (sec): @>>>>>>>"
 msgstr ""
-"----------------------- 状态 -------------------------\n"
 "@<<<<<<<<<<<<<<<<<<<<<<<         HP: @>>>>>>>>>>>>>>>>>>\n"
 "@<<<<<<<<<<<<<<<<<<<<<<<         SP: @>>>>>>>>>>>>>>>>>>\n"
-"Base: @<<    @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
-"Job : @<<    @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
-"Zeny: @<<<<<<<<<<<<<<<<<     重量: @>>>>>>>>>>>>>>>>>>\n"
+"基础: @<<    @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
+"职业: @<<    @>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n"
+"Zeny: @<<<<<<<<<<<<<<<<<     负重:   @>>>>>>>>>>>>>>>>>>\n"
 "状态: %s\n"
-"气体球: %s\n"
-"--------------------------------------------------------\n"
-"总伤害: @>>>>>>>>>>>>> 伤害/秒: @<<<<<<<<<<<<<<\n"
-"使用时间 (sec): @>>>>>>>>\n"
-"最后攻击的怪物 (sec): @>>>>>>>\n"
-"--------------------------------------------------------"
+"气弹/硬币/符咒: %s\n"
+"\n"
+"总伤害:       @<<<<<<<<<<<<< 伤害/秒: @<<<<<<<<<<<<<<\n"
+"总耗时 (秒):            @>>>>>>>>\n"
+"上一只怪物耗时 (秒):     @>>>>>>>"
 
 #: ../Commands.pm:5223
 msgid "Cannot get/add/close storage because storage is not opened\n"
-msgstr ""
+msgstr "无法取出/存入/关闭仓库，因为仓库没有打开\n"
 
 #: ../Commands.pm:5226
-#, fuzzy
 msgid ""
 "Syntax Error in function 'storage' (Storage Functions)\n"
 "Usage: storage [<eq|u|nu>]\n"
@@ -5327,15 +5206,15 @@ msgid ""
 "       storage desc <storage_item_#>\n"
 "       storage log\n"
 msgstr ""
-"语法错误 'storage' (仓库功能)\n"
+"语法错误 'storage'（仓库功能）\n"
 "用法: storage [<eq|u|nu>]\n"
 "       storage close\n"
-"       storage add <inventory_item> [<amount>]\n"
-"       storage addfromcart <cart_item> [<amount>]\n"
-"       storage get <storage_item> [<amount>]\n"
-"       storage gettocart <storage_item> [<amount>]\n"
+"       storage add <inventory_item> [<数量>]\n"
+"       storage addfromcart <cart_item> [<数量>]\n"
+"       storage get <storage_item> [<数量>]\n"
+"       storage gettocart <storage_item> [<数量>]\n"
 "       storage desc <storage_item_#>\n"
-"       storage log"
+"       storage log\n"
 
 #: ../Commands.pm:5237
 msgid ""
@@ -5343,13 +5222,12 @@ msgid ""
 msgstr "没有仓库信息; 还没有打开\n"
 
 #: ../Commands.pm:5257 ../Commands.pm:5286
-#, fuzzy
 msgid ""
 "Error in function 'storage_gettocart' (Cart Management)\n"
 "You do not have a cart.\n"
 msgstr ""
-"功能错误 'cart' (组合卡片)\n"
-"你没有卡片.\n"
+"命令错误 'storage_gettocart'（手推车管理）\n"
+"你没有手推车。\n"
 
 #: ../Commands.pm:5275 ../Commands.pm:5292
 #, fuzzy, perl-format
@@ -5368,14 +5246,11 @@ msgstr ""
 #: ../Commands.pm:5324
 #, perl-format
 msgid " Store List (%s) "
-msgstr ""
+msgstr " 商店列表 (%s) "
 
 #: ../Commands.pm:5325
-#, fuzzy
 msgid "#  Name                    Type                  Price\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#  名称                    类型                  价格\n"
 
 #: ../Commands.pm:5340
 #, perl-format
@@ -5451,11 +5326,11 @@ msgstr ""
 
 #: ../Commands.pm:5398
 msgid " Responses ("
-msgstr ""
+msgstr " 回答选项 ("
 
 #: ../Commands.pm:5399
 msgid "#  Response\n"
-msgstr ""
+msgstr "#  回答\n"
 
 #: ../Commands.pm:5414 ../Commands.pm:5516
 #, fuzzy
@@ -5524,13 +5399,12 @@ msgid "Talking to NPC at (%d, %d) using sequence: %s\n"
 msgstr "和 (%d, %d) 的 NPC 对话，编号: %s\n"
 
 #: ../Commands.pm:5554
-#, fuzzy
 msgid ""
 "Syntax Error in function 'tank' (Tank for a Player/Slave)\n"
 "Usage: tank <player #|player name|@homunculus|@mercenary>\n"
 msgstr ""
-"语法错误 'tank' (Tank for a Player)\n"
-"用法: tank <player #|player name>\n"
+"语法错误 'tank'（为玩家/随从抗怪）\n"
+"用法: tank <player #|玩家名|@homunculus|@mercenary>\n"
 
 #: ../Commands.pm:5562
 #, perl-format
@@ -5542,20 +5416,17 @@ msgstr ""
 "玩家 %s 不存在.\n"
 
 #: ../Commands.pm:5586
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'tank' (Tank for a Player/Slave)\n"
 "Player/Slave %s does not exist.\n"
 msgstr ""
-"功能错误 'tank' (Tank for a Player)\n"
-"玩家 %s 不存在.\n"
+"命令错误 'tank'（为玩家/随从抗怪）\n"
+"玩家/随从 %s 不存在。\n"
 
 #: ../Commands.pm:5611
-#, fuzzy
 msgid "Name                                           Amount           Price\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "名称                                           数量             价格\n"
 
 #: ../Commands.pm:5616
 #, perl-format
@@ -5608,17 +5479,17 @@ msgstr ""
 
 #: ../Commands.pm:5700
 msgid "undefined"
-msgstr ""
+msgstr "未定义"
 
 #: ../Commands.pm:5701 ../Actor/Item.pm:469
 #, perl-format
 msgid "No such equipped Inventory Item: %s in slot: %s\n"
-msgstr ""
+msgstr "没有这件已装备的道具: %s，部位: %s\n"
 
 #: ../Commands.pm:5706
-#, fuzzy, perl-format
+#, perl-format
 msgid "Inventory Item %s (%s) can't be unequipped.\n"
-msgstr "携带道具 %s (%s) 无法装备.\n"
+msgstr "携带道具 %s (%s) 无法卸下。\n"
 
 #: ../Commands.pm:5727
 msgid ""
@@ -5749,22 +5620,21 @@ msgstr ""
 "怪物 %d 不存在.\n"
 
 #: ../Commands.pm:5865
-#, fuzzy
 msgid ""
 "Syntax error in function 'ssl' (Use Skill on Slave)\n"
 "Usage: ssl <skill #> <slave #> [level]\n"
 msgstr ""
-"语法错误 'sp' (对玩家使用技能)\n"
-"用法: sp <skill #> <player #> [level]\n"
+"语法错误 'ssl'（对随从使用技能）\n"
+"用法: ssl <skill #> <slave #> [level]\n"
 
 #: ../Commands.pm:5871
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'ssl' (Use Skill on Slave)\n"
 "Slave %d does not exist.\n"
 msgstr ""
-"功能错误 'sp' (对玩家使用技能)\n"
-"玩家 '%s' 不存在.\n"
+"命令错误 'ssl'（对随从使用技能）\n"
+"随从 %d 不存在。\n"
 
 #: ../Commands.pm:5881
 msgid ""
@@ -5815,69 +5685,64 @@ msgstr ""
 
 #: ../Commands.pm:5943
 msgid " Vender List "
-msgstr ""
+msgstr " 商店列表 "
 
 #: ../Commands.pm:5944 ../Commands.pm:5960
-#, fuzzy
 msgid "#    Title                                 Coords      Owner\n"
-msgstr ""
-"-----------商店目录-----------\n"
-"#   标题                                坐标     开店者\n"
+msgstr "#    标题                                  坐标        店主\n"
 
 #: ../Commands.pm:5959
 msgid " Buyer List "
-msgstr ""
+msgstr " 收购商店列表 "
 
 #: ../Commands.pm:5999
 msgid ""
 "Syntax Error in function 'booking recruit' (Booking recruit)\n"
 "Usage: booking recruit \"<level>\" \"<MapID>\" \"<job 1 ~ 6x>\"\n"
 msgstr ""
+"语法错误 'booking recruit'（发布招募）\n"
+"用法: booking recruit \"<等级>\" \"<地图ID>\" \"<职业 1 ~ 6x>\"\n"
 
 #: ../Commands.pm:6030
-#, fuzzy
 msgid ""
 "Syntax error in function 'booking'\n"
 "Usage: booking [<search | recruit | update | delete>]\n"
 msgstr ""
-"语法错误 'exp' (Exp 报告)\n"
-"用法: exp [<report | monster | item | reset>]\n"
+"语法错误 'booking'\n"
+"用法: booking [<search | recruit | update | delete>]\n"
 
 #: ../Commands.pm:6045
-#, fuzzy
 msgid ""
 "Syntax error in function 'buyer' (Buyer Shop)\n"
 "Usage: buyer <buyer # | end> [<item #> <amount>]\n"
 msgstr ""
-"语法错误 'vender' (商店)\n"
-"语法: vender <vender # | end> [<item #> <amount>]\n"
+"语法错误 'buyer'（收购商店）\n"
+"用法: buyer <buyer # | end> [<item #> <数量>]\n"
 
 #: ../Commands.pm:6052
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Error in function 'buyer' (Buyer Shop)\n"
 "buyer %s does not exist.\n"
 msgstr ""
-"功能错误 'vender' (商店)\n"
-"商店 %s 不存在.\n"
+"命令错误 'buyer'（收购商店）\n"
+"收购商店 %s 不存在。\n"
 
 #: ../Commands.pm:6061
-#, fuzzy
 msgid ""
 "Error in function 'buyer' (Buyer Shop)\n"
 "Buyer ID is wrong.\n"
 msgstr ""
-"功能错误 'vender' (商店)\n"
-"出售 ID 错误.\n"
+"命令错误 'buyer'（收购商店）\n"
+"收购商店 ID 错误。\n"
 
 #: ../Commands.pm:6093
-#, fuzzy
 msgid ""
 "Error in function 'warp' (Open/List Warp Portal)\n"
 "Usage: warp <map name | map number# | list | cancel>\n"
 msgstr ""
-"功能错误 'warp' (打开/列出入口)\n"
-"语法: warp <map name | map number# | list>\n"
+"命令错误 'warp'（打开/列出 Warp Portal）\n"
+"用法: warp <地图名 | 地图编号# | list | cancel>\n"
 
 #: ../Commands.pm:6098 ../Commands.pm:6114
 msgid "You didn't cast warp portal.\n"
@@ -5895,19 +5760,15 @@ msgstr "常识对入口 %s (%s)\n"
 
 #: ../Commands.pm:6118 ../Network/Receive.pm:2765
 msgid " Warp Portal "
-msgstr ""
+msgstr " Warp Portal "
 
 #: ../Commands.pm:6119 ../Network/Receive.pm:2766
-#, fuzzy
 msgid "#  Place                           Map\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#  地点                            地图\n"
 
 #: ../Commands.pm:6129
-#, fuzzy
 msgid "Attempting to cancel the warp portal\n"
-msgstr "常识对入口 %s (%s)\n"
+msgstr "正在尝试取消 Warp Portal\n"
 
 #: ../Commands.pm:6133
 #, perl-format
@@ -5915,9 +5776,8 @@ msgid "Map '%s' does not exist.\n"
 msgstr "地图 '%s' 不存在.\n"
 
 #: ../Commands.pm:6145
-#, fuzzy
 msgid "Character weight information not yet available.\n"
-msgstr "手推车目录无法取得.\n"
+msgstr "角色负重信息尚不可用。\n"
 
 #: ../Commands.pm:6153
 msgid ""
@@ -5942,19 +5802,17 @@ msgid "You are %s overweight.\n"
 msgstr "你是 %s 超重.\n"
 
 #: ../Commands.pm:6178
-#, fuzzy
 msgid "Location not yet available.\n"
-msgstr "手推车目录无法取得.\n"
+msgstr "位置信息尚不可用。\n"
 
 #: ../Commands.pm:6182
-#, fuzzy, perl-format
+#, perl-format
 msgid "Location: %s : (baseName: %s) : %d, %d\n"
-msgstr "位置 %s (%s) : %d, %d\n"
+msgstr "位置: %s : (baseName: %s) : %d, %d\n"
 
 #: ../Commands.pm:6195
-#, fuzzy
 msgid "Character information not yet available.\n"
-msgstr "手推车目录无法取得.\n"
+msgstr "角色信息尚不可用。\n"
 
 #: ../Commands.pm:6200
 #, perl-format
@@ -5969,111 +5827,106 @@ msgstr ""
 
 #: ../Commands.pm:6219
 msgid "Usage: ms <receiver> <title> <message>\n"
-msgstr ""
+msgstr "用法: ms <收件人> <标题> <内容>\n"
 
 #: ../Commands.pm:6229
 msgid "Usage: mo <mail #>\n"
-msgstr ""
+msgstr "用法: mo <mail #>\n"
 
 #: ../Commands.pm:6232 ../Commands.pm:6261 ../Commands.pm:6295
 #: ../Commands.pm:6309
 #, perl-format
 msgid "No mail found with index: %s. (might need to re-open mailbox)\n"
-msgstr ""
+msgstr "找不到编号为 %s 的邮件。（可能需要重新打开邮箱）\n"
 
 #: ../Commands.pm:6234 ../Commands.pm:6263 ../Commands.pm:6297
 #: ../Commands.pm:6311
-#, fuzzy
 msgid "Mailbox has not been opened or is empty.\n"
-msgstr "开店失败.\n"
+msgstr "邮箱尚未打开或是空的。\n"
 
 #: ../Commands.pm:6248
 msgid "Usage: mw [0|1|2] (0:write, 1:take item back, 2:zeny input ok)\n"
-msgstr ""
+msgstr "用法: mw [0|1|2] (0:写信, 1:取回道具, 2:确认 zeny 金额)\n"
 
 #: ../Commands.pm:6252
 msgid ""
 "Syntax error in function 'mw' (mailbox window)\n"
 "Usage: mw [0|1|2] (0:write, 1:take item back, 2:zeny input ok)\n"
 msgstr ""
+"语法错误 'mw'（邮箱窗口）\n"
+"用法: mw [0|1|2] (0:写信, 1:取回道具, 2:确认 zeny 金额)\n"
 
 #: ../Commands.pm:6270
-#, fuzzy
 msgid "Usage: ma add [zeny <amount>]|[item <amount> (<item #>|<item name>)]\n"
-msgstr ""
-"语法错误 'im' (对怪物使用道具)\n"
-"语法: im <item #> <monster #>\n"
+msgstr "用法: ma add [zeny <数量>]|[item <数量> (<item #>|<道具名>)]\n"
 
 #: ../Commands.pm:6279
-#, fuzzy, perl-format
+#, perl-format
 msgid "Item with index or name: %s does not exist in inventory.\n"
-msgstr "手推车道具 '%s' 不存在.\n"
+msgstr "携带栏中没有编号或名称为 %s 的道具。\n"
 
 #: ../Commands.pm:6282
-#, fuzzy
 msgid ""
 "Syntax error in function 'ma' (mail attachment control)\n"
 "Usage: ma add [zeny <amount>]|[item <amount> (<item #>|<item name>)]\n"
 msgstr ""
-"语法错误 'im' (对怪物使用道具)\n"
-"语法: im <item #> <monster #>\n"
+"语法错误 'ma'（邮件附件管理）\n"
+"用法: ma add [zeny <数量>]|[item <数量> (<item #>|<道具名>)]\n"
 
 #: ../Commands.pm:6286
-#, fuzzy
 msgid ""
 "Usage: ma (get <mail #>)|(add [zeny <amount>]|[item <amount> (<item #>|<item "
 "name>)])\n"
 msgstr ""
-"语法错误 'im' (对怪物使用道具)\n"
-"语法: im <item #> <monster #>\n"
+"用法: ma (get <mail #>)|(add [zeny <数量>]|[item <数量> (<item #>|<道具名"
+">)])\n"
 
 #: ../Commands.pm:6292
 msgid "Usage: md <mail #>\n"
-msgstr ""
+msgstr "用法: md <mail #>\n"
 
 #: ../Commands.pm:6306
 msgid "Usage: mr <mail #>\n"
-msgstr ""
+msgstr "用法: mr <mail #>\n"
 
 #: ../Commands.pm:6319
 msgid "Mail commands: ms, mi, mo, md, mw, mr, ma\n"
-msgstr ""
+msgstr "邮件命令: ms, mi, mo, md, mw, mr, ma\n"
 
 #: ../Commands.pm:6336
 msgid "Usage: aua (<item #>|<item name>) <amount>\n"
-msgstr ""
+msgstr "用法: aua (<item #>|<道具名>) <数量>\n"
 
 #: ../Commands.pm:6347
 msgid "Usage: auc <current price> <instant buy price> <hours>\n"
-msgstr ""
+msgstr "用法: auc <当前价格> <直购价格> <小时>\n"
 
 #: ../Commands.pm:6355
 msgid "Usage: aub <id> <price>\n"
-msgstr ""
+msgstr "用法: aub <id> <价格>\n"
 
 #: ../Commands.pm:6359 ../Commands.pm:6383 ../Commands.pm:6398
 #, perl-format
 msgid ""
 "No auction item found with index: %s. (might need to re-open auction "
 "window)\n"
-msgstr ""
+msgstr "找不到编号为 %s 的拍卖道具。（可能需要重新打开拍卖窗口）\n"
 
 #: ../Commands.pm:6361 ../Commands.pm:6385 ../Commands.pm:6400
-#, fuzzy
 msgid "Auction window has not been opened or is empty.\n"
-msgstr "开店失败.\n"
+msgstr "拍卖窗口尚未打开或是空的。\n"
 
 #: ../Commands.pm:6371
 msgid "Usage: aui (selling|buying)\n"
-msgstr ""
+msgstr "用法: aui (selling|buying)\n"
 
 #: ../Commands.pm:6379
 msgid "Usage: aud <index>\n"
-msgstr ""
+msgstr "用法: aud <编号>\n"
 
 #: ../Commands.pm:6394
 msgid "Usage: aue <index>\n"
-msgstr ""
+msgstr "用法: aue <编号>\n"
 
 #: ../Commands.pm:6410
 msgid ""
@@ -6081,81 +5934,83 @@ msgid ""
 "      types (0:Armor 1:Weapon 2:Card 3:Misc 4:By Text 5:By Price 6:Sell 7:"
 "Buy)\n"
 msgstr ""
+"用法: aus <类型> [<价格>|<文字>]\n"
+"      类型 (0:防具 1:武器 2:卡片 3:其他 4:按文字 5:按价格 6:出售 7:购买)\n"
 
 #: ../Commands.pm:6418
 msgid "Usage: aus 5 <text>\n"
-msgstr ""
+msgstr "用法: aus 5 <文字>\n"
 
 #: ../Commands.pm:6425
 msgid "Usage: aus 6 <price>\n"
-msgstr ""
+msgstr "用法: aus 6 <价格>\n"
 
 #: ../Commands.pm:6430
 msgid ""
 "Possible value's for the <type> parameter are:\n"
 "(0:Armor 1:Weapon 2:Card 3:Misc 4:By Text 5:By Price 6:Sell 7:Buy)\n"
 msgstr ""
+"<类型> 参数可用的值:\n"
+"(0:防具 1:武器 2:卡片 3:其他 4:按文字 5:按价格 6:出售 7:购买)\n"
 
 #: ../Commands.pm:6435
 msgid "Auction commands: aua, aur, auc, aub, aui, aud, aue, aus\n"
-msgstr ""
+msgstr "拍卖命令: aua, aur, auc, aub, aui, aud, aue, aus\n"
 
 #: ../Commands.pm:6451
 msgid "Usage: quest set <questID> <on|off>\n"
-msgstr ""
+msgstr "用法: quest set <questID> <on|off>\n"
 
 #: ../Commands.pm:6455
 msgid "Quest List"
-msgstr ""
+msgstr "任务列表"
 
 #: ../Commands.pm:6459
 msgid "active"
-msgstr ""
+msgstr "已激活"
 
 #: ../Commands.pm:6459
 msgid "inactive"
-msgstr ""
+msgstr "未激活"
 
 #: ../Commands.pm:6473
 msgid "Quest Info"
-msgstr ""
+msgstr "任务信息"
 
 #: ../Commands.pm:6475
-#, fuzzy, perl-format
+#, perl-format
 msgid "Objective: %s\n"
-msgstr "正常工作: %s\n"
+msgstr "目标: %s\n"
 
 #: ../Commands.pm:6478
-#, fuzzy
 msgid "Unknown quest\n"
-msgstr "未知错误 %s\n"
+msgstr "未知任务\n"
 
 #: ../Commands.pm:6481
 msgid "Usage: quest info <questID>\n"
-msgstr ""
+msgstr "用法: quest info <questID>\n"
 
 #: ../Commands.pm:6484
-#, fuzzy
 msgid "Quest commands: set, list, info\n"
-msgstr "这些指令不存在: %s\n"
+msgstr "任务命令: set, list, info\n"
 
 #: ../Commands.pm:6498
-#, fuzzy, perl-format
+#, perl-format
 msgid "Requesting equipment information for: %s\n"
-msgstr "请求公会数据...\n"
+msgstr "正在请求装备信息: %s\n"
 
 #: ../Commands.pm:6500
 #, perl-format
 msgid "No player found with specified information: %s\n"
-msgstr ""
+msgstr "找不到符合指定信息的玩家: %s\n"
 
 #: ../Commands.pm:6502
 msgid "Usage: showeq p <index|name|partialname>\n"
-msgstr ""
+msgstr "用法: showeq p <编号|名称|部分名称>\n"
 
 #: ../Commands.pm:6507
 msgid "Usage: showeq [p <index|name|partialname>] | [me <on|off>]\n"
-msgstr ""
+msgstr "用法: showeq [p <编号|名称|部分名称>] | [me <on|off>]\n"
 
 #: ../Commands.pm:6534
 #, fuzzy
@@ -6167,9 +6022,9 @@ msgstr ""
 "用法: lookp <player #>\n"
 
 #: ../Commands.pm:6537
-#, fuzzy, perl-format
+#, perl-format
 msgid "Item with 'Cooking List' index: %s not found.\n"
-msgstr "无法读取代码: %s 没有发现\n"
+msgstr "找不到“料理列表”中编号为 %s 的道具。\n"
 
 #: ../Commands.pm:6552
 #, fuzzy, perl-format
@@ -6186,9 +6041,8 @@ msgstr ""
 "用法: guild create <name>\n"
 
 #: ../Commands.pm:6598
-#, fuzzy
 msgid " Storage "
-msgstr "仓库记录\n"
+msgstr " 仓库 "
 
 #. Translation Comment: Storage Capacity
 #: ../Commands.pm:6637 ../Misc.pm:3633
@@ -6202,12 +6056,11 @@ msgstr ""
 
 #: ../Commands.pm:6649
 msgid " Dead Time Record "
-msgstr ""
+msgstr " 死亡时间记录 "
 
 #: ../Commands.pm:6656
-#, fuzzy
 msgid "You have not died yet.\n"
-msgstr "你挂了.\n"
+msgstr "你还没有死亡过。\n"
 
 #: ../Commands.pm:6667
 msgid ""
@@ -7010,14 +6863,13 @@ msgstr ""
 "%s\n"
 
 #: ../Field.pm:151
-#, fuzzy
 msgid "Unknown Area"
-msgstr "未知错误,"
+msgstr "未知区域"
 
 #: ../Field.pm:159
 #, perl-format
 msgid " at instanceID %s"
-msgstr ""
+msgstr " 副本 instanceID %s"
 
 #: ../FileParsers.pm:146
 msgid ""
@@ -7091,13 +6943,13 @@ msgid "Please correct the above errors and type 'reload %s'.\n"
 msgstr "请修正上述错误，然后输入 'reload %s'.\n"
 
 #: ../FileParsers.pm:1265
-#, fuzzy, perl-format
+#, perl-format
 msgid "Saving %s...\n"
-msgstr "读取 %s...\n"
+msgstr "正在保存 %s...\n"
 
 #: ../Interface.pm:117 ../Interface/Wx.pm:251
 msgid "Query"
-msgstr ""
+msgstr "查询"
 
 #: ../Interface.pm:127
 msgid "Enter your answer: "
@@ -7131,19 +6983,19 @@ msgid "Revoked admin privilages for user '%s'\n"
 msgstr "取消 admin 权限为用户 '%s'\n"
 
 #: ../Misc.pm:323
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config '%s' is already %s\n"
-msgstr "Config '%s' 是 %s\n"
+msgstr "配置 '%s' 已经是 %s\n"
 
 #: ../Misc.pm:325
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config '%s' is already *None*\n"
-msgstr "Config '%s' 是 %s\n"
+msgstr "配置 '%s' 已经是 *None*\n"
 
 #: ../Misc.pm:331
-#, fuzzy, perl-format
+#, perl-format
 msgid "Config '%s' unset (was %s)\n"
-msgstr "Config '%s' 设置为 %s (原来是 %s)\n"
+msgstr "配置 '%s' 已取消设置（原为 %s）\n"
 
 #: ../Misc.pm:333 ../Misc.pm:373
 #, perl-format
@@ -7220,7 +7072,6 @@ msgid "*** %s talked to you, auto disconnected ***\n"
 msgstr "*** %s 和你对话, 自动下线 ***\n"
 
 #: ../Misc.pm:1393
-#, fuzzy
 msgid ""
 "-------  Character @< ---------\n"
 "Name: @<<<<<<<<<<<<<<<<<<<<<<<<\n"
@@ -7233,15 +7084,15 @@ msgid ""
 "zeny: @<<<<<<<<<<  Luk: @<<<<<<<<\n"
 "-------------------------------"
 msgstr ""
-"-------  人物 @< ---------\n"
-"名字: @<<<<<<<<<<<<<<<<<<<<<<<<\n"
-"Job:  @<<<<<<<      Job Exp: @<<<<<<<\n"
-"Lv:   @<<<<<<<      Str: @<<<<<<<<\n"
-"J.Lv: @<<<<<<<      Agi: @<<<<<<<<\n"
-"Exp:  @<<<<<<<      Vit: @<<<<<<<<\n"
-"HP:   @||||/@||||   Int: @<<<<<<<<\n"
-"SP:   @||||/@||||   Dex: @<<<<<<<<\n"
-"Zenny: @<<<<<<<<<<  Luk: @<<<<<<<<\n"
+"---------  角色 @< ------------\n"
+"名称: @<<<<<<<<<<<<<<<<<<<<<<<<\n"
+"职业: @<<<<<<<      职业经验:@<<<<<<<\n"
+"等级: @<<<<<<<      力量:@<<<<<<<<\n"
+"职等: @<<<<<<<      敏捷:@<<<<<<<<\n"
+"经验: @<<<<<<<      体质:@<<<<<<<<\n"
+"HP:   @||||/@||||   智力:@<<<<<<<<\n"
+"SP:   @||||/@||||   灵巧:@<<<<<<<<\n"
+"zeny: @<<<<<<<<<<  幸运:@<<<<<<<<\n"
 "-------------------------------"
 
 #: ../Misc.pm:1413
@@ -7250,6 +7101,8 @@ msgid ""
 "\n"
 "     -> Deleting is possible since %s."
 msgstr ""
+"\n"
+"     -> %s 之后可以删除。"
 
 #: ../Misc.pm:1415
 #, perl-format
@@ -7257,6 +7110,8 @@ msgid ""
 "\n"
 "     -> It will be deleted lefting %s!"
 msgstr ""
+"\n"
+"     -> 将被删除，剩余 %s！"
 
 #: ../Misc.pm:1431
 #, fuzzy, perl-format
@@ -7273,16 +7128,15 @@ msgstr ""
 #: ../Misc.pm:1457 ../Misc.pm:1495
 #, perl-format
 msgid "Cannot select character \"%s\" that requested for deletion.\n"
-msgstr ""
+msgstr "无法选择已请求删除的角色 \"%s\"。\n"
 
 #: ../Misc.pm:1469
 msgid "Create a new character"
 msgstr "创建一个人物"
 
 #: ../Misc.pm:1472
-#, fuzzy
 msgid "Delete or cancel the deletion a character"
-msgstr "删除人物"
+msgstr "删除角色或取消删除"
 
 #: ../Misc.pm:1474
 msgid "Delete a character"
@@ -7296,7 +7150,7 @@ msgstr "此帐号上没有角色.\n"
 msgid ""
 "Please use the : \"conf char switch\" command, if you are switching your "
 "account.\n"
-msgstr ""
+msgstr "如果你要切换账号，请使用命令 : \"conf char switch\"。\n"
 
 #: ../Misc.pm:1486
 msgid "Please choose a character or an action."
@@ -7327,13 +7181,12 @@ msgid "Sex should be one of 'M' or 'F' (default is 'F').\n"
 msgstr ""
 
 #: ../Misc.pm:1524
-#, fuzzy
 msgid ""
 "Please enter the desired properties for your characters, in this form:\n"
 "(slot) \"(name)\" [ (hairstyle) [(haircolor)] ]"
 msgstr ""
-"请输入你的角色的各项数据:\n"
-"(slot) \"(名字)\" [ (str) (agi) (vit) (int) (dex) (luk) [ (发型) [(发色)] ] ]"
+"请按以下格式输入角色所需的属性:\n"
+"(位置) \"(名称)\" [ (发型) [(发色)] ]"
 
 #: ../Misc.pm:1527
 msgid ""
@@ -7372,7 +7225,7 @@ msgstr ""
 
 #: ../Misc.pm:1563
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #: ../Misc.pm:1563 ../Misc.pm:1581 ../Misc.pm:1606
 msgid "No, don't delete"
@@ -7387,9 +7240,9 @@ msgid "Confirm delete"
 msgstr "确定删除"
 
 #: ../Misc.pm:1571
-#, fuzzy, perl-format
+#, perl-format
 msgid "Canceling delete request for character %s...\n"
-msgstr "送合并列表请求 %s...\n"
+msgstr "正在取消角色 %s 的删除请求...\n"
 
 #: ../Misc.pm:1574
 msgid "Enter your birthdate, deletion code or e-mail."
@@ -7401,9 +7254,9 @@ msgid "Deleting character %s...\n"
 msgstr "删除人物 %s...\n"
 
 #: ../Misc.pm:1592
-#, fuzzy, perl-format
+#, perl-format
 msgid "Character %s cannot be deleted yet. Please wait until %s\n"
-msgstr "输入的e-mail地址错误.无法删除人物.\n"
+msgstr "角色 %s 还不能删除。请等到 %s\n"
 
 #: ../Misc.pm:1640
 #, perl-format
@@ -7429,9 +7282,9 @@ msgid "Slot \"%s\" is not a valid number."
 msgstr "Slot \"%s\" 不是已经有效的数字."
 
 #: ../Misc.pm:1784 ../Misc.pm:1787
-#, fuzzy, perl-format
+#, perl-format
 msgid "The slot must be comprised between 0 and %s."
-msgstr "slot 必须在 0 和 4 之间."
+msgstr "位置必须在 0 到 %s 之间。"
 
 #: ../Misc.pm:1790
 #, perl-format
@@ -7465,9 +7318,9 @@ msgid "Inventory Item Removed: %s (%d) x %d\n"
 msgstr "携带物品移除: %s (%d) x %d\n"
 
 #: ../Misc.pm:2077
-#, fuzzy, perl-format
+#, perl-format
 msgid "Run out of Arrow/Bullet: %s (%d)\n"
-msgstr "箭/子弹 装备: %s (%d)\n"
+msgstr "箭/子弹用完了: %s (%d)\n"
 
 #: ../Misc.pm:2101
 #, perl-format
@@ -7483,9 +7336,8 @@ msgstr "手推车物品移除 : %s (%d) x %s\n"
 #: ../Network/Receive.pm:1645 ../Network/Receive.pm:5901
 #: ../Network/Receive/ServerType0.pm:1117
 #: ../Network/Receive/kRO/Sakexe_0.pm:1049
-#, fuzzy
 msgid "Unknown"
-msgstr "未知错误,"
+msgstr "未知"
 
 #: ../Misc.pm:2214
 msgid "VS "
@@ -7501,16 +7353,15 @@ msgstr ""
 
 #: ../Misc.pm:2246
 msgid "BROKEN "
-msgstr ""
+msgstr "已损坏 "
 
 #: ../Misc.pm:2360 ../Misc.pm:4180
 msgid "Nothing"
-msgstr ""
+msgstr "无"
 
 #: ../Misc.pm:2365
-#, fuzzy
 msgid "Unknown lookID"
-msgstr "未知错误,"
+msgstr "未知 lookID"
 
 #: ../Misc.pm:2653
 #, fuzzy
@@ -7544,7 +7395,7 @@ msgstr "退出中...\n"
 msgid ""
 "Openkore will stay disconnected. Type \"connect\" in order to connect "
 "again.\n"
-msgstr ""
+msgstr "Openkore 将保持断线状态。输入 \"connect\" 可重新连接。\n"
 
 #: ../Misc.pm:2725
 #, perl-format
@@ -7552,9 +7403,9 @@ msgid "Relogging in %d seconds...\n"
 msgstr "重新记录在 %d 秒后...\n"
 
 #: ../Misc.pm:2952 ../Misc.pm:2960 ../Misc.pm:2966 ../Misc.pm:2972
-#, fuzzy, perl-format
+#, perl-format
 msgid "Found perfectly hidden %s\n"
-msgstr "去除完全暗藏的 %s\n"
+msgstr "发现完全隐身的 %s\n"
 
 #: ../Misc.pm:3041
 #, perl-format
@@ -7576,70 +7427,70 @@ msgid "%s (%s) has been provoked, searching another monster\n"
 msgstr "%s (%s) 已经被挑拨, 查找其他怪物\n"
 
 #: ../Misc.pm:3240
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s. Teleporting...\n"
-msgstr "%s 打击你的伤害超过 %d .飞...\n"
+msgstr "%s 击中 %s。正在传送...\n"
 
 #: ../Misc.pm:3246
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s can kill %s with the next %d dmg. Teleporting...\n"
-msgstr "%s 打击你的伤害超过 %d .飞...\n"
+msgstr "%s 可能杀死 %s，下一次伤害 %d。正在传送...\n"
 
 #: ../Misc.pm:3253
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s for more than %d dmg. Teleporting...\n"
-msgstr "%s 打击你的伤害超过 %d .飞...\n"
+msgstr "%s 击中 %s，伤害超过 %d。正在传送...\n"
 
 #: ../Misc.pm:3260
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s for more than %d dmg in lockMap. Teleporting...\n"
-msgstr "%s 攻击你超过 %d 伤害在 lockMap. 飞g...\n"
+msgstr "%s 在 lockMap 击中 %s，伤害超过 %d。正在传送...\n"
 
 #: ../Misc.pm:3266
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s while you are sitting. Teleporting...\n"
-msgstr "%s 在你座着的时候攻击你. 瞬移...\n"
+msgstr "%s 在你坐着时击中 %s。正在传送...\n"
 
 #: ../Misc.pm:3274
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s for a total of more than %d dmg. Teleporting...\n"
-msgstr "%s 攻击你的伤害总数超过 %d . 飞...\n"
+msgstr "%s 击中 %s，总伤害超过 %d。正在传送...\n"
 
 #: ../Misc.pm:3281
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s for a total of more than %d dmg in lockMap. Teleporting...\n"
-msgstr "%s 攻击你的伤害总数超过 %d 在 lockMap.飞...\n"
+msgstr "%s 在 lockMap 击中 %s，总伤害超过 %d。正在传送...\n"
 
 #: ../Misc.pm:3286
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s hit %s when %s HP is under %d. Teleporting...\n"
-msgstr "%s 你的 HP 太低了. 飞...\n"
+msgstr "%s 击中 %s，此时%s HP 低于 %d。正在传送...\n"
 
 #: ../Misc.pm:3287
 msgid "your"
-msgstr ""
+msgstr "你的"
 
 #: ../Misc.pm:3287
 msgid "its"
-msgstr ""
+msgstr "它的"
 
 #: ../Misc.pm:3318
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s %s target to aggressive %s\n"
-msgstr "改变目标为 : %s (%s)\n"
+msgstr "%s %s目标，转向主动攻击的怪物 %s\n"
 
 #: ../Misc.pm:3319
 msgid "change"
-msgstr ""
+msgstr "更换"
 
 #: ../Misc.pm:3319
 msgid "changes"
-msgstr ""
+msgstr "更换"
 
 #: ../Misc.pm:3332
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s has been provoked, searching another monster\n"
-msgstr "%s (%s) 已经被挑拨, 查找其他怪物\n"
+msgstr "%s 已被挑衅，正在寻找其他怪物\n"
 
 #: ../Misc.pm:3484
 msgid "Using Teleport Skill Level 2 though we not have it!\n"
@@ -7677,113 +7528,105 @@ msgid "Unable to write to %s\n"
 msgstr "不能写到 %s\n"
 
 #: ../Misc.pm:3787
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s %s %s (Dmg: %s) (Delay: %sms)\n"
-msgstr "%s %s %s - 伤害: %s (delay %s)\n"
+msgstr "%s %s %s（伤害: %s）（延迟: %sms）\n"
 
 #: ../Misc.pm:3789
 msgid "attack"
-msgstr ""
+msgstr "攻击"
 
 #: ../Misc.pm:3789
 msgid "attacks"
-msgstr ""
+msgstr "攻击"
 
 #: ../Misc.pm:3799
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s %s %s on %s (Delay: %sms)\n"
-msgstr "%s %s %s - 伤害: %s (delay %s)\n"
+msgstr "%s %s %s，目标 %s（延迟: %sms）\n"
 
 #: ../Misc.pm:3801
-#, fuzzy
 msgid "are casting"
-msgstr "你已经坐下.\n"
+msgstr "正在施放"
 
 #: ../Misc.pm:3801
-#, fuzzy
 msgid "is casting"
-msgstr "%s 已经坐下.\n"
+msgstr "正在施放"
 
 #: ../Misc.pm:3803
-#, fuzzy, perl-format
+#, perl-format
 msgid "location (%d, %d)"
-msgstr "位置 %s (%s) : %d, %d\n"
+msgstr "位置 (%d, %d)"
 
 #: ../Misc.pm:3814 ../Misc.pm:3829
 msgid "use"
-msgstr ""
+msgstr "使用"
 
 #: ../Misc.pm:3814 ../Misc.pm:3829
 msgid "uses"
-msgstr ""
+msgstr "使用"
 
 #: ../Misc.pm:3816 ../Misc.pm:3831
-#, fuzzy, perl-format
+#, perl-format
 msgid "(Lv: %s)"
-msgstr "等级 %s"
+msgstr "(Lv: %s)"
 
 #: ../Misc.pm:3817
-#, fuzzy
 msgid "on"
-msgstr "无"
+msgstr "于"
 
 #: ../Misc.pm:3819
-#, fuzzy, perl-format
+#, perl-format
 msgid "(Dmg: %s)"
-msgstr "伤害: %s"
+msgstr "（伤害: %s）"
 
 #: ../Misc.pm:3819
 msgid "Miss"
-msgstr ""
+msgstr "未命中"
 
 #: ../Misc.pm:3820
-#, fuzzy, perl-format
+#, perl-format
 msgid "(Delay: %sms)"
-msgstr "伤害: %s"
+msgstr "（延迟: %sms）"
 
 #: ../Misc.pm:3832
-#, fuzzy
 msgid "on location"
-msgstr "解决\n"
+msgstr "于位置"
 
 #. Translation Comment: "you/actor" "are/is now/again/nolonger" "status" "(duration)"
 #: ../Misc.pm:3857
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s %s: %s%s\n"
-msgstr "%s 有 %s "
+msgstr "%s %s: %s%s\n"
 
 #: ../Misc.pm:3859
 msgid "are now"
-msgstr ""
+msgstr "进入状态"
 
 #: ../Misc.pm:3859
 msgid "is now"
-msgstr ""
+msgstr "进入状态"
 
 #: ../Misc.pm:3860
-#, fuzzy
 msgid "are again"
-msgstr "你已经坐下.\n"
+msgstr "再次进入状态"
 
 #: ../Misc.pm:3860
-#, fuzzy
 msgid "is again"
-msgstr "%s 已经坐下.\n"
+msgstr "再次进入状态"
 
 #: ../Misc.pm:3861
-#, fuzzy
 msgid "are no longer"
-msgstr "攻击: %s\n"
+msgstr "脱离状态"
 
 #: ../Misc.pm:3861
-#, fuzzy
 msgid "is no longer"
-msgstr "%s 不再禁言\n"
+msgstr "脱离状态"
 
 #: ../Misc.pm:3863
 #, perl-format
 msgid "(Duration: %ss)"
-msgstr ""
+msgstr "（持续: %s 秒）"
 
 #: ../Misc.pm:3952
 #, perl-format
@@ -7867,7 +7710,7 @@ msgstr ""
 #: ../Misc.pm:4240
 #, perl-format
 msgid "Invalid NPC information for autoBuy, autoSell or autoStorage! (%s)\n"
-msgstr ""
+msgstr "autoBuy、autoSell 或 autoStorage 的 NPC 信息无效！(%s)\n"
 
 #: ../Misc.pm:4843 ../Misc.pm:4938
 msgid "A shop has already been opened.\n"
@@ -7879,7 +7722,7 @@ msgstr "你没有开店技能.\n"
 
 #: ../Misc.pm:4855
 msgid "You need this with a cart in order to create a shop!\n"
-msgstr ""
+msgstr "你需要有手推车才能开店！\n"
 
 #: ../Misc.pm:4860
 msgid "Your shop does not have a title.\n"
@@ -7890,9 +7733,8 @@ msgid "There are no items to sell.\n"
 msgstr "没有出售的道具.\n"
 
 #: ../Misc.pm:4915
-#, fuzzy
 msgid "Trying to set up shop...\n"
-msgstr "等待主人回来\n"
+msgstr "正在尝试开店...\n"
 
 #: ../Misc.pm:4923
 msgid "A shop has not been opened.\n"
@@ -7935,9 +7777,8 @@ msgid "Buyer Shop closed.\n"
 msgstr "停止关闭.\n"
 
 #: ../Misc.pm:5074
-#, fuzzy
 msgid "All files were loaded\n"
-msgstr "没有丢掉任何道具.\n"
+msgstr "所有文件已读取\n"
 
 #: ../Misc.pm:5078
 #, perl-format
@@ -7953,7 +7794,7 @@ msgstr ""
 #: ../Misc.pm:5102
 #, perl-format
 msgid "Invalid char in specified slot %d\n"
-msgstr ""
+msgstr "指定位置 %d 的角色无效\n"
 
 #: ../Misc.pm:5163
 msgid " Search Store Result "
@@ -8036,28 +7877,24 @@ msgid "Reloaded.\n"
 msgstr "重新读取.\n"
 
 #: ../Plugins.pm:83
-#, fuzzy
 msgid "Loading all plugins (by default)...\n"
-msgstr "读取插件 %s...\n"
+msgstr "正在读取所有插件（默认）...\n"
 
 #: ../Plugins.pm:86
 msgid "Automatic loading of plugins disabled\n"
-msgstr ""
+msgstr "已关闭插件自动读取\n"
 
 #: ../Plugins.pm:89
-#, fuzzy
 msgid "Loading all plugins...\n"
-msgstr "读取插件 %s...\n"
+msgstr "正在读取所有插件...\n"
 
 #: ../Plugins.pm:92
-#, fuzzy
 msgid "Selectively loading plugins...\n"
-msgstr "读取插件 %s...\n"
+msgstr "正在选择性读取插件...\n"
 
 #: ../Plugins.pm:95
-#, fuzzy
 msgid "Selectively skipping plugins...\n"
-msgstr "读取插件 %s...\n"
+msgstr "正在选择性跳过插件...\n"
 
 #: ../Plugins.pm:140
 #, perl-format
@@ -8068,7 +7905,7 @@ msgstr "读取插件 %s...\n"
 #, perl-format
 msgid ""
 "File %s does not exist. (usage ex: plugin load plugins/macro/macro.pl)\n"
-msgstr ""
+msgstr "文件 %s 不存在。（用法示例: plugin load plugins/macro/macro.pl）\n"
 
 #: ../Plugins.pm:145
 #, perl-format
@@ -8099,7 +7936,7 @@ msgstr "欢迎来到 %s."
 #: ../Skill.pm:215
 #, perl-format
 msgid "Attempt to get SP required for a passive skill (%s)\n"
-msgstr ""
+msgstr "试图获取被动技能所需的 SP (%s)\n"
 
 #: ../Actor/Elemental.pm:31
 #, fuzzy
@@ -8112,15 +7949,17 @@ msgid ""
 "Error in use item %s\n"
 "This item is not usable\n"
 msgstr ""
+"使用道具 %s 出错\n"
+"该道具无法使用\n"
 
 #: ../Actor/Item.pm:443 ../Actor/Item.pm:464
 msgid "Wrong equip slot specified\n"
-msgstr ""
+msgstr "指定的装备部位错误\n"
 
 #: ../Actor/Item.pm:448
-#, fuzzy, perl-format
+#, perl-format
 msgid "Inventory Item: %s is already equipped in slot: %s\n"
-msgstr "携带道具 '%s' 装备完成.\n"
+msgstr "携带道具: %s 已经装备在部位: %s\n"
 
 #: ../Actor/Monster.pm:33
 msgid "Monster"
@@ -8131,13 +7970,12 @@ msgid "NPC"
 msgstr ""
 
 #: ../Actor/Party.pm:33 ../Interface/Wx.pm:557
-#, fuzzy
 msgid "Party"
-msgstr "[组队] %s\n"
+msgstr "队伍"
 
 #: ../Actor/Pet.pm:31 ../Interface/Wx.pm:479 ../Interface/Wx.pm:1254
 msgid "Pet"
-msgstr ""
+msgstr "宠物"
 
 #: ../Actor/Player.pm:32
 #, fuzzy
@@ -8146,11 +7984,11 @@ msgstr "接受玩家密语\n"
 
 #: ../Actor/Player.pm:38
 msgid "himself"
-msgstr ""
+msgstr "自己"
 
 #: ../Actor/Player.pm:38
 msgid "herself"
-msgstr ""
+msgstr "自己"
 
 #: ../Actor/Portal.pm:31
 #, fuzzy
@@ -8163,11 +8001,11 @@ msgstr ""
 
 #: ../Actor/You.pm:92
 msgid "yourself"
-msgstr ""
+msgstr "你自己"
 
 #: ../Actor/You.pm:93
 msgid "you"
-msgstr ""
+msgstr "你"
 
 #: ../Actor/You.pm:281
 #, perl-format
@@ -8210,9 +8048,9 @@ msgid "Change Attack useWeapon to : %s\n"
 msgstr "改变攻击 useWeapon 为 : %s\n"
 
 #: ../Actor/You.pm:386
-#, fuzzy, perl-format
+#, perl-format
 msgid "Auto Equiping [L]: %s\n"
-msgstr "自动改变装备 [L]: %s\n"
+msgstr "自动装备 [L]: %s\n"
 
 #: ../Actor/You.pm:399
 #, perl-format
@@ -8231,14 +8069,13 @@ msgstr "改变攻击 useWeapon 到默认的 : %s\n"
 
 #: ../Actor/Slave/Homunculus.pm:27 ../Interface/Wx.pm:477
 #: ../Interface/Wx.pm:1240
-#, fuzzy
 msgid "Homunculus"
-msgstr "你的生命体死亡.\n"
+msgstr "生命体"
 
 #: ../Actor/Slave/Mercenary.pm:27 ../Interface/Wx.pm:478
 #: ../Interface/Wx.pm:1247
 msgid "Mercenary"
-msgstr ""
+msgstr "佣兵"
 
 #: ../Actor/Slave/Unknown.pm:28
 msgid "Creating new slave actor of unknown type\n"
@@ -8263,9 +8100,8 @@ msgid "Target died\n"
 msgstr "目标死亡\n"
 
 #: ../AI/Attack.pm:202
-#, fuzzy
 msgid "Target lost, teleporting.\n"
-msgstr "目标消失\n"
+msgstr "目标丢失，正在传送。\n"
 
 #: ../AI/Attack.pm:205
 msgid "Target lost\n"
@@ -8281,9 +8117,9 @@ msgid "%s; moving to (%s, %s)\n"
 msgstr "%s; 移动到 (%s, %s)\n"
 
 #: ../AI/Attack.pm:455 ../AI/Slave.pm:454
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s; no acceptable place to stand\n"
-msgstr "%s; 没有生命体的位置\n"
+msgstr "%s；没有合适的站立位置\n"
 
 #: ../AI/Attack.pm:465 ../AI/Slave.pm:461
 #, fuzzy, perl-format
@@ -8316,9 +8152,9 @@ msgstr ""
 " 重新尝试..."
 
 #: ../AI/CoreLogic.pm:630
-#, fuzzy, perl-format
+#, perl-format
 msgid "Calculating random route to: %s: %s, %s\n"
-msgstr "计算随机行走路线: %s(%s): %s, %s\n"
+msgstr "正在计算随机路线，目的地: %s: %s, %s\n"
 
 #: ../AI/CoreLogic.pm:679
 msgid "Timeout equiping for skill\n"
@@ -8352,14 +8188,13 @@ msgid "Moving to %s - %d,%d\n"
 msgstr "移动到 %s - %d,%d\n"
 
 #: ../AI/CoreLogic.pm:961
-#, fuzzy, perl-format
+#, perl-format
 msgid "Moving to %s\n"
-msgstr "%s; 移动到 (%s, %s)\n"
+msgstr "正在移动到 %s\n"
 
 #: ../AI/CoreLogic.pm:986
-#, fuzzy
 msgid "Auto disconnecting on death!\n"
-msgstr "人物死亡.断开连接!\n"
+msgstr "死亡，自动断线！\n"
 
 #: ../AI/CoreLogic.pm:987
 msgid "*** You died, auto disconnect! ***\n"
@@ -8449,466 +8284,437 @@ msgid "Unable to calculate a route to %s target, dropping target\n"
 msgstr "不能计算到目标的路径, 放弃目标\n"
 
 #: ../AI/Slave/Homunculus.pm:36
-#, fuzzy, perl-format
+#, perl-format
 msgid "Auto-feeding %s (%d hunger).\n"
-msgstr "饲养生命体.\n"
+msgstr "自动喂养 %s（饥饿度 %d）。\n"
 
 #: ../AI/Slave/Homunculus.pm:40
 msgid "Homunculus hunger reaches the return value.\n"
-msgstr ""
+msgstr "生命体饥饿度已达到收回的设定值。\n"
 
 #: ../Interface/Socket.pm:160
-#, fuzzy
 msgid "Enter 'e' or 'q' to exit this program.\n"
-msgstr "输入 回车 退出.\n"
+msgstr "输入 'e' 或 'q' 退出本程序。\n"
 
 #: ../Interface/Socket.pm:162
-#, fuzzy
 msgid "Enter 'c' to continue...\n"
-msgstr "请输入 回车 继续...\n"
+msgstr "输入 'c' 继续...\n"
 
 #: ../Interface/Wx.pm:286
 msgid "Menu"
-msgstr ""
+msgstr "菜单"
 
 #: ../Interface/Wx.pm:343
 msgid "Fatal error"
-msgstr ""
+msgstr "致命错误"
 
 #: ../Interface/Wx.pm:343
 msgid "Error"
-msgstr ""
+msgstr "错误"
 
 #: ../Interface/Wx.pm:412 ../Interface/Wx.pm:738
 msgid "Console"
-msgstr ""
+msgstr "控制台"
 
 #: ../Interface/Wx.pm:433
 msgid "&Pause Botting"
-msgstr ""
+msgstr "暂停挂机"
 
 #: ../Interface/Wx.pm:433
 msgid "Pause all automated botting activity"
-msgstr ""
+msgstr "暂停所有自动挂机活动"
 
 #: ../Interface/Wx.pm:434
 msgid "&Manual Botting"
-msgstr ""
+msgstr "手动操作"
 
 #: ../Interface/Wx.pm:434
 msgid "Pause automated botting and allow manual control"
-msgstr ""
+msgstr "暂停自动挂机，允许手动控制"
 
 #: ../Interface/Wx.pm:435
 msgid "&Automatic Botting"
-msgstr ""
+msgstr "自动挂机"
 
 #: ../Interface/Wx.pm:435
 msgid "Resume all automated botting activity"
-msgstr ""
+msgstr "恢复所有自动挂机活动"
 
 #: ../Interface/Wx.pm:437
 msgid "Copy Last 100 Lines of Text"
-msgstr ""
+msgstr "复制最后 100 行文字"
 
 #: ../Interface/Wx.pm:438
 msgid "Minimize to &Tray"
-msgstr ""
+msgstr "最小化到托盘"
 
 #: ../Interface/Wx.pm:438
 msgid "Minimize to a small task bar tray icon"
-msgstr ""
+msgstr "最小化为任务栏托盘小图标"
 
 #: ../Interface/Wx.pm:440
 msgid "Respawn"
-msgstr ""
+msgstr "回到重生点"
 
 #: ../Interface/Wx.pm:440
-#, fuzzy
 msgid "Teleport to save point"
-msgstr "避免入口，飞～\n"
+msgstr "传送到存储点"
 
 #: ../Interface/Wx.pm:441
 msgid "&Relog"
-msgstr ""
+msgstr "重新登录"
 
 #: ../Interface/Wx.pm:441
-#, fuzzy
 msgid "Disconnect and reconnect"
-msgstr "人物死亡.断开连接!\n"
+msgstr "断线并重新连接"
 
 #: ../Interface/Wx.pm:442
-#, fuzzy
 msgid "&Character Select"
-msgstr "选择人物"
+msgstr "选择角色"
 
 #: ../Interface/Wx.pm:445
-#, fuzzy
 msgid "Exit to the character selection screen"
-msgstr "选择人物"
+msgstr "退出到角色选择画面"
 
 #: ../Interface/Wx.pm:446
 msgid "E&xit"
-msgstr ""
+msgstr "退出"
 
 #: ../Interface/Wx.pm:446
-#, fuzzy
 msgid "Exit this program"
-msgstr "输入 回车 退出.\n"
+msgstr "退出本程序"
 
 #: ../Interface/Wx.pm:447
 msgid "P&rogram"
-msgstr ""
+msgstr "程序"
 
 #: ../Interface/Wx.pm:451
 msgid "&Status"
-msgstr ""
+msgstr "状态"
 
 #: ../Interface/Wx.pm:452
 msgid "S&tatistics"
-msgstr ""
+msgstr "属性"
 
 #: ../Interface/Wx.pm:453
-#, fuzzy
 msgid "&Inventory"
-msgstr "没有携带\n"
+msgstr "携带道具"
 
 #: ../Interface/Wx.pm:454
 msgid "S&kills"
-msgstr ""
+msgstr "技能"
 
 #: ../Interface/Wx.pm:456
 msgid "&Players"
-msgstr ""
+msgstr "玩家"
 
 #: ../Interface/Wx.pm:457
 msgid "&Monsters"
-msgstr ""
+msgstr "怪物"
 
 #: ../Interface/Wx.pm:458
 msgid "&NPCs"
-msgstr ""
+msgstr "NPC"
 
 #: ../Interface/Wx.pm:460 ../Interface/Wx.pm:493
 msgid "&Experience Report"
-msgstr ""
+msgstr "经验报告"
 
 #: ../Interface/Wx.pm:461
 msgid "&Item Change Report"
-msgstr ""
+msgstr "道具变化报告"
 
 #: ../Interface/Wx.pm:462
 msgid "&Monsiter Kill Report"
-msgstr ""
+msgstr "怪物击杀报告"
 
 #: ../Interface/Wx.pm:463
 msgid "I&nfo"
-msgstr ""
+msgstr "信息"
 
 #: ../Interface/Wx.pm:468
 msgid "&Map"
-msgstr ""
+msgstr "地图"
 
 #: ../Interface/Wx.pm:468
 msgid "Show where you are on the current map"
-msgstr ""
+msgstr "显示你在当前地图上的位置"
 
 #: ../Interface/Wx.pm:471
 msgid "&Info Bar"
-msgstr ""
+msgstr "信息栏"
 
 #: ../Interface/Wx.pm:471
 msgid "Show or hide the information bar."
-msgstr ""
+msgstr "显示或隐藏信息栏。"
 
 #: ../Interface/Wx.pm:474
 msgid "Chat &Log"
-msgstr ""
+msgstr "聊天记录"
 
 #: ../Interface/Wx.pm:474
 msgid "Show or hide the chat log."
-msgstr ""
+msgstr "显示或隐藏聊天记录。"
 
 #: ../Interface/Wx.pm:476 ../Interface/Wx.pm:1233
-#, fuzzy
 msgid "Status"
-msgstr "状态: %s \n"
+msgstr "状态"
 
 #: ../Interface/Wx.pm:483 ../Interface/Wx.pm:1261
-#, fuzzy
 msgid "Inventory"
-msgstr "没有携带\n"
+msgstr "携带道具"
 
 #: ../Interface/Wx.pm:484 ../Interface/Wx.pm:1268
 msgid "Cart"
-msgstr ""
+msgstr "手推车"
 
 #: ../Interface/Wx.pm:485 ../Interface/Wx.pm:1275
-#, fuzzy
 msgid "Storage"
-msgstr "仓库记录\n"
+msgstr "仓库"
 
 #: ../Interface/Wx.pm:489 ../Interface/Wx.pm:1282
 msgid "Emotions"
-msgstr ""
+msgstr "表情"
 
 #: ../Interface/Wx.pm:494
 msgid "Report"
-msgstr ""
+msgstr "报告"
 
 #: ../Interface/Wx.pm:499
 msgid "&Font..."
-msgstr ""
+msgstr "字体..."
 
 #: ../Interface/Wx.pm:499
 msgid "Change console font"
-msgstr ""
+msgstr "更改控制台字体"
 
 #: ../Interface/Wx.pm:500
 msgid "Clear Console"
-msgstr ""
+msgstr "清空控制台"
 
 #: ../Interface/Wx.pm:500
 msgid "Clear content of console"
-msgstr ""
+msgstr "清空控制台内容"
 
 #: ../Interface/Wx.pm:501
 msgid "Clear Chat History"
-msgstr ""
+msgstr "清空聊天历史"
 
 #: ../Interface/Wx.pm:501
 msgid "Clear chat history"
-msgstr ""
+msgstr "清空聊天历史"
 
 #: ../Interface/Wx.pm:502
-#, fuzzy
 msgid "Clear Item History"
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr "清空道具历史"
 
 #: ../Interface/Wx.pm:502
 msgid "Clear item history"
-msgstr ""
+msgstr "清空道具历史"
 
 #: ../Interface/Wx.pm:504
 msgid "&View"
-msgstr ""
+msgstr "查看"
 
 #: ../Interface/Wx.pm:508
 msgid "&Merchant"
-msgstr ""
+msgstr "交易"
 
 #: ../Interface/Wx.pm:509
 msgid "Accept deal"
-msgstr ""
+msgstr "接受交易"
 
 #: ../Interface/Wx.pm:509
 msgid "Accept/Finalise current deal"
-msgstr ""
+msgstr "接受/确认当前交易"
 
 #: ../Interface/Wx.pm:510
 msgid "Reject deal"
-msgstr ""
+msgstr "拒绝交易"
 
 #: ../Interface/Wx.pm:510
 msgid "Reject current deal"
-msgstr ""
+msgstr "拒绝当前交易"
 
 #: ../Interface/Wx.pm:511
-#, fuzzy
 msgid "Deal information"
-msgstr "请求公会数据...\n"
+msgstr "交易信息"
 
 #: ../Interface/Wx.pm:511
 msgid "View the information of current deal"
-msgstr ""
+msgstr "查看当前交易的信息"
 
 #: ../Interface/Wx.pm:514
 msgid "Ignore all deals (0)"
-msgstr ""
+msgstr "忽略所有交易 (0)"
 
 #: ../Interface/Wx.pm:514
 msgid "Ignore all incoming deal requests"
-msgstr ""
+msgstr "忽略所有收到的交易请求"
 
 #: ../Interface/Wx.pm:515
 msgid "Reject all deals (1)"
-msgstr ""
+msgstr "拒绝所有交易 (1)"
 
 #: ../Interface/Wx.pm:515
 msgid "Reject all incoming deal requests"
-msgstr ""
+msgstr "拒绝所有收到的交易请求"
 
 #: ../Interface/Wx.pm:516
 msgid "Accept all deals (2)"
-msgstr ""
+msgstr "接受所有交易 (2)"
 
 #: ../Interface/Wx.pm:516
-#, fuzzy
 msgid "Accept all incoming deal requests"
-msgstr "自动接受组队邀请\n"
+msgstr "接受所有收到的交易请求"
 
 #: ../Interface/Wx.pm:519
 msgid "Open shop"
-msgstr ""
+msgstr "开店"
 
 #: ../Interface/Wx.pm:520
 msgid "Close shop"
-msgstr ""
+msgstr "关店"
 
 #: ../Interface/Wx.pm:521
 msgid "Current shop status"
-msgstr ""
+msgstr "当前商店状态"
 
 #: ../Interface/Wx.pm:521
 msgid "View your shop status"
-msgstr ""
+msgstr "查看你的商店状态"
 
 #: ../Interface/Wx.pm:522
 msgid "Nearby shop list"
-msgstr ""
+msgstr "附近商店列表"
 
 #: ../Interface/Wx.pm:522
 msgid "View shops nearby"
-msgstr ""
+msgstr "查看附近的商店"
 
 #: ../Interface/Wx.pm:525
 msgid "Reload shop.txt"
-msgstr ""
+msgstr "重新读取 shop.txt"
 
 #: ../Interface/Wx.pm:526
 msgid "Test your shop"
-msgstr ""
+msgstr "测试你的商店"
 
 #: ../Interface/Wx.pm:531
 msgid "&Command"
-msgstr ""
+msgstr "命令"
 
 #: ../Interface/Wx.pm:532
 msgid "Teleport"
-msgstr ""
+msgstr "传送"
 
 #: ../Interface/Wx.pm:533
 msgid "Memo position"
-msgstr ""
+msgstr "记录位置"
 
 #: ../Interface/Wx.pm:533
 msgid "Memorise the current coordinate for teleport"
-msgstr ""
+msgstr "记录当前坐标用于传送"
 
 #: ../Interface/Wx.pm:535
 msgid "Sit down"
-msgstr ""
+msgstr "坐下"
 
 #: ../Interface/Wx.pm:536
 msgid "Stand up"
-msgstr ""
+msgstr "站起"
 
 #: ../Interface/Wx.pm:538
-#, fuzzy
 msgid "Auto storage"
-msgstr "仓库记录\n"
+msgstr "自动存仓"
 
 #: ../Interface/Wx.pm:539
 msgid "Auto buying"
-msgstr ""
+msgstr "自动购买"
 
 #: ../Interface/Wx.pm:540
 msgid "Auto selling"
-msgstr ""
+msgstr "自动出售"
 
 #: ../Interface/Wx.pm:545
-#, fuzzy
 msgid "Party information"
-msgstr "请求公会数据...\n"
+msgstr "队伍信息"
 
 #: ../Interface/Wx.pm:547
 msgid "Disable party share (0)"
-msgstr ""
+msgstr "关闭队伍分配 (0)"
 
 #: ../Interface/Wx.pm:547
 msgid "Disable sharing party EXP"
-msgstr ""
+msgstr "关闭队伍经验分配"
 
 #: ../Interface/Wx.pm:548
 msgid "Enable party share (1)"
-msgstr ""
+msgstr "开启队伍分配 (1)"
 
 #: ../Interface/Wx.pm:548
 msgid "Enable sharing party EXP"
-msgstr ""
+msgstr "开启队伍经验分配"
 
 #: ../Interface/Wx.pm:550
-#, fuzzy
 msgid "Auto ignore party request (0)"
-msgstr "自动拒绝组队邀请\n"
+msgstr "自动忽略组队邀请 (0)"
 
 #: ../Interface/Wx.pm:550
-#, fuzzy
 msgid "Ignore all incoming party request"
-msgstr "自动拒绝组队邀请\n"
+msgstr "忽略所有收到的组队邀请"
 
 #: ../Interface/Wx.pm:551
-#, fuzzy
 msgid "Auto reject party request (1)"
-msgstr "自动接受组队邀请\n"
+msgstr "自动拒绝组队邀请 (1)"
 
 #: ../Interface/Wx.pm:551
-#, fuzzy
 msgid "Reject all incoming party request"
-msgstr "自动接受组队邀请\n"
+msgstr "拒绝所有收到的组队邀请"
 
 #: ../Interface/Wx.pm:552
-#, fuzzy
 msgid "Auto accept party request (2)"
-msgstr "自动接受组队邀请\n"
+msgstr "自动接受组队邀请 (2)"
 
 #: ../Interface/Wx.pm:552
-#, fuzzy
 msgid "Accept all incoming party request"
-msgstr "自动接受组队邀请\n"
+msgstr "接受所有收到的组队邀请"
 
 #: ../Interface/Wx.pm:554
-#, fuzzy
 msgid "Accept party request"
-msgstr "自动接受组队邀请\n"
+msgstr "接受组队邀请"
 
 #: ../Interface/Wx.pm:554
-#, fuzzy
 msgid "Accept incoming party request"
-msgstr "自动接受组队邀请\n"
+msgstr "接受收到的组队邀请"
 
 #: ../Interface/Wx.pm:555
-#, fuzzy
 msgid "Reject party request"
-msgstr "自动接受组队邀请\n"
+msgstr "拒绝组队邀请"
 
 #: ../Interface/Wx.pm:555
-#, fuzzy
 msgid "Reject incoming party request"
-msgstr "自动拒绝组队邀请\n"
+msgstr "拒绝收到的组队邀请"
 
 #: ../Interface/Wx.pm:556
 msgid "Leave party"
-msgstr ""
+msgstr "离开队伍"
 
 #: ../Interface/Wx.pm:556
 msgid "Leave the current party"
-msgstr ""
+msgstr "离开当前队伍"
 
 #: ../Interface/Wx.pm:557
 msgid "&Party"
-msgstr ""
+msgstr "队伍"
 
 #: ../Interface/Wx.pm:561
 msgid "Friend list"
-msgstr ""
+msgstr "好友列表"
 
 #: ../Interface/Wx.pm:563
-#, fuzzy
 msgid "Auto accept friend request"
-msgstr "自动接受组队邀请\n"
+msgstr "自动接受好友请求"
 
 #: ../Interface/Wx.pm:563
 #, fuzzy
@@ -8916,9 +8722,8 @@ msgid "Auto accept all incoming friend requests"
 msgstr "自动接受组队邀请\n"
 
 #: ../Interface/Wx.pm:564
-#, fuzzy
 msgid "Auto reject friend request"
-msgstr "拒绝 %s 的朋友请求\n"
+msgstr "自动拒绝好友请求"
 
 #: ../Interface/Wx.pm:564
 #, fuzzy
@@ -8927,21 +8732,19 @@ msgstr "拒绝 %s 的朋友请求\n"
 
 #: ../Interface/Wx.pm:565
 msgid "&Friend"
-msgstr ""
+msgstr "好友"
 
 #: ../Interface/Wx.pm:565
 msgid "Friend"
-msgstr ""
+msgstr "好友"
 
 #: ../Interface/Wx.pm:569
-#, fuzzy
 msgid "Guild information"
-msgstr "请求公会数据...\n"
+msgstr "公会信息"
 
 #: ../Interface/Wx.pm:570
-#, fuzzy
 msgid "Guild member"
-msgstr "公会成员 %s 已经登陆.\n"
+msgstr "公会成员"
 
 #: ../Interface/Wx.pm:570
 #, fuzzy
@@ -8949,9 +8752,8 @@ msgid "Guild memberinformation"
 msgstr "请求公会数据...\n"
 
 #: ../Interface/Wx.pm:572
-#, fuzzy
 msgid "Auto accept guild request"
-msgstr "你接受加入公会的请求.\n"
+msgstr "自动接受公会邀请"
 
 #: ../Interface/Wx.pm:572
 #, fuzzy
@@ -8959,9 +8761,8 @@ msgid "Auto accept all incoming guild requests"
 msgstr "自动接受组队邀请\n"
 
 #: ../Interface/Wx.pm:573
-#, fuzzy
 msgid "Auto reject guild request"
-msgstr "你拒绝加入公会.\n"
+msgstr "自动拒绝公会邀请"
 
 #: ../Interface/Wx.pm:573
 #, fuzzy
@@ -8970,310 +8771,302 @@ msgstr "你拒绝加入公会.\n"
 
 #: ../Interface/Wx.pm:574
 msgid "&Guild"
-msgstr ""
+msgstr "公会"
 
 #: ../Interface/Wx.pm:574
-#, fuzzy
 msgid "Guild"
-msgstr "[公会] %s\n"
+msgstr "公会"
 
 #: ../Interface/Wx.pm:578
 msgid "&Alias"
-msgstr ""
+msgstr "别名"
 
 #: ../Interface/Wx.pm:578
 msgid "Alias"
-msgstr ""
+msgstr "别名"
 
 #: ../Interface/Wx.pm:583
 msgid "Reload config.txt"
-msgstr ""
+msgstr "重新读取 config.txt"
 
 #: ../Interface/Wx.pm:584
 msgid "Reload All Configs"
-msgstr ""
+msgstr "重新读取所有配置"
 
 #: ../Interface/Wx.pm:586
 msgid "Close All PM"
-msgstr ""
+msgstr "关闭所有 PM"
 
 #: ../Interface/Wx.pm:586
 msgid "Ignore all PM from all people"
-msgstr ""
+msgstr "忽略所有人的 PM"
 
 #: ../Interface/Wx.pm:587
 msgid "Open All PM"
-msgstr ""
+msgstr "开启所有 PM"
 
 #: ../Interface/Wx.pm:587
 msgid "Accept all PM from all people"
-msgstr ""
+msgstr "接受所有人的 PM"
 
 #: ../Interface/Wx.pm:589
 msgid "Turn off random routing"
-msgstr ""
+msgstr "关闭随机走动"
 
 #: ../Interface/Wx.pm:589
 msgid "Not randomly walking in the map"
-msgstr ""
+msgstr "不在地图上随机走动"
 
 #: ../Interface/Wx.pm:590
 msgid "Turn on random routing (1)"
-msgstr ""
+msgstr "开启随机走动 (1)"
 
 #: ../Interface/Wx.pm:590
 msgid "Randomly walking in the map"
-msgstr ""
+msgstr "在地图上随机走动"
 
 #: ../Interface/Wx.pm:591
 msgid "Turn on random routing (2)"
-msgstr ""
+msgstr "开启随机走动 (2)"
 
 #: ../Interface/Wx.pm:591
 msgid "Randomly walking in the map without walking into portals"
-msgstr ""
+msgstr "在地图上随机走动，但不走进传送点"
 
 #: ../Interface/Wx.pm:593
 msgid "Turn off auto attacking"
-msgstr ""
+msgstr "关闭自动攻击"
 
 #: ../Interface/Wx.pm:593
 msgid "Not attacking no matter being attacked"
-msgstr ""
+msgstr "即使被攻击也不还击"
 
 #: ../Interface/Wx.pm:594
-#, fuzzy
 msgid "Turn on auto attacking (1)"
-msgstr "攻击: %s\n"
+msgstr "开启自动攻击 (1)"
 
 #: ../Interface/Wx.pm:594
 msgid "Attack the enemy when the enemy is attacking you"
-msgstr ""
+msgstr "敌人攻击你时才攻击敌人"
 
 #: ../Interface/Wx.pm:595
-#, fuzzy
 msgid "Turn on auto attacking (2)"
-msgstr "攻击: %s\n"
+msgstr "开启自动攻击 (2)"
 
 #: ../Interface/Wx.pm:595
 msgid "Auto attack enemies nearby"
-msgstr ""
+msgstr "自动攻击附近的敌人"
 
 #: ../Interface/Wx.pm:597
 msgid "Turn off item picking"
-msgstr ""
+msgstr "关闭拾取道具"
 
 #: ../Interface/Wx.pm:597
 msgid "Not picking any items"
-msgstr ""
+msgstr "不拾取任何道具"
 
 #: ../Interface/Wx.pm:598
 msgid "Turn on item picking (1)"
-msgstr ""
+msgstr "开启拾取道具 (1)"
 
 #: ../Interface/Wx.pm:598
 msgid "Picking items after killing all the enemies"
-msgstr ""
+msgstr "杀死所有敌人后再拾取道具"
 
 #: ../Interface/Wx.pm:599
 msgid "Turn on item picking (2)"
-msgstr ""
+msgstr "开启拾取道具 (2)"
 
 #: ../Interface/Wx.pm:599
 msgid "Picking items each time killing an enemy"
-msgstr ""
+msgstr "每杀死一个敌人就拾取道具"
 
 #: ../Interface/Wx.pm:601
 msgid "&Advanced..."
-msgstr ""
+msgstr "高级..."
 
 #: ../Interface/Wx.pm:601
 msgid "Edit advanced configuration options."
-msgstr ""
+msgstr "编辑高级配置选项。"
 
 #: ../Interface/Wx.pm:602
 msgid "&Settings"
-msgstr ""
+msgstr "设置"
 
 #: ../Interface/Wx.pm:607
 msgid "&Manual"
-msgstr ""
+msgstr "手册"
 
 #: ../Interface/Wx.pm:607
 msgid "Read the manual"
-msgstr ""
+msgstr "阅读手册"
 
 #: ../Interface/Wx.pm:608
 msgid "&Forum"
-msgstr ""
+msgstr "论坛"
 
 #: ../Interface/Wx.pm:608
 msgid "Visit the forum"
-msgstr ""
+msgstr "访问论坛"
 
 #: ../Interface/Wx.pm:611
 msgid "&Help"
-msgstr ""
+msgstr "帮助"
 
 #: ../Interface/Wx.pm:635
 msgid "Use Wx NPC Talk"
-msgstr ""
+msgstr "使用 Wx NPC 对话窗口"
 
 #: ../Interface/Wx.pm:636
 msgid "Open a dialog when talking with NPCs"
-msgstr ""
+msgstr "与 NPC 对话时打开对话框"
 
 #: ../Interface/Wx.pm:640
 msgid "Use Wx captcha"
-msgstr ""
+msgstr "使用 Wx 验证码窗口"
 
 #: ../Interface/Wx.pm:641
 msgid "Open a dialog when receiving a captcha"
-msgstr ""
+msgstr "收到验证码时打开对话框"
 
 #: ../Interface/Wx.pm:645
 msgid "Show route on map"
-msgstr ""
+msgstr "在地图上显示路线"
 
 #: ../Interface/Wx.pm:646
 msgid "Show route solution steps"
-msgstr ""
+msgstr "显示路线的各个步骤"
 
 #: ../Interface/Wx.pm:659
 msgid "HP: "
-msgstr ""
+msgstr "HP: "
 
 #: ../Interface/Wx.pm:669
 msgid "SP: "
-msgstr ""
+msgstr "SP: "
 
 #: ../Interface/Wx.pm:691
 msgid "Weight: "
-msgstr ""
+msgstr "负重: "
 
 #: ../Interface/Wx.pm:724
 msgid "Command"
-msgstr ""
+msgstr "命令"
 
 #: ../Interface/Wx.pm:724
 msgid "Public chat"
-msgstr ""
+msgstr "公开聊天"
 
 #: ../Interface/Wx.pm:724
 msgid "Party chat"
-msgstr ""
+msgstr "队伍聊天"
 
 #: ../Interface/Wx.pm:724
 msgid "Guild chat"
-msgstr ""
+msgstr "公会聊天"
 
 #: ../Interface/Wx.pm:742 ../Interface/Wx.pm:1032 ../Interface/Wx.pm:1186
 #: ../Interface/Wx.pm:1188 ../Interface/Wx.pm:1189 ../Interface/Wx.pm:1200
 #: ../Interface/Wx.pm:1387
 msgid "Chat Log"
-msgstr ""
+msgstr "聊天记录"
 
 #: ../Interface/Wx.pm:767
-#, fuzzy
 msgid "Players, Monsters & Items"
-msgstr "玩家 %s 不存在\n"
+msgstr "玩家、怪物和道具"
 
 #: ../Interface/Wx.pm:774
 msgid "Map"
-msgstr ""
+msgstr "地图"
 
 #: ../Interface/Wx.pm:867
-#, fuzzy, perl-format
+#, perl-format
 msgid "Loading files... %.0f%%"
-msgstr "读取 %s...\n"
+msgstr "正在读取文件... %.0f%%"
 
 #: ../Interface/Wx.pm:869
-#, fuzzy
 msgid "Initializing..."
-msgstr "退出中...\n"
+msgstr "正在初始化..."
 
 #: ../Interface/Wx.pm:871
-#, fuzzy
 msgid "Not connected"
-msgstr "%s没有连接 - %s"
+msgstr "未连接"
 
 #: ../Interface/Wx.pm:873
-#, fuzzy
 msgid "Connecting..."
-msgstr "连接 (%s:%s)... "
+msgstr "正在连接..."
 
 #: ../Interface/Wx.pm:896
 msgid "Paused"
-msgstr ""
+msgstr "已暂停"
 
 #: ../Interface/Wx.pm:1011
-#, fuzzy
 msgid "You're not logged in.\n"
-msgstr "公会成员 %s 已经登陆.\n"
+msgstr "你尚未登录。\n"
 
 #: ../Interface/Wx.pm:1110 ../Interface/Wx.pm:1111 ../Interface/Wx.pm:1115
 #: ../Interface/Wx.pm:1166
 msgid "Advanced Configuration"
-msgstr ""
+msgstr "高级配置"
 
 #: ../Interface/Wx.pm:1124
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: ../Interface/Wx.pm:1147
 msgid "&Revert"
-msgstr ""
+msgstr "还原"
 
 #: ../Interface/Wx.pm:1148
 msgid "Revert settings to before you opened the selected category"
-msgstr ""
+msgstr "将设置还原到打开所选分类之前的状态"
 
 #: ../Interface/Wx.pm:1161
 msgid "&Close"
-msgstr ""
+msgstr "关闭"
 
 #: ../Interface/Wx.pm:1162
 msgid "Close this panel/dialog"
-msgstr ""
+msgstr "关闭此面板/对话框"
 
 #: ../Interface/Wx.pm:1298
 msgid "NPC Talk"
-msgstr ""
+msgstr "NPC 对话"
 
 #: ../Interface/Wx.pm:1344
-#, fuzzy, perl-format
+#, perl-format
 msgid "Taking item %s\n"
-msgstr "完成对话 %s.\n"
+msgstr "正在拾取道具 %s\n"
 
 #: ../Interface/Wx.pm:1417
-#, fuzzy, perl-format
+#, perl-format
 msgid "Mouse over: %s, %s"
-msgstr "您的座标 : %s, %s\n"
+msgstr "鼠标位置: %s, %s"
 
 #: ../Interface/Wx.pm:1421
 #, perl-format
 msgid "Portal at %s %s  -  Destination: %s, at %s %s"
-msgstr ""
+msgstr "传送点 %s %s     -  目的地: %s，%s %s"
 
 #: ../Interface/Wx.pm:1426 ../Interface/Wx.pm:1436
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s at %s, %s"
-msgstr "%s 有 %s "
+msgstr "%s，位于 %s, %s"
 
 #: ../Interface/Wx.pm:1431
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s at %s, %s  -  Class: %s"
-msgstr "%s %s %s - 伤害: %s (delay %s)\n"
+msgstr "%s，位于 %s, %s - 职业: %s"
 
 #: ../Interface/Wx.pm:1471
-#, fuzzy, perl-format
+#, perl-format
 msgid "Moving to Portal %s, %s\n"
-msgstr "%s; 移动到 (%s, %s)\n"
+msgstr "正在移动到传送点 %s, %s\n"
 
 #: ../Interface/Wx.pm:1495
-#, fuzzy, perl-format
+#, perl-format
 msgid "Moving to %s, %s\n"
-msgstr "%s; 移动到 (%s, %s)\n"
+msgstr "正在移动到 %s, %s\n"
 
 #: ../Interface/Console/Win32.pm:199
 msgid ""
@@ -9284,410 +9077,393 @@ msgstr ""
 
 #: ../Interface/Wx/ConfigEditor.pm:24
 msgid "Categories:"
-msgstr ""
+msgstr "分类:"
 
 #: ../Interface/Wx/ConfigEditor.pm:75
 msgid "Click on one of the categories on the left to begin."
-msgstr ""
+msgstr "点击左侧的分类开始。"
 
 #: ../Interface/Wx/ConfigEditor.pm:163
-#, fuzzy
 msgid "Option"
-msgstr "解决\n"
+msgstr "选项"
 
 #: ../Interface/Wx/ConfigEditor.pm:164
 msgid "Value"
-msgstr ""
+msgstr "值"
 
 #: ../Interface/Wx/ConfigEditor.pm:196
-#, fuzzy
 msgid "Downloading"
-msgstr "解决\n"
+msgstr "正在下载"
 
 #: ../Interface/Wx/ConfigEditor.pm:198
 #, perl-format
 msgid "Downloading help for '%s', please wait..."
-msgstr ""
+msgstr "正在下载 '%s' 的帮助，请稍候..."
 
 #: ../Interface/Wx/ConfigEditor.pm:337
 #, perl-format
 msgid "No help available for \"%s\"."
-msgstr ""
+msgstr "没有 \"%s\" 的帮助。"
 
 #: ../Interface/Wx/ItemList.pm:40
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: ../Interface/Wx/ItemList.pm:41
 msgid "Actors"
-msgstr ""
+msgstr "周围对象"
 
 #: ../Interface/Wx/ItemList.pm:211
 #, perl-format
 msgid "%s (equipped as %s)"
-msgstr ""
+msgstr "%s（装备于 %s）"
 
 #: ../Interface/Wx/ItemList.pm:215
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s (not identified)"
-msgstr "没识别"
+msgstr "%s（未鉴定）"
 
 #. Translation Comment: Item with amount ("10 x Blue Herb...")
 #: ../Interface/Wx/ItemList.pm:220
 #, perl-format
 msgid "%d x %s"
-msgstr ""
+msgstr "%d x %s"
 
 #: ../Interface/Wx/List.pm:21 ../Interface/Wx/List/ItemList/Cart.pm:15
 #: ../Interface/Wx/List/ItemList/Storage.pm:16
-#, fuzzy
 msgid "Items"
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr "道具"
 
 #: ../Interface/Wx/MapViewer.pm:360
-#, fuzzy, perl-format
+#, perl-format
 msgid "Walking to waypoint: %s, %s\n"
-msgstr "走到 %s: %s(%s): %s,%s\n"
+msgstr "正在前往途经点: %s, %s\n"
 
 #: ../Interface/Wx/NpcTalk.pm:71
 msgid "&OK"
-msgstr ""
+msgstr "确定"
 
 #: ../Interface/Wx/NpcTalk.pm:72
 msgid "Continue talking / submit response"
-msgstr ""
+msgstr "继续对话 / 提交回答"
 
 #: ../Interface/Wx/NpcTalk.pm:77
-#, fuzzy
 msgid "&Auto"
-msgstr "解决\n"
+msgstr "自动"
 
 #: ../Interface/Wx/NpcTalk.pm:78
-#, fuzzy
 msgid "Auto-continuing talking"
-msgstr "%s: 自动回复说话\n"
+msgstr "自动继续对话"
 
 #: ../Interface/Wx/NpcTalk.pm:85
 msgid "&Cancel"
-msgstr ""
+msgstr "取消"
 
 #: ../Interface/Wx/NpcTalk.pm:86
-#, fuzzy
 msgid "Cancel talking"
-msgstr "%s: 完成对话\n"
+msgstr "取消对话"
 
 #: ../Interface/Wx/NpcTalk.pm:240
-#, fuzzy
 msgid "Continue talking"
-msgstr "%s: 完成对话\n"
+msgstr "继续对话"
 
 #: ../Interface/Wx/NpcTalk.pm:249
 msgid "Choose a response"
-msgstr ""
+msgstr "选择回答"
 
 #: ../Interface/Wx/NpcTalk.pm:253
 msgid "Input a number"
-msgstr ""
+msgstr "输入数字"
 
 #: ../Interface/Wx/NpcTalk.pm:257
 msgid "Respond to NPC"
-msgstr ""
+msgstr "回答 NPC"
 
 #: ../Interface/Wx/NpcTalk.pm:263
-#, fuzzy
 msgid "Done talking"
-msgstr "%s: 完成对话\n"
+msgstr "对话结束"
 
 #: ../Interface/Wx/PasswordDialog.pm:36
-#, fuzzy
 msgid "Enter password"
-msgstr "请输入你的答案:"
+msgstr "输入密码"
 
 #: ../Interface/Wx/PasswordDialog.pm:69
 msgid "OK"
-msgstr ""
+msgstr "确定"
 
 #: ../Interface/Wx/PasswordDialog.pm:74
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: ../Interface/Wx/TitleBar.pm:73
 msgid "Detach"
-msgstr ""
+msgstr "分离"
 
 #: ../Interface/Wx/TitleBar.pm:73
 msgid "Detach tab"
-msgstr ""
+msgstr "分离标签页"
 
 #: ../Interface/Wx/TitleBar.pm:74
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 #: ../Interface/Wx/TitleBar.pm:74
 msgid "Close tab"
-msgstr ""
+msgstr "关闭标签页"
 
 #. Translation Comment: Item menu header ("10 x Blue Herb (3)...")
 #: ../Interface/Wx/List/ItemList.pm:22
 #, perl-format
 msgid "%d x %s..."
-msgstr ""
+msgstr "%d x %s..."
 
 #: ../Interface/Wx/List/ItemList/Cart.pm:16
 #: ../Interface/Wx/List/ItemList/Storage.pm:17
 #: ../Interface/Wx/StatView/You.pm:23
 msgid "Weight"
-msgstr ""
+msgstr "负重"
 
 #: ../Interface/Wx/List/ItemList/Cart.pm:59
 #: ../Interface/Wx/List/ItemList/Storage.pm:65
 msgid "Move all to inventory"
-msgstr ""
+msgstr "全部移到携带栏"
 
 #: ../Interface/Wx/List/ItemList/Cart.pm:61
 #: ../Interface/Wx/List/ItemList/Inventory.pm:74
 msgid "Move all to storage"
-msgstr ""
+msgstr "全部移到仓库"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:53
 msgid "Use one on self"
-msgstr ""
+msgstr "对自己使用一个"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:58
 #: ../Interface/Wx/StatView/Pet.pm:23
 msgid "Unequip"
-msgstr ""
+msgstr "卸下"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:60
 msgid "Equip"
-msgstr ""
+msgstr "装备"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:65
 msgid "Start card merging"
-msgstr ""
+msgstr "开始镶嵌卡片"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:69
 msgid "Drop one"
-msgstr ""
+msgstr "丢弃一个"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:71
 #: ../Interface/Wx/List/ItemList/Storage.pm:67
 msgid "Move all to cart"
-msgstr ""
+msgstr "全部移到手推车"
 
 #: ../Interface/Wx/List/ItemList/Inventory.pm:76
-#, fuzzy
 msgid "Sell all"
-msgstr "技能 %s 使用失败 (%s)\n"
+msgstr "全部出售"
 
 #: ../Interface/Wx/StatView/Exp.pm:15
 msgid "Botting time"
-msgstr ""
+msgstr "挂机时间"
 
 #: ../Interface/Wx/StatView/Exp.pm:16
 msgid "BaseExp"
-msgstr ""
+msgstr "基础经验"
 
 #: ../Interface/Wx/StatView/Exp.pm:17
 msgid "BaseExp/Hour"
-msgstr ""
+msgstr "基础经验/小时"
 
 #: ../Interface/Wx/StatView/Exp.pm:18
 msgid "JobExp"
-msgstr ""
+msgstr "职业经验"
 
 #: ../Interface/Wx/StatView/Exp.pm:19
 msgid "JobExp/Hour"
-msgstr ""
+msgstr "职业经验/小时"
 
 #: ../Interface/Wx/StatView/Exp.pm:20
 msgid "Zeny"
-msgstr ""
+msgstr "Zeny"
 
 #: ../Interface/Wx/StatView/Exp.pm:21
 msgid "Zeny/Hour"
-msgstr ""
+msgstr "Zeny/小时"
 
 #: ../Interface/Wx/StatView/Exp.pm:22
 msgid "Base Levelup Time Estimation"
-msgstr ""
+msgstr "预计基础升级时间"
 
 #: ../Interface/Wx/StatView/Exp.pm:23
 msgid "Job Levelup Time Estimation"
-msgstr ""
+msgstr "预计职业升级时间"
 
 #: ../Interface/Wx/StatView/Exp.pm:24
 msgid "Died"
-msgstr ""
+msgstr "死亡次数"
 
 #: ../Interface/Wx/StatView/Exp.pm:25
 msgid "Bytes Sent"
-msgstr ""
+msgstr "发送字节"
 
 #: ../Interface/Wx/StatView/Exp.pm:26
 msgid "Bytes Received"
-msgstr ""
+msgstr "接收字节"
 
 #: ../Interface/Wx/StatView/Exp.pm:28
 msgid "Reset"
-msgstr ""
+msgstr "重置"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:29
 #: ../Interface/Wx/StatView/Mercenary.pm:18 ../Interface/Wx/StatView/You.pm:19
 msgid "HP"
-msgstr ""
+msgstr "HP"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:30
 #: ../Interface/Wx/StatView/Mercenary.pm:19 ../Interface/Wx/StatView/You.pm:20
 msgid "SP"
-msgstr ""
+msgstr "SP"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:31 ../Interface/Wx/StatView/You.pm:21
 msgid "Exp"
-msgstr ""
+msgstr "Exp"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:32 ../Interface/Wx/StatView/Pet.pm:18
 msgid "Intimacy"
-msgstr ""
+msgstr "亲密度"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:33 ../Interface/Wx/StatView/Pet.pm:19
 msgid "Hunger"
-msgstr ""
+msgstr "饥饿度"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:34
 #: ../Interface/Wx/StatView/Mercenary.pm:21 ../Interface/Wx/StatView/You.pm:31
 msgid "Atk"
-msgstr ""
+msgstr "攻击"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:35
 #: ../Interface/Wx/StatView/Mercenary.pm:22 ../Interface/Wx/StatView/You.pm:32
 msgid "Matk"
-msgstr ""
+msgstr "魔攻"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:36
 #: ../Interface/Wx/StatView/Mercenary.pm:23 ../Interface/Wx/StatView/You.pm:33
 msgid "Hit"
-msgstr ""
+msgstr "命中"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:37
 #: ../Interface/Wx/StatView/Mercenary.pm:24 ../Interface/Wx/StatView/You.pm:34
 msgid "Critical"
-msgstr ""
+msgstr "暴击"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:38
 #: ../Interface/Wx/StatView/Mercenary.pm:25 ../Interface/Wx/StatView/You.pm:35
 msgid "Def"
-msgstr ""
+msgstr "防御"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:39
 #: ../Interface/Wx/StatView/Mercenary.pm:26 ../Interface/Wx/StatView/You.pm:36
 msgid "Mdef"
-msgstr ""
+msgstr "魔防"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:40
 #: ../Interface/Wx/StatView/Mercenary.pm:27 ../Interface/Wx/StatView/You.pm:37
 msgid "Flee"
-msgstr ""
+msgstr "回避"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:41
 #: ../Interface/Wx/StatView/Mercenary.pm:28 ../Interface/Wx/StatView/You.pm:38
 msgid "Aspd"
-msgstr ""
+msgstr "攻速"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:43 ../Interface/Wx/StatView/You.pm:40
-#, fuzzy
 msgid "Skill point"
-msgstr ""
-"\n"
-"技能点数: %d\n"
+msgstr "技能点"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:44 ../Interface/Wx/StatView/Pet.pm:21
 msgid "Feed"
-msgstr ""
+msgstr "喂食"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:45
 msgid "Vaporize"
-msgstr ""
+msgstr "安息"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:46
 msgid "Call"
-msgstr ""
+msgstr "召唤"
 
 #: ../Interface/Wx/StatView/Homunculus.pm:47
 msgid "Resurrect"
-msgstr ""
+msgstr "复活"
 
 #: ../Interface/Wx/StatView/Mercenary.pm:20
 msgid "Loyalty"
-msgstr ""
+msgstr "忠诚度"
 
 #: ../Interface/Wx/StatView/Mercenary.pm:30
 msgid "Contract ends"
-msgstr ""
+msgstr "合同到期"
 
 #: ../Interface/Wx/StatView/Mercenary.pm:31
 msgid "Kills"
-msgstr ""
+msgstr "击杀数"
 
 #: ../Interface/Wx/StatView/Mercenary.pm:32
 msgid "Summons"
-msgstr ""
+msgstr "召唤次数"
 
 #: ../Interface/Wx/StatView/Mercenary.pm:33
 msgid "Dismiss"
-msgstr ""
+msgstr "解雇"
 
 #: ../Interface/Wx/StatView/Pet.pm:20
 msgid "Accessory"
-msgstr ""
+msgstr "饰品"
 
 #: ../Interface/Wx/StatView/Pet.pm:22
 msgid "Performance"
-msgstr ""
+msgstr "表演"
 
 #: ../Interface/Wx/StatView/Pet.pm:24
 msgid "Return"
-msgstr ""
+msgstr "收回"
 
 #: ../Interface/Wx/StatView/You.pm:22
 msgid "Job"
-msgstr ""
+msgstr "职业"
 
 #: ../Interface/Wx/StatView/You.pm:24
-#, fuzzy
 msgid "Str"
-msgstr "仓库记录\n"
+msgstr "力量"
 
 #: ../Interface/Wx/StatView/You.pm:25
 msgid "Agi"
-msgstr ""
+msgstr "敏捷"
 
 #: ../Interface/Wx/StatView/You.pm:26
 msgid "Vit"
-msgstr ""
+msgstr "体质"
 
 #: ../Interface/Wx/StatView/You.pm:27
 msgid "Int"
-msgstr ""
+msgstr "智力"
 
 #: ../Interface/Wx/StatView/You.pm:28
 msgid "Dex"
-msgstr ""
+msgstr "灵巧"
 
 #: ../Interface/Wx/StatView/You.pm:29
 msgid "Luk"
-msgstr ""
+msgstr "幸运"
 
 #: ../Interface/Wx/StatView/You.pm:30
 msgid "Walk speed"
-msgstr ""
+msgstr "移动速度"
 
 #: ../Interface/Wx/StatView/You.pm:39
-#, fuzzy
 msgid "Status point"
-msgstr "状态: %s \n"
+msgstr "状态点"
 
 #: ../Network/ClientReceive.pm:73
 msgid "Map loaded\n"
@@ -9696,7 +9472,7 @@ msgstr "读取地图\n"
 #: ../Network/ClientReceive.pm:206
 #, perl-format
 msgid "Packet Tokenizer: Unknown outgoing switch: %s\n"
-msgstr ""
+msgstr "Packet Tokenizer: 未知的发送 switch: %s\n"
 
 #: ../Network/DirectConnection.pm:148
 #, perl-format
@@ -9714,14 +9490,14 @@ msgstr "无法连接: %s (错误代码 %d)\n"
 
 #: ../Network/DirectConnection.pm:226
 msgid "Incoming data left in the buffer:\n"
-msgstr ""
+msgstr "缓冲区中剩余的接收数据:\n"
 
 #: ../Network/DirectConnection.pm:232
 #, perl-format
 msgid ""
 "Only %d bytes in the buffer, when %s's packet length is supposed to be %d "
 "(wrong recvpackets?)\n"
-msgstr ""
+msgstr "缓冲区中只有 %d 字节，而 %s 的封包长度应为 %d（recvpackets 有误？）\n"
 
 #: ../Network/DirectConnection.pm:239
 #, perl-format
@@ -9750,50 +9526,48 @@ msgstr "保护登陆...\n"
 
 #: ../Network/DirectConnection.pm:411
 msgid "The Game Guard Authorization Request\n"
-msgstr ""
+msgstr "Game Guard 授权请求\n"
 
 #: ../Network/DirectConnection.pm:412
 msgid "has timed out, please check your poseidon server !!\n"
-msgstr ""
+msgstr "已超时，请检查你的 poseidon 服务器 !!\n"
 
 #: ../Network/DirectConnection.pm:413
 #, perl-format
 msgid "Address poseidon server: %s\n"
-msgstr ""
+msgstr "poseidon 服务器地址: %s\n"
 
 #: ../Network/DirectConnection.pm:414
 #, perl-format
 msgid "Port poseidon: %s\n"
-msgstr ""
+msgstr "poseidon 端口: %s\n"
 
 #: ../Network/DirectConnection.pm:463
 msgid "Sending encoded password...\n"
 msgstr "发送编码密码...\n"
 
 #: ../Network/DirectConnection.pm:471
-#, fuzzy
 msgid "Auto disconnecting on MaxReconnections!\n"
-msgstr "断开连接在空的 %s!\n"
+msgstr "达到最大重连次数，自动断线！\n"
 
 #: ../Network/DirectConnection.pm:472
-#, fuzzy
 msgid ""
 "*** Exceeded the maximum number attempts to reconnect, auto disconnect! ***\n"
-msgstr "*** 您被禁言 %s 分钟,  断开连接! ***\n"
+msgstr "*** 超过最大重连尝试次数，自动断线！ ***\n"
 
 #: ../Network/DirectConnection.pm:476
-#, fuzzy, perl-format
+#, perl-format
 msgid "Timeout on Account Server, reconnecting. Wait %s seconds...\n"
-msgstr "人物服务器连接超时, 重新连接中...\n"
+msgstr "账号服务器超时，正在重新连接。等待 %s 秒...\n"
 
 #: ../Network/DirectConnection.pm:499
 msgid "Connecting to Character Server...\n"
 msgstr "连接到人物服务器...\n"
 
 #: ../Network/DirectConnection.pm:506 ../Network/Receive/ServerType17.pm:98
-#, fuzzy, perl-format
+#, perl-format
 msgid "Selected server: %s\n"
-msgstr "选择登陆服务器"
+msgstr "已选择服务器: %s\n"
 
 #: ../Network/DirectConnection.pm:509
 #, perl-format
@@ -9811,9 +9585,9 @@ msgid "Select Login Server"
 msgstr "选择登陆服务器"
 
 #: ../Network/DirectConnection.pm:551
-#, fuzzy, perl-format
+#, perl-format
 msgid "Timeout on Character Server, reconnecting. Wait %s seconds...\n"
-msgstr "人物服务器连接超时, 重新连接中...\n"
+msgstr "角色服务器超时，正在重新连接。等待 %s 秒...\n"
 
 #: ../Network/DirectConnection.pm:560
 msgid "Connecting to Character Select Server...\n"
@@ -9833,15 +9607,13 @@ msgstr "连接地图服务器超时, 重新连接到人物服务器...\n"
 
 #: ../Network/DirectConnection.pm:624 ../Network/DirectConnection.pm:639
 #: ../Network/Receive.pm:4994 ../Network/XKore.pm:245
-#, fuzzy
 msgid "Auto disconnecting on Disconnect!\n"
-msgstr "人物死亡.断开连接!\n"
+msgstr "连接中断，自动断线！\n"
 
 #: ../Network/DirectConnection.pm:625 ../Network/DirectConnection.pm:640
 #: ../Network/Receive.pm:4995 ../Network/XKore.pm:246
-#, fuzzy
 msgid "*** You disconnected, auto disconnect! ***\n"
-msgstr "*** 你挂了, 自动断开连接! ***\n"
+msgstr "*** 你已掉线，自动断线！ ***\n"
 
 #: ../Network/DirectConnection.pm:628
 #, perl-format
@@ -9876,52 +9648,52 @@ msgstr ""
 #: ../Network/PacketParser.pm:499
 #, perl-format
 msgid "Packet Tokenizer: Unknown switch: %s\n"
-msgstr ""
+msgstr "Packet Tokenizer: 未知的 switch: %s\n"
 
 #: ../Network/Receive.pm:471
-#, fuzzy, perl-format
+#, perl-format
 msgid "Base Exp gained: %d (%.2f%%)\n"
-msgstr "得到经验: %d/%d (%.2f%%/%.2f%%)\n"
+msgstr "获得基础经验: %d (%.2f%%)\n"
 
 #: ../Network/Receive.pm:473
-#, fuzzy, perl-format
+#, perl-format
 msgid "Job Exp gained: %d (%.2f%%)\n"
-msgstr "得到经验: %d/%d (%.2f%%/%.2f%%)\n"
+msgstr "获得职业经验: %d (%.2f%%)\n"
 
 #: ../Network/Receive.pm:475
 #, perl-format
 msgid "Unknown (type=%d) Exp gained: %d\n"
-msgstr ""
+msgstr "获得未知类型 (type=%d) 的经验: %d\n"
 
 #: ../Network/Receive.pm:479
-#, fuzzy, perl-format
+#, perl-format
 msgid "Base Quest Exp gained: %d (%.2f%%)\n"
-msgstr "得到经验: %d/%d (%.2f%%/%.2f%%)\n"
+msgstr "获得任务基础经验: %d (%.2f%%)\n"
 
 #: ../Network/Receive.pm:481
-#, fuzzy, perl-format
+#, perl-format
 msgid "Job Quest Exp gained: %d (%.2f%%)\n"
-msgstr "得到经验: %d/%d (%.2f%%/%.2f%%)\n"
+msgstr "获得任务职业经验: %d (%.2f%%)\n"
 
 #: ../Network/Receive.pm:483
 #, perl-format
 msgid "Unknown (type=%d) Quest Exp gained: %d\n"
-msgstr ""
+msgstr "获得未知类型 (type=%d) 的任务经验: %d\n"
 
 #: ../Network/Receive.pm:487
 #, perl-format
 msgid "Base Unknown (flag=%d) Exp gained: %d (%.2f%%)\n"
-msgstr ""
+msgstr "获得未知来源 (flag=%d) 的基础经验: %d (%.2f%%)\n"
 
 #: ../Network/Receive.pm:489
-#, fuzzy, perl-format
+#, perl-format
 msgid "Job Unknown (flag=%d) Exp gained: %d (%.2f%%)\n"
-msgstr "得到经验: %d/%d (%.2f%%/%.2f%%)\n"
+msgstr "获得未知来源 (flag=%d) 的职业经验: %d (%.2f%%)\n"
 
 #: ../Network/Receive.pm:491
 #, perl-format
 msgid "Unknown (type=%d) Unknown (flag=%d) Exp gained: %d\n"
-msgstr ""
+msgstr "获得未知类型 (type=%d)、未知来源 (flag=%d) 的经验: %d\n"
 
 #: ../Network/Receive.pm:530
 msgid ""
@@ -9945,7 +9717,7 @@ msgstr "已经从人物服务器收到人物信息\n"
 
 #: ../Network/Receive.pm:774
 msgid "Waiting for PIN code request\n"
-msgstr ""
+msgstr "正在等待 PIN 码请求\n"
 
 #: ../Network/Receive.pm:845
 #, perl-format
@@ -9954,7 +9726,7 @@ msgstr "人物 %s (%d) 已建立.\n"
 
 #: ../Network/Receive.pm:982
 msgid " Account Info "
-msgstr ""
+msgstr " 账号信息 "
 
 #: ../Network/Receive.pm:984
 #, fuzzy
@@ -9972,16 +9744,12 @@ msgstr ""
 "-----------------------------------"
 
 #: ../Network/Receive.pm:994
-#, fuzzy
 msgid " Servers "
-msgstr "主服务器"
+msgstr " 服务器 "
 
 #: ../Network/Receive.pm:995
-#, fuzzy
 msgid "#   Name                  Users  IP              Port\n"
-msgstr ""
-"%s\n"
-"名字                                      数量  价格\n"
+msgstr "#   名称                  人数   IP              端口\n"
 
 #: ../Network/Receive.pm:1005 ../Network/XKoreProxy.pm:530
 #: ../Network/Receive/ServerType17.pm:77
@@ -9994,54 +9762,54 @@ msgid "Forcing connect to char server %s: %s\n"
 msgstr "强制连接到角色信息服务器 %s: %s\n"
 
 #: ../Network/Receive.pm:1037
-#, fuzzy, perl-format
+#, perl-format
 msgid "The server has denied your connection (error: %d).\n"
-msgstr "错误 : 服务器保留有你最后一次连接的信息，请等待\n"
+msgstr "服务器拒绝了你的连接（错误: %d）。\n"
 
 #: ../Network/Receive.pm:1124
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s have gained %d/%d (%.2f%%/%.2f%%) Exp\n"
-msgstr "得到经验: %d/%d (%.2f%%/%.2f%%)\n"
+msgstr "%s 获得了 %d/%d (%.2f%%/%.2f%%) 经验\n"
 
 #: ../Network/Receive.pm:1136
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s have been muted for %d minutes\n"
-msgstr "您被禁言 %s 分钟\n"
+msgstr "%s 被禁言 %d 分钟\n"
 
 #: ../Network/Receive.pm:1136
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s has been muted for %d minutes\n"
 msgstr "%s 被禁言 %d 分钟\n"
 
 #: ../Network/Receive.pm:1144
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s are no longer muted."
-msgstr "%s 不再禁言\n"
+msgstr "%s 已解除禁言。"
 
 #: ../Network/Receive.pm:1144
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s is no longer muted."
-msgstr "%s 不再禁言\n"
+msgstr "%s 已解除禁言。"
 
 #: ../Network/Receive.pm:1152
-#, fuzzy, perl-format
+#, perl-format
 msgid "Auto disconnecting, %s have been muted for %s minutes!\n"
-msgstr "您被禁言 %s 分钟\n"
+msgstr "自动断线，%s 被禁言 %s 分钟！\n"
 
 #: ../Network/Receive.pm:1153
-#, fuzzy, perl-format
+#, perl-format
 msgid "*** %s have been muted for %d minutes, auto disconnect! ***\n"
-msgstr "*** 您被禁言 %s 分钟,  断开连接! ***\n"
+msgstr "*** %s 被禁言 %d 分钟，自动断线！ ***\n"
 
 #: ../Network/Receive.pm:1177
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s are now level %d\n"
-msgstr "您现在的等级为 %s\n"
+msgstr "%s 升到了 %d 级\n"
 
 #: ../Network/Receive.pm:1177
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s is now level %d\n"
-msgstr "您现在的等级为 %s\n"
+msgstr "%s 升到了 %d 级\n"
 
 #: ../Network/Receive.pm:1186 ../Network/Receive.pm:1187
 #, perl-format
@@ -10049,29 +9817,28 @@ msgid "Disconnecting on level %s!\n"
 msgstr "断开连接.等级达到 %s!\n"
 
 #: ../Network/Receive.pm:1207
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s gained %s zeny.\n"
-msgstr "你得到 %s zeny.\n"
+msgstr "%s 获得了 %s zeny。\n"
 
 #: ../Network/Receive.pm:1208
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s lost %s zeny.\n"
-msgstr "你损失 %s zeny.\n"
+msgstr "%s 失去了 %s zeny。\n"
 
 #: ../Network/Receive.pm:1221
-#, fuzzy, perl-format
+#, perl-format
 msgid "Auto disconnecting due to zeny lower than %s!\n"
-msgstr "金钱数量不足.断开连接 %s."
+msgstr "zeny 低于 %s，自动断线！\n"
 
 #: ../Network/Receive.pm:1222
-#, fuzzy
 msgid "*** You have no money, auto disconnect! ***\n"
-msgstr "*** 你挂了, 自动断开连接! ***\n"
+msgstr "*** 你没有钱了，自动断线！ ***\n"
 
 #: ../Network/Receive.pm:1290 ../Network/Receive.pm:1291
-#, fuzzy, perl-format
+#, perl-format
 msgid "Disconnecting on job level %d!\n"
-msgstr "断开连接.职业等级达到 %s!\n"
+msgstr "职业等级达到 %d，断线！\n"
 
 #: ../Network/Receive.pm:1347
 msgid "Not enough stat points to add\n"
@@ -10082,7 +9849,7 @@ msgstr "没有足够的属性点\n"
 msgid ""
 "Removed actor with off map coordinates: (%d,%d)->(%d,%d), field max: (%d,"
 "%d)\n"
-msgstr ""
+msgstr "已移除坐标超出地图的对象: (%d,%d)->(%d,%d)，地图最大值: (%d,%d)\n"
 
 #: ../Network/Receive.pm:1869
 #, perl-format
@@ -10104,9 +9871,9 @@ msgid "Player Died: %s (%d) %s %s\n"
 msgstr "玩家死亡: %s (%d) %s %s\n"
 
 #: ../Network/Receive.pm:2112
-#, fuzzy, perl-format
+#, perl-format
 msgid "Slave Died: %s (%d) %s\n"
-msgstr "玩家死亡: %s (%d) %s %s\n"
+msgstr "随从死亡: %s (%d) %s\n"
 
 #: ../Network/Receive.pm:2182
 #, perl-format
@@ -10124,7 +9891,7 @@ msgstr "%s 已经站起来了.\n"
 
 #: ../Network/Receive.pm:2209
 msgid "Miss!"
-msgstr ""
+msgstr "未命中！"
 
 #: ../Network/Receive.pm:2403
 msgid "============= Account payment information =============\n"
@@ -10142,31 +9909,31 @@ msgstr "游戏小时 : %s 天(s) %s 小时(s) %s 分钟(s)\n"
 
 #: ../Network/Receive.pm:2460
 msgid "minimap indicator"
-msgstr ""
+msgstr "小地图标记"
 
 #: ../Network/Receive.pm:2463
-#, fuzzy, perl-format
+#, perl-format
 msgid " (unknown type %d)"
-msgstr "未知错误,"
+msgstr " （未知类型 %d）"
 
 #: ../Network/Receive.pm:2467
 msgid "*Quest!*"
-msgstr ""
+msgstr "*任务！*"
 
 #: ../Network/Receive.pm:2469
-#, fuzzy, perl-format
+#, perl-format
 msgid "unknown effect %d"
-msgstr "未知错误,"
+msgstr "未知效果 %d"
 
 #: ../Network/Receive.pm:2474
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s shown %s at location %d, %d with the color %s\n"
-msgstr "在 %d 的迷你地图上, %d 的颜色 %s 清除\n"
+msgstr "%s 显示了%s，位置 %d, %d，颜色 %s\n"
 
 #: ../Network/Receive.pm:2478
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s cleared %s at location %d, %d with the color %s\n"
-msgstr "在 %d 的迷你地图上, %d 的颜色 %s 清除\n"
+msgstr "%s 清除了%s，位置 %d, %d，颜色 %s\n"
 
 #: ../Network/Receive.pm:2501
 #, fuzzy, perl-format
@@ -10180,77 +9947,76 @@ msgstr "未知错误,"
 
 #: ../Network/Receive.pm:2557
 msgid "Auto Spell"
-msgstr ""
+msgstr "Auto Spell"
 
 #: ../Network/Receive.pm:2558
 msgid "   # Skill\n"
-msgstr ""
+msgstr "   # 技能\n"
 
 #: ../Network/Receive.pm:2579
-#, fuzzy, perl-format
+#, perl-format
 msgid "Configured autoSpell (%s) not available.\n"
-msgstr "手推车目录无法取得.\n"
+msgstr "配置的 autoSpell (%s) 不可用。\n"
 
 #: ../Network/Receive.pm:2580
 msgid "Disable autoSpell_safe to use it anyway.\n"
-msgstr ""
+msgstr "关闭 autoSpell_safe 可强制使用。\n"
 
 #: ../Network/Receive.pm:2582
 msgid "Configure autoSpell to automatically select skill for Auto Spell.\n"
-msgstr ""
+msgstr "配置 autoSpell 可自动为 Auto Spell 选择技能。\n"
 
 #: ../Network/Receive.pm:2657
 msgid "Allowed to view the other player's Equipment.\n"
-msgstr ""
+msgstr "允许查看其他玩家的装备。\n"
 
 #: ../Network/Receive.pm:2659
 msgid "Not allowed to view the other player's Equipment.\n"
-msgstr ""
+msgstr "不允许查看其他玩家的装备。\n"
 
 #: ../Network/Receive.pm:2666
 msgid "Other players are allowed to view your Equipment.\n"
-msgstr ""
+msgstr "允许其他玩家查看你的装备。\n"
 
 #: ../Network/Receive.pm:2668
 msgid "Other players are not allowed to view your Equipment.\n"
-msgstr ""
+msgstr "不允许其他玩家查看你的装备。\n"
 
 #: ../Network/Receive.pm:2709
 msgid "[WoE]"
-msgstr ""
+msgstr "[WoE]"
 
 #: ../Network/Receive.pm:2712 ../Network/Receive.pm:2715
 #: ../Network/Receive.pm:2717 ../Network/Receive.pm:2720
 #: ../Network/Receive.pm:2722
 msgid "[S]"
-msgstr ""
+msgstr "[S]"
 
 #: ../Network/Receive.pm:2790
-#, fuzzy, perl-format
+#, perl-format
 msgid "Your character will be delete, left %s\n"
-msgstr "您的职业等级为 %s\n"
+msgstr "你的角色将被删除，剩余 %s\n"
 
 #: ../Network/Receive.pm:2792
 msgid "That character already planned to be erased!\n"
-msgstr ""
+msgstr "该角色已经预定删除！\n"
 
 #: ../Network/Receive.pm:2794 ../Network/Receive.pm:2865
-#, fuzzy
 msgid "Error in database of the server!\n"
-msgstr "错误 : 服务器同步失败\n"
+msgstr "服务器数据库出错！\n"
 
 #: ../Network/Receive.pm:2796
 msgid "To delete a character you must withdraw from the guild!\n"
-msgstr ""
+msgstr "删除角色前必须先退出公会！\n"
 
 #: ../Network/Receive.pm:2798
 msgid "To delete a character you must withdraw from the party!\n"
-msgstr ""
+msgstr "删除角色前必须先离开队伍！\n"
 
 #: ../Network/Receive.pm:2800
 #, perl-format
 msgid "Unknown error when trying to delete the character! (Error number: %s)\n"
-msgstr ""
+msgstr "删除角色时发生未知错误！（错误编号: %s）\n"
 
 #: ../Network/Receive.pm:2814 ../Network/Receive.pm:4549
 #, perl-format
@@ -10263,51 +10029,50 @@ msgstr "人物已经删除.\n"
 
 #: ../Network/Receive.pm:2832
 msgid "Enter your 6-digit birthday (YYMMDD) (e.g: 801122).\n"
-msgstr ""
+msgstr "请输入你的 6 位生日 (YYMMDD)（例: 801122）。\n"
 
 #: ../Network/Receive.pm:2834
 msgid "Due to system settings, can not be deleted.\n"
-msgstr ""
+msgstr "由于系统设置，无法删除。\n"
 
 #: ../Network/Receive.pm:2836
 msgid "A database error has occurred.\n"
-msgstr ""
+msgstr "发生数据库错误。\n"
 
 #: ../Network/Receive.pm:2838
-#, fuzzy
 msgid "You cannot delete this character at the moment.\n"
-msgstr "您无法交易 (失败代码 %s)\n"
+msgstr "你目前无法删除该角色。\n"
 
 #: ../Network/Receive.pm:2840
 msgid "Your entered birthday does not match.\n"
-msgstr ""
+msgstr "你输入的生日不符。\n"
 
 #: ../Network/Receive.pm:2842
 msgid ""
 "Character Deletion has failed because you have entered an incorrect e-mail "
 "address.\n"
-msgstr ""
+msgstr "删除角色失败，因为你输入的电子邮箱地址错误。\n"
 
 #: ../Network/Receive.pm:2844
 #, perl-format
 msgid "An unknown error has occurred. Error number %d\n"
-msgstr ""
+msgstr "发生未知错误。错误编号 %d\n"
 
 #: ../Network/Receive.pm:2862
 msgid "Character is no longer scheduled to be deleted\n"
-msgstr ""
+msgstr "角色已取消预定删除\n"
 
 #: ../Network/Receive.pm:2867
 #, perl-format
 msgid ""
 "Unknown error when trying to cancel the deletion of the character! (Error "
 "number: %s)\n"
-msgstr ""
+msgstr "取消删除角色时发生未知错误！（错误编号: %s）\n"
 
 #: ../Network/Receive.pm:2885
-#, fuzzy, perl-format
+#, perl-format
 msgid "Arrow/Bullet equipped: %s (%d) x %s\n"
-msgstr "箭/子弹 装备: %s (%d)\n"
+msgstr "已装备箭/子弹: %s (%d) x %s\n"
 
 #: ../Network/Receive.pm:2925
 #, perl-format
@@ -10337,49 +10102,49 @@ msgid "Cannot pickup item (failure code %d)\n"
 msgstr "无法捡取物品 (失败代码 %d)\n"
 
 #: ../Network/Receive.pm:2970
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s was used to cast the skill\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "%s 用于施放技能\n"
 
 #: ../Network/Receive.pm:2972
 #, perl-format
 msgid "%s broke due to the refinement failed\n"
-msgstr ""
+msgstr "%s 因精炼失败而损坏\n"
 
 #: ../Network/Receive.pm:2974
 #, perl-format
 msgid "%s used in a chemical reaction\n"
-msgstr ""
+msgstr "%s 用于化学反应\n"
 
 #: ../Network/Receive.pm:2976
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s was moved to the storage\n"
-msgstr "%s 已经进入聊天室\n"
+msgstr "%s 已移到仓库\n"
 
 #: ../Network/Receive.pm:2978
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s was moved to the cart\n"
-msgstr "%s 退出退伍\n"
+msgstr "%s 已移到手推车\n"
 
 #: ../Network/Receive.pm:2980
 #, perl-format
 msgid "%s was sold\n"
-msgstr ""
+msgstr "%s 已出售\n"
 
 #: ../Network/Receive.pm:2982
 #, perl-format
 msgid "%s was consumed by Four Spirit Analysis skill\n"
-msgstr ""
+msgstr "%s 已被 Four Spirit Analysis 技能消耗\n"
 
 #: ../Network/Receive.pm:2984
 #, perl-format
 msgid "%s was consumed by an unknown reason (reason number %s)\n"
-msgstr ""
+msgstr "%s 因未知原因被消耗（原因编号 %s）\n"
 
 #: ../Network/Receive.pm:2998
-#, fuzzy, perl-format
+#, perl-format
 msgid "Rental item '%s' has expired!\n"
-msgstr "携带道具 '%s' 装备完成.\n"
+msgstr "租用道具 '%s' 已到期！\n"
 
 #: ../Network/Receive.pm:3012
 msgid "Cart released.\n"
@@ -10412,122 +10177,115 @@ msgstr "%s %s %s - 伤害: %s (delay %s)\n"
 #: ../Network/Receive.pm:3135
 #, perl-format
 msgid "Shop '%s' opened!\n"
-msgstr ""
+msgstr "商店 '%s' 已开张！\n"
 
 #: ../Network/Receive.pm:3143
-#, fuzzy
 msgid ""
 "#  Name                                       Type        Amount          "
 "Price\n"
 msgstr ""
-"%s\n"
-"#  名字                                       类型           数量       价"
+"#  名称                                       类型        数量            价"
 "格\n"
 
 #: ../Network/Receive.pm:3176
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "%s\n"
 "#   Name                                      Type        Amount          "
 "Price\n"
 msgstr ""
 "%s\n"
-"#  名字                                       类型           数量       价"
+"#   名称                                      类型        数量            价"
 "格\n"
 
 #. Translation Comment: Spirit sphere of the monks
 #: ../Network/Receive.pm:3217
 msgid "spirit"
-msgstr ""
+msgstr "气弹"
 
 #. Translation Comment: Coin of the gunslinger
 #: ../Network/Receive.pm:3220
-#, fuzzy
 msgid "coin"
-msgstr "无"
+msgstr "硬币"
 
 #. Translation Comment: Amulet of the warlock
 #: ../Network/Receive.pm:3223
 msgid "amulet"
-msgstr ""
+msgstr "符咒"
 
 #: ../Network/Receive.pm:3225
 msgid "entity unknown"
-msgstr ""
+msgstr "未知对象"
 
 #. Translation Comment: Message displays following: quantity, the name of the entity and its element
 #: ../Network/Receive.pm:3234
-#, fuzzy, perl-format
+#, perl-format
 msgid "You have %s %s(s) of %s now\n"
-msgstr "你有 %s "
+msgstr "你现在有 %s 个%s，属性为 %s\n"
 
 #. Translation Comment: Message displays following: quantity and the name of the entity
 #: ../Network/Receive.pm:3236 ../Network/Receive.pm:3403
-#, fuzzy, perl-format
+#, perl-format
 msgid "You have %s %s(s) now\n"
-msgstr "你有 %s "
+msgstr "你现在有 %s 个%s\n"
 
 #. Translation Comment: Message displays following: actor, quantity, the name of the entity and its element
 #: ../Network/Receive.pm:3243
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s has %s %s(s) of %s now\n"
-msgstr "%s 有 %s "
+msgstr "%s 现在有 %s 个%s，属性为 %s\n"
 
 #. Translation Comment: Message displays following: actor, quantity and the name of the entity
 #: ../Network/Receive.pm:3245 ../Network/Receive.pm:3405
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s has %s %s(s) now\n"
-msgstr "%s 有 %s "
+msgstr "%s 现在有 %s 个%s\n"
 
 #: ../Network/Receive.pm:3257
-#, fuzzy
 msgid "Monster %s has hp %s/%s (%s%)\n"
-msgstr "%s 改变职业为: %s\n"
+msgstr "怪物 %s 的 HP %s/%s (%s%)\n"
 
 #: ../Network/Receive.pm:3280
 #, perl-format
 msgid "Marriage partner name: %s\n"
-msgstr ""
+msgstr "配偶名称: %s\n"
 
 #: ../Network/Receive.pm:3301 ../Network/Receive/RMS.pm:42
 msgid "PIN code is correct.\n"
-msgstr ""
+msgstr "PIN 码正确。\n"
 
 #: ../Network/Receive.pm:3313 ../Network/Receive/RMS.pm:54
 msgid "Server requested PIN password in order to select your character.\n"
-msgstr ""
+msgstr "服务器要求输入 PIN 码以选择你的角色。\n"
 
 #: ../Network/Receive.pm:3318 ../Network/Receive/RMS.pm:59
-#, fuzzy
 msgid "PIN password is not set for this account.\n"
-msgstr "此帐号上没有角色.\n"
+msgstr "该账号尚未设置 PIN 码。\n"
 
 #: ../Network/Receive.pm:3323 ../Network/Receive.pm:3333
 #: ../Network/Receive.pm:3382 ../Network/Receive/RMS.pm:64
 #: ../Network/Receive/RMS.pm:74
 msgid "Your PIN should never contain anything but exactly 4 numbers.\n"
-msgstr ""
+msgstr "PIN 码必须正好是 4 位数字。\n"
 
 #: ../Network/Receive.pm:3328 ../Network/Receive/RMS.pm:69
-#, fuzzy
 msgid "PIN password expired.\n"
-msgstr "禁言时间已满.\n"
+msgstr "PIN 码已过期。\n"
 
 #: ../Network/Receive.pm:3338 ../Network/Receive.pm:3372
 #: ../Network/Receive.pm:3374
 msgid "PIN code is invalid, don't use sequences or repeated numbers.\n"
-msgstr ""
+msgstr "PIN 码无效，请不要使用连续或重复的数字。\n"
 
 #: ../Network/Receive.pm:3340
-#, fuzzy
 msgid ""
 "The login PIN code that you entered is invalid. Please re-enter your login "
 "PIN code."
-msgstr "输入的 PIN 码错误. 请重新输入."
+msgstr "你输入的登录 PIN 码无效。请重新输入登录 PIN 码。"
 
 #: ../Network/Receive.pm:3356 ../Network/Receive/RMS.pm:79
 msgid "PIN code is incorrect.\n"
-msgstr ""
+msgstr "PIN 码错误。\n"
 
 #: ../Network/Receive.pm:3358 ../Network/Receive/mRO.pm:94
 #: ../Network/Receive/RMS.pm:81
@@ -10545,26 +10303,26 @@ msgstr "%s 打开入口在 (%d, %d)\n"
 #: ../Network/Receive.pm:3473
 #, perl-format
 msgid "%s has scribbled: %s on (%d, %d)\n"
-msgstr ""
+msgstr "%s 涂鸦了: %s，位置 (%d, %d)\n"
 
 #: ../Network/Receive.pm:3638
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "%s\n"
 "#   Name                               Price\n"
 msgstr ""
 "%s\n"
-"名字                                      数量  价格\n"
+"#   名称                               价格\n"
 
 #: ../Network/Receive.pm:3676
 #, perl-format
 msgid "Error while buying %s from cash shop. Error code: %s\n"
-msgstr ""
+msgstr "从现金商店购买 %s 时出错。错误代码: %s\n"
 
 #: ../Network/Receive.pm:3678
 #, perl-format
 msgid "Bought %s from cash shop. Current CASH: %s\n"
-msgstr ""
+msgstr "已从现金商店购买 %s。当前 CASH: %s\n"
 
 #: ../Network/Receive.pm:3699
 #, perl-format
@@ -10584,31 +10342,31 @@ msgstr "%s 改变鞋子为: %s\n"
 #: ../Network/Receive.pm:3722
 #, perl-format
 msgid "Progress bar loading (time: %d).\n"
-msgstr ""
+msgstr "进度条读取中（时间: %d）。\n"
 
 #: ../Network/Receive.pm:3728 ../Network/Receive.pm:3736
 msgid "Progress bar finished.\n"
-msgstr ""
+msgstr "进度条完成。\n"
 
 #: ../Network/Receive.pm:3930
-#, fuzzy, perl-format
+#, perl-format
 msgid "Quest: %s has been added.\n"
-msgstr "%s 已经复活了\n"
+msgstr "任务: %s 已添加。\n"
 
 #: ../Network/Receive.pm:4052
-#, fuzzy, perl-format
+#, perl-format
 msgid "Quest: %s has been deleted.\n"
-msgstr "%s 已经复活了\n"
+msgstr "任务: %s 已删除。\n"
 
 #: ../Network/Receive.pm:4061
-#, fuzzy, perl-format
+#, perl-format
 msgid "Quest %s is now active.\n"
-msgstr "怪物 %s (%d) 现在: %s\n"
+msgstr "任务 %s 现已激活。\n"
 
 #: ../Network/Receive.pm:4062
-#, fuzzy, perl-format
+#, perl-format
 msgid "Quest %s is now inactive.\n"
-msgstr "怪物 %s (%d) 现在: %s\n"
+msgstr "任务 %s 现已停用。\n"
 
 #: ../Network/Receive.pm:4083 ../Network/Receive/ServerType0.pm:1696
 #: ../Network/Receive/kRO/Sakexe_0.pm:1681
@@ -10638,28 +10396,27 @@ msgid "Storage closed.\n"
 msgstr "仓库关闭.\n"
 
 #: ../Network/Receive.pm:4216
-#, fuzzy, perl-format
+#, perl-format
 msgid "Storage Item Added: %s (%d) x %d - %s"
-msgstr "仓库物品添加 :%s (%d) x %s\n"
+msgstr "仓库道具添加: %s (%d) x %d - %s"
 
 #: ../Network/Receive.pm:4285
-#, fuzzy, perl-format
+#, perl-format
 msgid "Cart Item Added: %s (%d) x %d - %s"
-msgstr "手推车物品添加 : %s (%d) x %s\n"
+msgstr "手推车道具添加: %s (%d) x %d - %s"
 
 #: ../Network/Receive.pm:4315
-#, fuzzy
 msgid "overweight"
-msgstr "你是 %s 超重.\n"
+msgstr "超重"
 
 #: ../Network/Receive.pm:4317
 msgid "too many items"
-msgstr ""
+msgstr "道具太多"
 
 #: ../Network/Receive.pm:4319
-#, fuzzy, perl-format
+#, perl-format
 msgid "Unknown code %s"
-msgstr "未知错误 %s\n"
+msgstr "未知代码 %s"
 
 #: ../Network/Receive.pm:4321
 #, perl-format
@@ -10684,27 +10441,26 @@ msgstr ""
 "技能点数: %d\n"
 
 #: ../Network/Receive.pm:4451
-#, fuzzy, perl-format
+#, perl-format
 msgid "Account name [%s] doesn't exist\n"
-msgstr "用户名不存在\n"
+msgstr "账号 [%s] 不存在\n"
 
 #: ../Network/Receive.pm:4453
 msgid "Enter your Ragnarok Online username again."
 msgstr "请再次输入用户名."
 
 #: ../Network/Receive.pm:4464 ../Network/Receive.pm:4511
-#, fuzzy, perl-format
+#, perl-format
 msgid "Password Error for account [%s]\n"
-msgstr "密码错误\n"
+msgstr "账号 [%s] 密码错误\n"
 
 #: ../Network/Receive.pm:4467 ../Network/Receive.pm:4514
 msgid "Enter your Ragnarok Online password again."
 msgstr "请再次输入密码."
 
 #: ../Network/Receive.pm:4478
-#, fuzzy
 msgid "The server has denied your connection.\n"
-msgstr "错误 : 服务器保留有你最后一次连接的信息，请等待\n"
+msgstr "服务器拒绝了你的连接。\n"
 
 #: ../Network/Receive.pm:4480
 msgid "Critical Error: Your account has been blocked."
@@ -10724,18 +10480,18 @@ msgstr ""
 "serverType: %s\n"
 
 #: ../Network/Receive.pm:4490
-#, fuzzy, perl-format
+#, perl-format
 msgid "The server is temporarily blocking your connection until %s\n"
-msgstr "服务器暂时屏蔽了您的连接\n"
+msgstr "服务器暂时封锁你的连接，直到 %s\n"
 
 #: ../Network/Receive.pm:4492
 msgid "Please dial to activate the login procedure.\n"
-msgstr ""
+msgstr "请拨打电话以激活登录程序。\n"
 
 #: ../Network/Receive.pm:4496
 msgid ""
 "Mobile Authentication: Max number of simultaneous IP addresses reached.\n"
-msgstr ""
+msgstr "手机认证: 已达到同时使用的 IP 地址数上限。\n"
 
 #: ../Network/Receive.pm:4498
 msgid "Account email address not confirmed.\n"
@@ -10768,9 +10524,9 @@ msgid "Account [%s] doesn't have access to Premium Server\n"
 msgstr "用户名不存在\n"
 
 #: ../Network/Receive.pm:4529
-#, fuzzy, perl-format
+#, perl-format
 msgid "The server has denied your connection for unknown reason (%d).\n"
-msgstr "错误 : 服务器保留有你最后一次连接的信息，请等待\n"
+msgstr "服务器因未知原因 (%d) 拒绝了你的连接。\n"
 
 #: ../Network/Receive.pm:4539
 msgid "Error logging into Character Server (invalid character specified)...\n"
@@ -10834,9 +10590,8 @@ msgid "Engaged Deal with %s\n"
 msgstr "交易忙 %s.\n"
 
 #: ../Network/Receive.pm:4837
-#, fuzzy
 msgid "That person is opening storage.\n"
-msgstr "对方正在交易.\n"
+msgstr "对方正在打开仓库。\n"
 
 #: ../Network/Receive.pm:4840
 #, perl-format
@@ -10870,13 +10625,12 @@ msgid "Type 'deal' to start dealing, or 'deal no' to deny the deal.\n"
 msgstr "输入 'deal' 开始交易, 或 'deal no' 拒绝交易.\n"
 
 #: ../Network/Receive.pm:4909
-#, fuzzy
 msgid " Egg Hatch Candidates "
-msgstr "-----选择孵化宠物蛋-----\n"
+msgstr " 可孵化的蛋 "
 
 #: ../Network/Receive.pm:4916
 msgid "Ready to use command 'pet [hatch|h] #'\n"
-msgstr ""
+msgstr "可以使用命令 'pet [hatch|h] #'\n"
 
 #. Translation Comment: "[dist=$dist] $name ($player->{binID}): $emotion\n"
 #: ../Network/Receive.pm:4936
@@ -10886,13 +10640,13 @@ msgstr "[存在=%s] %s (%d): %s\n"
 
 #. Translation Comment: "[dist=$dist] $monster->name ($monster->{binID}): $emotion\n"
 #: ../Network/Receive.pm:4964
-#, fuzzy, perl-format
+#, perl-format
 msgid "[dist=%s] %s %s (%d): %s\n"
-msgstr "[存在=%s] %s (%d): %s\n"
+msgstr "[dist=%s] %s %s (%d): %s\n"
 
 #: ../Network/Receive.pm:4970 ../Task/CalcMapRoute.pm:189
 msgid "unknown"
-msgstr ""
+msgstr "未知"
 
 #: ../Network/Receive.pm:4976
 #, perl-format
@@ -10900,57 +10654,52 @@ msgid "[dist=%s] %s: %s\n"
 msgstr "[存在=%s] %s: %s\n"
 
 #: ../Network/Receive.pm:5010
-#, fuzzy
 msgid "Auto disconnecting on ServerShutDown!\n"
-msgstr "断开连接.等级达到 %s!\n"
+msgstr "服务器正在关闭，自动断线！\n"
 
 #: ../Network/Receive.pm:5011
-#, fuzzy
 msgid "*** Server shutting down , auto disconnect! ***\n"
-msgstr "*** 你收到 PM'd, 自动断线! ***\n"
+msgstr "*** 服务器正在关闭，自动断线！ ***\n"
 
 #: ../Network/Receive.pm:5014
 msgid "Server shutting down\n"
 msgstr "服务器关闭\n"
 
 #: ../Network/Receive.pm:5018
-#, fuzzy
 msgid "Auto disconnecting on ServerClose!\n"
-msgstr "断开连接.等级达到 %s!\n"
+msgstr "服务器已关闭，自动断线！\n"
 
 #: ../Network/Receive.pm:5019
-#, fuzzy
 msgid "*** Server is closed , auto disconnect! ***\n"
-msgstr "*** 你挂了, 自动断开连接! ***\n"
+msgstr "*** 服务器已关闭，自动断线！ ***\n"
 
 #: ../Network/Receive.pm:5022
 msgid "Error: Server is closed\n"
 msgstr "错误: 服务器已经关闭\n"
 
 #: ../Network/Receive.pm:5026
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Critical Error: Dual login prohibited - Someone trying to login!\n"
 "\n"
 "%s will now immediately \tdisconnect.\n"
 msgstr ""
-"错误: 相同帐号已经登陆!\n"
+"严重错误: 禁止重复登录 - 有人正在尝试登录！\n"
 "\n"
-"%s 断开连接."
+"%s 将立即\t断线。\n"
 
 #: ../Network/Receive.pm:5028
-#, fuzzy
 msgid "*** DualLogin, auto disconnect! ***\n"
-msgstr "*** 你挂了, 自动断开连接! ***\n"
+msgstr "*** 重复登录，自动断线！ ***\n"
 
 #: ../Network/Receive.pm:5031 ../Network/Receive.pm:5035
 msgid "Critical Error: Dual login prohibited - Someone trying to login!\n"
 msgstr "错误:  相同的帐号已经登陆!\n"
 
 #: ../Network/Receive.pm:5032
-#, fuzzy, perl-format
+#, perl-format
 msgid "Reconnecting, wait %s seconds...\n"
-msgstr "%s 秒后断开连接...\n"
+msgstr "正在重新连接，等待 %s 秒...\n"
 
 #: ../Network/Receive.pm:5039
 msgid "Error: Out of sync with server\n"
@@ -11073,20 +10822,20 @@ msgstr "邀请加入同盟 '%s'\n"
 
 #: ../Network/Receive.pm:5224
 msgid "Guild can not be undone: there are still members in the guild\n"
-msgstr ""
+msgstr "无法解散公会: 公会里还有成员\n"
 
 #: ../Network/Receive.pm:5226
 msgid "Guild can not be undone: invalid key\n"
-msgstr ""
+msgstr "无法解散公会: 密钥无效\n"
 
 #: ../Network/Receive.pm:5228
 msgid "Guild broken.\n"
 msgstr "解散公会.\n"
 
 #: ../Network/Receive.pm:5233
-#, fuzzy, perl-format
+#, perl-format
 msgid "Guild can not be undone: unknown reason (flag: %s)\n"
-msgstr "创建公会: 未知错误 %s\n"
+msgstr "无法解散公会: 未知原因（flag: %s）\n"
 
 #: ../Network/Receive.pm:5242
 msgid "Guild create successful.\n"
@@ -11106,23 +10855,20 @@ msgid "Guild create: Unknown error %s\n"
 msgstr "创建公会: 未知错误 %s\n"
 
 #: ../Network/Receive.pm:5270
-#, fuzzy
 msgid "Target is already in a guild."
-msgstr "你没有公会.\n"
+msgstr "对方已有公会。"
 
 #: ../Network/Receive.pm:5271
-#, fuzzy
 msgid "Target has denied."
-msgstr "目标死亡\n"
+msgstr "对方已拒绝。"
 
 #: ../Network/Receive.pm:5272
-#, fuzzy
 msgid "Target has accepted."
-msgstr "目标消失."
+msgstr "对方已接受。"
 
 #: ../Network/Receive.pm:5273
 msgid "Your guild is full."
-msgstr ""
+msgstr "你的公会已满。"
 
 #: ../Network/Receive.pm:5276
 #, perl-format
@@ -11163,14 +10909,14 @@ msgid "Guild member %s logged out.\n"
 msgstr "公会成员 %s 已经离开游戏.\n"
 
 #: ../Network/Receive.pm:5326 ../Network/Receive.pm:5780
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s use effect: %s\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "%s 使用效果: %s\n"
 
 #: ../Network/Receive.pm:5326 ../Network/Receive.pm:5780
 #, perl-format
 msgid "%s uses effect: %s\n"
-msgstr ""
+msgstr "%s 使用效果: %s\n"
 
 #: ../Network/Receive.pm:5367
 #, perl-format
@@ -11183,9 +10929,8 @@ msgid "Item Identified: %s (%d)\n"
 msgstr "物品辨识 : %s (%d)\n"
 
 #: ../Network/Receive.pm:5381
-#, fuzzy
 msgid "Item Appraisal has failed.\n"
-msgstr "修理 %s 失败.\n"
+msgstr "道具鉴定失败。\n"
 
 #: ../Network/Receive.pm:5391
 msgid "All Players ignored\n"
@@ -11209,9 +10954,9 @@ msgid "You used Item: %s (%d) x %d - %d left\n"
 msgstr "您使用物品: %s (%d) x %d - 剩余 %d  \n"
 
 #: ../Network/Receive.pm:5441
-#, fuzzy, perl-format
+#, perl-format
 msgid "You failed to use item: %s (%d)\n"
-msgstr "你使用了道具: %s (%d) x %s\n"
+msgstr "你使用道具失败: %s (%d)\n"
 
 #: ../Network/Receive.pm:5445
 #, perl-format
@@ -11219,9 +10964,9 @@ msgid "You used unknown item #%d - %d left\n"
 msgstr "您使用未知物品: #%d - %d 剩余\n"
 
 #: ../Network/Receive.pm:5447
-#, fuzzy, perl-format
+#, perl-format
 msgid "You failed to use unknown item #%d - %d left\n"
-msgstr "您使用未知物品: #%d - %d 剩余\n"
+msgstr "你使用未知道具 #%d 失败 - 剩余 %d\n"
 
 #: ../Network/Receive.pm:5453
 #, perl-format
@@ -11286,19 +11031,18 @@ msgid "Map Change: %s (%s, %s)\n"
 msgstr "改变地图 : %s (%s, %s)\n"
 
 #: ../Network/Receive.pm:5785
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s are no longer: %s\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "%s 不再处于: %s\n"
 
 #: ../Network/Receive.pm:5785
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s is no longer: %s\n"
-msgstr "%s 不再禁言\n"
+msgstr "%s 不再处于: %s\n"
 
 #: ../Network/Receive.pm:5869
-#, fuzzy
 msgid "Cancel Chat"
-msgstr "%s: 完成对话\n"
+msgstr "取消对话"
 
 #: ../Network/Receive.pm:5951
 msgid "That person is overweight; you cannot trade.\n"
@@ -11382,27 +11126,27 @@ msgstr ""
 
 #: ../Network/Receive.pm:6157
 msgid "Hotkeys"
-msgstr ""
+msgstr "快捷键"
 
 #: ../Network/Receive.pm:6159
 msgid "Name"
-msgstr ""
+msgstr "名称"
 
 #: ../Network/Receive.pm:6159
 msgid "Type"
-msgstr ""
+msgstr "类型"
 
 #: ../Network/Receive.pm:6159
 msgid "Lv"
-msgstr ""
+msgstr "Lv"
 
 #: ../Network/Receive.pm:6166
 msgid "skill"
-msgstr ""
+msgstr "技能"
 
 #: ../Network/Receive.pm:6166
 msgid "item"
-msgstr ""
+msgstr "道具"
 
 #: ../Network/Receive.pm:6176
 msgid "Received character ID and Map IP from Character Server\n"
@@ -11441,11 +11185,11 @@ msgstr "%s 加入您的组队 '%s'\n"
 
 #: ../Network/Receive.pm:6339
 msgid "Not allowed other player invite to Party\n"
-msgstr ""
+msgstr "不允许其他玩家邀请你组队\n"
 
 #: ../Network/Receive.pm:6341
 msgid "Allowed other player invite to Party\n"
-msgstr ""
+msgstr "允许其他玩家邀请你组队\n"
 
 #: ../Network/Receive.pm:6357
 #, perl-format
@@ -11466,29 +11210,25 @@ msgid "Error setting party option\n"
 msgstr "组队设置错误\n"
 
 #: ../Network/Receive.pm:6384
-#, fuzzy
 msgid "Party item set to Individual Take\n"
-msgstr "组队经验各自取得\n"
+msgstr "队伍道具设为各自拾取\n"
 
 #: ../Network/Receive.pm:6386
-#, fuzzy
 msgid "Party item set to Even Share\n"
-msgstr "组队经验均等分配\n"
+msgstr "队伍道具设为平均分享\n"
 
 #: ../Network/Receive.pm:6391
-#, fuzzy
 msgid "Party item division set to Individual Take\n"
-msgstr "组队经验各自取得\n"
+msgstr "队伍道具分配设为各自获得\n"
 
 #: ../Network/Receive.pm:6393
-#, fuzzy
 msgid "Party item division set to Even Share\n"
-msgstr "组队经验均等分配\n"
+msgstr "队伍道具分配设为平均分配\n"
 
 #: ../Network/Receive.pm:6408
-#, fuzzy, perl-format
+#, perl-format
 msgid "New party leader: %s\n"
-msgstr "总伤害: %s\n"
+msgstr "新队长: %s\n"
 
 #: ../Network/Receive.pm:6425
 #, perl-format
@@ -11511,34 +11251,31 @@ msgid "%s accepted your request\n"
 msgstr "%s 已经接受您的邀请\n"
 
 #: ../Network/Receive.pm:6441
-#, fuzzy
 msgid "Join request failed: Party is full.\n"
-msgstr "邀请加入组队失败: %s 拒绝请求\n"
+msgstr "加入请求失败: 队伍已满。\n"
 
 #: ../Network/Receive.pm:6443
-#, fuzzy, perl-format
+#, perl-format
 msgid "Join request failed: same account of %s allready joined the party.\n"
-msgstr "邀请加入失败: %s 已经加入队伍\n"
+msgstr "加入请求失败: 与 %s 同账号的角色已在队伍中。\n"
 
 #: ../Network/Receive.pm:6445
 msgid "Join request failed: ANSWER_JOINMSG_REFUSE.\n"
-msgstr ""
+msgstr "加入请求失败: ANSWER_JOINMSG_REFUSE。\n"
 
 #: ../Network/Receive.pm:6447
-#, fuzzy
 msgid "Join request failed: unknown error.\n"
-msgstr "交易请求失败 (未知错误 %s).\n"
+msgstr "加入请求失败: 未知错误。\n"
 
 #: ../Network/Receive.pm:6449
-#, fuzzy
 msgid ""
 "Join request failed: the character is not currently online or does not "
 "exist.\n"
-msgstr "邀请加入失败: %s 已经加入队伍\n"
+msgstr "加入请求失败: 该角色目前不在线或不存在。\n"
 
 #: ../Network/Receive.pm:6451
 msgid "Join request failed: ANSWER_INVALID_MAPPROPERTY.\n"
-msgstr ""
+msgstr "加入请求失败: ANSWER_INVALID_MAPPROPERTY。\n"
 
 #: ../Network/Receive.pm:6470
 #, perl-format
@@ -11546,43 +11283,41 @@ msgid "%s left the party\n"
 msgstr "%s 退出退伍\n"
 
 #: ../Network/Receive.pm:6472
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s left the party (kicked)\n"
-msgstr "%s 退出退伍\n"
+msgstr "%s 离开了队伍（被踢出）\n"
 
 #: ../Network/Receive.pm:6474
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s left the party (unknown reason: %d)\n"
-msgstr "%s 退出退伍\n"
+msgstr "%s 离开了队伍（未知原因: %d）\n"
 
 #: ../Network/Receive.pm:6496
 msgid "Can't organize party - party name exists\n"
 msgstr "无法建立组队 - 组队名称已存在\n"
 
 #: ../Network/Receive.pm:6498
-#, fuzzy
 msgid "Can't organize party - you are already in a party\n"
-msgstr "无法建立组队 - 组队名称已存在\n"
+msgstr "无法组建队伍 - 你已经在队伍中\n"
 
 #: ../Network/Receive.pm:6500
-#, fuzzy
 msgid "Can't organize party - not allowed in current map\n"
-msgstr "无法建立组队 - 组队名称已存在\n"
+msgstr "无法组建队伍 - 当前地图不允许\n"
 
 #: ../Network/Receive.pm:6502
-#, fuzzy, perl-format
+#, perl-format
 msgid "Can't organize party - unknown (%d)\n"
-msgstr "无法建立组队 - 组队名称已存在\n"
+msgstr "无法组建队伍 - 未知原因 (%d)\n"
 
 #: ../Network/Receive.pm:6519
-#, fuzzy, perl-format
+#, perl-format
 msgid "Party member %s has picked up item %s.\n"
-msgstr "物品 %s 精练到 +%s\n"
+msgstr "队伍成员 %s 拾取了道具 %s。\n"
 
 #: ../Network/Receive.pm:6571 ../Network/Receive/Zero.pm:110
-#, fuzzy, perl-format
+#, perl-format
 msgid "Party Member: %s (%s)\n"
-msgstr "队伍成员: %s\n"
+msgstr "队伍成员: %s (%s)\n"
 
 #: ../Network/Receive.pm:6707
 #, fuzzy
@@ -11647,30 +11382,27 @@ msgid "You have deleted the mail of ID %s.\n"
 msgstr "您已经加入聊天室 %s\n"
 
 #: ../Network/Receive.pm:6858
-#, fuzzy
 msgid "Booking successfully created!\n"
-msgstr "%s 武器精练成功!\n"
+msgstr "招募信息创建成功！\n"
 
 #: ../Network/Receive.pm:6860
 msgid "You already got a reservation group active!\n"
-msgstr ""
+msgstr "你已经有一条有效的招募信息！\n"
 
 #: ../Network/Receive.pm:6862
 #, perl-format
 msgid "Unknown error in creating the group booking (Error %s)\n"
-msgstr ""
+msgstr "创建招募信息时发生未知错误（错误 %s）\n"
 
 #: ../Network/Receive.pm:6871
 msgid "Without results!\n"
-msgstr ""
+msgstr "没有结果！\n"
 
 #: ../Network/Receive.pm:6875
-#, fuzzy
 msgid "-------------- Booking Search ---------------\n"
-msgstr "----------------- 制作列表 -----------------\n"
+msgstr "----------------- 招募搜索 ------------------\n"
 
 #: ../Network/Receive.pm:6879
-#, fuzzy
 msgid ""
 "Name: @<<<<<<<<<<<<<<<<<<<<<<<<\tIndex: @>>>>\n"
 "Created: @<<<<<<<<<<<<<<<<<<<<<\tLevel: @>>>\n"
@@ -11678,41 +11410,39 @@ msgid ""
 "Job: @<<<< @<<<< @<<<< @<<<< @<<<<\n"
 "---------------------------------------------"
 msgstr ""
-"-----------帐号信息------------\n"
-"Account ID: @<<<<<<<<< @<<<<<<<<<<\n"
-"Sex:        @<<<<<<<<<<<<<<<<<<<<<\n"
-"Session ID: @<<<<<<<<< @<<<<<<<<<<\n"
-"            @<<<<<<<<< @<<<<<<<<<<\n"
-"-----------------------------------"
+"名称: @<<<<<<<<<<<<<<<<<<<<<<<<\t编号:  @>>>>\n"
+"创建:    @<<<<<<<<<<<<<<<<<<<<<\t等级:  @>>>\n"
+"地图ID:@<<<<<\n"
+"职业:@<<<< @<<<< @<<<< @<<<< @<<<<\n"
+"---------------------------------------------"
 
 #: ../Network/Receive.pm:6894
-#, fuzzy
 msgid "Reserve deleted successfully!\n"
-msgstr "创建公会完成.\n"
+msgstr "招募信息删除成功！\n"
 
 #: ../Network/Receive.pm:6896
 msgid "You're not with a group booking active!\n"
-msgstr ""
+msgstr "你没有有效的招募信息！\n"
 
 #: ../Network/Receive.pm:6898
 #, perl-format
 msgid "Unknown error in deletion of group booking (Error %s)\n"
-msgstr ""
+msgstr "删除招募信息时发生未知错误（错误 %s）\n"
 
 #: ../Network/Receive.pm:6906
 #, perl-format
 msgid "%s has created a new group booking (index: %s)\n"
-msgstr ""
+msgstr "%s 发布了新的招募信息（编号: %s）\n"
 
 #: ../Network/Receive.pm:6913
 #, perl-format
 msgid "Reserve index of %s has changed its settings\n"
-msgstr ""
+msgstr "编号 %s 的招募信息已更改设置\n"
 
 #: ../Network/Receive.pm:6920
 #, perl-format
 msgid "Deleted reserve group index %s\n"
-msgstr ""
+msgstr "已删除编号 %s 的招募信息\n"
 
 #. Translation Comment: Guild Chat
 #: ../Network/Receive.pm:6974
@@ -11731,9 +11461,8 @@ msgid "You changed Title_ID :  %s.\n"
 msgstr "你可以出售 %s 物品!\n"
 
 #: ../Network/Receive.pm:7006
-#, fuzzy
 msgid "Attempting to capture pet (slot machine).\n"
-msgstr "尝试处理 %s\n"
+msgstr "正在尝试捕捉宠物（老虎机）。\n"
 
 #: ../Network/Receive.pm:7012
 msgid "Pet capture success\n"
@@ -11776,7 +11505,7 @@ msgstr "宠物喂养失败  %s: 没有食物了.\n"
 
 #: ../Network/Receive.pm:7139
 msgid "Upgrade List"
-msgstr ""
+msgstr "强化列表"
 
 #: ../Network/Receive.pm:7152
 #, fuzzy
@@ -11785,12 +11514,11 @@ msgstr "您无法交易 (失败代码 %s)\n"
 
 #: ../Network/Receive.pm:7163
 msgid "Cooking List"
-msgstr ""
+msgstr "料理列表"
 
 #: ../Network/Receive.pm:7173
-#, fuzzy
 msgid "You can now use the 'cook' command.\n"
-msgstr "您无法交易 (失败代码 %s)\n"
+msgstr "现在可以使用 'cook' 命令了。\n"
 
 #: ../Network/Receive.pm:7183
 #, perl-format
@@ -11823,41 +11551,41 @@ msgid "You tried to refine a weapon (ID %s); result: unknown %s\n"
 msgstr "尝试精炼武器 (ID %s); 结果: 未知 %s\n"
 
 #: ../Network/Receive.pm:7202
-#, fuzzy, perl-format
+#, perl-format
 msgid "Weapon upgraded: %s\n"
-msgstr "物品 %s 精练到 +%s\n"
+msgstr "武器已强化: %s\n"
 
 #: ../Network/Receive.pm:7204
-#, fuzzy, perl-format
+#, perl-format
 msgid "Weapon not upgraded: %s\n"
-msgstr "物品 %s 精练到 +%s\n"
+msgstr "武器未能强化: %s\n"
 
 #: ../Network/Receive.pm:7207
 #, perl-format
 msgid "Cannot upgrade %s until you level up the upgrade weapon skill.\n"
-msgstr ""
+msgstr "提升武器强化技能等级之前，无法强化 %s。\n"
 
 #: ../Network/Receive.pm:7209
 #, perl-format
 msgid "You lack item %s to upgrade the weapon.\n"
-msgstr ""
+msgstr "你缺少强化武器所需的道具 %s。\n"
 
 #: ../Network/Receive.pm:7217
 msgid "Failed to open Purchasing Store.\n"
-msgstr ""
+msgstr "开设收购商店失败。\n"
 
 #: ../Network/Receive.pm:7219
 msgid ""
 "The total weight of the item exceeds your weight limit. Please reconfigure.\n"
-msgstr ""
+msgstr "道具总重量超过你的负重上限。请重新设置。\n"
 
 #: ../Network/Receive.pm:7221
 msgid "Shop information is incorrect and cannot be opened.\n"
-msgstr ""
+msgstr "商店信息有误，无法开店。\n"
 
 #: ../Network/Receive.pm:7223
 msgid "Failed opening your buying store.\n"
-msgstr ""
+msgstr "开设你的收购商店失败。\n"
 
 #: ../Network/Receive.pm:7231
 #, perl-format
@@ -11918,11 +11646,11 @@ msgstr ""
 
 #: ../Network/Receive.pm:7418 ../Network/Receive/ServerType0.pm:2415
 msgid "Please wait 10 seconds before trying to log out.\n"
-msgstr ""
+msgstr "请等待 10 秒后再登出。\n"
 
 #: ../Network/Receive.pm:7420 ../Network/Receive/ServerType0.pm:2417
 msgid "Logged out from the server succesfully.\n"
-msgstr ""
+msgstr "已成功登出服务器。\n"
 
 #: ../Network/Receive.pm:7427
 msgid "Use Private Airship success.\n"
@@ -11951,39 +11679,37 @@ msgid "Item unavailable for use PivateAirship.\n"
 msgstr ""
 
 #: ../Network/Receive.pm:7445
-#, fuzzy
 msgid "Sell failed.\n"
-msgstr "技能 %s 使用失败 (%s)\n"
+msgstr "出售失败。\n"
 
 #: ../Network/Receive.pm:7447
-#, fuzzy
 msgid "Sell completed.\n"
-msgstr "购买完成.\n"
+msgstr "出售完成。\n"
 
 #: ../Network/Receive.pm:7456
 #, perl-format
 msgid "The accountName for ID %s is %s.\n"
-msgstr ""
+msgstr "ID %s 的账号名是 %s。\n"
 
 #: ../Network/Receive.pm:7465
 msgid "You cannot find any trace of a Boss Monster in this area.\n"
-msgstr ""
+msgstr "在这个区域找不到任何 Boss 怪物的踪迹。\n"
 
 #: ../Network/Receive.pm:7467
-#, fuzzy, perl-format
+#, perl-format
 msgid "MVP Boss %s is now on location: (%d, %d)\n"
-msgstr "你使用 %s 在位置 (%d, %d)\n"
+msgstr "MVP Boss %s 目前的位置: (%d, %d)\n"
 
 #: ../Network/Receive.pm:7469
 #, perl-format
 msgid "MVP Boss %s has been detected on this map!\n"
-msgstr ""
+msgstr "在此地图上发现 MVP Boss %s！\n"
 
 #: ../Network/Receive.pm:7471
 #, perl-format
 msgid ""
 "MVP Boss %s is dead, but will spawn again in %d hour(s) and %d minutes(s).\n"
-msgstr ""
+msgstr "MVP Boss %s 已死亡，将在 %d 小时 %d 分钟后重生。\n"
 
 #: ../Network/Receive.pm:7474 ../Network/Receive.pm:8112
 #: ../Network/Receive.pm:8166 ../Network/Receive.pm:8272
@@ -11995,23 +11721,20 @@ msgid "Unknown results in %s (flag: %s)\n"
 msgstr ""
 
 #: ../Network/Receive.pm:7481
-#, fuzzy
 msgid "You cannot adopt more than 1 child.\n"
-msgstr "您无法交易 (失败代码 %s)\n"
+msgstr "你不能收养超过 1 个孩子。\n"
 
 #: ../Network/Receive.pm:7483
 msgid "You must be at least character level 70 in order to adopt someone.\n"
-msgstr ""
+msgstr "角色等级至少达到 70 级才能收养他人。\n"
 
 #: ../Network/Receive.pm:7485
-#, fuzzy
 msgid "You cannot adopt a married person.\n"
-msgstr "您无法交易 (失败代码 %s)\n"
+msgstr "你不能收养已婚的人。\n"
 
 #: ../Network/Receive.pm:7493
-#, fuzzy
 msgid "You are not a guildmaster.\n"
-msgstr "你没有公会.\n"
+msgstr "你不是公会会长。\n"
 
 #: ../Network/Receive.pm:7496
 #, fuzzy, perl-format
@@ -12019,19 +11742,18 @@ msgid "Unknown results in %s (type: %s)\n"
 msgstr "你装备 %s (%d) - %s (类型 %s)\n"
 
 #: ../Network/Receive.pm:7499
-#, fuzzy
 msgid "You are a guildmaster.\n"
-msgstr "你没有公会.\n"
+msgstr "你是公会会长。\n"
 
 #: ../Network/Receive.pm:7505
-#, fuzzy, perl-format
+#, perl-format
 msgid "You have been: muted by %s.\n"
-msgstr "你有 %s "
+msgstr "你已被禁言，操作者: %s。\n"
 
 #: ../Network/Receive.pm:7507
-#, fuzzy, perl-format
+#, perl-format
 msgid "You have been: unmuted by %s.\n"
-msgstr "你有 %s "
+msgstr "你已被解除禁言，操作者: %s。\n"
 
 #: ../Network/Receive.pm:7516
 msgid "Get"
@@ -12076,92 +11798,86 @@ msgstr ""
 #: ../Network/Receive.pm:7604
 #, perl-format
 msgid "Your buying store can buy %d items \n"
-msgstr ""
+msgstr "你的收购商店可以收购 %d 种道具 \n"
 
 #: ../Network/Receive.pm:7641
 msgid "Buying Shop opened!\n"
-msgstr ""
+msgstr "收购商店已开张！\n"
 
 #: ../Network/Receive.pm:7707
 msgid " Buyer: "
-msgstr ""
+msgstr " 收购者: "
 
 #: ../Network/Receive.pm:7708
-#, fuzzy
 msgid ""
 "#   Name                                      Type        Amount          "
 "Price\n"
 msgstr ""
-"%s\n"
-"#  名字                                       类型           数量       价"
+"#   名称                                      类型        数量            价"
 "格\n"
 
 #: ../Network/Receive.pm:7738
 #, perl-format
 msgid "Price limit: %s Zeny\n"
-msgstr ""
+msgstr "金额上限: %s Zeny\n"
 
 #: ../Network/Receive.pm:7756
 #, perl-format
 msgid "You have sold %s. Amount: %s. Total zeny: %sz\n"
-msgstr ""
+msgstr "你已出售 %s。数量: %s。总计 zeny: %sz\n"
 
 #: ../Network/Receive.pm:7762
-#, fuzzy
 msgid "The deal has failed.\n"
-msgstr "修理 %s 失败.\n"
+msgstr "交易失败。\n"
 
 #: ../Network/Receive.pm:7764
 #, perl-format
 msgid ""
 "%s item could not be sold because you do not have the wanted amount of "
 "items.\n"
-msgstr ""
+msgstr "无法出售道具 %s，因为你没有对方所需的数量。\n"
 
 #: ../Network/Receive.pm:7766
-#, fuzzy
 msgid "Failed to deal because you have not enough Zeny.\n"
-msgstr "你还没有开店.\n"
+msgstr "交易失败，因为你的 Zeny 不足。\n"
 
 #: ../Network/Receive.pm:7768
 #, perl-format
 msgid "Unknown 'buying_store_fail' result: %s.\n"
-msgstr ""
+msgstr "未知的 'buying_store_fail' 结果: %s。\n"
 
 #: ../Network/Receive.pm:7806
-#, fuzzy
 msgid "Failed to buying (insufficient zeny).\n"
-msgstr "购买失败 (没钱啦).\n"
+msgstr "收购失败（zeny 不足）。\n"
 
 #: ../Network/Receive.pm:7808
-#, fuzzy
 msgid "Buying up complete.\n"
-msgstr "购买完成.\n"
+msgstr "收购完成。\n"
 
 #: ../Network/Receive.pm:7810
-#, fuzzy, perl-format
+#, perl-format
 msgid "Failed to buying (unknown error: %s).\n"
-msgstr "交易请求失败 (未知错误 %s).\n"
+msgstr "收购失败（未知错误: %s）。\n"
 
 #: ../Network/Receive.pm:7834 ../Network/Receive.pm:7843
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s has got %s from %s.\n"
-msgstr "(到 %s) : %s\n"
+msgstr "%s 获得了 %s，来自 %s。\n"
 
 #: ../Network/Receive.pm:7847
 #, perl-format
 msgid "%s has got %s (from Unknown type %d).\n"
-msgstr ""
+msgstr "%s 获得了 %s（来自未知类型 %d）。\n"
 
 #: ../Network/Receive.pm:7866
-#, fuzzy, perl-format
+#, perl-format
 msgid "Inventory Item removed from favorite tab: %s\n"
-msgstr "携带物品移除: %s (%d) x %d\n"
+msgstr "携带道具已从收藏页移除: %s\n"
 
 #: ../Network/Receive.pm:7868
-#, fuzzy, perl-format
+#, perl-format
 msgid "Inventory Item move to favorite tab: %s\n"
-msgstr "携带物品移除: %s (%d) x %d\n"
+msgstr "携带道具已移到收藏页: %s\n"
 
 #: ../Network/Receive.pm:7875 ../Network/Receive/kRO/Sakexe_0.pm:1710
 #, perl-format
@@ -12174,14 +11890,14 @@ msgid "%s is not online\n"
 msgstr "%s 没在线\n"
 
 #: ../Network/Receive.pm:7886 ../Network/Receive/kRO/Sakexe_0.pm:1721
-#, fuzzy, perl-format
+#, perl-format
 msgid "Player %s ignored your message\n"
-msgstr "玩家已经收到您的消息\n"
+msgstr "玩家 %s 忽略了你的消息\n"
 
 #: ../Network/Receive.pm:7888 ../Network/Receive/kRO/Sakexe_0.pm:1723
-#, fuzzy, perl-format
+#, perl-format
 msgid "Player %s doesn't want to receive messages\n"
-msgstr "玩家不接受任何消息\n"
+msgstr "玩家 %s 不想接收消息\n"
 
 #: ../Network/Receive.pm:7897
 #, fuzzy, perl-format
@@ -12276,31 +11992,29 @@ msgstr "记录成功\n"
 #: ../Network/Receive.pm:8024
 #, perl-format
 msgid "%s wishes to adopt you. Do you accept?\n"
-msgstr ""
+msgstr "%s 想收养你。你接受吗？\n"
 
 #: ../Network/Receive.pm:8029
 #, perl-format
 msgid ""
 "[POINT] Blacksmist Ranking Point is increasing by %s. Now, The total is %s "
 "points.\n"
-msgstr ""
+msgstr "[POINT] Blacksmith 排名点数增加 %s 点。目前总计 %s 点。\n"
 
 #: ../Network/Receive.pm:8034
 #, perl-format
 msgid ""
 "[POINT] Alchemist Ranking Point is increasing by %s. Now, The total is %s "
 "points.\n"
-msgstr ""
+msgstr "[POINT] Alchemist 排名点数增加 %s 点。目前总计 %s 点。\n"
 
 #: ../Network/Receive.pm:8054
-#, fuzzy
 msgid "Auto disconnecting on EmptyArrow!\n"
-msgstr "断开连接在空的 %s!\n"
+msgstr "箭用完，自动断线！\n"
 
 #: ../Network/Receive.pm:8055
-#, fuzzy
 msgid "*** Your Arrows is ended, auto disconnect! ***\n"
-msgstr "*** 你挂了, 自动断开连接! ***\n"
+msgstr "*** 你的箭用完了，自动断线！ ***\n"
 
 #: ../Network/Receive.pm:8059
 msgid "Please equip arrow first.\n"
@@ -12316,156 +12030,144 @@ msgid "Autodetected attackDistance = %s\n"
 msgstr "自动检测攻击距离 = %s\n"
 
 #: ../Network/Receive.pm:8106
-#, fuzzy
 msgid "You have ended the auction.\n"
-msgstr "您已经加入聊天室 %s\n"
+msgstr "你已结束拍卖。\n"
 
 #: ../Network/Receive.pm:8108
-#, fuzzy
 msgid "You cannot end the auction.\n"
-msgstr "您无法交易 (失败代码 %s)\n"
+msgstr "你无法结束拍卖。\n"
 
 #: ../Network/Receive.pm:8110
 msgid "Bid number is incorrect.\n"
-msgstr ""
+msgstr "竞拍编号错误。\n"
 
 #: ../Network/Receive.pm:8119
-#, fuzzy
 msgid "Auction window is now closed.\n"
-msgstr "开店失败.\n"
+msgstr "拍卖窗口已关闭。\n"
 
 #: ../Network/Receive.pm:8122
-#, fuzzy
 msgid "Auction window is now opened.\n"
-msgstr "开店失败.\n"
+msgstr "拍卖窗口已打开。\n"
 
 #: ../Network/Receive.pm:8129
 #, perl-format
 msgid ""
 "Failed (note: usable items can't be auctioned) to add item with index: %s.\n"
-msgstr ""
+msgstr "添加道具失败（注意: 消耗品不能拍卖），编号: %s。\n"
 
 #: ../Network/Receive.pm:8132
-#, fuzzy, perl-format
+#, perl-format
 msgid "Succeeded to add item with index: %s.\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "添加道具成功，编号: %s。\n"
 
 #: ../Network/Receive.pm:8138
 #, perl-format
 msgid "Premium rates: exp %+i%%, death %+i%%, drop %+i%%.\n"
-msgstr ""
+msgstr "高级倍率: 经验 %+i%%，死亡 %+i%%，掉落 %+i%%。\n"
 
 #: ../Network/Receive.pm:8146
 msgid "You have failed to bid into the auction.\n"
-msgstr ""
+msgstr "竞拍出价失败。\n"
 
 #: ../Network/Receive.pm:8148
-#, fuzzy
 msgid "You have successfully bid in the auction.\n"
-msgstr "你成功制造了药水 (ID %s)!\n"
+msgstr "竞拍出价成功。\n"
 
 #: ../Network/Receive.pm:8150
-#, fuzzy
 msgid "The auction has been canceled.\n"
-msgstr "投掷已经被取消."
+msgstr "拍卖已取消。\n"
 
 #: ../Network/Receive.pm:8152
 msgid "An auction with at least one bidder cannot be canceled.\n"
-msgstr ""
+msgstr "已有人出价的拍卖无法取消。\n"
 
 #: ../Network/Receive.pm:8154
 msgid "You cannot register more than 5 items in an auction at a time.\n"
-msgstr ""
+msgstr "一次最多只能登记 5 件拍卖道具。\n"
 
 #: ../Network/Receive.pm:8156
 msgid "You do not have enough Zeny to pay the Auction Fee.\n"
-msgstr ""
+msgstr "你的 Zeny 不足以支付拍卖手续费。\n"
 
 #: ../Network/Receive.pm:8158
-#, fuzzy
 msgid "You have won the auction.\n"
-msgstr "您已经加入聊天室 %s\n"
+msgstr "你赢得了拍卖。\n"
 
 #: ../Network/Receive.pm:8160
-#, fuzzy
 msgid "You have failed to win the auction.\n"
-msgstr "您已经加入聊天室 %s\n"
+msgstr "你没有赢得拍卖。\n"
 
 #: ../Network/Receive.pm:8162
-#, fuzzy
 msgid "You do not have enough Zeny.\n"
-msgstr "你还没有开店.\n"
+msgstr "你的 Zeny 不足。\n"
 
 #: ../Network/Receive.pm:8164
 msgid "You cannot place more than 5 bids at a time.\n"
-msgstr ""
+msgstr "一次最多只能出价 5 件。\n"
 
 #: ../Network/Receive.pm:8243
 #, perl-format
 msgid "Blade Stop by %s on %s is deactivated.\n"
-msgstr ""
+msgstr "%s 对 %s 的 Blade Stop 已解除。\n"
 
 #: ../Network/Receive.pm:8245
 #, perl-format
 msgid "Blade Stop by %s on %s is active.\n"
-msgstr ""
+msgstr "%s 对 %s 的 Blade Stop 已生效。\n"
 
 #: ../Network/Receive.pm:8251
 #, perl-format
 msgid "%s and %s have divorced from each other.\n"
-msgstr ""
+msgstr "%s 和 %s 已离婚。\n"
 
 #: ../Network/Receive.pm:8255
-#, fuzzy
 msgid ""
 "Error: You have been forced to disconnect by a Hack Shield.\n"
 " Please check Poseidon.\n"
-msgstr "错误 : 您被 GM 强制踢下线了\n"
+msgstr ""
+"错误: 你被 Hack Shield 强制断线。\n"
+" 请检查 Poseidon。\n"
 
 #: ../Network/Receive.pm:8262
 msgid "Already allied.\n"
-msgstr ""
+msgstr "已经是同盟了。\n"
 
 #: ../Network/Receive.pm:8264
-#, fuzzy
 msgid "You rejected the offer.\n"
-msgstr "%s 拒绝你的好友请求\n"
+msgstr "你拒绝了提议。\n"
 
 #: ../Network/Receive.pm:8266
-#, fuzzy
 msgid "You accepted the offer.\n"
-msgstr "你接受了最后的交易\n"
+msgstr "你接受了提议。\n"
 
 #: ../Network/Receive.pm:8268
 msgid "They have too any alliances\n"
-msgstr ""
+msgstr "对方的同盟太多了\n"
 
 #: ../Network/Receive.pm:8270
-#, fuzzy
 msgid "You have too many alliances.\n"
-msgstr "您已经加入聊天室 %s\n"
+msgstr "你的同盟太多了。\n"
 
 #: ../Network/Receive.pm:8278
 #, perl-format
 msgid "%s's talkie box message: %s.\n"
-msgstr ""
+msgstr "%s 的 Talkie Box 消息: %s。\n"
 
 #: ../Network/Receive.pm:8284
-#, fuzzy
 msgid "A manner point has been successfully aligned.\n"
-msgstr "%s 已经装配到 %s\n"
+msgstr "礼貌点数调整成功。\n"
 
 #: ../Network/Receive.pm:8286
 msgid "Chat Block has been applied by GM due to your ill-mannerous action.\n"
-msgstr ""
+msgstr "由于你的不当行为，GM 已将你禁言。\n"
 
 #: ../Network/Receive.pm:8288
 msgid "Automated Chat Block has been applied due to Anti-Spam System.\n"
-msgstr ""
+msgstr "反垃圾信息系统已自动禁言。\n"
 
 #: ../Network/Receive.pm:8290
 msgid "You got a good point.\n"
-msgstr ""
+msgstr "你获得了一个好评点数。\n"
 
 #: ../Network/Receive.pm:8347
 msgid "Card merging failed\n"
@@ -12479,7 +12181,7 @@ msgstr "%s 已经装配到 %s\n"
 #: ../Network/Receive.pm:8404
 #, perl-format
 msgid "The '%s' item will disappear in %d minutes.\n"
-msgstr ""
+msgstr "道具 '%s' 将在 %d 分钟后消失。\n"
 
 #: ../Network/Receive.pm:8419
 #, fuzzy, perl-format
@@ -12502,81 +12204,80 @@ msgid "You equip %s (%d) - %s (type %s)\n"
 msgstr "你装备 %s (%d) - %s (类型 %s)\n"
 
 #: ../Network/Receive.pm:8482
-#, fuzzy, perl-format
+#, perl-format
 msgid "Failed to delete mail with ID: %s.\n"
-msgstr "没有运行 %s\n"
+msgstr "删除邮件失败，ID: %s。\n"
 
 #: ../Network/Receive.pm:8485
 #, perl-format
 msgid "Succeeded to delete mail with ID: %s.\n"
-msgstr ""
+msgstr "删除邮件成功，ID: %s。\n"
 
 #: ../Network/Receive.pm:8492
 msgid "Mail window is now closed.\n"
-msgstr ""
+msgstr "邮件窗口已关闭。\n"
 
 #: ../Network/Receive.pm:8495
 msgid "Mail window is now opened.\n"
-msgstr ""
+msgstr "邮件窗口已打开。\n"
 
 #: ../Network/Receive.pm:8502
-#, fuzzy, perl-format
+#, perl-format
 msgid "The mail with ID: %s does not exist.\n"
-msgstr "手推车道具 '%s' 不存在.\n"
+msgstr "ID 为 %s 的邮件不存在。\n"
 
 #: ../Network/Receive.pm:8503
 #, perl-format
 msgid "The mail with ID: %s is returned to the sender.\n"
-msgstr ""
+msgstr "ID 为 %s 的邮件已退回给发件人。\n"
 
 #: ../Network/Receive.pm:8517
 msgid "Mail"
-msgstr ""
+msgstr "邮件"
 
 #: ../Network/Receive.pm:8518
 #, perl-format
 msgid "Title: @%s Sender: @%s"
-msgstr ""
+msgstr "标题: @%s 发件人: @%s"
 
 #: ../Network/Receive.pm:8520
-#, fuzzy, perl-format
+#, perl-format
 msgid "Message: %s\n"
-msgstr "找不到: %s.fld\n"
+msgstr "内容: %s\n"
 
 #: ../Network/Receive.pm:8522
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "Item: %s %s\n"
 "Zeny: %sz\n"
-msgstr "已出售: %s - %s %sz\n"
+msgstr ""
+"道具: %s %s\n"
+"Zeny: %sz\n"
 
 #: ../Network/Receive.pm:8533
-#, fuzzy
 msgid "Successfully added attachment to inventory.\n"
-msgstr "仓库密码更改成功.\n"
+msgstr "附件已成功放入携带栏。\n"
 
 #: ../Network/Receive.pm:8535
 msgid "Failed to get the attachment to inventory due to your weight.\n"
-msgstr ""
+msgstr "由于负重原因，无法将附件放入携带栏。\n"
 
 #: ../Network/Receive.pm:8537
-#, fuzzy
 msgid "Failed to get the attachment to inventory.\n"
-msgstr "宠物喂养失败  %s: 没有食物了.\n"
+msgstr "无法将附件放入携带栏。\n"
 
 #: ../Network/Receive.pm:8544
 msgid "Failed to send mail, the recipient does not exist.\n"
-msgstr ""
+msgstr "邮件发送失败，收件人不存在。\n"
 
 #: ../Network/Receive.pm:8545
-#, fuzzy
 msgid "Mail sent succesfully.\n"
-msgstr "创建公会完成.\n"
+msgstr "邮件发送成功。\n"
 
 #: ../Network/Receive.pm:8550
 #, perl-format
 msgid "New mail from sender: %s titled: %s.\n"
-msgstr ""
+msgstr "新邮件，发件人: %s，标题: %s。\n"
 
 #: ../Network/Receive.pm:8557
 #, perl-format
@@ -12624,52 +12325,48 @@ msgstr ""
 
 #: ../Network/Receive.pm:8597
 msgid "Sun"
-msgstr ""
+msgstr "太阳"
 
 #: ../Network/Receive.pm:8597
-#, fuzzy
 msgid "Moon"
-msgstr "无"
+msgstr "月亮"
 
 #: ../Network/Receive.pm:8597
-#, fuzzy
 msgid "Stars"
-msgstr "仓库记录\n"
+msgstr "星星"
 
 #: ../Network/Receive.pm:8597
-#, fuzzy, perl-format
+#, perl-format
 msgid "Unknown (%d)"
-msgstr "未知错误,"
+msgstr "未知 (%d)"
 
 #: ../Network/Receive.pm:8599
 #, perl-format
 msgid "You have now marked: %s as Place of the %s.\n"
-msgstr ""
+msgstr "你已将 %s 标记为%s之地。\n"
 
 #: ../Network/Receive.pm:8601
 #, perl-format
 msgid "%s is marked as Place of the %s.\n"
-msgstr ""
+msgstr "%s 已被标记为%s之地。\n"
 
 #: ../Network/Receive.pm:8603
 #, perl-format
 msgid "You have now marked %s as Target of the %s.\n"
-msgstr ""
+msgstr "你已将 %s 标记为%s的目标。\n"
 
 #: ../Network/Receive.pm:8605
 #, perl-format
 msgid "%s is marked as Target of the %s.\n"
-msgstr ""
+msgstr "%s 已被标记为%s的目标。\n"
 
 #: ../Network/Receive.pm:8607
-#, fuzzy
 msgid "[TaeKwon Mission] Target Monster : %s (%d%)\n"
-msgstr "TaeKwon 任务 : "
+msgstr "[TaeKwon Mission] 目标怪物 : %s (%d%)\n"
 
 #: ../Network/Receive.pm:8609
-#, fuzzy
 msgid "Your Hate and Feel targets have been resetted.\n"
-msgstr "您已经复活了\n"
+msgstr "你的 Hate 和 Feel 目标已重置。\n"
 
 #: ../Network/Receive.pm:8617
 msgid "TaeKwon Mission Rank : "
@@ -12745,21 +12442,22 @@ msgid ""
 "Unknown message_string: %s. Need to update the file msgstringtable.txt (from "
 "data.grf)\n"
 msgstr ""
+"未知的 message_string: %s。需要更新文件 msgstringtable.txt（来自 data.grf）\n"
 
 #: ../Network/Receive.pm:8784 ../Network/Receive.pm:8785
 #, perl-format
 msgid "Get MVP item %s\n"
-msgstr ""
+msgstr "获得 MVP 道具 %s\n"
 
 #: ../Network/Receive.pm:8791 ../Network/Receive.pm:8792
 #, perl-format
 msgid "%s become MVP!\n"
-msgstr ""
+msgstr "%s 成为 MVP！\n"
 
 #: ../Network/Receive.pm:8797
 #, perl-format
 msgid "Congratulations, you are the MVP! Your reward is %s exp!\n"
-msgstr ""
+msgstr "恭喜，你是 MVP！你的奖励是 %s 经验！\n"
 
 #: ../Network/Receive.pm:8807
 msgid "Unavailable Area To Teleport\n"
@@ -12780,9 +12478,8 @@ msgid "(From: %s) : %s\n"
 msgstr "(来自: %s) : %s\n"
 
 #: ../Network/Receive.pm:8850
-#, fuzzy
 msgid "Auto disconnecting on PM!\n"
-msgstr "断开连接.接受到密语!\n"
+msgstr "收到 PM，自动断线！\n"
 
 #: ../Network/Receive.pm:8851
 msgid "*** You were PM'd, auto disconnect! ***\n"
@@ -12873,61 +12570,61 @@ msgstr "现在的在线玩家为 %s 名\n"
 
 #: ../Network/Receive.pm:9242
 msgid "Basic"
-msgstr ""
+msgstr "基本条件不足"
 
 #: ../Network/Receive.pm:9243
 msgid "Insufficient SP"
-msgstr ""
+msgstr "SP 不足"
 
 #: ../Network/Receive.pm:9244
 msgid "Insufficient HP"
-msgstr ""
+msgstr "HP 不足"
 
 #: ../Network/Receive.pm:9245
 msgid "No Memo"
-msgstr ""
+msgstr "没有记录点"
 
 #: ../Network/Receive.pm:9246
 msgid "Mid-Delay"
-msgstr ""
+msgstr "技能延迟中"
 
 #: ../Network/Receive.pm:9247
 msgid "No Zeny"
-msgstr ""
+msgstr "没有 Zeny"
 
 #: ../Network/Receive.pm:9248
 msgid "Wrong Weapon Type"
-msgstr ""
+msgstr "武器类型错误"
 
 #: ../Network/Receive.pm:9249
 msgid "Red Gem Needed"
-msgstr ""
+msgstr "需要 Red Gemstone"
 
 #: ../Network/Receive.pm:9250
 msgid "Blue Gem Needed"
-msgstr ""
+msgstr "需要 Blue Gemstone"
 
 #: ../Network/Receive.pm:9251
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s Overweight"
-msgstr "你是 %s 超重.\n"
+msgstr "负重超过 %s"
 
 #: ../Network/Receive.pm:9252
 msgid "Requirement"
-msgstr ""
+msgstr "条件不符"
 
 #: ../Network/Receive.pm:9253
 msgid "Need this within the water"
-msgstr ""
+msgstr "需要在水中使用"
 
 #: ../Network/Receive.pm:9254
 msgid "Full Amulet"
-msgstr ""
+msgstr "符咒已满"
 
 #: ../Network/Receive.pm:9255
 #, perl-format
 msgid "Must have at least %s of base XP"
-msgstr ""
+msgstr "至少需要 %s 基础经验"
 
 #: ../Network/Receive.pm:9256
 msgid "Missing Required Item"
@@ -12939,7 +12636,7 @@ msgstr ""
 
 #: ../Network/Receive.pm:9258
 msgid "Location not allowed to create chatroom/market"
-msgstr ""
+msgstr "此处不允许创建聊天室/商店"
 
 #: ../Network/Receive.pm:9259
 msgid "Need more bullet"
@@ -12951,9 +12648,9 @@ msgid "Unknown error"
 msgstr "未知错误 %s\n"
 
 #: ../Network/Receive.pm:9271
-#, fuzzy, perl-format
+#, perl-format
 msgid "Skill %s failed: %s (error number %s)\n"
-msgstr "技能 %s 使用失败 (%s)\n"
+msgstr "技能 %s 失败: %s（错误编号 %s）\n"
 
 #: ../Network/Receive.pm:9283
 #, fuzzy
@@ -12992,44 +12689,45 @@ msgid "Please start the Ragnarok Online client (%s)\n"
 msgstr "请运行仙境客户端 (%s)\n"
 
 #: ../Network/XKore.pm:284
-#, fuzzy, perl-format
+#, perl-format
 msgid "Ragnarok Online client found, pid = %i\n"
-msgstr "发现仙境客户端\n"
+msgstr "找到 Ragnarok Online 客户端，pid = %i\n"
 
 #: ../Network/XKore.pm:291
 msgid ""
 "Found Ragnarok Online client(s), select one: (enter to rescan, quit to "
 "quit)\n"
 msgstr ""
+"找到 Ragnarok Online 客户端，请选择一个:（按回车重新扫描，输入 quit 退出）\n"
 
 #: ../Network/XKore.pm:295
 #, perl-format
 msgid "[%i] pid = %i (%s)\n"
-msgstr ""
+msgstr "[%i] pid = %i (%s)\n"
 
 #: ../Network/XKore.pm:307
-#, fuzzy, perl-format
+#, perl-format
 msgid "Please enter a number between 0 and %i\n"
-msgstr "请输入一个新的角色密码:\n"
+msgstr "请输入 0 到 %i 之间的数字\n"
 
 #: ../Network/XKore.pm:311
 #, perl-format
 msgid "Selected pid = %i\n"
-msgstr ""
+msgstr "已选择 pid = %i\n"
 
 #: ../Network/XKore.pm:333
 msgid "You can login with the Ragnarok Online client now.\n"
 msgstr "你现在能登陆仙境客户端了.\n"
 
 #: ../Network/XKore.pm:358
-#, fuzzy, perl-format
+#, perl-format
 msgid "Cannot find %s. Please check your installation."
-msgstr "无法找到 NetRedirect.dll. 请检查."
+msgstr "找不到 %s。请检查你的安装。"
 
 #: ../Network/XKore.pm:364
-#, fuzzy, perl-format
+#, perl-format
 msgid "Unable to inject %s"
-msgstr "不能写到 %s\n"
+msgstr "无法注入 %s"
 
 #: ../Network/XKore.pm:379
 msgid "Waiting for the Ragnarok Online client to connect to X-Kore..."
@@ -13162,19 +12860,16 @@ msgid "Buy failed (too many different inventory items).\n"
 msgstr "购买失败 (所携带的物品种类过多).\n"
 
 #: ../Network/Receive/ServerType0.pm:1034
-#, fuzzy
 msgid "Buy failed (item does not exist in store).\n"
-msgstr "购买失败 (所携带的物品种类过多).\n"
+msgstr "购买失败（商店里没有该道具）。\n"
 
 #: ../Network/Receive/ServerType0.pm:1036
-#, fuzzy
 msgid "Buy failed (item cannot be exchanged).\n"
-msgstr "这个物品无法添加.\n"
+msgstr "购买失败（该道具无法交换）。\n"
 
 #: ../Network/Receive/ServerType0.pm:1038
-#, fuzzy
 msgid "Buy failed (invalid store).\n"
-msgstr "购买失败 (代码错误 %s).\n"
+msgstr "购买失败（商店无效）。\n"
 
 #: ../Network/Receive/ServerType0.pm:1040
 #: ../Network/Receive/kRO/Sakexe_0.pm:973
@@ -13184,21 +12879,18 @@ msgstr "购买失败 (代码错误 %s).\n"
 
 #: ../Network/Receive/ServerType0.pm:1057
 #: ../Network/Receive/kRO/Sakexe_0.pm:988
-#, fuzzy
 msgid "Charname already exists.\n"
-msgstr "公会创建失败: 名字已经被使用.\n"
+msgstr "角色名已存在。\n"
 
 #: ../Network/Receive/ServerType0.pm:1059
 #: ../Network/Receive/kRO/Sakexe_0.pm:990
-#, fuzzy
 msgid "Char creation denied.\n"
-msgstr "人物已经删除.\n"
+msgstr "创建角色被拒绝。\n"
 
 #: ../Network/Receive/ServerType0.pm:1061
 #: ../Network/Receive/kRO/Sakexe_0.pm:992
-#, fuzzy
 msgid "You are underaged.\n"
-msgstr "你已经站起来了.\n"
+msgstr "你未达到年龄要求。\n"
 
 #: ../Network/Receive/ServerType0.pm:1063
 #: ../Network/Receive/kRO/Sakexe_0.pm:994
@@ -13221,14 +12913,14 @@ msgstr "%s 错误的手推车编号 %s\n"
 
 #: ../Network/Receive/ServerType0.pm:1168
 #: ../Network/Receive/kRO/Sakexe_0.pm:1100
-#, fuzzy, perl-format
+#, perl-format
 msgid "Autodetected attackDistance for mercenary = %s\n"
-msgstr "自动检测攻击距离 = %s\n"
+msgstr "自动检测到佣兵的 attackDistance = %s\n"
 
 #: ../Network/Receive/ServerType0.pm:1192
-#, fuzzy, perl-format
+#, perl-format
 msgid "Autodetected attackDistance for homunculus = %s\n"
-msgstr "自动检测攻击距离 = %s\n"
+msgstr "自动检测到生命体的 attackDistance = %s\n"
 
 #: ../Network/Receive/ServerType0.pm:1222
 #: ../Network/Receive/kRO/Sakexe_0.pm:1144
@@ -13287,26 +12979,25 @@ msgstr "允许使用 %s (%d), 等级 %d\n"
 
 #: ../Network/Receive/ServerType0.pm:1596
 #: ../Network/Receive/kRO/Sakexe_0.pm:1583
-#, fuzzy, perl-format
+#, perl-format
 msgid "Monster %s (%d) changed to %s\n"
-msgstr "%s 改变职业为: %s\n"
+msgstr "怪物 %s (%d) 变成了 %s\n"
 
 #: ../Network/Receive/ServerType0.pm:1604
 #: ../Network/Receive/kRO/Sakexe_0.pm:1594
-#, fuzzy
 msgid "You can sell:\n"
-msgstr "你可以出售 %s 物品!\n"
+msgstr "你可以出售:\n"
 
 #: ../Network/Receive/ServerType0.pm:1609
 #: ../Network/Receive/kRO/Sakexe_0.pm:1599
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s x %s for %sz each. \n"
-msgstr "%s 已经坐下.\n"
+msgstr "%s x %s，单价 %sz。 \n"
 
 #: ../Network/Receive/ServerType0.pm:1618
 #: ../Network/Receive/kRO/Sakexe_0.pm:1608
 msgid "Ready to start selling items\n"
-msgstr ""
+msgstr "可以开始出售道具了\n"
 
 #: ../Network/Receive/ServerType0.pm:1733
 #: ../Network/Receive/kRO/Sakexe_0.pm:1731
@@ -13364,14 +13055,13 @@ msgid "Your Accuracy and Flee Rate will stay increased for the next minute.\n"
 msgstr "1分钟内你的命中率和回避率将会增加.\n"
 
 #: ../Network/Receive/ServerType0.pm:2104
-#, fuzzy
 msgid "---------Equipment List--------\n"
-msgstr "---------鉴定列表--------\n"
+msgstr "------------装备列表-----------\n"
 
 #: ../Network/Receive/ServerType0.pm:2105
-#, fuzzy, perl-format
+#, perl-format
 msgid "Name: %s\n"
-msgstr "找不到: %s.fld\n"
+msgstr "名称: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2134
 #: ../Network/Receive/kRO/Sakexe_0.pm:2071
@@ -13398,75 +13088,74 @@ msgid "%s successfully refined a weapon!\n"
 msgstr "%s 武器精练成功!\n"
 
 #: ../Network/Receive/ServerType0.pm:2144
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s successfully created a potion!\n"
-msgstr "%s 武器精练成功!\n"
+msgstr "%s 成功制作了药水！\n"
 
 #: ../Network/Receive/ServerType0.pm:2146
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s failed to create a potion!\n"
-msgstr "%s 武器精练失败!\n"
+msgstr "%s 制作药水失败！\n"
 
 #: ../Network/Receive/ServerType0.pm:2148
 #, perl-format
 msgid "%s unknown unit_levelup effect (%d)\n"
-msgstr ""
+msgstr "%s 未知的 unit_levelup 效果 (%d)\n"
 
 #: ../Network/Receive/ServerType0.pm:2159
 #: ../Network/Receive/kRO/Sakexe_0.pm:2090
-#, fuzzy
 msgid "There is no mail in your inbox.\n"
-msgstr "没有交易列表 - 你没在交易中\n"
+msgstr "收件箱里没有邮件。\n"
 
 #: ../Network/Receive/ServerType0.pm:2163
 #: ../Network/Receive/kRO/Sakexe_0.pm:2094
-#, fuzzy, perl-format
+#, perl-format
 msgid "You've got Mail! (%s)\n"
-msgstr "你再次: %s\n"
+msgstr "你有新邮件！(%s)\n"
 
 #: ../Network/Receive/ServerType0.pm:2165
 #: ../Network/Receive/kRO/Sakexe_0.pm:2096
 msgid "Inbox"
-msgstr ""
+msgstr "收件箱"
 
 #: ../Network/Receive/ServerType0.pm:2168
 #: ../Network/Receive/kRO/Sakexe_0.pm:2099
 #, perl-format
 msgid "@> R @%s @%s @%s"
-msgstr ""
+msgstr "@> R @%s @%s @%s"
 
 #: ../Network/Receive/ServerType0.pm:2180
 #: ../Network/Receive/kRO/Sakexe_0.pm:2115
 #, perl-format
 msgid "@> %s @%s @%s @%s"
-msgstr ""
+msgstr "@> %s @%s @%s @%s"
 
 #: ../Network/Receive/ServerType0.pm:2194
 #: ../Network/Receive/kRO/Sakexe_0.pm:2128
-#, fuzzy, perl-format
+#, perl-format
 msgid "Failed to attach %s.\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "附加 %s 失败。\n"
 
 #: ../Network/Receive/ServerType0.pm:2194
 #: ../Network/Receive/ServerType0.pm:2197
 #: ../Network/Receive/kRO/Sakexe_0.pm:2128
 #: ../Network/Receive/kRO/Sakexe_0.pm:2130
 msgid "item: "
-msgstr ""
+msgstr "道具: "
 
 #: ../Network/Receive/ServerType0.pm:2194
 #: ../Network/Receive/ServerType0.pm:2208
 #: ../Network/Receive/kRO/Sakexe_0.pm:2128
 #: ../Network/Receive/kRO/Sakexe_0.pm:2130
 msgid "zeny"
-msgstr ""
+msgstr "zeny"
 
 #: ../Network/Receive/ServerType0.pm:2197
 #: ../Network/Receive/ServerType0.pm:2208
 #: ../Network/Receive/kRO/Sakexe_0.pm:2130
-#, fuzzy, perl-format
+#, perl-format
 msgid "Succeeded to attach %s.\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "附加 %s 成功。\n"
 
 #: ../Network/Receive/ServerType0.pm:2212
 #, perl-format
@@ -13476,7 +13165,7 @@ msgstr "你损失 %s zeny.\n"
 #: ../Network/Receive/ServerType0.pm:2239
 #: ../Network/Receive/ServerType0.pm:2279
 msgid "=========================== Server Infos ===========================\n"
-msgstr ""
+msgstr "============================ 服务器信息 ============================\n"
 
 #: ../Network/Receive/ServerType0.pm:2240
 #: ../Network/Receive/ServerType0.pm:2280
@@ -13501,19 +13190,18 @@ msgstr ""
 #: ../Network/Receive/ServerType0.pm:2294
 #: ../Network/Receive/kRO/Sakexe_0.pm:2143
 msgid "No item in auction.\n"
-msgstr ""
+msgstr "拍卖中没有道具。\n"
 
 #: ../Network/Receive/ServerType0.pm:2298
 #: ../Network/Receive/kRO/Sakexe_0.pm:2147
-#, fuzzy, perl-format
+#, perl-format
 msgid "Found %s items in auction.\n"
-msgstr "卖道具 %s .\n"
+msgstr "在拍卖中找到 %s 件道具。\n"
 
 #: ../Network/Receive/ServerType0.pm:2300
 #: ../Network/Receive/kRO/Sakexe_0.pm:2149
-#, fuzzy
 msgid "Auction"
-msgstr "解决\n"
+msgstr "拍卖"
 
 #: ../Network/Receive/ServerType0.pm:2301
 #: ../Network/Receive/ServerType0.pm:2334
@@ -13521,7 +13209,7 @@ msgstr "解决\n"
 #: ../Network/Receive/kRO/Sakexe_0.pm:2181
 #, perl-format
 msgid "@%s @%s @%s @%s @%s"
-msgstr ""
+msgstr "@%s @%s @%s @%s @%s"
 
 #: ../Network/Receive/ServerType0.pm:2364
 msgid "Received Memory Dungeon reservation update\n"
@@ -13530,65 +13218,64 @@ msgstr ""
 #: ../Network/Receive/ServerType0.pm:2366
 #: ../Network/Receive/kRO/Sakexe_0.pm:2200
 msgid "The Memorial Dungeon expired it has been destroyed.\n"
-msgstr ""
+msgstr "Memorial Dungeon 已到期并被销毁。\n"
 
 #: ../Network/Receive/ServerType0.pm:2368
 #: ../Network/Receive/kRO/Sakexe_0.pm:2202
 msgid ""
 "The Memorial Dungeon's entry time limit expired it has been destroyed.\n"
-msgstr ""
+msgstr "Memorial Dungeon 的进入时限已过，已被销毁。\n"
 
 #: ../Network/Receive/ServerType0.pm:2370
 #: ../Network/Receive/kRO/Sakexe_0.pm:2204
-#, fuzzy
 msgid "The Memorial Dungeon has been removed.\n"
-msgstr "投掷已经被取消."
+msgstr "Memorial Dungeon 已被移除。\n"
 
 #: ../Network/Receive/ServerType0.pm:2372
 #: ../Network/Receive/kRO/Sakexe_0.pm:2206
 msgid ""
 "The instance windows has been removed, possibly due to party/guild leave.\n"
-msgstr ""
+msgstr "副本窗口已被移除，可能是因为离开了队伍/公会。\n"
 
 #: ../Network/Receive/ServerType0.pm:2380
 #, perl-format
 msgid "Battleground score - Lions: '%d' VS Eagles: '%d'\n"
-msgstr ""
+msgstr "战场比分 - Lions: '%d' VS Eagles: '%d'\n"
 
 #: ../Network/Receive/ServerType0.pm:2403
-#, fuzzy, perl-format
+#, perl-format
 msgid "%2$s play: %s\n"
-msgstr "%s 有 %s "
+msgstr "%2$s 播放: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2403
-#, fuzzy, perl-format
+#, perl-format
 msgid "%2$s plays: %s\n"
-msgstr "%s 有 %s "
+msgstr "%2$s 播放: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2405
-#, fuzzy, perl-format
+#, perl-format
 msgid "%2$s are now playing: %s\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "%2$s 正在播放: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2405
-#, fuzzy, perl-format
+#, perl-format
 msgid "%2$s is now playing: %s\n"
-msgstr "%s 错误的手推车编号 %s\n"
+msgstr "%2$s 正在播放: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2406
 #, perl-format
 msgid "%2$s stopped playing: %s\n"
-msgstr ""
+msgstr "%2$s 停止播放: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2407
-#, fuzzy, perl-format
+#, perl-format
 msgid "Now playing: %s\n"
-msgstr "总伤害: %s\n"
+msgstr "正在播放: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2450
-#, fuzzy, perl-format
+#, perl-format
 msgid "Guild member added: %s\n"
-msgstr "公会成员 %s 已经登陆.\n"
+msgstr "新增公会成员: %s\n"
 
 #: ../Network/Receive/ServerType0.pm:2494
 #, fuzzy, perl-format
@@ -13620,17 +13307,16 @@ msgstr ""
 "-----------------------------------"
 
 #: ../Network/Receive/ServerType17.pm:66
-#, fuzzy
 msgid ""
 "---------------------- Servers -----------------------\n"
 "#   Name                  Users  IP              Port\n"
 msgstr ""
-"--------- 服务器 ----------\n"
-"#   名字                  玩家  IP              端口\n"
+"---------------------- 服务器 ------------------------\n"
+"#   名称                  人数   IP              端口\n"
 
 #: ../Network/Receive/kRO/Sakexe_0.pm:1773
 msgid "Unknown buff from Gospel: "
-msgstr ""
+msgstr "来自 Gospel 的未知增益: "
 
 #: ../Network/Receive/kRO/Sakexe_0.pm:2233
 #, fuzzy, perl-format
@@ -13753,9 +13439,9 @@ msgid "No LOS from %s (%s,%s) to Portal at (%s,%s).\n"
 msgstr "没有发现从 %s (%s,%s) 到路点在 (%s,%s).\n"
 
 #: ../Task/Route.pm:232
-#, fuzzy, perl-format
+#, perl-format
 msgid "%s reached the destination.\n"
-msgstr "目的地到达.\n"
+msgstr "%s 到达了目的地。\n"
 
 #: ../Task/Route.pm:270
 msgid " Teleporting to unstuck."
@@ -13803,9 +13489,9 @@ msgid "%s: Type 'cashbuy' to start buying\n"
 msgstr ""
 
 #: ../Task/TalkNPC.pm:323
-#, fuzzy, perl-format
+#, perl-format
 msgid "Could not find an NPC with id (%d)."
-msgstr "无法在找到 NPC 在 (%d,%d)."
+msgstr "找不到 id 为 (%d) 的 NPC。"
 
 #: ../Task/TalkNPC.pm:326
 #, perl-format
@@ -13817,11 +13503,12 @@ msgid "The NPC did not respond."
 msgstr "NPC 没有回应."
 
 #: ../Task/TalkNPC.pm:485
-#, fuzzy, perl-format
+#, perl-format
 msgid ""
 "According to the given NPC instructions, a menu item matching '%s' must now "
 "be selected, but no such menu item exists."
-msgstr "按照 NPC 指导, 需要选择 %d , 单现在只有 %d ."
+msgstr ""
+"根据给定的 NPC 指令，现在必须选择与 '%s' 匹配的菜单项，但没有这样的菜单项。"
 
 #: ../Task/TalkNPC.pm:506
 #, perl-format
@@ -13866,9 +13553,9 @@ msgid ""
 msgstr ""
 
 #: ../Task/TalkNPC.pm:599
-#, fuzzy, perl-format
+#, perl-format
 msgid "Shop item %s not found.\n"
-msgstr "商店道具 %d 未被发现."
+msgstr "找不到商店道具 %s。\n"
 
 #: ../Task/TalkNPC.pm:630
 #, perl-format
@@ -13902,14 +13589,14 @@ msgid "Invalid NPC conversation code: %s."
 msgstr ""
 
 #: ../Task/UseSkill.pm:312
-#, fuzzy, perl-format
+#, perl-format
 msgid "Skill %s cannot be used because %s have no such skill."
-msgstr "技能l %s 因为你没有，所以无法使用."
+msgstr "无法使用技能 %s，因为 %s 没有该技能。"
 
 #: ../Task/UseSkill.pm:313
-#, fuzzy, perl-format
+#, perl-format
 msgid "Skill %s cannot be used because %s has no such skill."
-msgstr "技能l %s 因为你没有，所以无法使用."
+msgstr "无法使用技能 %s，因为 %s 没有该技能。"
 
 #: ../Task/UseSkill.pm:347 ../Task/UseSkill.pm:363
 msgid "Target lost."
@@ -13957,6 +13644,119 @@ msgstr ""
 msgid "File [%s] does not exist."
 msgstr "玩家 %s 不存在.\n"
 
+#, perl-format
+msgid "Invalid avoidGM_namePattern '%s', using the default pattern\n"
+msgstr "avoidGM_namePattern '%s' 无效，使用默认规则\n"
+
+msgid "Coordinate lockmap is used; randomWalk disabled\n"
+msgstr "lockMap 使用了坐标，randomWalk 已关闭\n"
+
+msgid ""
+"Invalid coordinates specified for randomWalk (coordinates are unwalkable); "
+"randomWalk disabled\n"
+msgstr "randomWalk 指定了错误的坐标 (无法走到); randomWalk 关闭\n"
+
+#, perl-format
+msgid "Found my master - %s\n"
+msgstr "发现主人 - %s\n"
+
+msgid "Found my master!\n"
+msgstr "发现主人！\n"
+
+msgid "Master died. I'll wait here.\n"
+msgstr "主人死了. 继续等待.\n"
+
+msgid "I lost my master\n"
+msgstr "失去主人\n"
+
+msgid "Trying to get him back\n"
+msgstr "等待主人回来\n"
+
+msgid "My master disconnected\n"
+msgstr "主人已经下线\n"
+
+msgid "My master teleported\n"
+msgstr "主人已经飞了\n"
+
+msgid "Trying to find lost master\n"
+msgstr "尝试寻找主人\n"
+
+msgid "Don't know what happened to Master\n"
+msgstr "不知主人发生了什么\n"
+
+msgid "Couldn't find master, giving up\n"
+msgstr "无法找到主人, 放弃\n"
+
+#, perl-format
+msgid "My master warped at (%s, %s) - moving to warp point\n"
+msgstr "主人移动在 (%s, %s) - 走到WARP点\n"
+
+#, perl-format
+msgid "Gathering: %s (%s)\n"
+msgstr "拾取: %s (%s)\n"
+
+#, perl-format
+msgid "Failed to gather %s (%s) : Lost target\n"
+msgstr "不能拾取 %s (%s) : 失去目标\n"
+
+#, perl-format
+msgid "Failed to gather %s (%s) : Timeout\n"
+msgstr "不能拾取 %s (%s) : 超时\n"
+
+msgid "Teleporting to avoid all players\n"
+msgstr "避免所有玩家，飞～\n"
+
+msgid "Teleporting due to insufficient HP/SP or too many aggressives\n"
+msgstr "由于 HP/SP 不足或被多数怪围殴，飞！\n"
+
+#, perl-format
+msgid "Teleporting to avoid %s\n"
+msgstr "避免 %s ，飞～\n"
+
+#, perl-format
+msgid "Teleporting due to monster being too close %s\n"
+msgstr "怪物 %s 靠近，闪\n"
+
+msgid "Teleporting due to idle\n"
+msgstr "发呆了，飞～\n"
+
+msgid "Teleporting to avoid portal\n"
+msgstr "避免入口，飞～\n"
+
+msgid "Respawning to save point.\n"
+msgstr "回到记录点.\n"
+
+msgid "** Respawning to save point.\n"
+msgstr "** 回到记录点.\n"
+
+#, perl-format
+msgid "Disconnecting for 30 secs to avoid %s\n"
+msgstr "断开连接30秒，因为发现要回避的人 %s\n"
+
+#, perl-format
+msgid "Disconnecting for %s secs to avoid %s\n"
+msgstr "断线 %s 秒以躲避 %s\n"
+
+msgid "Auto disconnecting on Player!\n"
+msgstr "遇到玩家，自动断线！\n"
+
+msgid "*** Nearby is another player, auto disconnect! ***\n"
+msgstr "*** 附近有其他玩家，自动断线！ ***\n"
+
+msgid "Pet hunger reaches the return value.\n"
+msgstr "宠物饥饿度已达到收回的设定值。\n"
+
+msgid "Pet hunger reaches the feed value.\n"
+msgstr "宠物饥饿度已达到喂食的设定值。\n"
+
+#, perl-format
+msgid "Inventory Item '%s' does not exist.\n"
+msgstr "携带道具 '%s' 不存在.\n"
+
+#, perl-format
+msgid "%s tried too long to move"
+msgstr "%s 移动耗时过长"
+
 #, fuzzy
 #~ msgid "================================\n"
 #~ msgstr ""
@@ -13986,10 +13786,6 @@ msgstr "玩家 %s 不存在.\n"
 #, fuzzy
 #~ msgid "You lost %s!\n"
 #~ msgstr "你损失 %s zeny.\n"
-
-#, fuzzy
-#~ msgid "%s tried too long to move"
-#~ msgstr "%s 不再禁言\n"
 
 #~ msgid ""
 #~ "------------- Character List -------------\n"
@@ -14169,91 +13965,8 @@ msgstr "玩家 %s 不存在.\n"
 #~ "功能错误 'party leave' (离开组队)\n"
 #~ "无法离开 - 你没有组队.\n"
 
-#~ msgid ""
-#~ "Invalid coordinates specified for randomWalk (coordinates are "
-#~ "unwalkable); randomWalk disabled\n"
-#~ msgstr "randomWalk 指定了错误的坐标 (无法走到); randomWalk 关闭\n"
-
-#~ msgid "Found my master - %s\n"
-#~ msgstr "发现主人 - %s\n"
-
-#~ msgid "Found my master!\n"
-#~ msgstr "发现主人！\n"
-
-#~ msgid "Master died. I'll wait here.\n"
-#~ msgstr "主人死了. 继续等待.\n"
-
-#~ msgid "I lost my master\n"
-#~ msgstr "失去主人\n"
-
-#~ msgid "Trying to get him back\n"
-#~ msgstr "等待主人回来\n"
-
-#~ msgid "My master disconnected\n"
-#~ msgstr "主人已经下线\n"
-
-#~ msgid "My master teleported\n"
-#~ msgstr "主人已经飞了\n"
-
-#~ msgid "Trying to find lost master\n"
-#~ msgstr "尝试寻找主人\n"
-
-#~ msgid "Don't know what happened to Master\n"
-#~ msgstr "不知主人发生了什么\n"
-
-#~ msgid "Couldn't find master, giving up\n"
-#~ msgstr "无法找到主人, 放弃\n"
-
-#~ msgid "My master warped at (%s, %s) - moving to warp point\n"
-#~ msgstr "主人移动在 (%s, %s) - 走到WARP点\n"
-
-#~ msgid "Gathering: %s (%s)\n"
-#~ msgstr "拾取: %s (%s)\n"
-
-#~ msgid "Failed to gather %s (%s) : Lost target\n"
-#~ msgstr "不能拾取 %s (%s) : 失去目标\n"
-
 #~ msgid "Failed to gather %s (%s) : No looting!\n"
 #~ msgstr "不能拾取 %s (%s) : 不是自己的东西!\n"
-
-#~ msgid "Failed to gather %s (%s) : Timeout\n"
-#~ msgstr "不能拾取 %s (%s) : 超时\n"
-
-#~ msgid "Teleporting to avoid all players\n"
-#~ msgstr "避免所有玩家，飞～\n"
-
-#~ msgid "Teleporting due to insufficient HP/SP or too many aggressives\n"
-#~ msgstr "由于 HP/SP 不足或被多数怪围殴，飞！\n"
-
-#~ msgid "Teleporting to avoid %s\n"
-#~ msgstr "避免 %s ，飞～\n"
-
-#~ msgid "Teleporting due to monster being too close %s\n"
-#~ msgstr "怪物 %s 靠近，闪\n"
-
-#~ msgid "Teleporting due to idle\n"
-#~ msgstr "发呆了，飞～\n"
-
-#~ msgid "Teleporting to avoid portal\n"
-#~ msgstr "避免入口，飞～\n"
-
-#~ msgid "** Respawning to save point.\n"
-#~ msgstr "** 回到记录点.\n"
-
-#~ msgid "Disconnecting for 30 secs to avoid %s\n"
-#~ msgstr "断开连接30秒，因为发现要回避的人 %s\n"
-
-#, fuzzy
-#~ msgid "Disconnecting for %s secs to avoid %s\n"
-#~ msgstr "断开连接30秒，因为发现要回避的人 %s\n"
-
-#, fuzzy
-#~ msgid "Auto disconnecting on Player!\n"
-#~ msgstr "断开连接.接受到密语!\n"
-
-#, fuzzy
-#~ msgid "*** Nearby is another player, auto disconnect! ***\n"
-#~ msgstr "*** 你挂了, 自动断开连接! ***\n"
 
 #~ msgid "%s: Auto-continuing talking\n"
 #~ msgstr "%s: 自动回复说话\n"
