@@ -6045,13 +6045,6 @@ sub checkSelfCondition {
 	}
 
 	if ($config{$prefix."_whenPartyMembersNear"}) {
-		# Short circuit if there's not enough players nearby, party members or not
-		# +1 account for self
-		return 0 unless inRange(scalar @{$playersList} + 1, $config{$prefix."_whenPartyMembersNear"});
-
-		# Short circuit if there's not enough players in our party
-		return 0 unless inRange(scalar @partyUsersID, $config{$prefix."_whenPartyMembersNear"});
-
 		my $dist;
 		my $amountInRange = 1; # account for self
 
