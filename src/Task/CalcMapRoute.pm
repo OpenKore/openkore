@@ -602,7 +602,7 @@ sub searchStep {
 	}
 	$self->{searchStepCount}++;
 
-	debug "[CalcMapRoute] [searchStep $self->{searchStepCount}] [size ".(scalar keys %{$self->{openlist}})."] $parent (cost $openlist->{$parent}{walk})\n", "calc_map_route" if ($self->shouldLogDebug() && Log::debugEnabled('calc_map_route', 1));
+	debug "[CalcMapRoute] [searchStep $self->{searchStepCount}] [size ".(scalar keys %{$self->{openlist}})."] $parent (cost $openlist->{$parent}{walk})\n", "calc_map_route", 2 if ($self->shouldLogDebug() && Log::debugEnabled('calc_map_route', 2));
 	
 	my ($portalString) = $self->parseRouteStateKey($parent);
 	my ($portal, $dest) = split /=/, $portalString, 2;

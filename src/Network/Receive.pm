@@ -2451,59 +2451,59 @@ typedef enum <unnamed-tag> {
 		$actor->{look}{head} = 0;
 
 		if ($actor->isa('Actor::Player')) {
-			debug "Player Moved: " . $actor->name . " ($actor->{binID}) Level $actor->{lv} $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}} - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Player Moved: " . $actor->name . " ($actor->{binID}) Level $actor->{lv} $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}} - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('player_moved', $actor);
 		} elsif ($actor->isa('Actor::Monster')) {
-			debug "Monster Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Monster Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('monster_moved', $actor);
 		} elsif ($actor->isa('Actor::Pet')) {
-			debug "Pet Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Pet Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('pet_moved', $actor);
 		} elsif ($actor->isa('Actor::Slave')) {
-			debug "Slave Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Slave Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('slave_moved', $actor);
 		} elsif ($actor->isa('Actor::Portal')) {
 			# This can never happen of course.
-			debug "Portal Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Portal Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('portal_moved', $actor);
 		} elsif ($actor->isa('Actor::NPC')) {
 			# Neither can this.
-			debug "NPC Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "NPC Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('npc_moved', $actor);
 		} elsif ($actor->isa('Actor::Elemental')) {
-			debug "Elemental Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Elemental Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('pet_moved', $actor);
 		} else {
-			debug "Unknown Actor Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Unknown Actor Moved: " . $actor->nameIdx . " - ($coordsFrom{x}, $coordsFrom{y}) -> ($coordsTo{x}, $coordsTo{y})\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('unknown_moved', $actor);
 		}
 
 	} elsif ($args->{switch} eq "007C") {
 		# Actor Spawned
 		if ($actor->isa('Actor::Player')) {
-			debug "Player Spawned: " . $actor->nameIdx . " $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Player Spawned: " . $actor->nameIdx . " $sex_lut{$actor->{sex}} $jobs_lut{$actor->{jobID}}\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('player_spawned', {player => $actor});
 		} elsif ($actor->isa('Actor::Monster')) {
-			debug "Monster Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Monster Spawned: " . $actor->nameIdx . "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('monster_spawned', {monster => $actor});
 		} elsif ($actor->isa('Actor::Pet')) {
-			debug "Pet Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Pet Spawned: " . $actor->nameIdx . "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('pet_spawned', {pet => $actor});
 		} elsif ($actor->isa('Actor::Slave')) {
-			debug "Slave Spawned: " . $actor->nameIdx . " $jobs_lut{$actor->{jobID}}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Slave Spawned: " . $actor->nameIdx . " $jobs_lut{$actor->{jobID}}\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('slave_spawned', {slave => $actor});
 		} elsif ($actor->isa('Actor::Portal')) {
 			# Can this happen?
-			debug "Portal Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Portal Spawned: " . $actor->nameIdx . "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('portal_spawned', {portal => $actor});
 		} elsif ($actor->isa('Actor::Elemental')) {
-			debug "Elemental Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Elemental Spawned: " . $actor->nameIdx . "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('elemental_spawned', {elemental => $actor});
 		} elsif ($actor->isa('NPC')) {
-			debug "NPC Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "NPC Spawned: " . $actor->nameIdx . "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('npc_spawned', {npc => $actor});
 		} else {
-			debug "Unknown Spawned: " . $actor->nameIdx . "\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+			debug "Unknown Spawned: " . $actor->nameIdx . "\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 			Plugins::callHook('unknown_spawned', {unknown => $actor});
 		}
 	}
@@ -4671,19 +4671,21 @@ sub cash_shop_list {
 		6 => T('Recovery'),
 		7 => T('Etc'),
 	);
+	my $log_cash_shop = Log::debugEnabled("list", 2);
 	debug TF("%s\n" .
 		"#   Name                               Price\n",
-		center(' Tab: ' . $cashitem_tab{$tabcode} . ' ', 44, '-')), "list";
+		center(' Tab: ' . $cashitem_tab{$tabcode} . ' ', 44, '-')), "list", 2 if $log_cash_shop;
 	for (my $i = 0; $i < $item_list_len; $i += $item_len) {
 		my ($ID, $price) = unpack($item_pack, substr($args->{itemInfo}, $i));
-		my $name = itemNameSimple($ID);
 		push(@{$cashShop{list}[$tabcode]}, {item_id => $ID, price => $price}); # add to cashshop
-		debug(swrite(
-			"@<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @>>>>>>C",
-			[$i, $name, formatNumber($price)]),
-			"list");
-
+		if ($log_cash_shop) {
+			my $name = itemNameSimple($ID);
+			debug(swrite(
+				"@<< @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< @>>>>>>C",
+				[$i, $name, formatNumber($price)]),
+				"list", 2);
 		}
+	}
 }
 
 sub cash_shop_open_result {
@@ -4914,13 +4916,13 @@ sub quest_all_list {
 
 		%{$questList->{$quest->{quest_id}}} = %$quest;
 
-		debug "Quest ID: $quest->{quest_id} - active: $quest->{active}\n", "info";
+		debug "Quest ID: $quest->{quest_id} - active: $quest->{active}\n", "info", 2 if Log::debugEnabled("info", 2);
 
 		$offset += $quest_info->{quest_len};
 
 		next if !exists $quest->{mission_amount};
 
-		debug "- Mission amount: $quest->{mission_amount}\n", "info";
+		debug "- Mission amount: $quest->{mission_amount}\n", "info", 2 if Log::debugEnabled("info", 2);
 
 		for ( my $j = 0 ; $j < $quest->{mission_amount}; $j++ ) {
 			my $mission;
@@ -4931,7 +4933,7 @@ sub quest_all_list {
 
 			%{$questList->{$quest->{quest_id}}->{missions}->{$mission->{mob_id}}} = %$mission;
 
-			debug "- MobID: $mission->{mob_id} - Name: $mission->{mob_name} - Count: $mission->{mob_count} - Goal: $mission->{mob_goal}\n", "info";
+			debug "- MobID: $mission->{mob_id} - Name: $mission->{mob_name} - Count: $mission->{mob_count} - Goal: $mission->{mob_goal}\n", "info", 2 if Log::debugEnabled("info", 2);
 
 			$offset += $quest_info->{mission_len};
 
@@ -4975,7 +4977,7 @@ sub quest_all_mission {
 			$char_quest->{$key} = $quest->{$key};
 		}
 
-		debug "Quest ID: $char_quest->{quest_id} - active: $char_quest->{active}\n", "info";
+		debug "Quest ID: $char_quest->{quest_id} - active: $char_quest->{active}\n", "info", 2 if Log::debugEnabled("info", 2);
 
 		$offset += $quest_info->{quest_len};
 
@@ -4994,7 +4996,7 @@ sub quest_all_mission {
 
 			%{$questList->{$char_quest->{quest_id}}->{missions}->{$mission->{mob_id}}} = %$mission;
 
-			debug "- MobID: $mission->{mob_id} - Name: $mission->{mob_name} - Count: $mission->{mob_count}\n", "info";
+			debug "- MobID: $mission->{mob_id} - Name: $mission->{mob_name} - Count: $mission->{mob_count}\n", "info", 2 if Log::debugEnabled("info", 2);
 
 			$offset += $quest_info->{mission_len};
 
@@ -8774,7 +8776,7 @@ sub actor_look_at {
 	my $actor = Actor::get($args->{ID});
 	$actor->{look}{head} = $args->{head};
 	$actor->{look}{body} = $args->{body};
-	debug $actor->nameString . " looks at $args->{body}, $args->{head}\n", "parseMsg" if Log::debugEnabled("parseMsg", undef);
+	debug $actor->nameString . " looks at $args->{body}, $args->{head}\n", "parseMsg", 2 if Log::debugEnabled("parseMsg", 2);
 }
 
 # Visually moves(slides) a character to x,y. If the target cell
