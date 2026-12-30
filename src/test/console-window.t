@@ -3,7 +3,7 @@ use strict;
 use warnings;
 no warnings 'once';
 use FindBin qw($RealBin);
-use lib "$RealBin/..", "$RealBin/../deps";
+use lib "$RealBin/..", "$RealBin/../deps", "$RealBin/../auto/XSTools", "$RealBin/../..";
 use Test::More;
 use File::Temp qw(tempdir);
 use File::Spec;
@@ -14,6 +14,10 @@ if ($^O ne 'MSWin32') {
 }
 if (!eval { require Win32::Console; require Win32::Process; 1 }) {
 	plan skip_all => 'Win32::Console and Win32::Process are required';
+}
+my $helper_path = File::Spec->catfile($RealBin, '..', '..', 'tools', 'console.pl');
+if (!-f $helper_path) {
+	plan skip_all => 'tools/console.pl is required';
 }
 
 if (@ARGV && $ARGV[0] eq '--child') {
@@ -70,7 +74,7 @@ if (@ARGV && $ARGV[0] eq '--child') {
 
 	my $control = $window->{window_control};
 	ok(Interface::Console::WindowControl->isActive($control->{path}), 'lifetime lock marks bot as active');
-	my $helper = abs_path("$RealBin/../../tools/console.pl");
+	my $helper = abs_path($helper_path);
 	my $listing = qx{"$^X" "$helper" list --logs="$dir"};
 	like($listing, qr/\b$$\tprofiles\/test-headless/, 'external helper lists PID and control folder');
 	$window->title('Headless console regression test');

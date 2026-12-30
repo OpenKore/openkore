@@ -1,2 +1,2 @@
-TextReaderTest.pm
-DataWaitingTest.pm
+TextReaderTest.t
+DataWaitingTest.t
