@@ -26,6 +26,7 @@ sub new {
 		'0A0A' => ['storage_item_added', 'a2 V2 C4 a16 a25', [qw(ID amount nameID type identified broken upgrade cards options)]], # 57
 		'0A0B' => ['cart_item_added', 'a2 V2 C4 a16 a25', [qw(ID amount nameID type identified broken upgrade cards options)]], # 57
 		'0A37' => ['inventory_item_added', 'a2 v V C3 a16 V C2 a4 v a25 C v', [qw(ID amount nameID identified broken upgrade cards type_equip type fail expire unknown options favorite viewID)]], # 69
+		'0A05' => ['rodex_add_item', 'C a2 v V C4 a16 a25 v C V', [qw(fail ID amount nameID type identified broken upgrade cards options weight favorite type_equip)]],
 	);
 
 	foreach my $switch (keys %packets) {
@@ -39,6 +40,7 @@ sub new {
 	$self->{cash_dealer_item_pack} = "V2 C V";
 	$self->{vender_items_list_item_pack} = 'V v2 C V C3 a16 a25 V v';
 	$self->{vender_items_list_item_pack_self} = 'V v2 C V C3 a16 a25';
+	$self->{rodex_read_mail_item_pack} = "v V C3 a16 a4 C a4 a25";
 
 	return $self;
 }
