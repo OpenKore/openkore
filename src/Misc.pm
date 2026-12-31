@@ -4918,8 +4918,8 @@ our $statusMessages;
 sub statusMessage {
 	my ($actor, $handle, $mode, $seconds, $kind) = @_;
 	my $domain = 'parseMsg_status' . ($kind || 'look');
-	my $level = $kind && $actor->{ID} ne $accountID ? 2 : 1;
 	my $debug = !$kind && $actor->{ID} ne $accountID && !($char->{slaves} && $char->{slaves}{$actor->{ID}});
+	my $level = $debug || ($kind && $actor->{ID} ne $accountID) ? 2 : 1;
 	return if $debug && !Log::debugEnabled($domain, $level);
 	return if existsInList($config{squelchStatuses}, $handle);
 	return if $mode eq 'again' && ($handle =~ /^MAPTYPE_/ || existsInList($config{squelchStatusesAgain}, $handle));
