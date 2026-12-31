@@ -930,6 +930,7 @@ sub initMapChangeVars {
 
 # Initialize variables when your character logs in
 sub initStatVars {
+	delete $char->{introAwaiting} if defined $char;
 	$totaldmg = 0;
 	$dmgpsec = 0;
 	$startedattack = 0;
