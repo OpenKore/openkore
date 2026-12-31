@@ -254,6 +254,7 @@ sub serverDisconnect {
 			error T("couldn't disconnect\n"), "connection";
 			Plugins::callHook('serverDisconnect/fail');
 		} else {
+			delete $char->{introAwaiting} if defined $char;
 			message T("disconnected\n"), "connection";
 			Plugins::callHook('serverDisconnect/success');
 		}

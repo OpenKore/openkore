@@ -1318,6 +1318,8 @@ sub map_loaded {
 	undef $conState_tries;
 	$char = $chars[$config{char}];
 	return unless changeToInGameState();
+	$char->{introAwaiting} = 'stats_info';
+	undef $current_item_list;
 	# assertClass($char, 'Actor::You');
 	$syncMapSync = pack('V1',$args->{syncMapSync}); # unused, should we keep this for legacy compatibility?
 	main::initMapChangeVars();
@@ -1886,6 +1888,7 @@ sub stats_info {
 	$char->{flee} = $args->{flee};
 	$char->{flee_bonus} = $args->{flee_bonus};
 	$char->{critical} = $args->{critical};
+	$char->{introAwaiting} = 'received_sync' if $char->{introAwaiting};
 	debug	"Strength: $char->{str} #$char->{points_str}\n"
 		."Agility: $char->{agi} #$char->{points_agi}\n"
 		."Vitality: $char->{vit} #$char->{points_vit}\n"
@@ -7769,6 +7772,7 @@ sub map_change {
 # 0AC7 <map name>.16B <x>.W <y>.W <ip>.L <port>.W <dns host>.128B (ZC_NPCACK_SERVERMOVE2)
 sub map_changed {
 	my ($self, $args) = @_;
+	delete $char->{introAwaiting};
 	$net->setState(4);
 	Misc::clearTeleportItemPendingUse();
 
@@ -8765,6 +8769,13 @@ sub received_sync {
 	return unless changeToInGameState();
 	debug "Received Sync\n", 'parseMsg', 2 if Log::debugEnabled('parseMsg', 2);
 	$timeout{'play'}{'time'} = time;
+
+	return unless defined $char && ($char->{introAwaiting} // '') eq 'received_sync';
+	return unless $net->getState() == Network::IN_GAME && $net->serverAlive();
+	return if defined $current_item_list || !$char->inventory->isReady();
+
+	delete $char->{introAwaiting};
+	Plugins::callHook('in_game_ready');
 }
 
 sub actor_look_at {
