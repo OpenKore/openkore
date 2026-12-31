@@ -25,6 +25,7 @@ use strict;
 use Exporter;
 use Carp::Assert;
 use Data::Dumper;
+use Scalar::Util qw(refaddr);
 use Compress::Zlib;
 use base qw(Exporter);
 use utf8;
@@ -4004,7 +4005,6 @@ sub setStatus {
 	my ($actor, $opt1, $opt2, $option) = @_;
 	assert(defined $actor, "Can't set status of undef actor") if DEBUG;
 	assertClass($actor, 'Actor') if DEBUG;
-	my $verbosity = $actor->{ID} eq $accountID ? 1 : 2;
 	my $changed = 0;
 
 	my $match_id = sub {return ($_[0] == $_[1])};
@@ -4023,13 +4023,13 @@ sub setStatus {
 				unless ($actor->{statuses}{$handle->{$_}}) {
 					$actor->{statuses}{$handle->{$_}}{time} = time;
 					$actor->{statuses}{$handle->{$_}}{tick} = 0;
-					message status_string($actor, $name . ': ' . ($statusName{$handle->{$_}} || $handle->{$_}), 'now'), "parseMsg_status$name", $verbosity;
+					statusMessage($actor, $handle->{$_}, 'now', 0, $name);
 					$changed = 1;
 				}
 				#last; # stop this for loop if found (we cannot do this because of bit flag match must loop all)
 			} elsif ($actor->{statuses}{$handle->{$_}}) {
 				delete $actor->{statuses}{$handle->{$_}};
-				message status_string($actor, $name . ': ' . ($statusName{$handle->{$_}} || $handle->{$_}), 'no longer'), "parseMsg_status$name", $verbosity;
+				statusMessage($actor, $handle->{$_}, 'no longer', 0, $name);
 				$changed = 1;
 				#last; # stop this for loop if found (we cannot do this because of bit flag match must loop all)
 			}
@@ -4913,19 +4913,76 @@ sub skillUseNoDamage_string {
 		($skillID == 28) ? ' ' . TF("(Gained: %s hp)", $amount) : ($amount && $amount != 65535 && $amount != 4294967295) ? ' ' . TF("(Lv: %s)", $amount) : '');
 }
 
+our $statusMessages;
+
+sub statusMessage {
+	my ($actor, $handle, $mode, $seconds, $kind) = @_;
+	my $domain = 'parseMsg_status' . ($kind || 'look');
+	my $level = $kind && $actor->{ID} ne $accountID ? 2 : 1;
+	my $debug = !$kind && $actor->{ID} ne $accountID && !($char->{slaves} && $char->{slaves}{$actor->{ID}});
+	return if $debug && !Log::debugEnabled($domain, $level);
+	return if existsInList($config{squelchStatuses}, $handle);
+	return if $mode eq 'again' && ($handle =~ /^MAPTYPE_/ || existsInList($config{squelchStatusesAgain}, $handle));
+
+	my $name = $statusName{$handle} // $handle;
+	$name = "$kind: " . ($name || $handle) if $kind;
+	my $log = $debug ? \&debug : \&message;
+	unless ($statusMessages) {
+		$log->(status_string($actor, $name, $mode, $seconds), $domain, $level);
+		return;
+	}
+
+	my $id = refaddr($actor);
+	my $subject = $actor->nameString;
+	my $text = $name . _statusDuration($seconds);
+	my $last = $statusMessages->[-1];
+	if ($last && $last->{actor} == $id && $last->{subject} eq $subject && $last->{mode} eq $mode &&
+			$last->{domain} eq $domain && $last->{log} == $log && $last->{level} == $level) {
+		$last->{text} .= ", $text";
+	} else {
+		push @$statusMessages, {
+			actor => $id, subject => $subject, mode => $mode, verb => _statusVerb($actor, $mode),
+			text => $text, log => $log, domain => $domain, level => $level
+		};
+	}
+}
+
+sub Misc::StatusMessages::flush {
+	my ($messages) = @_;
+	local $statusMessages;
+	for my $entry (splice @$messages) {
+		my $msg = _formatStatus($entry->{subject}, $entry->{verb}, $entry->{text});
+		$entry->{log}->($msg, $entry->{domain}, $entry->{level});
+	}
+}
+
+sub Misc::StatusMessages::DESTROY {
+	$_[0]->flush if @{$_[0]};
+}
+
+sub _statusDuration {
+	my ($seconds) = @_;
+	return $seconds ? ' ' . TF("(Duration: %ss)", $seconds) : '';
+}
+
+sub _statusVerb {
+	my ($source, $mode) = @_;
+	return $mode eq 'now' ? $source->verb(T('are now'), T('is now'))
+		: $mode eq 'again' ? $source->verb(T('are again'), T('is again'))
+		: $mode eq 'no longer' ? $source->verb(T('are no longer'), T('is no longer')) : $mode;
+}
+
 sub status_string {
 	my ($source, $statusName, $mode, $seconds) = @_;
 	assertClass($source, 'Actor') if DEBUG;
+	return _formatStatus($source->nameString, _statusVerb($source, $mode), $statusName, _statusDuration($seconds));
+}
+
+sub _formatStatus {
+	my ($subject, $verb, $name, $duration) = @_;
 
 	# Translation Comment: "you/actor" "are/is now/again/nolonger" "status" "(duration)"
-	TF("%s %s: %s%s\n",
-		$source->nameString,
-		($mode eq 'now') ? $source->verb(T('are now'), T('is now'))
-		: ($mode eq 'again') ? $source->verb(T('are again'), T('is again'))
-		: ($mode eq 'no longer') ? $source->verb(T('are no longer'), T('is no longer')) : $mode,
-		$statusName,
-		$seconds ? ' ' . TF("(Duration: %ss)", $seconds) : ''
-	)
+	return TF("%s %s: %s%s\n", $subject, $verb, $name, $duration // '');
 }
 
 #######################################
