@@ -4,6 +4,8 @@ locale
 ###### Interface settings ######
 # Available interface list: Console, Tk, Vx, Win32, Wx
 interface
+# Set to 0 to print each status change immediately.
+groupStatusMessages 1
 
 ###### Localization compatibility ######
 # Enable to make Kore compatible with old 2.0 configs.

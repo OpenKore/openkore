@@ -652,6 +652,16 @@ sub exp {
 ### CATEGORY: Class methods
 ######################################
 
+sub process {
+	my $self = shift;
+	return $self->SUPER::process(@_) unless $Settings::sys{groupStatusMessages} // 1;
+
+	local $Misc::statusMessages = bless [], 'Misc::StatusMessages';
+	my @packets = $self->SUPER::process(@_);
+	$Misc::statusMessages->flush;
+	return @packets;
+}
+
 # Just a wrapper for SUPER::parse.
 sub parse {
 	my $self = shift;
@@ -1318,6 +1328,8 @@ sub map_loaded {
 	undef $conState_tries;
 	$char = $chars[$config{char}];
 	return unless changeToInGameState();
+	$char->{introAwaiting} = 'stats_info';
+	undef $current_item_list;
 	# assertClass($char, 'Actor::You');
 	$syncMapSync = pack('V1',$args->{syncMapSync}); # unused, should we keep this for legacy compatibility?
 	main::initMapChangeVars();
@@ -1886,6 +1898,7 @@ sub stats_info {
 	$char->{flee} = $args->{flee};
 	$char->{flee_bonus} = $args->{flee_bonus};
 	$char->{critical} = $args->{critical};
+	$char->{introAwaiting} = 'received_sync' if $char->{introAwaiting};
 	debug	"Strength: $char->{str} #$char->{points_str}\n"
 		."Agility: $char->{agi} #$char->{points_agi}\n"
 		."Vitality: $char->{vit} #$char->{points_vit}\n"
@@ -7771,6 +7784,7 @@ sub map_change {
 # 0AC7 <map name>.16B <x>.W <y>.W <ip>.L <port>.W <dns host>.128B (ZC_NPCACK_SERVERMOVE2)
 sub map_changed {
 	my ($self, $args) = @_;
+	delete $char->{introAwaiting};
 	$net->setState(4);
 	Misc::clearTeleportItemPendingUse();
 
@@ -8767,6 +8781,13 @@ sub received_sync {
 	return unless changeToInGameState();
 	debug "Received Sync\n", 'parseMsg', 2 if Log::debugEnabled('parseMsg', 2);
 	$timeout{'play'}{'time'} = time;
+
+	return unless defined $char && ($char->{introAwaiting} // '') eq 'received_sync';
+	return unless $net->getState() == Network::IN_GAME && $net->serverAlive();
+	return if defined $current_item_list || !$char->inventory->isReady();
+
+	delete $char->{introAwaiting};
+	Plugins::callHook('in_game_ready');
 }
 
 sub actor_look_at {
@@ -9217,9 +9238,11 @@ sub rodex_mail_list {
 	}
 
 	my $previousMails;
+	my $previousCurrentRead;
 	if ($args->{switch} eq '0A7D' || $args->{switch} eq '0AC2'  || $args->{switch} eq '0B5F') {
-		$previousMails = $rodexList->{mails};
-		my $getall = $rodexList->{getall};
+		$previousMails = $rodexList && $rodexList->{mails};
+		$previousCurrentRead = $rodexList ? $rodexList->{current_read} : undef;
+		my $getall = $rodexList && $rodexList->{getall};
 		$rodexList = { current_page => 0, mails => {} };
 		$rodexList->{getall} = $getall if $getall;
 	} else {
@@ -9255,6 +9278,12 @@ sub rodex_mail_list {
 			&& (!defined $previous->{openType} || !defined $mail->{openType} || $previous->{openType} == $mail->{openType})) {
 			$mail->{getall_pending_items} = $previous->{getall_pending_items} if $previous->{getall_pending_items};
 			$mail->{getall_pending_zeny} = $previous->{getall_pending_zeny} if $previous->{getall_pending_zeny};
+			$mail->{body} = $previous->{body} if exists $previous->{body};
+			$mail->{items} = $previous->{items} if exists $previous->{items} && ($mail->{attach} & 4);
+			if (exists $previous->{zeny1} && ($mail->{attach} & 2)) {
+				$mail->{zeny1} = $previous->{zeny1};
+				$mail->{zeny2} = $previous->{zeny2};
+			}
 		}
 		$rodexList->{mails}{$mail->{mailID1}} = $mail;
 		$rodexList->{current_page_last_mailID} = $mail->{mailID1};
@@ -9273,6 +9302,14 @@ sub rodex_mail_list {
 		$msg .= swrite("@>  @<<<<<<< @<<<<<<<<<<<<<<<<<<<<<< @<<< @<<  @>>>>>>>  @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<", [$index, $mail->{mailID1}, $mail->{sender}, $mail->{attach} ? $mail->{attach} : "-", $mail->{isRead} ? T("No") : T("Yes"), $mail->{expireDay} ." ".T("Days"), $mail->{title}]);
 
 		$index++;
+	}
+	if (defined $previousCurrentRead && exists $rodexList->{mails}{$previousCurrentRead}) {
+		my $previous = $previousMails->{$previousCurrentRead};
+		my $current = $rodexList->{mails}{$previousCurrentRead};
+		if ($previous && $previous->{mailID2} == $current->{mailID2}
+			&& (!defined $previous->{openType} || !defined $current->{openType} || $previous->{openType} == $current->{openType})) {
+			$rodexList->{current_read} = $previousCurrentRead;
+		}
 	}
 	$msg .= ('-'x119) . "\n";
 	message $msg, "list";
@@ -9561,6 +9598,7 @@ sub rodex_delete {
 	});
 
 	delete $rodexList->{mails}{$args->{mailID1}};
+	delete $rodexList->{current_read} if defined $rodexList->{current_read} && $rodexList->{current_read} == $args->{mailID1};
 }
 
 # 0x803
