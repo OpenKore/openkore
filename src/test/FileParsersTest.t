@@ -323,6 +323,96 @@ sub start {
 			done_testing();
 		};
 	}
+		subtest 'control file regex matching' => sub {
+			my $write_tmp = sub {
+				my ($name, $content) = @_;
+				my $path = File::Spec->catfile($test_dir, $name);
+				open my $fh, '>', $path or die "open $path: $!";
+				print $fh $content;
+				close $fh;
+				return $path;
+			};
+
+			my @errors;
+			no warnings 'redefine';
+			local *FileParsers::error = sub { push @errors, $_[0]; };
+
+			my $ic_file = $write_tmp->('tmp_regex_items.txt', join("\n",
+				'all 9 0 0 0 0',
+				'501 5 0 0 0 0',
+				'Red Potion 7 0 0 0 0',
+				'/\D+ Potion$/ 3 1 0 0 0 # inline comment',
+				'/Potion$/ 4 0 0 0 0',
+				'/a\/b/i 8 0 0 0 0',
+				'/[unclosed/ 6 0 0 0 0',
+				'/(?{1})/ 6 0 0 0 0',
+				'',
+			));
+			my %saved_ic = %items_control;
+			parseItemsControl($ic_file, \%items_control);
+			is(scalar(@errors), 2, 'invalid regexes logged and skipped');
+			is(items_control('Red Potion', 501)->{keep}, 7, 'exact name overrides id and regex');
+			is(items_control('Unknown Potion', 501)->{keep}, 5, 'exact id overrides regex');
+			is(items_control('White Potion', 504)->{keep}, 3, 'first matching regex with \D wins');
+			is(items_control('Potion', 999)->{keep}, 4, 'later regex matches when earlier fails');
+			is(items_control('A/B Item', 998)->{keep}, 8, 'escaped slash matches literal slash');
+			is(items_control('Jellopy', 909)->{keep}, 9, 'falls back to all');
+			is(exists $items_control{'white potion'}, '', 'cache does not pollute items_control hash');
+			is(scalar(grep { m{^/} } keys %items_control), 0, 'regex keys stay out of items_control hash');
+
+			$write_tmp->('tmp_regex_items.txt', "all 1 0 0 0 0\n");
+			parseItemsControl($ic_file, \%items_control);
+			is(items_control('White Potion', 504)->{keep}, 1, 'reload clears old items regexes and cache');
+			%items_control = %saved_ic;
+			unlink $ic_file;
+
+			my $mc_file = $write_tmp->('tmp_regex_mon.txt', join("\n",
+				'all 0 0 0',
+				'1002 3 0 0',
+				'Drops 1 0 0',
+				'/^poring 1$/i 4 0 0',
+				'/^Poring/i 2 0 0 # trailing comment',
+				'',
+			));
+			my %saved_mc = %mon_control;
+			parseMonControl($mc_file, \%mon_control);
+			is(mon_control('Drops', 1113)->{attack_auto}, 1, 'mon exact name wins');
+			is(mon_control('Other', 1002)->{attack_auto}, 3, 'mon exact id wins');
+			is(mon_control('Poring 1', 2000)->{attack_auto}, 4, 'mon regex with space and digit matches');
+			is(mon_control('Poring', 2001)->{attack_auto}, 2, 'mon regex matches case-insensitively');
+			is(mon_control('Lunatic', 1063)->{attack_auto}, 0, 'mon falls back to all');
+
+			$write_tmp->('tmp_regex_mon.txt', "all 0 0 0\n");
+			parseMonControl($mc_file, \%mon_control);
+			is(mon_control('Poring', 2001)->{attack_auto}, 0, 'reload clears old mon regexes and cache');
+			%mon_control = %saved_mc;
+			unlink $mc_file;
+
+			my $pk_file = $write_tmp->('tmp_regex_pickup.txt', join("\n",
+				'all 1',
+				'Fabre Card 2',
+				'4003 -1',
+				'/card #1/i 2',
+				'/.* Card/ 0 # falsy value',
+				'',
+			));
+			my %saved_pk = %pickupitems;
+			parseDataFile_lc($pk_file, \%pickupitems);
+			is(pickupitems('Fabre Card', 4002), 2, 'pickup exact name overrides regex');
+			is(pickupitems('Pupa Card', 4003), -1, 'pickup exact id overrides regex');
+			is(pickupitems('Card #1', 9001), 2, 'pickup preserves # inside regex pattern');
+			is(pickupitems('Poring Card', 4001), 0, 'pickup preserves falsy 0 regex result');
+			is(pickupitems('Jellopy', 909), 1, 'pickup falls back to all');
+			is(exists $pickupitems{'poring card'}, '', 'cache does not pollute pickupitems hash');
+
+			$write_tmp->('tmp_regex_pickup.txt', "all 1\n");
+			parseDataFile_lc($pk_file, \%pickupitems);
+			is(pickupitems('Poring Card', 4001), 1, 'reload clears old pickup regexes and cache');
+			%pickupitems = %saved_pk;
+			unlink $pk_file;
+
+			done_testing();
+		};
 	done_testing();
 	}
 	

@@ -3660,8 +3660,13 @@ sub objectRemoved {
 # If 'all' is not set, return "do nothing" (empty hash);
 sub items_control {
 	my ($name, $nameID) = @_;
+	my $lc_name = defined $name ? lc($name) : '';
 
-	return $items_control{lc($name)} || $items_control{$nameID} || $items_control{all} || {};
+	return $items_control{$lc_name}
+		|| (defined $nameID ? $items_control{$nameID} : undef)
+		|| ($FileParsers::has_control_regex ? FileParsers::matchControlRegex(\%items_control, $name) : undef)
+		|| $items_control{all}
+		|| {};
 }
 
 ##
@@ -3673,8 +3678,13 @@ sub items_control {
 # If 'all' is not set, return "attack";
 sub mon_control {
 	my ($name, $nameID) = @_;
+	my $lc_name = defined $name ? lc($name) : '';
 
-	return $mon_control{lc($name)} || $mon_control{$nameID} || $mon_control{all} || { attack_auto => 1 };
+	return $mon_control{$lc_name}
+		|| (defined $nameID ? $mon_control{$nameID} : undef)
+		|| ($FileParsers::has_control_regex ? FileParsers::matchControlRegex(\%mon_control, $name) : undef)
+		|| $mon_control{all}
+		|| { attack_auto => 1 };
 }
 
 ##
@@ -3707,12 +3717,18 @@ sub monsterPriority {
 # If 'all' is not set, return "pick up" (1);
 sub pickupitems {
 	my ($name, $nameID) = @_;
+	my $lc_name = defined $name ? lc($name) : '';
 
-	if (exists $pickupitems{lc($name)}) {
-		return $pickupitems{lc($name)};
-	} elsif (exists $pickupitems{$nameID}) {
+	if (exists $pickupitems{$lc_name}) {
+		return $pickupitems{$lc_name};
+	} elsif (defined $nameID && exists $pickupitems{$nameID}) {
 		return $pickupitems{$nameID};
-	} elsif (exists $pickupitems{all}) {
+	}
+	if ($FileParsers::has_control_regex) {
+		my $regex_match = FileParsers::matchControlRegex(\%pickupitems, $name);
+		return $regex_match if defined $regex_match;
+	}
+	if (exists $pickupitems{all}) {
 		return $pickupitems{all};
 	}
 
