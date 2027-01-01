@@ -1,0 +1,3848 @@
+1#Blackmail#SG_FEEL#QUE_NOIMAGE#
+Turtle#
+Shell#
+
+2293#Adventuring Companion#SG_FEEL#QUE_NOIMAGE#
+Talk to [Adept Adventurer] at Critura Academy in Izlude.#
+N/A#
+
+2294#Adventuring Companion#SG_FEEL#QUE_NOIMAGE#
+Talk to [Poring In Trouble] in the west field of Izlude.#
+N/A#
+
+2295#Adventuring Companion#SG_FEEL#QUE_NOIMAGE#
+Talk to [Poring In Trouble] in the west field of Izlude.#
+N/A#
+
+2296#Adventuring Companion#SG_FEEL#QUE_NOIMAGE#
+Use Little Unripe Apple in the southern field of Prontera to tame a Baby Poring.#
+Obtain Baby Poring Egg.#
+
+2297#Adventuring Companion#SG_FEEL#QUE_NOIMAGE#
+Talk to [Adept Adventurer] in the west field of Izlude.#
+N/A#
+
+2298#Adventuring Companion#SG_FEEL#QUE_NOIMAGE#
+Talk to [Poring In Trouble] in the west field of Izlude.#
+N/A#
+
+2299#Elemental Training.#SG_FEEL#QUE_NOIMAGE#
+Deal damage to the egg using Fire-Property.#
+Use a Lv. 10 Fire-Property attack.#
+
+2314#Clan Registration Consultation.#SG_FEEL#QUE_NOIMAGE#
+A place of comfort in every adventurer’s heart—join a clan! The finest Clan Master, carefully selected by the Royal Palace, is waiting for you. Enter [the building] and speak with them for more details~#
+Enter the building.#
+
+4269#Academy Enrollment.#SG_FEEL#QUE_NOIMAGE#
+Enrollment completed.#
+N/A#
+
+7792#First Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+First Cracked Rift task completed.#
+
+7793#Second Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Second Cracked Rift task completed.#
+
+7794#Third Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Third Cracked Rift task completed.#
+
+7795#Fourth Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Fourth Cracked Rift task completed.#
+
+7796#Fifth Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Fifth Cracked Rift task completed.#
+
+7797#Sixth Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Sixth Cracked Rift task completed.#
+
+7798#Seventh Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Seventh Cracked Rift task completed.#
+
+7799#Eighth Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Eighth Cracked Rift task completed.#
+
+7800#Ninth Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Ninth Cracked Rift task completed.#
+
+7801#Tenth Cracked Rift task.#SG_FEEL#QUE_NOIMAGE#
+N/A#
+Tenth Cracked Rift task completed.#
+
+8184#Elemental Converter#SG_FEEL#QUE_NOIMAGE#
+To create an Elemental Converter, collect 10 [Scorpion Tail], 7 [Horn], 12 [Rainbow Shell], 10 [Snail's Shell], and 4 [Empty Scroll], then return to [Mishuna].#
+Gather the materials and talk to Mishuna.#
+
+8185#[Elemental Change]#SG_FEEL#QUE_NOIMAGE#
+Talk to [Mishuna] to learn [Elemental Change].#
+Talk to Mishuna.#
+
+8186#[Elemental Change - Fire]#SG_FEEL#QUE_NOIMAGE#
+To learn [Elemental Change - Fire], collect 20 [Red Blood], 1 [Payon Solution], and 1 [Morroc Solution], then return to [Mishuna].#
+Gather the materials and talk to Mishuna.#
+
+8187#[Elemental Change - Ground]#SG_FEEL#QUE_NOIMAGE#
+To learn [Elemental Change - Ground], collect 20 [Green Live], 1 [Payon Solution], and 1 [Morroc Solution], then return to [Mishuna].#
+Gather the materials and talk to Mishuna.#
+
+8188#[Elemental Change - Wind]#SG_FEEL#QUE_NOIMAGE#
+To learn [Elemental Change - Wind], collect 20 [Wind of Verdure], 1 [Payon Solution], and 1 [Morroc Solution], then return to [Mishuna].#
+Gather the materials and talk to Mishuna.#
+
+8189#[Elemental Change - Water]#SG_FEEL#QUE_NOIMAGE#
+To learn [Elemental Change - Wind], collect 20 [Crystal Blue], 1 [Payon Solution], and 1 [Morroc Solution], then return to [Mishuna].#
+Gather the materials and talk to Mishuna.#
+
+8323#Stall Part-Time Job Management Center Request - Pending#SG_FEEL#QUE_NOIMAGE#
+The Employment Office of the Merchant Guild assigns requests only once every 7 days per person to protect client privacy. Please wait until the next request becomes available.#
+N/A#
+
+8324#Take a trip to Prontera.#SG_FEEL#QUE_NOIMAGE#
+At the request of Masha from the Employment Office of the Merchant Guild in Alberta, deliver the Slightly Worn Box to [Sheep] at the Prontera Blacksmith.#
+Box Delivery#
+
+8325#Return to the Merchant Guild.#SG_FEEL#QUE_NOIMAGE#
+Submit the Receipt to [Masha] from the Employment Office of the Merchant Guild in Alberta.#
+Submit Receipt.#
+
+8326#Take a trip to Payon.#SG_FEEL#QUE_NOIMAGE#
+At the request of Masha from the Employment Office of the Merchant Guild in Alberta, deliver the Slightly Worn Box to [Sheep] at the Payon Blacksmith.#
+Box Delivery#
+
+8327#Return to the Merchant Guild.#SG_FEEL#QUE_NOIMAGE#
+Submit the Receipt to [Masha] from the Employment Office of the Merchant Guild in Alberta.#
+Submit Receipt.#
+
+8328#Take a trip to Comodo.#SG_FEEL#QUE_NOIMAGE#
+At the request of Masha from the Employment Office of the Merchant Guild in Alberta, deliver the Slightly Worn Box to [Sheep] at the Weapon Shop in Comodo.#
+Box Delivery#
+
+8329#Return to the Merchant Guild.#SG_FEEL#QUE_NOIMAGE#
+Submit the Receipt to [Masha] from the Employment Office of the Merchant Guild in Alberta.#
+Submit Receipt.#
+
+8330#Take a trip to Al De Baran.#SG_FEEL#QUE_NOIMAGE#
+At the request of Masha from the Employment Office of the Merchant Guild in Alberta, deliver the Slightly Worn Box to [Sheep], who is waiting at the inn in Al De Baran.#
+Box Delivery#
+
+8331#Return to the Merchant Guild.#SG_FEEL#QUE_NOIMAGE#
+Submit the Receipt to [Masha] from the Employment Office of the Merchant Guild in Alberta.#
+Submit Receipt.#
+
+8332#Take a trip to Morroc.#SG_FEEL#QUE_NOIMAGE#
+At the request of Masha from the Employment Office of the Merchant Guild in Alberta, deliver the Slightly Worn Box to [Sheep], located next to the northern Kafra Center staff in Morroc.#
+Box Delivery#
+
+8333#Return to the Merchant Guild.#SG_FEEL#QUE_NOIMAGE#
+Submit the Receipt to [Masha] from the Employment Office of the Merchant Guild in Alberta.#
+Submit Receipt.#
+
+8354#Stall Part-Time Job Management Center Request#SG_FEEL#QUE_NOIMAGE#
+To hire stall sales or purchase assistants, an Employment Certificate issued by the Merchant Guild is required. Once per day, complete a request assigned by Masha of the Merchant Guild to obtain Employment Certificates of varying grades depending on the difficulty. Complete the assigned request.#
+Complete Masha’s request.#
+
+8986#Talk to Baby Shark#SG_FEEL#QUE_NOIMAGE#
+I talked to Baby Shark, who appeared in Comodo.#
+Talk to Baby Shark (Complete)#
+
+8987#Baby Shark's Request#SG_FEEL#QUE_NOIMAGE#
+[Baby Shark], who appeared in Comodo, asks you to defeat 20 monsters causing trouble in Baby Shark's Playground (Field).#
+Defeat 20 monsters on the map#
+
+8988#Where Is Baby Shark Hiding?#SG_FEEL#QUE_NOIMAGE#
+Find Baby Shark three times to receive a [Baby Shark Coin].#
+Find the hidden Baby Shark#
+
+8989#Baby Shark's Request (Lv. 200)#SG_FEEL#QUE_NOIMAGE#
+[Baby Shark], who appeared in Comodo, asked you to defeat 300 aquatic monsters Lv. 200 or higher.#
+Defeat 300 aquatic monsters Lv. 200 or higher#
+
+8990#Baby Shark's Request - Waiting#SG_FEEL#QUE_NOIMAGE#
+You've dealt with enough monsters bothering [Baby Shark] and friends today. Check again tomorrow for more troublemakers.#
+Resets at 04:00#
+
+8991#Treasure Hunt with Baby Shark#SG_FEEL#QUE_NOIMAGE#
+Today is treasure hunt day.#
+Play with Baby Shark#
+
+8992#Hide-and-Seek with Baby Shark#SG_FEEL#QUE_NOIMAGE#
+Today is hide-and-seek day.#
+Play with Baby Shark#
+
+8993#Find the Family with Baby Shark#SG_FEEL#QUE_NOIMAGE#
+Today is family-finding day.#
+Play with Baby Shark#
+
+8994#Play with Baby Shark - Waiting#SG_FEEL#QUE_NOIMAGE#
+You've already had fun with [Baby Shark] today. Let's play again tomorrow!#
+Reset at 04:00 UTC+0#
+
+8995#Let's Find Seashells!#SG_FEEL#QUE_NOIMAGE#
+Baby Shark says the treasure is hidden all around. But every treasure chest seems a little strange...#
+Talk to the treasure chests#
+
+8996#All Seashells Collected!#SG_FEEL#QUE_NOIMAGE#
+You've solved all the quizzes. Bring the seashells to Baby Shark.#
+Talk to Baby Shark#
+
+8997#Find Mommy Shark!#SG_FEEL#QUE_NOIMAGE#
+You were about to play with Baby Shark, but suddenly it's hide-and-seek with Mommy Shark. Find Mommy Shark!#
+Find Mommy Shark#
+
+8998#Find Daddy Shark!#SG_FEEL#QUE_NOIMAGE#
+You were about to play with Baby Shark, but suddenly it's hide-and-seek with Daddy Shark. Find Daddy Shark!#
+Find Daddy Shark#
+
+8999#Find Grandma Shark!#SG_FEEL#QUE_NOIMAGE#
+You were about to play with Baby Shark, but suddenly it's hide-and-seek with Grandma Shark. Find Grandma Shark!#
+Find Grandma Shark#
+
+12419#Explore the Orc’s Memory Floor 1.#SG_FEEL#QUE_NOIMAGE#
+Proceed through the 1st Floor of the Orc Memorial Dungeon to the end and uncover what happened there.#
+Orc’s Memory Floor 1#
+
+12420#Recovering from Fatigue#SG_FEEL#QUE_NOIMAGE#
+It would be difficult to explore Orc’s Memory again until you recover from fatigue.#
+Reset at 04:00 UTC+0#
+
+12424#The manager’s sweet talk.#SG_FEEL#QUE_NOIMAGE#
+You fell for the overly sweet talk of the Underground Facility Manager. Any consequences that follow are entirely your responsibility.#
+Conversation with the Facility Manager completed.#
+
+12425#A Foul Stench#SG_FEEL#QUE_NOIMAGE#
+After fighting filthy sewer rats, crawling insects, larvae eggs, and swarms of bats in Prontera Culvert, you are covered in grime. You should wash up first.#
+Reset at 04:00 UTC+0#
+
+12426#Accessory Crafting in progress.#SG_FEEL#QUE_NOIMAGE#
+You are waiting for the completion of the accessory requested from the Mysterious Artisan. It will take at least 7 days from the request date.#
+Reservation Complete#
+
+12427#Cursed Emerald Earring#SG_FEEL#QUE_NOIMAGE#
+You have commissioned the Cursed Emerald Earring from the Mysterious Artisan. Visit the Mysterious Artisan after 7 days have passed.#
+Cursed Emerald Earring#
+
+12428#Lustrous Opal Earring#SG_FEEL#QUE_NOIMAGE#
+You have commissioned the Lustrous Opal Earring from the Mysterious Artisan. Visit the Mysterious Artisan after 7 days have passed.#
+Lustrous Opal Earring#
+
+12429#Ring of Blue Oath#SG_FEEL#QUE_NOIMAGE#
+You have commissioned the Ring of Blue Oath from the Mysterious Artisan. Visit the Mysterious Artisan after 7 days have passed.#
+Ring of Blue Oath#
+
+12430#Red Oath Ring#SG_FEEL#QUE_NOIMAGE#
+You have commissioned the Red Oath Ring from the Mysterious Artisan. Visit the Mysterious Artisan after 7 days have passed.#
+Red Oath Ring#
+
+12431#Jellostone Crafting Time#SG_FEEL#QUE_NOIMAGE#
+It seems the crafting will be completed after 3 days have passed since requesting the Jellostone from the Stone Processor.#
+Reservation Complete#
+
+12432#Crimson Jellostone In Production#SG_FEEL#QUE_NOIMAGE#
+You have requested the Crimson Jellostone from the Stone Processor. After 3 days have passed, or if you wish to complete it instantly using Zelstar, visit the Stone Processor.#
+In Production#
+
+12433#Wind of Verdure Jellostone In Production#SG_FEEL#QUE_NOIMAGE#
+You have requested the Wind of Verdure Jellostone from the Stone Processor. After 3 days have passed, or if you wish to complete it instantly using Zelstar, visit the Stone Processor.#
+In Production#
+
+12434#Dusk Jellostone In Production#SG_FEEL#QUE_NOIMAGE#
+You have requested the Dusk Jellostone from the Stone Processor. After 3 days have passed, or if you wish to complete it instantly using Zelstar, visit the Stone Processor.#
+In Production#
+
+12435#Chaos Jellostone In Production#SG_FEEL#QUE_NOIMAGE#
+You have requested the Chaos Jellostone from the Stone Processor. After 3 days have passed, or if you wish to complete it instantly using Zelstar, visit the Stone Processor.#
+In Production#
+
+12436#Holy Jellostone In Production#SG_FEEL#QUE_NOIMAGE#
+You have requested the Holy Jellostone from the Stone Processor. After 3 days have passed, or if you wish to complete it instantly using Zelstar, visit the Stone Processor.#
+In Production#
+
+12437#Memorial Association#SG_FEEL#QUE_NOIMAGE#
+Finished listening to the explanation from the Memorial Association.#
+Memorial Association#
+
+12438#Ant Hell Aftereffects#SG_FEEL#QUE_NOIMAGE#
+Aftereffects from exploring the Ant Hell Memorial. The aftereffects will fade the next day, allowing you to become an Explorer again.#
+Access Restricted#
+
+12439#Izlude Dungeon Aftereffects#SG_FEEL#QUE_NOIMAGE#
+Aftereffects from exploring the Izlude Dungeon Memorial. The aftereffects will fade the next day, allowing you to become an Explorer again.#
+Access Restricted#
+
+12440#Sunken Ship Aftereffects#SG_FEEL#QUE_NOIMAGE#
+Aftereffects from exploring the Sunken Ship Memorial. The aftereffects will fade the next day, allowing you to become an Explorer again.#
+Access Restricted#
+
+14154#Savory Herb Salad#SG_FEEL#QUE_NOIMAGE#
+To make Savory Herb Salad, gather 1 Clover, 1 Green Herb, and 1 Red Herb, then bring them back.#
+Gather Ingredients#
+
+14155#Apple Carrot Salad#SG_FEEL#QUE_NOIMAGE#
+To make Apple Carrot Salad, gather 1 Apple and 2 Carrots, then bring them back.#
+Gather Ingredients#
+
+14156#Anything Hotpot#SG_FEEL#QUE_NOIMAGE#
+To make Anything Hotpot, gather 1 Jellopy, 1 Fluff, and 1 Soft Fur, then bring them back.#
+Gather Ingredients#
+
+14157#Golden Baked Apple#SG_FEEL#QUE_NOIMAGE#
+To make Golden Baked Apple, gather 1 Apple and 1 Clover, then bring them back.#
+Gather Ingredients#
+
+14719#Neutralizer and Mixture#SG_FEEL#QUE_NOIMAGE#
+Show either Detrimindexta or Karvodailnirol to [Louitz].#
+Detrimindexta and Karvodailnirol#
+
+14720#Neutralizer and Mixture 01#SG_FEEL#QUE_NOIMAGE#
+I heard that a mad scientist named Morgenstein knows how to use Detrimindexta and Karvodailnirol. That’s what I heard from [Aurdipon], but I don’t know the details.#
+To Geffen#
+
+14721#Neutralizer and Mixture 02#SG_FEEL#QUE_NOIMAGE#
+[Morgenstein] lives on the second floor of the Blacksmith. It’s best not to get too close to him.#
+To Morgenstein#
+
+14722#Neutralizer and Mixture 03#SG_FEEL#QUE_NOIMAGE#
+He says he can create something new? Ask [Morgenstein] for more details.#
+To Morgenstein#
+
+14723#Fruit Juice 01#SG_FEEL#QUE_NOIMAGE#
+My son, [Morrison], refuses to eat fruit. Could you try talking to him? If he won’t listen, show him some meat instead.#
+To Morrison#
+
+14724#Carnivorous Child#SG_FEEL#QUE_NOIMAGE#
+Morrison insisted on eating only meat and refused to talk any further. Ask [Marianne] what to do.#
+To Marianne#
+
+14725#Fruit Juice 03#SG_FEEL#QUE_NOIMAGE#
+I heard that at [Payon], they grind fruit into juice to make it easier to consume. If it’s fruit juice, maybe my son will...#
+To Payon#
+
+14726#Fruit Juice 04#SG_FEEL#QUE_NOIMAGE#
+Bring Apple Juice and return to [Marianne] in Prontera.#
+To Prontera#
+
+14727#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Borrow a book at the [Prontera Library].#
+To the Prontera Library#
+
+14728#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Return to the [Boy] in Prontera and explain the situation at the library.#
+To the Boy#
+
+14729#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Ask [Dietmar], who is meditating near the monument, what should be done.#
+To Dietmar#
+
+14730#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Then head to the [Royal Palace] and borrow the same book there. Let’s go.#
+To the Royal Palace?!#
+
+14731#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Beyond this door is the [Royal Palace Library]. Tell the librarian my name and borrow the book.#
+Royal Palace Library#
+
+14732#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+[Cillia] should be in the infirmary. Retrieve the overdue book.#
+Book Retrieval: Cillia#
+
+14733#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+My younger brother, [Frederick], should be in the Trainer Room by now. I’m sorry—I told him to return it on time.#
+Book Retrieval: Frederick#
+
+14734#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+It seems the book ended up with [George]’s belongings. If it’s urgent, check the Geffen Tower.#
+Book Retrieval: George#
+
+14735#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+The book has already been returned to the [Royal Palace Library]. I should head back there.#
+Back to the Royal Palace Library#
+
+14736#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Wait at the [Royal Palace Library] until the book is processed, and check with Librarian Tora from time to time.#
+Talk to Tora#
+
+14737#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Let’s talk for a moment outside with [Me].#
+Outside the Library#
+
+14738#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+[This Way]. The palace can be confusing, so please follow me closely.#
+Accompany Dietmar#
+
+14739#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+The person seeking you is inside. Please mind your manners.#
+Go Inside#
+
+14740#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Let’s continue our conversation outside at [Outside].#
+To Dietmar#
+
+14741#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Deliver this letter to [Priest Bampee].#
+Deliver the Letter#
+
+14742#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+[Priest Bampee] is reading the letter. Wait until it is finished.#
+Please Wait a Moment#
+
+14743#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+To extract wax, you will need either 50 [Bee Sting] obtained by hunting [Hornet] and [Vitata], or 1 [Royal Jelly]. Bring them to [Me].#
+Wax Materials#
+
+14744#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Deliver this letter to [Him]. It must be delivered discreetly.#
+To the Royal Palace#
+
+14745#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Deliver this letter directly to [Him]. If you do not know the way, ask [Me] for guidance.#
+Deliver the Letter#
+
+14746#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Since we need to visit the library to borrow the book anyway, let’s talk briefly in front of the [Royal Palace Library].#
+Talk to Dietmar#
+
+14747#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Wait at the [Royal Palace Library] until Dietmar returns with the pass.#
+Waiting#
+
+14839#Yggdrasil Staff#SG_FEEL#QUE_NOIMAGE#
+You have received guidance from the Yggdrasil Staff.#
+Explanation Complete#
+
+14840#Time for Yggdrasil Dew to Form#SG_FEEL#QUE_NOIMAGE#
+Yggdrasil Staff Stappy: I’ll give you more Yggdrasil Dew after dawn has passed. Please wait a little.#
+Reset at 04:00 UTC+0#
+
+14862#The Curse of the Gaebolg Family#SG_FEEL#QUE_NOIMAGE#
+Talk to the [Boy] again—he seems to have a lot to say.#
+Talk to the Boy#
+
+15000#Experience Status Ailment#SG_FEEL#QUE_NOIMAGE#
+Sorry about the wife’s lunchbox incident. Ha-ha-ha... To make it up to you, I’ll let you experience a Status Ailment in advance!#
+Talk to Instructor Minz Again#
+
+15001#Hold Your Breath for 20 Seconds#SG_FEEL#QUE_NOIMAGE#
+Hold your breath for 20 seconds, then talk to me!#
+Talk to Instructor Argos After 20 Seconds#
+
+16185#Soft and Slippery Special Dragon Beard Noodles#SG_FEEL#QUE_NOIMAGE#
+Chef [Guk Sunsu] says Special Dragon Beard Noodles is Comodo’s signature dish.#
+Talk to Guk Sunsu#
+
+16186#Sizzling Charcoal-Broiled Breath Dumpling#SG_FEEL#QUE_NOIMAGE#
+Chef [Mantue Tara] insists the Breath Dumpling is the one and only signature dish of Comodo.#
+Talk to Mantue#
+
+16187#Comodo Original Sea Dragon Grandmother Cooking Showdown#SG_FEEL#QUE_NOIMAGE#
+Talk to the elder [Komobi], who says they have a solution to this dispute.#
+Talk to Komobi#
+
+16188#Ingredients for Dragon Beard Noodles#SG_FEEL#QUE_NOIMAGE#
+It seems [Guk Sunsu] needs an adventurer’s help to finish the Dragon Beard Noodles.#
+Talk to Guk Sunsu#
+
+16189#The Secret of Breath Dumplings#SG_FEEL#QUE_NOIMAGE#
+It seems [Mantue Tara] needs an adventurer’s help to complete the Breath Dumplings.#
+Talk to Mantue#
+
+16190#I Need Your Help, Adventurer!#SG_FEEL#QUE_NOIMAGE#
+Collect 2 [Nipper] from [Crab], a key ingredient for Dragon Beard Noodles, and bring them to [Guk Sunsu].#
+Bring 2 Nipper to Guk Sunsu#
+
+16191#Only You Can Get This for Me!#SG_FEEL#QUE_NOIMAGE#
+Collect 2 [Shoot] from Red Plant, found in areas such as [Payon Cave Floor 1], then bring them to [Mantue Tara].#
+Bring 2 Shoot to Mantue#
+
+16192#Start the Cooking Showdown#SG_FEEL#QUE_NOIMAGE#
+Tell [Komobi] when both dishes are ready.#
+Talk to Komobi#
+
+16193#Food Delivery#SG_FEEL#QUE_NOIMAGE#
+Deliver both dishes to the [Beach Tourist].#
+Deliver the Food to Yuuji#
+
+16194#Food Delivery#SG_FEEL#QUE_NOIMAGE#
+Deliver both dishes to the [Beach Tourist].#
+Deliver the Food to Gongsunha#
+
+16195#Food Delivery#SG_FEEL#QUE_NOIMAGE#
+Deliver both dishes to the [Beach Resident].#
+Deliver the Food to Loruta#
+
+16196#Taste Test#SG_FEEL#QUE_NOIMAGE#
+Now that all plates have been delivered, return to [Komobi] and taste the results.#
+Talk to Komobi#
+
+16197#Gather Feedback#SG_FEEL#QUE_NOIMAGE#
+Ask the [Beach Tourist] what they thought of both dishes.#
+Talk to Yuuji#
+
+16198#Gather Feedback#SG_FEEL#QUE_NOIMAGE#
+Ask the [Beach Tourist] what they thought of both dishes.#
+Talk to Gongsunha#
+
+16199#Gather Feedback#SG_FEEL#QUE_NOIMAGE#
+Ask the [Beach Resident] what they thought of both dishes.#
+Talk to Loruta#
+
+16200#Announce the Results#SG_FEEL#QUE_NOIMAGE#
+Report the feedback you gathered to [Komobi].#
+Talk to Komobi#
+
+16201#Words from Grandmother#SG_FEEL#QUE_NOIMAGE#
+Listen to what [Matallan Tara] has to say after coming out to the scene personally.#
+Talk to Matallan#
+
+16202#A Story You’ve Never Heard Before#SG_FEEL#QUE_NOIMAGE#
+Listen to what [Guk Danji] has to say after coming out to the scene personally.#
+Talk to Guk Danji#
+
+16203#Dragon Beard Candy Delivery#SG_FEEL#QUE_NOIMAGE#
+Deliver Dragon Beard Candy, said to bring luck to Gamblers, to the [Comodo Casino].#
+Deliver Candy to Hongbi#
+
+16204#Dragon Beard Candy Delivery#SG_FEEL#QUE_NOIMAGE#
+Deliver Dragon Beard Candy, said to bring luck to Gamblers, to the [Comodo Casino].#
+Deliver Candy to Sertorang#
+
+16205#Dragon Beard Candy Delivery#SG_FEEL#QUE_NOIMAGE#
+Deliver Dragon Beard Candy, said to bring luck to Gamblers, to the [Comodo Casino].#
+Deliver Candy to Cortu#
+
+16206#Hide-and-Seek with the Children#SG_FEEL#QUE_NOIMAGE#
+Find the [Child] from the Prontera Daycare who ran off to hide.#
+Find Judy#
+
+16207#Hide-and-Seek with the Children#SG_FEEL#QUE_NOIMAGE#
+Find the [Child] from the Prontera Daycare who ran off to hide.#
+Find Cordelia#
+
+16208#Hide-and-Seek with the Children#SG_FEEL#QUE_NOIMAGE#
+Find the [Child] from the Prontera Daycare who ran off to hide.#
+Find Jane#
+
+16209#Hide-and-Seek with the Children#SG_FEEL#QUE_NOIMAGE#
+Find the [Child] from the Prontera Daycare who ran off to hide.#
+Find Heath#
+
+16210#Report to the Teacher#SG_FEEL#QUE_NOIMAGE#
+You’ve found all the children and sent them back. Return to [Teacher] to report in.#
+Talk to Irisoph#
+
+16245#Learn the Utan Tribe Language#SG_FEEL#QUE_NOIMAGE#
+The Utan Tribe chief, [Karkatan], says you must first understand the Utan Tribe before learning their language.#
+Return After Observing the Utan Tribe#
+
+16246#Learn the Utan Tribe Language#SG_FEEL#QUE_NOIMAGE#
+The Utan Tribe chief, [Karkatan], says he will teach you the Umbala language if you bring 1 [Feather of Birds], 1 [Squid Ink], and 10 [Huge Leaf].#
+Return After Preparing Materials#
+
+16247#The Umbala Shaman’s Special Ability#SG_FEEL#QUE_NOIMAGE#
+The Utan Tribe shaman, [Puchuchartan], says that if you want his help, you must first obtain permission from the chief, [Karkatan], and then return.#
+Return with the Chief’s Permission#
+
+16248#Learn the Utan Tribe Language#SG_FEEL#QUE_NOIMAGE#
+A child from Umbala greets you in clumsy speech. It seems the child learned it from the Utan Tribe chief, [Karkatan]...#
+Visit the Utan Tribe Chief#
+
+21011#Bucket of Liquor#SG_FEEL#QUE_NOIMAGE#
+An old man in Payon asked you to pull up liquor he left submerged in a well. Lift the bucket of liquor from the nearby well in one go.#
+Draw the Bucket from the Well#
+
+21012#Whereabouts of the Grandson#SG_FEEL#QUE_NOIMAGE#
+You must find the grandson of Grandpa, who secretly left the Archer Village north of Payon. Ask the [Cave-front Guard], who is said to be in the Archer Village.#
+Talk to the Cave Guard#
+
+21013#Find One, Lose Another#SG_FEEL#QUE_NOIMAGE#
+Reno, who went to look for the grandson, is still inside the cave. Since you were pointed out directly, there’s no turning back. Find [Reno] in the Payon Cave. After rescuing Reno, talk to the [Cave-front Guard].#
+Talk to Reno Inside the Cave#
+
+21014#Stinking, Slippery Ghosts#SG_FEEL#QUE_NOIMAGE#
+For [Reno], who is terrified of Zombie, defeat 5 nearby Zombie.#
+Hunt Zombie for Reno#
+
+21015#Undead War#SG_FEEL#QUE_NOIMAGE#
+With the growing numbers of Zombie and Skeleton, the [Guard] in Payon is overwhelmed. To thin their ranks, you were asked to defeat 10 Zombie and 20 Skeleton. The Skeleton appear deeper inside the cave.#
+Eliminate Undead in the Payon Cave#
+
+21016#Undead War - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the Payon Archer Village [Guard].#
+Reset at 04:00 UTC+0#
+
+21017#Soul Purification Ritual#SG_FEEL#QUE_NOIMAGE#
+To purify the restless spirits filled with resentment from a long-buried village, Ghost Free Charm are required. Defeat Munak and Bongun to collect Ghost Free Charm. Munak and Bongun appear on Payon Cave Floor 3.#
+15 Ghost Free Charm#
+
+21018#Soul Purification Ritual - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the Payon Archer Village [Guard].#
+Reset at 04:00 UTC+0#
+
+21019#Sorrow Soothed by a Drink#SG_FEEL#QUE_NOIMAGE#
+A monk with strong spiritual power asks you to soothe Spirit Light with clear liquor and bring back 10 Last Breath. Clear liquor can be obtained from [Grandpa] in Payon, and Spirit Light appears in the Abandoned Village on Payon Cave Floor 4.#
+10 Last Breath#
+
+21020#Sorrow Soothed by a Drink - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the [Homeless Acolyte] on Payon Dungeon Floor 2.#
+Reset at 04:00 UTC+0#
+
+21021#Traces of Grand Magic#SG_FEEL#QUE_NOIMAGE#
+It’s unclear why Girl's Handkerchief are needed to trace powerful magic, but at the request of [Young Scholar], you need 3 Girl's Handkerchief. They can be obtained from Sohee in the Abandoned Village of the Payon Cave.#
+3 Girl's Handkerchief#
+
+21022#Traces of Grand Magic - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from [Young Scholar] in Payon.#
+Reset at 04:00 UTC+0#
+
+21023#Fox Hunt#SG_FEEL#QUE_NOIMAGE#
+The reason spirits remain bound in the Abandoned Village is the fox demon Moonlight Flower. The Elder of Payon decided to subdue Nine Tail to weaken Moonlight Flower. After defeating Nine Tail and obtaining 10 Fox Marble, go to [Elder before the Buddha statue].#
+Collect 10 Fox Marble#
+
+21024#Endless Fox Hunt#SG_FEEL#QUE_NOIMAGE#
+The Moonlight Flower of the Abandoned Village never leaves, using countless tricks and deceptions, sometimes even offering up false lives. Perhaps Moonlight Flower itself is also a mass of vengeful spirits, left behind by an unjust death like the others.#
+Reset at 04:00 UTC+0#
+
+21025#Tales from Long Ago#SG_FEEL#QUE_NOIMAGE#
+You listened to Elder speak about the founding of the village of Payon.#
+N/A#
+
+21026#Anxious Waiting for Firewood#SG_FEEL#QUE_NOIMAGE#
+He says his son never returned after going out to gather firewood. His son, [Dongdong], seems to have gone to the southern forest of Payon. Go look for him.#
+Talk to Happy Dong Dong#
+
+21027#It’s Just Firewood…#SG_FEEL#QUE_NOIMAGE#
+To gather firewood, one must defeat Willow and obtain Barren Trunk, but it’s too much for him to handle alone. Defeat 3 Willow for [Dongdong] and bring back 2 Barren Trunk.#
+2 Barren Trunk#
+
+21028#Sweet Labor#SG_FEEL#QUE_NOIMAGE#
+You decided to gather firewood in place of his son. Defeat 5 Willow in the southern forest of Payon and collect 3 Barren Trunk, then deliver them to the [Middle-aged Man] who is waiting anxiously.#
+3 Barren Trunk#
+
+21029#Sweet Labor - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the [Anxious Man] in Payon.#
+Reset at 04:00 UTC+0#
+
+21030#Measures for the Children#SG_FEEL#QUE_NOIMAGE#
+For the [Lady] who fears children may get hurt by the Boas in the eastern forest of Payon, defeat the Boas.#
+Hunt Boa#
+
+21031#Professional Snake Hunter#SG_FEEL#QUE_NOIMAGE#
+You decided to hunt Boas regularly in the eastern forest of Payon. Defeat 5 Boas today.#
+Hunt Boa#
+
+21032#Professional Snake Hunter - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the [Anxious Lady] in Payon.#
+Reset at 04:00 UTC+0#
+
+21033#Strange Onion#SG_FEEL#QUE_NOIMAGE#
+The [Grandmother] of Payon claims she saw a strangely shaped onion in the forest. That onion, called Wormtail, may not be a real onion. Defeat Wormtail and obtain 1 Pointed Scale to find out.#
+1 Pointed Scale#
+
+21034#It’s a Harmful Onion#SG_FEEL#QUE_NOIMAGE#
+After realizing that Wormtail is a creature meant to confuse people, [Grandmother] asks you to defeat it. Wormtail can be found in the eastern forest of Payon.#
+Hunt Wormtail#
+
+21035#It’s a Harmful Onion - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the worried [Grandmother] in Payon.#
+Reset at 04:00 UTC+0#
+
+21036#Strange Mushroom#SG_FEEL#QUE_NOIMAGE#
+The [Grandpa] of Payon says he saw suspicious mushrooms in the eastern forest. Certain they are monsters, he asks you to defeat the mushrooms known as Spore.#
+Hunt Spore#
+
+21037#Before the Forest Is Overrun#SG_FEEL#QUE_NOIMAGE#
+The [Grandpa] of Payon is alarmed by how quickly Spore multiply. Defeat them before the eastern forest is overrun. Hunt Spore!#
+Hunt Spore#
+
+21038#Before the Forest Is Overrun - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from the worried [Grandpa] in Payon.#
+Reset at 04:00 UTC+0#
+
+21039#Trusting You!#SG_FEEL#QUE_NOIMAGE#
+You ended up gathering firewood in Dongdong’s place. Go tell the news to [Dongdong’s Father], who has been waiting anxiously.#
+Talk to Anxious Man#
+
+21040#Prisoners Dreaming of Escape#SG_FEEL#QUE_NOIMAGE#
+In the underground prison of Glast Heim Castle, prisoners long dead have risen as undead under a dark influence. Exhausted from facing endless waves of Zombie, the priest [Charon] asks you to defeat Skel Prisoners and Zombie Prisoners.#
+Defeat Skel Prisoner and Zombie Prisoner#
+
+21041#Prisoners Dreaming of Escape - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from [Charon] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21042#Vicious Interrogator#SG_FEEL#QUE_NOIMAGE#
+In the underground prison of Glast Heim, demons have begun roaming about, taking advantage of the chaos of Confusion. Despite Charon’s help, Nadir could not handle them alone. [Nadir] asks you to defeat Rybio.#
+Defeat Rybio#
+
+21043#Vicious Interrogator - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from [Nadir] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21044#Refined Taste#SG_FEEL#QUE_NOIMAGE#
+In the underground prison of Glast Heim, demons have begun roaming about, taking advantage of the chaos of Confusion. Despite Charon’s help, Nadir could not handle them alone. [Nadir] asks you to defeat Injustice.#
+Defeat Injustice#
+
+21045#Refined Taste - Pending#SG_FEEL#QUE_NOIMAGE#
+Quest available from [Nadir] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21046#A Young Scholar’s Taste#SG_FEEL#QUE_NOIMAGE#
+The preferences of the [Young Scholar] in Payon seem rather unusual, but you may be seeing him often.#
+N/A#
+
+21073#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21074#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21075#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21076#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21077#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21078#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21079#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21080#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21081#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21082#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21083#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21084#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21085#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21086#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21087#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21088#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21089#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21090#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21091#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21092#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21093#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21094#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21095#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21096#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21097#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21098#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21099#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21100#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21101#Hunt Hunter Fly#SG_FEEL#QUE_NOIMAGE#
+In cooperation with the Paradise Group, a monster suppression operation is underway in the underground dungeons of Geffen Tower. Head to [Dungeon Floor 1] beneath Geffen and defeat ten Hunter Fly to prove your skills.#
+Defeat 10 Hunter Fly#
+
+21102#Hunt Hunter Fly - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Junior Mage] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21103#Hunt Hunter Fly Again Today#SG_FEEL#QUE_NOIMAGE#
+Monsters continue to multiply daily beneath Geffen Tower. Today as well, head to [Dungeon Floor 1] under Geffen and defeat ten Hunter Fly.#
+Defeat 10 Hunter Fly#
+
+21104#Hunt Ghoul and Jakk#SG_FEEL#QUE_NOIMAGE#
+In cooperation with the Paradise Group, a monster suppression operation is underway in the underground dungeons of Geffen Tower. Head down to [Dungeon Floor 2] beneath Geffen and defeat ten Ghoul and ten Jakk.#
+Defeat 10 Ghoul and 10 Jakk#
+
+21105#Hunt Ghoul and Jakk - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Junior Mage] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21106#Hunt Ghoul and Jakk Again Today#SG_FEEL#QUE_NOIMAGE#
+Monsters continue to multiply daily beneath Geffen Tower. Today as well, head down to [Dungeon Floor 2] beneath Geffen and defeat ten Ghoul and ten Jakk.#
+Defeat 10 Ghoul and 10 Jakk#
+
+21107#Hunt Marionette and Deviruchi#SG_FEEL#QUE_NOIMAGE#
+Head to [Dungeon Floor 3] beneath Geffen Tower and defeat ten Marionette and ten Deviruchi.#
+Defeat 10 Marionette and 10 Deviruchi#
+
+21108#Hunt Marionette and Deviruchi - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Junior Mage] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21109#Hunt Marionette and Deviruchi Again Today#SG_FEEL#QUE_NOIMAGE#
+Monsters continue to multiply daily beneath Geffen Tower. Today as well, head to [Dungeon Floor 3] and defeat ten Marionette and ten Deviruchi.#
+Defeat 10 Marionette and 10 Deviruchi#
+
+21110#The Horse That Runs Through Nightmares#SG_FEEL#QUE_NOIMAGE#
+[Man] claims he cannot sleep because Nightmare roam the underground dungeon of Geffen Tower. It does not sound very Faith-inspiring, but defeat ten Nightmare anyway.#
+Defeat 10 Nightmare#
+
+21111#The Horse That Runs Through Nightmares - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Tired Man] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21112#The Horse That Runs Through Nightmares Again Today#SG_FEEL#QUE_NOIMAGE#
+[Man] claims he had nightmares again and asks you to hunt Nightmare once more. Are Nightmare truly to blame? Either way, defeat ten Nightmare again.#
+Defeat 10 Nightmare#
+
+21113#Petite (Flying) Is Cute#SG_FEEL#QUE_NOIMAGE#
+[Little Petite Boy] says Petite are too violent to approach and asks you to find a gentle one instead. Head to the [Petite (Flying) Habitat], try greeting Petite, and bring back one that does not attack. If it attacks, you will have to fight!#
+Defeat 10 Petite (Flying)#
+
+21114#Petite (Flying) Is Cute - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Little Petite Boy] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21115#Petite (Flying) Is Cute Again Today#SG_FEEL#QUE_NOIMAGE#
+Today as well, approach [Petite (Flying)] and try greeting them. Bring back a Petite that greets you back, but fight if it attacks!#
+Defeat 10 Petite (Flying)#
+
+21116#Petite (Ground) Is Cute#SG_FEEL#QUE_NOIMAGE#
+Saying Petite (Ground) are fine too, [Little Petite Boy] asks you to head to the [Petite (Ground) Habitat] and bring back a Petite that does not attack. To find one, you may have to fight several Petite.#
+Defeat 10 Petite (Ground)#
+
+21117#Petite (Ground) Is Cute - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Little Petite Boy] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21118#Petite (Ground) Is Cute Again Today#SG_FEEL#QUE_NOIMAGE#
+Today as well, approach [Petite (Ground)] and try greeting them. Bring back a Petite that greets you back, but fight if it attacks!#
+Defeat 10 Petite (Ground)#
+
+21120#Rescue a Friend#SG_FEEL#QUE_NOIMAGE#
+Kale was lured into the dangerous Shipwreck. Head to [Shipwreck], rescue Kale, and defeat ten Pirate Skel to keep him out of danger.#
+Defeat 10 Pirate Skel#
+
+21121#Keep an Eye on a Friend - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Timothee] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21122#Rescue a Friend Again Today#SG_FEEL#QUE_NOIMAGE#
+For Kale, head to [Shipwreck], defeat twenty Pirate Skel, and bring him back safely.#
+Defeat 20 Pirate Skel#
+
+21123#Worrying for No Reason#SG_FEEL#QUE_NOIMAGE#
+Caring is good, but too much worry can be harmful. Head to [Timothee] at the Alberta docks and let him know that everything is fine.#
+Go to Timothee#
+
+21124#Rescue the Zonda Scam Victim#SG_FEEL#QUE_NOIMAGE#
+If we let Timothee and Kale go to the [Zonda Agency Promoter] like this, it might end in a fistfight. It would be better to go and meet them directly.#
+Go to the Zonda Agency Promoter Mulberry#
+
+21125#Kukre Liver Tasting#SG_FEEL#QUE_NOIMAGE#
+Perhaps Kukre have eaten the treasure left behind in the [Shipwreck]. Defeat ten Kukre and find out for yourself.#
+Defeat 10 Kukre#
+
+21126#Kukre Liver Tasting - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Zonda Promoter] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21127#Kukre Liver Tasting Again Today#SG_FEEL#QUE_NOIMAGE#
+Once again today, we hunt Kukre in [Shipwreck] in search of treasure they might have eaten.#
+Defeat 10 Kukre#
+
+21128#Economic Logic of Creating What’s Missing#SG_FEEL#QUE_NOIMAGE#
+To motivate those searching for the shipwreck, I decided to hide some treasure directly inside [Shipwreck]. It may be a paltry treasure, but it's better than nothing.#
+Hide 10 Old Coin in the Shipwreck#
+
+21129#Economic Logic of Creating What’s Missing - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Zonda Promoter] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21130#Economic Logic of Creating What’s Missing Again Today#SG_FEEL#QUE_NOIMAGE#
+Once again today, hide Old Coin inside the [Shipwreck] to give adventurers a reason to explore.#
+Hide 10 Old Coin in the Shipwreck#
+
+21131#A Reliable Eccentric#SG_FEEL#QUE_NOIMAGE#
+To explain what you overheard while hiding the coins, head to [Sunken Ship Researcher].#
+Go to Aspa, the Sunken Ship Researcher#
+
+21132#For the Frail Enthusiast#SG_FEEL#QUE_NOIMAGE#
+Aspa loves the Shipwreck, but is too weak to enter it. Head inside the [Shipwreck] yourself and bring back any noticeable Suspicious Item you find.#
+Find a Suspicious Item in the Shipwreck#
+
+21133#Results of the Research#SG_FEEL#QUE_NOIMAGE#
+Now that you have learned more about the true nature of the Shipwreck, report this information to the [Zonda Agency Promoter].#
+Go to the Zonda Agency Promoter Mulberry#
+
+21134#A Promise to the Dead#SG_FEEL#QUE_NOIMAGE#
+After hastily making a promise with the Drake Spirit, Mulberry postponed it until tomorrow, saying he was busy. Come back tomorrow to visit the [Zonda Promoter] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21135#Cleaning Sunken Ship Floor 1 - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Zonda Promoter] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21136#Cleaning Sunken Ship Floor 1 Again Today#SG_FEEL#QUE_NOIMAGE#
+To keep your promise with the Drake Spirit, defeat monsters on [Sunken Ship Floor 1] and collect 10 Skel-Bone, 5 Worm Peeling, and 5 Tentacles.#
+Defeat Hydra and Collect Miscellaneous Items#
+
+21137#Cleaning Sunken Ship Floor 2 - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Quest available from [Zonda Promoter] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21138#Cleaning Sunken Ship Floor 2 Again Today#SG_FEEL#QUE_NOIMAGE#
+To keep your promise with the Drake Spirit, defeat the monsters on [Sunken Ship Floor 2].#
+Defeat 10 Whisper and Swift Pirate Skel#
+
+21162#Hide Old Coin#SG_FEEL#QUE_NOIMAGE#
+Hide Old Coin inside the [Shipwreck].#
+Hide Old Coin in the Shipwreck#
+
+21163#Hide Old Coin Again#SG_FEEL#QUE_NOIMAGE#
+Hide Old Coin inside the [Shipwreck].#
+Hide Old Coin in the Shipwreck#
+
+21164#Keep Hiding Old Coin#SG_FEEL#QUE_NOIMAGE#
+Hide Old Coin inside the [Shipwreck].#
+Hide Old Coin in the Shipwreck#
+
+21165#Continue Hiding Old Coin#SG_FEEL#QUE_NOIMAGE#
+Hide Old Coin inside the [Shipwreck].#
+Hide Old Coin in the Shipwreck#
+
+21166#Hide All the Old Coin#SG_FEEL#QUE_NOIMAGE#
+Hide Old Coin inside the [Shipwreck].#
+Hide Old Coin in the Shipwreck#
+
+21167#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt Hunter Fly. After the waiting time resets, the quest can be accepted again from [Junior Mage] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21168#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt Ghoul and Jakk. After the waiting time resets, the quest can be accepted again from [Junior Mage] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21169#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt Marionette and Deviruchi. After the waiting time resets, the quest can be accepted again from [Junior Mage] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21170#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt Kukre. After the waiting time resets, the quest can be accepted again from [Zonda Promoter] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21171#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt [Dragon Tail] and Spring Rabbits. After the waiting time resets, the quest can be accepted again from [Knight Tibalt] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21172#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt the Turtle Horde. After the waiting time resets, the quest can be accepted again from [Knight Tibalt] in Alberta.#
+Reset at 04:00 UTC+0#
+
+21173#Trust of the Town#SG_FEEL#QUE_NOIMAGE#
+You have completed the town’s request to hunt Flying Petite. After the waiting time resets, the quest can be accepted again from [Little Petite Boy] in Geffen.#
+Reset at 04:00 UTC+0#
+
+21201#Finding the Missing Apprentice#SG_FEEL#QUE_NOIMAGE#
+The Old Scholar you met in Morroc asks you to find his apprentice, who wandered off alone in search of the Assassin Guild. Look for the apprentice [Apprentice] in the southeastern desert of Morroc, where the Assassin Guild is said to be.#
+Talk to the Apprentice#
+
+21202#Obstacles on the Way#SG_FEEL#QUE_NOIMAGE#
+The [Apprentice] of an old scholar found in a remote corner of the desert says he can no longer continue his journey because of the Sandman. He asks you to defeat the Sandman to the east and collect 5 Grit.#
+Collect 5 Grit#
+
+21203#Lost, But Not Quite#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from the wandering [Boy] in the eastern desert of Morroc.#
+Reset at 04:00 UTC+0#
+
+21204#A Pain in the Back, a Deal Made#SG_FEEL#QUE_NOIMAGE#
+At the oasis outside Morroc, in front of the pyramid, the [Old Scholar] asks you to retrieve the Field Shovel stolen by Verit in the pyramid basement. Defeating Verit and Minorous along the way is unavoidable.#
+Collect 1 Field Shovel#
+
+21205#I Can’t Sleep at All#SG_FEEL#QUE_NOIMAGE#
+Request from [Lumin], who lives in the Thief Guild. The Guildsman are troubled by Verit and Minorous lurking in the guild basement. Defeat Verit and Minorous.#
+N/A#
+
+21206#You Can’t Live on Just One Night’s Sleep#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Lumin] in the Morroc Ruins.#
+Reset at 04:00 UTC+0#
+
+21207#Beyond the Maze, Where My Friends Are - 1#SG_FEEL#QUE_NOIMAGE#
+[Honest] says he got separated from his friends while heading out for an assignment together. Find his friends [Friends] who entered the pyramid, and deliver his message. Climb the pyramid carefully.#
+Talk to the Maxim Leader#
+
+21208#Sweet Dreams with an Old Blue Box#SG_FEEL#QUE_NOIMAGE#
+[Friends of Honest] believe that the Memento is an Old Blue Box. Defeat Mummy, obtain the relic, and verify the truth.#
+Collect 1 Memento#
+
+21209#Beyond the Maze, Where My Friends Are - 2#SG_FEEL#QUE_NOIMAGE#
+Let's tell [Leader Maxim] and his friends' story to [Ernest], who is waiting at the oasis. Very well!#
+Talk to Honest#
+
+21210#What Isis Holds#SG_FEEL#QUE_NOIMAGE#
+To uncover the secrets of the pyramid, [Honest] says some preparation is needed. Defeat Isis and bring back the unusual item it carries.#
+Collect 1 Old Heart Piece#
+
+21211#Workers of the Sphinx#SG_FEEL#QUE_NOIMAGE#
+[Honest] has grown busier since beginning research with the Old Scholar. To investigate the connection between the pyramid and the Sphinx, he asks you to observe Zerom and Requiem directly and report back.#
+N/A#
+
+21212#Secrets of the Sphinx#SG_FEEL#QUE_NOIMAGE#
+You are asked to investigate Marduk and Pasana that appear on the upper levels of the Sphinx. Be sure to retrieve any research-worthy item carried by Marduk.#
+Collect 1 Old Papyrus#
+
+21213#Defeat Isis#SG_FEEL#QUE_NOIMAGE#
+To ensure a smooth exploration, you have been asked to defeat the troublesome Isis. Isis appears most frequently on Pyramid Floors 2 and 4.#
+N/A#
+
+21214#Defeat Isis - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Honest] in the Morroc Ruins.#
+Reset at 04:00 UTC+0#
+
+21215#Eliminate the Workers of the Sphinx#SG_FEEL#QUE_NOIMAGE#
+You are asked to defeat Zerom and Requiem, who are hindering the investigation inside the Sphinx. They are most commonly found on the 1st and 2nd floors of the Sphinx.#
+N/A#
+
+21216#Eliminate the Workers of the Sphinx - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Honest] in the Morroc Ruins.#
+Reset at 04:00 UTC+0#
+
+21217#Secrets of the Sphinx#SG_FEEL#QUE_NOIMAGE#
+It seems more 'Old Papyrus' carried by Marduk is needed. While you are at it, you are also asked to defeat Pasana to aid the investigation.#
+Collect 10 Old Papyrus#
+
+21218#Secrets of the Sphinx - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Honest] in the Morroc Ruins.#
+Reset at 04:00 UTC+0#
+
+21219#Mummy and the Blue Box#SG_FEEL#QUE_NOIMAGE#
+At the request of [Maxim Leader] and his party, who cannot let go of their hopes for a Blue Box, defeat 10 Mummy and bring back 1 Memento.#
+Collect 1 Memento#
+
+21220#An Unbroken Dream#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Maxim Leader] inside the pyramid.#
+Reset at 04:00 UTC+0#
+
+21221#This Is All Experience, - 1#SG_FEEL#QUE_NOIMAGE#
+To get used to taking requests from others, you accepted a subjugation request for [Peco Peco] and [Muka] in the [Sograt Desert]. [Fontes Professor] says that helping one another like this is how you truly become an adventurer.#
+Defeat Peco Peco and Muka#
+
+21222#Noisy Pests#SG_FEEL#QUE_NOIMAGE#
+You decided to start accepting requests from local residents in earnest. This time, it is another subjugation request for [Peco Peco] and [Muka], mainly coming from the [Sograt Desert]. Everyone complains about the same thing—they are too noisy.#
+Defeat Peco Peco and Muka#
+
+21223#Noisy Pests - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Fontes Professor] in Izlude.#
+Reset at 04:00 UTC+0#
+
+21224#This Is All Experience, - 2#SG_FEEL#QUE_NOIMAGE#
+A training request brought by Instructor Fontes. He asks you to leave Izlude and defeat [Magnolia] and [Metaller] found in the [Southwest Prontera Field]. If you have experience hunting Muka and Peco Peco, you will know that this field is nearby.#
+Defeat Magnolia and Metaller#
+
+21225#Eggs and Grasshoppers#SG_FEEL#QUE_NOIMAGE#
+A training request brought by Instructor Fontes. He asks you to head out of Izlude and defeat [Magnolia] and [Metaller] found in the [Southwest Prontera Field]. If you have experience hunting Muka and Peco Peco, you will recognize this field as nearby.#
+Defeat Magnolia and Metaller#
+
+21226#Eggs and Grasshoppers - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Fontes Professor] in Izlude.#
+Reset at 04:00 UTC+0#
+
+21227#People in Trouble 1#SG_FEEL#QUE_NOIMAGE#
+A university student who came to Byalan Island for research seems to be in trouble and has requested help. Take a ship from the port of Izlude to Byalan Island, then meet [Student Helden].#
+Talk to Student Helden#
+
+21228#Biology Is All About Sample Collection#SG_FEEL#QUE_NOIMAGE#
+[Student Helden] needs biological samples but is too afraid to enter the dungeon. Hunt Marina and Plankton that mainly appear on [Undersea Tunnel Floor 1] and collect the samples known as 'Single Cell'.#
+Collect 10 Single Cell#
+
+21229#Biology Is All About Sample Collection - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Student Helden] on Byalan Island.#
+Reset at 04:00 UTC+0#
+
+21230#An Opportunistic Gain#SG_FEEL#QUE_NOIMAGE#
+Knowing that Helden would enter the Izlude Dungeon, the nearby [Homeless Dealer] made a request as well. He offers a reward if you bring back 5 Nipper obtained by defeating Vadon.#
+Collect 5 Nipper#
+
+21231#Strike While the Iron Is Hot#SG_FEEL#QUE_NOIMAGE#
+[Homeless Dealer] believes his claw-based tongs business will be a success and asks for more Nipper. Vadon mainly appear on [Undersea Tunnel Floor 2] in Izlude.#
+Collect 5 Nipper#
+
+21232#Strike While the Iron Is Hot - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. This quest can be accepted from [Homeless Dealer] on Byalan Island.#
+Reset at 04:00 UTC+0#
+
+21233#No News Is Good News...? - 1#SG_FEEL#QUE_NOIMAGE#
+One of the Yuno students on a group research trip, Honest, is worried. While resting due to an injury, he has not heard from the other members. Head to Izlude Dungeon Floor 3, find the team member and [Maxim Leader], and deliver Honest's message.#
+Talk to the Maxim Leader#
+
+21234#An Extreme Chef#SG_FEEL#QUE_NOIMAGE#
+Team member [Kusequili] seems more interested in cooking than research. He claims that securing just one ingredient in the dungeon will result in an incredible dish. Defeat Mars and collect Squid Ink.#
+Collect 10 Squid Ink#
+
+21235#A Woman from a Dream#SG_FEEL#QUE_NOIMAGE#
+Team member [Nonda Ancana] is completely drunk. He keeps talking about a woman he met while intoxicated, but it sounds exactly like Obeaune. Defeat Obeaune and bring back a Mermaid Heart as proof.#
+Collect 1 Mermaid Heart#
+
+21236#No News Is Good News...? - 2#SG_FEEL#QUE_NOIMAGE#
+Deliver the frog egg ink soup made by Kusequili and the others to [Honest] and let him know they are doing fine.#
+Deliver the Ink Soup to Honest#
+
+21237#Consideration for a Friend#SG_FEEL#QUE_NOIMAGE#
+Although frustrated by the others’ carefree behavior, Honest is touched by their thoughtfulness. To help them continue their research safely, he asks you to eliminate the dangerous Swordfish and Marc in [Izlude Dungeon Floor 4].#
+Defeat Swordfish and Marc#
+
+21238#Consideration for a Friend - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Honest] in Izlude Dungeon.#
+Reset at 04:00 UTC+0#
+
+21239#Gathering Cooking Ingredients#SG_FEEL#QUE_NOIMAGE#
+Team member [Kusequili] seems more interested in cooking than research. He claims that securing just one ingredient in the dungeon will result in an incredible dish. Defeat Mars and collect Squid Ink.#
+Collect 10 Squid Ink#
+
+21240#Gathering Cooking Ingredients - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Kusequili] in Izlude Dungeon.#
+Reset at 04:00 UTC+0#
+
+21241#Proof of the Sea God#SG_FEEL#QUE_NOIMAGE#
+[Maxim Leader] is making a fuss, claiming he saw the sea god Poseidon in [the depths of the Undersea Dungeon]. However, he was told it was actually the monsters Strouf and Merman. Bring back proof that they are monsters by showing a Fin and Ancient Lips.#
+Collect 1 Fin and 1 Ancient Lips#
+
+21242#Annoying Sentinels#SG_FEEL#QUE_NOIMAGE#
+After realizing Strouf was not a sea god, [Maxim Leader] wants to explore the [Underwater Shrine], but says Strouf and Merman keep getting in the way. He asks you to eliminate them.#
+Defeat Strouf and Merman#
+
+21243#Annoying Sentinels - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Maxim Leader] in Izlude Dungeon.#
+Reset at 04:00 UTC+0#
+
+21244#A Woman from a Dream - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Nonda Ancana] in Izlude Dungeon.#
+Reset at 04:00 UTC+0#
+
+21246#Are You Strong? - 1#SG_FEEL#QUE_NOIMAGE#
+Outside Prontera’s west gate, a boy named [Paul] asked if you were strong enough to defeat [Hornet]. The bees escaped from a beehive he accidentally knocked over and went wild, making the area dangerous. He was warned not to play outside, so defeat the Hornet and keep the playground safe.#
+Defeat Hornet#
+
+21247#Are You Strong? - 2#SG_FEEL#QUE_NOIMAGE#
+A request from [Paul] outside Prontera’s west gate. Giant grasshoppers called [Rocker] inhabit the area just south, and there’s no telling when they might invade the western field. Protect the western field from this unseen threat and put his mind at ease by defeating the Rockers in the [Southwest Prontera Field].#
+Defeat Rocker#
+
+21248#Are You Strong? - 3#SG_FEEL#QUE_NOIMAGE#
+A request from a girl named [Ann] outside Prontera’s west gate. She heard from someone named Hohenhoh about the terrifying knight, Ambernite, who may be advancing toward Prontera from the [Western Field]. She asks you to stop the [Ambernite]. Defeat the Ambernite and put her mind at ease.#
+Defeat Ambernite#
+
+21249#Playground Stabilization Operation - Hornet#SG_FEEL#QUE_NOIMAGE#
+Outside the west gate of Prontera, a boy named Paul asks if you are strong enough to defeat a Hornet. Bees escaped from an overturned hive and turned into Wildflower, making the area dangerous. Defeat Hornet and keep the playground safe.#
+Defeat Hornet#
+
+21250#Playground Stabilization Operation - Rocker#SG_FEEL#QUE_NOIMAGE#
+Another request from Paul outside the west gate of Prontera. Giant grasshoppers known as Rocker live just to the south, and he fears they may invade the western fields at any moment. Defeat the Rocker in [Southwest Prontera Field] to put him at ease.#
+Defeat Rocker#
+
+21251#Legendary Knight, Ambernite!#SG_FEEL#QUE_NOIMAGE#
+Outside the west gate of Prontera, a girl named Ann asks for help. She says a terrifying knight known as Ambernite, described by someone named Hohenhlohe, may be advancing toward Prontera from the [Western Field]. Defeat Ambernite and reassure her.#
+Defeat Ambernite#
+
+21252#Playground Stabilization Operation - Hornet - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from Paul outside the west gate of Prontera at [Paul].#
+Reset at 04:00 UTC+0#
+
+21253#Playground Stabilization Operation - Rocker - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from Paul outside the west gate of Prontera at [Paul].#
+Reset at 04:00 UTC+0#
+
+21254#Legendary Knight, Ambernite! - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from Ann outside the west gate of Prontera at [Ann].#
+Reset at 04:00 UTC+0#
+
+21255#Regular Elimanate Monster Corps#SG_FEEL#QUE_NOIMAGE#
+The Prontera Chivalry conducts regular subjugation missions to prevent Orcs and Goblin from expanding their territory into areas near Prontera.#
+Talk to Chivalry Staff.#
+
+21256#Orcs, Total Extermination!#SG_FEEL#QUE_NOIMAGE#
+You joined the Orc subjugation. The [Subjugation Master] shouted boldly, "Let’s wipe out the entire Orc Warrior, Orc Lady, and Orc Baby family!" Rise to the challenge and eliminate them all!#
+Defeat Orc Warrior, Orc Lady, and Orc Baby.#
+
+21257#Orcs, Total Extermination! - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Subjugation Master] in Orc Village.#
+Reset at 04:00 UTC+0#
+
+21258#Endless Orcs#SG_FEEL#QUE_NOIMAGE#
+In the underground tunnels beneath Orc Village, Orcs have risen as the undead Orc Zombie and Orc Skeleton. Wipe out these corrupted Orcs as well. Report back to the [Subjugation Master].#
+Defeat Orc Zombie and Orc Skeleton.#
+
+21259#Endless Orcs - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Subjugation Master] in Orc Village.#
+Reset at 04:00 UTC+0#
+
+21260#Greedy One#SG_FEEL#QUE_NOIMAGE#
+On the second floor of the underground tunnels beneath Orc Village, there lurks a mutated Orc known as "Zenorc", twisted by greed after never seeing sunlight. Defeat this greedy creature and report back to the [Subjugation Master].#
+Defeat Zenorc#
+
+21261#Greedy One - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Subjugation Master] in Orc Village.#
+Reset at 04:00 UTC+0#
+
+21262#Clearing the Savage Goblin#SG_FEEL#QUE_NOIMAGE#
+To the south of Orc Village, Goblin have formed small settlements. The [Subjugation Submaster] says they must be stopped from expanding their territory, just like the Orcs, and asks for your cooperation in subjugating the Goblin.#
+Defeat Axe Goblin and Flail Goblin#
+
+21263#Clearing the Savage Goblin - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Subjugation Submaster] at the Goblin settlement south of Orc Village.#
+Reset at 04:00 UTC+0#
+
+21264#Clearing the Nimble Goblin#SG_FEEL#QUE_NOIMAGE#
+To the south of Orc Village, Goblin have formed small settlements. The [Subjugation Submaster] says they must be stopped from expanding their territory, just like the Orcs, and asks for your cooperation in subjugating the Goblin.#
+Defeat Hammer Goblin and Dagger Goblin#
+
+21265#Clearing the Nimble Goblin - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Subjugation Submaster] at the Goblin settlement south of Orc Village.#
+Reset at 04:00 UTC+0#
+
+21266#Supplies Have Arrived! - 1#SG_FEEL#QUE_NOIMAGE#
+Deliver the Knight Supply Box received from the Prontera Chivalry Staff to the [Subjugation Master] in Orc Village.#
+Talk to Subjugation Master#
+
+21267#Supplies Have Arrived! - 2#SG_FEEL#QUE_NOIMAGE#
+After setting aside the supplies needed for Orc Village, the Subjugation Master asks you to deliver the remaining supplies to the [Subjugation Submaster], who has gone south to the Goblin settlement to carry out subjugation.#
+Deliver the Knight Supply Box to the Submaster#
+
+21268#Supplies Have Arrived! - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Office Staff] in front of the Prontera Chivalry.#
+Reset at 04:00 UTC+0#
+
+21269#Troublesome Ones#SG_FEEL#QUE_NOIMAGE#
+Some Goblin have expanded their territory as far as the [East Field of the Goblin Settlement]. The [Subjugation Submaster] insists that further expansion must be stopped and orders the subjugation of the Goblin.#
+Defeat Morning Star Goblin and Goblin Archer#
+
+21270#Troublesome Ones - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the [Subjugation Submaster] in the [East Field of the Goblin Settlement] south of Orc Village.#
+Reset at 04:00 UTC+0#
+
+21271#Whereabouts of the Acolyte#SG_FEEL#QUE_NOIMAGE#
+Lars of the Prontera Cathedral is worried, as he has lost contact with the priest [Claude], who set out on a purification mission to the Monastery of Glast Heim Castle.#
+N/A#
+
+21272#Purifying the Monastery#SG_FEEL#QUE_NOIMAGE#
+[Claude] asks you to deal with the undead Wraith and Evil Druid inside Inside St. Capitolina Abbey. If you encounter priests conducting purification inside, they may offer brief assistance.#
+Defeat Wraith and Evil Druid#
+
+21273#Purifying the Monastery - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Claude] in front of the Glast Heim Monastery.#
+Reset at 04:00 UTC+0#
+
+21274#Stabilizing the Catacombs#SG_FEEL#QUE_NOIMAGE#
+The former priests interred in the Catacombs of the Monastery have risen as undead. Defeat the Dark Priest to aid in the purification of the Monastery.#
+Defeat Dark Priest#
+
+21275#Stabilizing the Catacombs - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Claude] in front of the Glast Heim Monastery.#
+Reset at 04:00 UTC+0#
+
+21286#Clock Tower Floor 1 Cleanup#SG_FEEL#QUE_NOIMAGE#
+A request from the Clock Tower Manager of Al De Baran, [Serdin]. He asks for help cleaning the tower by defeating the possessed books Rideword and dust monsters Punk on [Clock Tower 1F].#
+Defeat Rideword and Punk#
+
+21287#Clock Tower Floor 1 Cleanup - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the Clock Tower Manager of Al De Baran, [Serdin].#
+Reset at 04:00 UTC+0#
+
+21288#Living Clocks - 1#SG_FEEL#QUE_NOIMAGE#
+Small clocks that move on their own roam the Clock Tower. The Clock Tower Manager, [Serdin], says those that forget their purpose deserve no mercy and asks you to destroy them. Clock mainly appear on [Clock Tower 2F].#
+Defeat Clock#
+
+21289#Living Clocks 1 - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the Clock Tower Manager of Al De Baran, [Serdin].#
+Reset at 04:00 UTC+0#
+
+21290#Living Clocks - 2#SG_FEEL#QUE_NOIMAGE#
+There is another type of living clock besides Clock. More troublesome than the rest, Alarm constantly rings at all hours. You are asked to defeat them. Alarm mainly appear on [Clock Tower 3F].#
+Defeat Alarm#
+
+21291#Living Clocks 2 - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the Clock Tower Manager of Al De Baran, [Serdin].#
+Reset at 04:00 UTC+0#
+
+21292#Laughter from Below#SG_FEEL#QUE_NOIMAGE#
+There is a dungeon beneath Al De Baran connected to [Clock Tower Basement]. A witch’s laughter echoing from deep underground troubles [Serdin]. He suspects the witch is the cause of the Clock Tower’s plight and asks you to defeat her.#
+Defeat Bathory#
+
+21293#Laughter from Below - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from the Clock Tower Manager of Al De Baran, [Serdin].#
+Reset at 04:00 UTC+0#
+
+21326#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21327#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21328#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21329#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21330#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21331#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21332#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21333#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21334#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21335#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21336#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21337#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21338#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21339#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21340#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21341#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21342#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21343#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21344#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21345#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21346#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21347#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21348#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21349#Bonus Experience!#SG_FEEL#QUE_NOIMAGE#
+You have formed new connections with the townsfolk!#
+N/A#
+
+21401#Coceracera#SG_FEEL#QUE_NOIMAGE#
+Gather the ingredients needed to research a new sauce and return to [Barbe Q]. From [East Cave Mao], defeat 10 Thara Frog and collect 5 Spawn.#
+Gathering Ingredients for Barbe Q#
+
+21402#Coceracera#SG_FEEL#QUE_NOIMAGE#
+Ask [Seravi] on the southern coast of Comodo about Coceracera.#
+Talk to Seravi#
+
+21403#Coceracera#SG_FEEL#QUE_NOIMAGE#
+Defeating around 10 Megalodon should help neutralize the toxins of Coceracera. Defeat them at [East Cave Mao] and return to [Seravi].#
+Defeat Megalodon#
+
+21404#Coceracera#SG_FEEL#QUE_NOIMAGE#
+I obtained a high-quality Coceracera. I was told it has already been sent to [Barbe Q], so let's return to [Barbe Q].#
+Talk to Barbe Q#
+
+21405#Coceracera#SG_FEEL#QUE_NOIMAGE#
+Barbe Q says he never received Coceracera. Go to [Barbe Q’s House] to the east.#
+To Barbe Q’s House#
+
+21406#Coceracera#SG_FEEL#QUE_NOIMAGE#
+Barbe Q’s daughter, Barne Q, was tricked by a friend into applying Coceracera to her face and looks unwell. Ask [Seravi], who knows the most about Coceracera, for a solution.#
+Talk to Seravi#
+
+21407#Coceracera#SG_FEEL#QUE_NOIMAGE#
+A massage using Hydra Tentacles should help her recover. Defeat 10 Hydra at [East Cave Mao] and bring 5 Tentacles to [Barne Q].#
+Give the Tentacles to Barne#
+
+21408#Coceracera#SG_FEEL#QUE_NOIMAGE#
+[Barbe Q] tells you to bring 10 Sticky Webfoot from Thara Frog to the campsite, then runs off.#
+Bring the Webfeet to Barbe Q#
+
+21410#Barbe Q’s Culinary Hell - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Barbe Q].#
+Reset at 04:00 UTC+0#
+
+21411#Barbe Q’s Culinary Hell#SG_FEEL#QUE_NOIMAGE#
+As Barbe Q experiments with a new dish, defeat 10 Thara Frog at [East Cave Mao] and collect 10 Sticky Webfoot for [Barbe Q].#
+Bring the Webfeet to Barbe Q#
+
+21412#Honey-Smooth Skin Barne Q - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Barne Q].#
+Reset at 04:00 UTC+0#
+
+21413#Honey-Smooth Skin Barne Q#SG_FEEL#QUE_NOIMAGE#
+Bring 5 Tentacles obtained by defeating 10 Hydra at [East Cave Mao] to [Barne Q], who is suffering from the aftereffects of applying Coceracera.#
+Give the Tentacles to Barne Q#
+
+21414#Kesera Sera Coceracera - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Seravi].#
+Reset at 04:00 UTC+0#
+
+21415#Kesera Sera Coceracera#SG_FEEL#QUE_NOIMAGE#
+To help cultivate Coceracera, defeat 10 Megalodon at [East Cave Mao] and return to [Seravi].#
+Defeat 10 Megalodon#
+
+21416#Cute Little Critters#SG_FEEL#QUE_NOIMAGE#
+Accept the request from [Security Guard Member] in Comodo. Defeat 10 Furseal and 10 Seeotter attacking people at [Kokomo Beach].#
+N/A#
+
+21417#Cute Little Critters - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Security Guard Member].#
+Reset at 04:00 UTC+0#
+
+21418#Tough Little Critters#SG_FEEL#QUE_NOIMAGE#
+At the request of [Security Guard Member] in Comodo, clear the path to Umbala by defeating 10 Stalactic Golem, 5 Tri Joint, and 5 Megalith at [Northern Cave Luanda].#
+N/A#
+
+21419#Tough Little Critters - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Security Guard Member].#
+Reset at 04:00 UTC+0#
+
+21420#Creepy Critters#SG_FEEL#QUE_NOIMAGE#
+Assist the [Explorer] studying the ecology of [Papuchicha Forest] and [Zenhai Marsh] by defeating 15 Grove and 10 Alligator.#
+N/A#
+
+21421#Creepy Critters - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Explorer].#
+Reset at 04:00 UTC+0#
+
+21442#Cute Little Critters#SG_FEEL#QUE_NOIMAGE#
+Visit the Client Directly to Receive an Additional Reward (Once Per Day).#
+N/A#
+
+21443#Tough Little Critters#SG_FEEL#QUE_NOIMAGE#
+Visit the Client Directly to Receive an Additional Reward (Once Per Day).#
+N/A#
+
+21444#Creepy Critters#SG_FEEL#QUE_NOIMAGE#
+Visit the Client Directly to Receive an Additional Reward (Once Per Day).#
+N/A#
+
+21681#To Glast Heim#SG_FEEL#QUE_NOIMAGE#
+Accept Father Darquez’s request and head toward the main castle of Glast Heim.#
+To Glast Heim#
+
+21682#To Glast Heim#SG_FEEL#QUE_NOIMAGE#
+Accept Charb’s request and head toward the knight hall of Glast Heim.#
+To Glast Heim#
+
+21683#The Pitiful Jester#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Castle], defeat 30 pitiful jesters, Carat, to put their souls to rest, then return to [Darquez].#
+Defeat 30 Carat#
+
+21684#The Pitiful Jester - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Darquez] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21685#The Pitiful Jester Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Castle], defeat 30 pitiful jesters, Carat, to put their souls to rest, then return to [Darquez].#
+Defeat 30 Carat#
+
+21686#A Single Small Insect#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Underground Cave], defeat 30 Arclouse, sending even these tiny creatures to the gods who watch over all life, then return to [Darquez].#
+Defeat 30 Arclouse#
+
+21687#A Single Small Insect - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Darquez] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21688#A Single Small Insect Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Underground Cave], defeat 30 Arclouse, sending even these tiny creatures to the gods who watch over all life, then return to [Darquez].#
+Defeat 30 Arclouse#
+
+21689#If Alive, to Heaven#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Culvert], defeat 30 Anolian» to cleanse them thoroughly, then return to [Darquez].#
+Defeat 30 Anolian#
+
+21690#If Alive, to Heaven - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Darquez] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21691#If Alive, to Heaven Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Culvert], defeat 30 Anolian to cleanse them thoroughly, then return to [Darquez].#
+Defeat 30 Anolian#
+
+21692#Do Not Doubt#SG_FEEL#QUE_NOIMAGE#
+At [:Glast Heim Culvert], do not doubt whether Sting still have souls—simply crush 30 of them and return to [Darquez].#
+Defeat 30 Sting#
+
+21693#Do Not Doubt - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Darquez] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21694#Do Not Doubt Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Culvert], do not doubt whether Sting still have souls—simply crush 30 of them and return to [Darquez].#
+Defeat 30 Sting#
+
+21695#Delicious, No—Pitiful Souls#SG_FEEL#QUE_NOIMAGE#
+At [:Glast Heim Underground Cave], thoroughly purge 30 «T:Majoruros» and return to [Darquez].#
+Defeat 30 Majoruros#
+
+21696#Delicious, No—Pitiful Souls - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Darquez] in «T:Glast Heim».#
+Reset at 04:00 UTC+0#
+
+21697#Delicious, No—Pitiful Souls Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Underground Cave], thoroughly purge 30 «T:Majoruros» and return to [Darquez].#
+Defeat 30 Majoruros#
+
+21698#Nothing but Hollow Armor#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Chivalry], hunt 30 Raydric and assist [Charb].#
+Defeat 30 Raydric#
+
+21699#Nothing but Hollow Armor - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Charb] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21700#Nothing but Hollow Armor Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Chivalry], hunt 30 Raydric and assist [Charb].#
+Defeat 30 Raydric#
+
+21701#Perhaps a Righteous Soul#SG_FEEL#QUE_NOIMAGE#
+At [«T:Glast Heim» Chivalry], hunt 30 Khalitzburg and assist [Charb].#
+Defeat 30 Khalitzburg#
+
+21702#Perhaps a Righteous Soul - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Charb] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21703#Perhaps a Righteous Soul Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Chivalry], hunt 30 Khalitzburg and assist [Charb].#
+Defeat 30 Khalitzburg#
+
+21704#The Knight’s Nemesis#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Castle], hunt 30 Wanderer and assist [Charb].#
+Defeat 30 Wanderer#
+
+21705#The Knight’s Nemesis - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Charb] in Glast Heim.#
+Reset at 04:00 UTC+0#
+
+21706#The Knight’s Nemesis Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Castle], hunt 30 Wanderer and assist [Charb].#
+Defeat 30 Wanderer#
+
+21707#A Worthy Opponent#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Chivalry], hunt 10 Knight of Abyss and assist [Charb].#
+Defeat 10 Knight of Abyss#
+
+21708#A Worthy Opponent - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest and can be accepted again after the cooldown expires. Accept the quest from [Charb] in Glast Heim.`#
+Reset at 04:00 UTC+0#
+
+21709#A Worthy Opponent Again#SG_FEEL#QUE_NOIMAGE#
+At [Glast Heim Chivalry], hunt 10 Knight of Abyss and assist [:Charb].#
+Defeat 10 Knight of Abyss#
+
+21934#A Message from Lumin#SG_FEEL#QUE_NOIMAGE#
+Lumin, whom you met in Payon, says Reno has not returned from the well. Ask [Grandpa near the well] if he has seen Reno, and relay Lumin’s circumstances as he departs due to a guild summons.#
+Talk to Grandpa by the Well#
+
+21935#A Time That Calls for Calm#SG_FEEL#QUE_NOIMAGE#
+After enduring hardships in the caves of Payon, Reno seems to be resting in a quiet corner of town. If you wish to speak with him, head to [Reno].#
+Talk to Reno#
+
+22051#Threat of Extinction#SG_FEEL#QUE_NOIMAGE#
+[King Gagor VII] says the frog clan is facing extinction because travelers visiting this area have been taking their eggs as souvenirs. He asks you to recover 100 [Spawn] that have been carelessly left scattered around.#
+N/A#
+
+22052#Vengeance for the Kin#SG_FEEL#QUE_NOIMAGE#
+According to [King Gagor VII], frogs are considered a healthy food source for snakes. He asks you to defeat 50 [Sidewinder] to help ease his kin’s anger.#
+N/A#
+
+22053#Hero of the Frogs#SG_FEEL#QUE_NOIMAGE#
+[King Gagor VII] wants to add your achievements to the Frog Chronicle, but he is worried because he has no suitable evidence. Bring him 100 [Venom Canine], and he promises to make sure your achievements are recorded in the Frog Chronicle.#
+N/A#
+
+22054#Frog Stealth Technique#SG_FEEL#QUE_NOIMAGE#
+It is said that the Frog Chronicle, written by King Gagor III in the past, contains a secret technique for avoiding the eyes of snakes. Bring 50 [Scale Shell] to [King Gagor VII].#
+N/A#
+
+22055#Food Shortage#SG_FEEL#QUE_NOIMAGE#
+[King Gagor VII] is disappointed that he has no children yet and cannot pair me with one of them. Recently, the number of his kin has increased, leaving them short on food. Bring him 50 [Argiope].#
+N/A#
+
+22056#Crafting Binoculars#SG_FEEL#QUE_NOIMAGE#
+[Barriojuna] in Payon says he can craft his own [Binoculars ] if you bring 1 [Geek Glasses], 100 [Steel], and a 50,000 Zeny crafting fee.#
+N/A#
+
+22057#Crafting Deer Horn#SG_FEEL#QUE_NOIMAGE#
+If you bring 3 [Evil Horn] to the animal horn collector [Cherokee], he will give you his prized [Antlers].#
+N/A#
+
+22058#Children of Izlude#SG_FEEL#QUE_NOIMAGE#
+Children of Izlude#
+N/A#
+
+22059#Crafting Doctor Band#SG_FEEL#QUE_NOIMAGE#
+A child named [Dana] in Izlude will trade a [Doctor Band] if you bring 1 [Red Bandana], 50 [Iron], and 1 [Cracked Diamond].#
+N/A#
+
+22060#Crafting Bulb Band#SG_FEEL#QUE_NOIMAGE#
+A child named [Olli] in Izlude will craft a [Bulb Band] if you bring 1 [Hair Band] and 20 [Glass Bead].#
+N/A#
+
+22061#Crafting Cross Hat#SG_FEEL#QUE_NOIMAGE#
+A child named [Redon] in Izlude will craft a [Cross Hat] if you bring 1 [Hair Band] and 1 [Rosary].#
+N/A#
+
+22062#Crafting Striped Headband#SG_FEEL#QUE_NOIMAGE#
+A child named [Guso] in Izlude will craft a [Striped Hairband] if you bring 1 [Hair Band] and 1 [CobaltCobaltblue Dyestuffsstuffs].#
+N/A#
+
+22063#Crafting Blue Headband#SG_FEEL#QUE_NOIMAGE#
+A child named [Rita] in Izlude will trade a [Blue Hairband] if you bring 1 [Bandana] and 1 [CobaltCobaltblue Dyestuffsstuffs].#
+N/A#
+
+22064#Man with Fox Mask#SG_FEEL#QUE_NOIMAGE#
+[Man with Fox Mask] says he needs 999 [Nine Tails]. If you bring them to him, he will give you his [Kitsune Mask].#
+N/A#
+
+22101#Eric’s Precious Headphones#SG_FEEL#QUE_NOIMAGE#
+To strengthen your friendship with [Eric], you will need materials to make a pair of headphones. 40 Steel, 1 Alcohol, and 1 Coal should be enough.#
+N/A#
+
+22102#«T:Ear Muffs» for a World Issolation#SG_FEEL#QUE_NOIMAGE#
+The unnamed [Swordman] can craft noise-blocking [Ear Muffs]. He requires 1 Cursed Ruby, 200 Soft Fur, 1 Headphones, and a fee of 5,000 zeny.#
+N/A#
+
+22103#A Stop Sign You Can Wear on Your Head#SG_FEEL#QUE_NOIMAGE#
+[Jingleheimer] asks you to bring 50 Trunks to use instead of charcoal, along with 1 Black Dyestuffs. In return, he offers an [Stop Post].#
+N/A#
+
+22104#What Would You Even Use a Stop Sign For?#SG_FEEL#QUE_NOIMAGE#
+[Jingleheimer] asks you to bring 50 Trunks to use instead of charcoal, along with 1 Black Dyestuffs. In return, he offers an [Stop Post].#
+N/A#
+
+22105#A Feathered Hat Full of Sentiment#SG_FEEL#QUE_NOIMAGE#
+[Norbert] says he will part with his [Feather Bonnet] if you bring him 1 Romantic Gent and 300 Feather of Birds.#
+N/A#
+
+22106#Because… It’s a Sakkat!#SG_FEEL#QUE_NOIMAGE#
+The slightly odd [Merchant] in Morroc says he can make a [Sakkat] if you bring 120 Trunk and pay a crafting fee of 10,000 zeny.#
+N/A#
+
+22107#Sing While Wearing an Opera Mask#SG_FEEL#QUE_NOIMAGE#
+The [Stranger] you met in Prontera asks for 20 Steel, 1 Singing Plant, and a fee of 5,000 zeny in exchange for an [Opera Masque].#
+N/A#
+
+22108#Who Needs a Graduation Cap Anyway?#SG_FEEL#QUE_NOIMAGE#
+[Krolla] says that if you want the edges of a [Ph.D Hat] to be safe, you should bring 10 [Hinalle], 10 [Aloe], and 10 [Ment].#
+N/A#
+
+22109#Crafting Clock Tower Manager Headphones#SG_FEEL#QUE_NOIMAGE#
+The [Hat Maker] in Al De Baran says that if you need [Clock Tower Manager Headphones], you should gather the materials. Bring 1 [Jokers Wild], 100 [Cute Broom], 100 [Fancy Coral Reef], 100 [Orc General Token], 100 [Shining Round Shell], and 10 [Mithril].#
+Supplying Crafting Materials#
+
+22110#Crafting Pocket Watch Headgear#SG_FEEL#QUE_NOIMAGE#
+The [Hat Maker] in Al De Baran says that if you need [Pocket Watch Ornament], you should gather the materials. Bring 1 [Jokers Wild], 100 [Cute Broom], 100 [Fancy Coral Reef], 100 [Orc General Token], 100 [Shining Round Shell], and 10 [Mithril].#
+Supplying Crafting Materials#
+
+22151#Crafting Mine Hat#SG_FEEL#QUE_NOIMAGE#
+Please help me find some items lost in the mine. Look around the Skel Worker area for 1 Safety Helmet and 1 Lantern! I’m counting on you! - [Mini Pot]#
+Safety Helmet 1, Lantern 1#
+
+22152#Crafting Mine Hat#SG_FEEL#QUE_NOIMAGE#
+I want to make it just like a [Mine Hat]. I’ll need 25 Steel and 1 Crystal Mirror sold in Morroc. - [Mini Pot]#
+25 Steel, 1 Crystal Mirror#
+
+22153#Crafting Pretend Murdered#SG_FEEL#QUE_NOIMAGE#
+First, let’s look for an [Long-time Resident] who might know where Forest’s house is.#
+Finding an Elder#
+
+22154#Crafting Pretend Murdered#SG_FEEL#QUE_NOIMAGE#
+The adults seem reluctant to tell us about someone else’s home. Why not ask the [children] instead?#
+Finding a Kid#
+
+22155#Crafting Pretend Murdered#SG_FEEL#QUE_NOIMAGE#
+Keep going along the road~ You’ll see a place where you gulp down some water~ Go a bit further and you’ll find a spot where a big hammer comes down. BamBam lives in the [house next door].#
+BamBam’s House#
+
+22156#Crafting Pretend Murdered#SG_FEEL#QUE_NOIMAGE#
+You are quite persistent. Bring me just 4 [Skirt of Virgin], and I will give you the answer. - [Forest]#
+Skirt of Virgin x4#
+
+22157#Crafting Pretend Murdered#SG_FEEL#QUE_NOIMAGE#
+Let’s be on our way now, Adventurer. Forest needs his rest as well. Meet me again at the [place where we first met]!#
+To Peach#
+
+22158#Crafting Decorative Mushroom#SG_FEEL#QUE_NOIMAGE#
+Is this puppy telling me to follow it? Where is it going? Over there… [that way]?#
+Follow the Puppy#
+
+22159#Crafting Decorative Mushroom#SG_FEEL#QUE_NOIMAGE#
+We’re completely out of materials for the [Decorative Mushroom]. Could you gather them as well? I can make one if you bring me 50 Mushroom Spore. - [Hat Artisan]#
+Mushroom Spore 50#
+
+22160#Crafting Raccoon Hat#SG_FEEL#QUE_NOIMAGE#
+The [Guard] who handled the case is near the harbor. Go and ask about the situation.#
+To Guard#
+
+22161#Crafting Raccoon Hat#SG_FEEL#QUE_NOIMAGE#
+I asked Guard about the incident, but it didn’t lead to anything useful. Let’s head back to [Distracted Merchant].#
+To Distracted Merchant#
+
+22162#Crafting Raccoon Hat#SG_FEEL#QUE_NOIMAGE#
+Please bring me 50 Raccoon Leaf and 1 Kitty Band. As a token of my gratitude, I’ll give you a [Raccoon Hat]. We don’t have much time before departure! - [Distracted Merchant]#
+Replacing the Lost Items#
+
+22163#Crafting Welding Mask#SG_FEEL#QUE_NOIMAGE#
+To make a [Welding Mask], I’ll need 25 Steel. Can you bring them to me? - [Golden Hand]#
+25 Steel#
+
+22164#Crafting Welding Mask#SG_FEEL#QUE_NOIMAGE#
+To craft a sturdier [Welding Mask], I’ll need another 25 Steel. Don’t forget the 2,000 Zeny for the fuel cost. - [Golden Hand]#
+25 Steel, 2,000 Zeny#
+
+22165#Crafting Giant Band Aid#SG_FEEL#QUE_NOIMAGE#
+Could you go check on [Ram] for me? I’m worried… what if something happened?#
+To Ram#
+
+22166#Crafting Giant Band Aid#SG_FEEL#QUE_NOIMAGE#
+I’m fine. But please don’t tell my sister [there’s nothing wrong] just like that, okay?#
+To Mihail#
+
+22167#Crafting Giant Band Aid#SG_FEEL#QUE_NOIMAGE#
+You want me to apply something like a [Giant Band Aid]? Then I’ll need 50 Rotten Bandage and 1 Alcohol. [Michael]#
+50 Rotten Bandage, 1 Alcohol#
+
+22168#Crafting Bandage#SG_FEEL#QUE_NOIMAGE#
+I’ll get ready and head over, so could you go to [Ram] first?#
+To Ram#
+
+22169#Crafting Giant Band Aid#SG_FEEL#QUE_NOIMAGE#
+Please explain things well to my sister [for me], okay?#
+To Michael#
+
+22170#Crafting Fashionable Glasses and Heart Hairpin#SG_FEEL#QUE_NOIMAGE#
+Do you see the man with Sunglasses resting on his head in front of the harbor? Please go ask him. [That man]#
+The Man Wearing Sunglasses#
+
+22171#Crafting Fashionable Glasses and Heart Hairpin#SG_FEEL#QUE_NOIMAGE#
+Do you see the woman near the barbecue area? Please talk to her as well and hear her story. [That woman]#
+The Dancing Woman#
+
+22172#Crafting Fashionable Glasses and Heart Hairpin#SG_FEEL#QUE_NOIMAGE#
+I’ve heard both of their stories. Let’s return to [Pero] and report back.#
+To Pero#
+
+22173#Crafting Fashionable Glasses and Heart Hairpin#SG_FEEL#QUE_NOIMAGE#
+Interested in a [Fashionable Glasses]? Bring me 1 Jack be Dandy and 1 Scarlet Dyestuffs, and I’ll make it right away. - [Pero]#
+1 Jack be Dandy, 1 Scarlet Dyestuffs#
+
+22174#Crafting Fashionable Glasses and Heart Hairpin#SG_FEEL#QUE_NOIMAGE#
+Interested in a [Heart Hairpin]? Bring me 1 Flame Heart and 1 Hairband, and I’ll make it right away. - [Pero]#
+1 Flame Heart, 1 Hairband#
+
+22175#Crafting Hair Brush#SG_FEEL#QUE_NOIMAGE#
+I need to make a [Hair Brush]. With 1 Mixture, 1 Scarlet Dyestuffs, 50 Solid Shell, and 1 Axe, it should be possible. - [Nana]#
+Materials for Hair Brush#
+
+22176#Crafting Tulip Hairpin#SG_FEEL#QUE_NOIMAGE#
+I was planning to make a [Tulip Hairpin]. With just 1 Smile Mask and 1 Scarlet Dyestuffs, it can be done! - [Cedric]#
+1 Mr. Smile, 1 Scarlet Dyestuffs#
+
+22177#Crafting Rainbow Eggshell#SG_FEEL#QUE_NOIMAGE#
+With 1 Decorative Eggshell, 1 Cobaltblue Dyestuffs, 1 Scarlet Dyestuffs, and 1 Lemon Dyestuffs, I can make a [Rainbow Eggshell]. - [Yeonghwa]#
+Art Supplies#
+
+22178#Crafting Chef’s Hat and Cake Hat#SG_FEEL#QUE_NOIMAGE#
+Please ask [Sam], who lives near the railroad, whether he will attend the party.#
+To Sam#
+
+22179#Crafting Chef’s Hat and Cake Hat#SG_FEEL#QUE_NOIMAGE#
+Please ask [Albert], who lives near the tree, whether he will attend the party.#
+To Albert#
+
+22180#Crafting Chef’s Hat and Cake Hat#SG_FEEL#QUE_NOIMAGE#
+Now that you’ve asked Sam and Albert, report back to [Nari].#
+To Nari#
+
+22181#Crafting Chef’s Hat and Cake Hat#SG_FEEL#QUE_NOIMAGE#
+Bring 20 Cake Slice, 1 White Dye, and 30 Soft Fur, and I’ll exchange them for a [Chef’s Hat]. - [Nari]#
+Materials for Chef’s Hat#
+
+22182#Crafting Chef’s Hat and Cake Hat#SG_FEEL#QUE_NOIMAGE#
+Bring 20 Piece of Cake, 5 Candy Cane, 15 well-baked Well-Baked Cookie, 10 Steel, and 10 Candy, and I’ll exchange them for a [Cake Hat]. - [Nari]#
+Materials for Cake Hat#
+
+22183#Crafting Candle#SG_FEEL#QUE_NOIMAGE#
+With just 1 Bomb Wick and 1 Matchstick, you can make a [Candle]. - [Movie]#
+1 Bomb Wick, 1 Matchstick#
+
+22201#So You Can Attend the Ball#SG_FEEL#QUE_NOIMAGE#
+Bring 1 Flower Petal, 10 Steel, and 20,000 Zeny so [Cinder] can make a [Flower Hairpin].#
+Crafting Flower Hairpin#
+
+22202#You, Wear the Hot-blooded Headband#SG_FEEL#QUE_NOIMAGE#
+Bring 1 Picky Card, 1 Bandana, and 1 White Dyestuffs to [Hot-Blooded Evangelist] to make a [Hot-blooded Headband].#
+Crafting Hot-blooded Headband#
+
+22203#The Secret of the Transforming Raccoon#SG_FEEL#QUE_NOIMAGE#
+If you give 10 Raccoon Leaf to [Ranuka], they will craft a [Smokie Leaf] for you.#
+Crafting Smokie Leaf#
+
+22204#I Want to Eat Fish#SG_FEEL#QUE_NOIMAGE#
+If you give 1 Rotten Fish, 30 Stinky Scale, 5 Sliced Fish, and 1 Fish Tail to [Tanyuu], they will craft a [Blue Fish].#
+Crafting Blue Fish#
+
+22206#A Fine Straw Hat#SG_FEEL#QUE_NOIMAGE#
+Bring 100 Grain and 30 Tough Vine to [Numero]. In return, you will receive 1 [Straw Hat].#
+Crafting Straw Hat#
+
+22207#A Fine Sombrero#SG_FEEL#QUE_NOIMAGE#
+Give 1 Straw Hat and 50 Cactus Needle to [Numero] to receive 1 [Sombrero].#
+Crafting Sombrero#
+
+22208#Grandmother’s Beanie#SG_FEEL#QUE_NOIMAGE#
+Bring 1 Cap, 50 Fluff, 50 Feather of Birds, and 10 Soft Fur so that [Teamin] can craft a [Beanie].#
+Crafting Beanie#
+
+22209#Memo from Cinder#SG_FEEL#QUE_NOIMAGE#
+The materials for [Flower Hairpin] are 1 Flower Petal, 10 Steel, and 20,000 Zeny. Bring them to [Cinder], and they will craft the hairpin and return 1 leftover Plant Stem.#
+Crafting Flower Hairpin#
+
+22210#Memo from Hot-Blooded Evangelist#SG_FEEL#QUE_NOIMAGE#
+Bring 1 Picky Card, 1 Bandana, and 1 White Dyestuffs to [Hot-Blooded Evangelist]! I will make a [Hot-blooded Headband] for you!#
+Crafting Hot-blooded Headband#
+
+22211#Memo from Ranuka#SG_FEEL#QUE_NOIMAGE#
+Give 10 Raccoon Leaf to [Ranuka], and I will make a [Smokie Leaf] for you!#
+Crafting Smokie Leaf#
+
+22212#Memo from Roryuu#SG_FEEL#QUE_NOIMAGE#
+Give 1 Rotten Fish, 30 Stinky Scale, 5 Sliced Fish, and 1 Fish Tail to [Tanyuu] and take your [Blue Fish].#
+Crafting Blue Fish#
+
+22214#Numero’s Straw Hat Memo#SG_FEEL#QUE_NOIMAGE#
+This is [Numero]. 100 Grain and 30 Tough Vine. The reward is 1 fine [Straw Hat]. Hehehe...#
+Crafting Straw Hat#
+
+22215#Numero’s Sombrero Memo#SG_FEEL#QUE_NOIMAGE#
+This is [Numero]. 1 Straw Hat and 50 Cactus Needle. I will craft a fine [Sombrero] for you.#
+Crafting Sombrero#
+
+22216#Beanie Recipe#SG_FEEL#QUE_NOIMAGE#
+Recipe for [Teamin]’s [Beanie]: 1 Cap, 50 Fluff, 50 Feather of Birds, 10 Feather.#
+Crafting Beanie#
+
+22301#Mjolnir: Sound of the Wind#SG_FEEL#QUE_NOIMAGE#
+Can you defeat 10 Creamy and 10 Stainer? You can’t, right? Even adults couldn’t pull that off!#
+10 Creamy, 10 Stainer#
+
+22302#Mjolnir: A Collector’s Hobby#SG_FEEL#QUE_NOIMAGE#
+Could you please gather 10 Hard Horn?#
+10 Hard Horn#
+
+22303#Mjolnir: Obstructing Business#SG_FEEL#QUE_NOIMAGE#
+Sidewinder. Please... Just eliminate about 5 of them for now.#
+5 Sidewinder#
+
+22304#Mjolnir: Is This Medicine Too?#SG_FEEL#QUE_NOIMAGE#
+10 Man-Eater Blossom and 5 Boar Mane. These are all precious medicinal ingredients, so handle them with care.#
+10 Man-Eater Blossom, 5 Boar Mane#
+
+22305#Mjolnir: Fragrant Ughhh..#SG_FEEL#QUE_NOIMAGE#
+Stir the [Dung Heap] thoroughly after placing 2 Hard Shell Back and 2 Man-Eater Blossom inside. If no Savage appears, keep adding the items and stirring until one shows up.#
+Dung Heap 01#
+
+22306#Mjolnir: Fragrant Ughhh..#SG_FEEL#QUE_NOIMAGE#
+Stir the [Dung Heap] thoroughly after placing 2 Hard Shell Back and 2 Man-Eater Blossom inside. If no Savage appears, keep adding the items and stirring until one shows up.#
+Dung Heap 02#
+
+22307#Mjolnir: Fragrant Ughhh..#SG_FEEL#QUE_NOIMAGE#
+Stir the [Dung Heap] thoroughly after placing 2 Hard Shell Back and 2 Man-Eater Blossom inside. If no Savage appears, keep adding the items and stirring until one shows up.#
+Dung Heap 03#
+
+22308#Mjolnir: Fragrant Ughhh..#SG_FEEL#QUE_NOIMAGE#
+Stir the [Dung Heap] thoroughly after placing 2 Hard Shell Back and 2 Man-Eater Blossom inside. If no Savage appears, keep adding the items and stirring until one shows up.#
+Dung Heap 04#
+
+22309#Mjolnir: Fragrant Ughhh..#SG_FEEL#QUE_NOIMAGE#
+All Dung Heap locations have been checked. Return to [Leon].#
+To Leon#
+
+22310#Mjolnir: Broken Trap#SG_FEEL#QUE_NOIMAGE#
+Inspect the [Western Trap].#
+Western Trap#
+
+22311#Mjolnir: Broken Trap#SG_FEEL#QUE_NOIMAGE#
+Inspect the [Southeastern Trap].#
+Southeastern Trap#
+
+22312#Mjolnir: Broken Trap#SG_FEEL#QUE_NOIMAGE#
+Inspect the [Northeastern Trap].#
+Northeastern Trap#
+
+22313#Mjolnir: Broken Trap#SG_FEEL#QUE_NOIMAGE#
+Defeat the Smokie that keep destroying the installed traps. Defeating 20 of them should be enough. - [Gallet]#
+Smokie 20#
+
+22314#Mjolnir: Just to Have More Fun#SG_FEEL#QUE_NOIMAGE#
+The Animal Skin dropped by [Savage Babe] is said to be soft and easy to work with. Please bring me 20 Animal Skin! - [Namsu]#
+Animal Skin 20#
+
+22315#Mjolnir: With All Those Legs!#SG_FEEL#QUE_NOIMAGE#
+Please defeat the Argos that keep ruining my precious flowers. Defeating 30 of them should be enough. - [Hilde]#
+Argos 30#
+
+22316#Mjolnir: A Tough Sparring Match#SG_FEEL#QUE_NOIMAGE#
+Try sparring with at least 20 Mantis. Then come back and tell me what you have learned. - [Beetle]#
+Mantis 20#
+
+22317#Mjolnir: Way Too Many, Even for Me#SG_FEEL#QUE_NOIMAGE#
+Please defeat those many-legged, multi-headed Argiope! Only then can we graduate! About 30 should do! - [Galatei]#
+Argiope 30#
+
+22318#Mjolnir: Obsessed with Wings#SG_FEEL#QUE_NOIMAGE#
+Please bring me 20 Moth Dust dropped by Dustiness. You can do it, our trusty helper! - [Selby]#
+Moth Dust 20#
+
+22360#Argiope Cleanup - Pending#SG_FEEL#QUE_NOIMAGE#
+That will be enough for today. Please come back after dawn has passed. - [Galatei]#
+Waiting Period#
+
+22361#Mjolnir: Way Too Many, Even for Me#SG_FEEL#QUE_NOIMAGE#
+Please defeat those those many-legged, multi-headed Argiope! Only then can we graduate! About 30 should do! - [Galatei]#
+Argiope 30#
+
+22362#Collect Moth Dust - Pending#SG_FEEL#QUE_NOIMAGE#
+I may be obsessed with wings, but I still sleep before researching. Please come back after dawn. - [Selby]#
+Waiting Period#
+
+22363#Mjolnir: Obsessed with Wings#SG_FEEL#QUE_NOIMAGE#
+So for today, please bring me 20 Moth Dust dropped by Dustiness. - [Selby]#
+Moth Dust 20#
+
+22364#Sparring with Mantis - Pending#SG_FEEL#QUE_NOIMAGE#
+Adventurer, please be sure to come back after dawn. By then, the master will have forgotten everything. - [Pupil]#
+Waiting Period#
+
+22365#Mjolnir: A Tough Sparring Match#SG_FEEL#QUE_NOIMAGE#
+Try sparring with at least 20 Mantis. Then come back and tell me what you have learned. - [Beetle]#
+Mantis 20#
+
+22501#Umbala: Prenetan’s Worry#SG_FEEL#QUE_NOIMAGE#
+Prenetan is worried about his older brother, [Wombokoriotan]. Go and speak with Wombokoriotan.#
+Talk to Wombokoriotan#
+
+22502#Umbala: My Beautiful Brides#SG_FEEL#QUE_NOIMAGE#
+Visit all of Wombokoriotan’s girlfriends: [Wenatan], [Berztan], and [Chabimatan].#
+Talk to the Girlfriends#
+
+22503#Umbala: What Wenatan Wants#SG_FEEL#QUE_NOIMAGE#
+Wenatan asks you to defeat 20 [Wild Rose] and bring [Cyfar] to [Prenetan]’s house. After speaking with Wenatan, Berztan, and Chabimatan, head there.#
+Deliver 5 Cyfar#
+
+22504#Umbala: What Berztan Wants#SG_FEEL#QUE_NOIMAGE#
+Berztan asks you to defeat 20 [Choco] and bring 5 [Banana] to [Prenetan]’s house. After speaking with Wenatan, Berztan, and Chabimatan, head there.#
+Deliver 5 Banana#
+
+22505#Umbala: What Chabimatan Wants#SG_FEEL#QUE_NOIMAGE#
+Chabimatan asks you to defeat 20 [Parasite] in [Kalala Swamp], then bring 5 [Sprout] to [Prenetan]’s house. After speaking with Wenatan, Berztan, and Chabimatan, head there.#
+Deliver 5 Sprout#
+
+22506#Umbala: Face-to-Face#SG_FEEL#QUE_NOIMAGE#
+Go to [Prenetan]’s house and hear what all three girlfriends have to say.#
+Visit Prenetan’s House#
+
+22507#Saint Darmain: A Trustworthy Adventurer#SG_FEEL#QUE_NOIMAGE#
+It seems Suerte has come to see you as someone they can trust.#
+N/A#
+
+22508#Saint Darmain: Illusion Maintenance#SG_FEEL#QUE_NOIMAGE#
+In front of Pharos Lighthouse, Suerte asks you to defeat 20 each of [Pierre], [Andre], and [Deniro].#
+N/A#
+
+22509#Saint Darmain: Illusion Maintenance - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. Once the waiting period ends, you can accept it again. Get the quest from [Suerte] at Pharos Lighthouse.#
+Reset at 04:00 UTC+0#
+
+22510#Saint Darmain: Illusion Maintenance#SG_FEEL#QUE_NOIMAGE#
+In front of Pharos Lighthouse, Suerte asks you to defeat 20 each of [Pierre], [Andre], and [Deniro].#
+Reset at 04:00 UTC+0#
+
+22511#Saint Darmain: A Security Concern#SG_FEEL#QUE_NOIMAGE#
+In front of Pharos Lighthouse, Suerte asks you to defeat 30 [Raggler].#
+N/A#
+
+22512#Saint Darmain: A Security Concern - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. Once the waiting period ends, you can accept it again. Get the quest from [Suerte] at Pharos Lighthouse.#
+Reset at 04:00 UTC+0#
+
+22513#Saint Darmain: A Security Concern#SG_FEEL#QUE_NOIMAGE#
+In front of Pharos Lighthouse, Suerte asks you to defeat 30 [Raggler].#
+N/A#
+
+22514#Saint Darmain: Preparing for the Future#SG_FEEL#QUE_NOIMAGE#
+At Pharos Lighthouse, Min Rey asks you to defeat [Golem] on the west side of Fortress Saint Darmain.#
+N/A#
+
+22515#Saint Darmain: Preparing for the Future - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. Once the waiting period ends, you can accept it again. Get the quest from [Min Rey] at Pharos Lighthouse.#
+Reset at 04:00 UTC+0#
+
+22516#Saint Darmain: Preparing for the Future#SG_FEEL#QUE_NOIMAGE#
+At Pharos Lighthouse, Min Rey asks you to defeat [Golem] on the west side of Fortress Saint Darmain.#
+N/A#
+
+22517#Saint Darmain: The Voice of Art#SG_FEEL#QUE_NOIMAGE#
+At Pharos Lighthouse, Min Rey asks you to clear out the [Metaller].#
+N/A#
+
+22518#Saint Darmain: The Voice of Art - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. Once the waiting period ends, you can accept it again. Get the quest from [Min Rey] at Pharos Lighthouse.#
+Reset at 04:00 UTC+0#
+
+22519#Saint Darmain: The Voice of Art#SG_FEEL#QUE_NOIMAGE#
+At Pharos Lighthouse, Min Rey asks you to clear out the [Metaller].#
+N/A#
+
+22701#Sograt: A Nutritious Snack#SG_FEEL#QUE_NOIMAGE#
+Nutritious Snack#
+Nutritious Snack#
+
+22702#Sograt: A Nutritious Snack#SG_FEEL#QUE_NOIMAGE#
+[Auntie] is in trouble because she can’t find Peco Peco Eggs for her husband. Bring her 30 [Peco Peco Egg].#
+Peco Peco Egg ×30#
+
+22703#Sograt: A Nutritious Snack - Pending#SG_FEEL#QUE_NOIMAGE#
+If you leave [Auntie] alone, her husband may go hungry. For the sake of this family’s peace, will you help again tomorrow?#
+N/A#
+
+22704#Sograt: Excavation Team Intern#SG_FEEL#QUE_NOIMAGE#
+Somehow, you’ve become an intern for the Alibas excavation team. Captain Alibas told you to speak to him when you’re ready to work.#
+N/A#
+
+22705#Sograt: Excavation Team Intern#SG_FEEL#QUE_NOIMAGE#
+To learn the ropes on your first day, help each team member with their tasks. Meet [Mida], [Pimon], [Lonia], and [Frick] and help them with their work.#
+N/A#
+
+22706#Sograt: Excavation Team Intern - Pending#SG_FEEL#QUE_NOIMAGE#
+It seems the leader, [Alibas], doesn’t have anything too important for an intern. If you want to work, you’ll have to come back tomorrow.#
+N/A#
+
+22707#Sograt: Excavation Team Intern#SG_FEEL#QUE_NOIMAGE#
+The leader, [Alibas], told you to help at least 2 of the 4 team members. Which task will you help with: [Mida], [Pimon], [Lonia], or [Frick]?#
+N/A#
+
+22708#Sograt: Excavation Crew Mida#SG_FEEL#QUE_NOIMAGE#
+You helped with the work of Excavation Crew Mida.#
+N/A#
+
+22709#Sograt: Excavation Crew Pimon#SG_FEEL#QUE_NOIMAGE#
+You helped with the work of Excavation Crew Pimon.#
+N/A#
+
+22710#Sograt: Excavation Crew Lonia#SG_FEEL#QUE_NOIMAGE#
+You helped with the work of Excavation Crew Lonia.#
+N/A#
+
+22711#Sograt: Excavation Crew Frick#SG_FEEL#QUE_NOIMAGE#
+You helped with the work of Excavation Crew Frick.#
+N/A#
+
+22712#Sograt: The Oasis Incident#SG_FEEL#QUE_NOIMAGE#
+You found a [man] collapsed on the ground. Fetch some [water] to wake him up.#
+N/A#
+
+22713#Sograt: The Oasis Incident#SG_FEEL#QUE_NOIMAGE#
+You drew water from the oasis. Wake the collapsed [man].#
+N/A#
+
+22714#Sograt: The Oasis Incident#SG_FEEL#QUE_NOIMAGE#
+The man appears to be poisoned. To perform Detoxify, he needs 5 [Scorpion Tail]. Defeat [Scorpion] and bring them back.#
+N/A#
+
+22715#Sograt: The Oasis Incident#SG_FEEL#QUE_NOIMAGE#
+The [man] has regained consciousness. Talk to him.#
+N/A#
+
+22716#Sograt: Suspicious Creatures#SG_FEEL#QUE_NOIMAGE#
+Lost Scholar wants to study Sandman. Defeat 30 [Sandman] and report back to [Lost Scholar].#
+N/A#
+
+22717#Sograt: Suspicious Creatures#SG_FEEL#QUE_NOIMAGE#
+Lost Scholar is also curious about a creature called Frilldora. Defeat 30 [Frilldora] and report back to [Lost Scholar].#
+N/A#
+
+22718#Sograt: Ingredients for a Local Specialty#SG_FEEL#QUE_NOIMAGE#
+You agreed to help the craftsman make [Tropical Sograt]. Make small cuts on nearby Cactus plants to collect sap and bring it to the [craftsman].#
+N/A#
+
+22719#Cactus Sap#SG_FEEL#QUE_NOIMAGE#
+You obtained Cactus sap. Bring it to the [craftsman].#
+N/A#
+
+22720#Cactus Sap#SG_FEEL#QUE_NOIMAGE#
+You obtained Cactus sap. Bring it to the [craftsman].#
+N/A#
+
+22721#Geffen: Retired Wizard#SG_FEEL#QUE_NOIMAGE#
+You were stopped by a strange [Old Wizard]. Collect 8 [Jellopy] and 8 [Fluff]. Jellopy can be obtained from [Poring], and Fluff from [Fabre].#
+8 Jellopy, 8 Fluff#
+
+22722#Geffen: Retired Wizard#SG_FEEL#QUE_NOIMAGE#
+The strange [Old Wizard] infused magic into the Jellopy and Fluff. He asks you to let the nearby trees absorb the magic.#
+N/A#
+
+22723#Geffen: Retired Wizard - Pending#SG_FEEL#QUE_NOIMAGE#
+The [Old Wizard], who names each tree one by one, seems to want you to return tomorrow. If you have time, please bring [Jellopy] and [Fluff] again.#
+N/A#
+
+22724#Geffen: Retired Wizard#SG_FEEL#QUE_NOIMAGE#
+Bring 8 [Jellopy] and 8 [Fluff] to the [Old Wizard]. Jellopy can be obtained from [Poring], and Fluff from [Fabre].#
+8 Jellopy, 8 Fluff#
+
+22725#Geffen: Retired Wizard#SG_FEEL#QUE_NOIMAGE#
+Let the Jellopy and Fluff, infused with magic by the [Old Wizard], be absorbed by the nearby trees.#
+N/A#
+
+22726#Geffen: To Dra#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22727#Geffen: To Choi#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22728#Geffen: To Kongji#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22729#Geffen:To Popo#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22730#Geffen: To Ella#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22731#Geffen: Kero#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22732#Geffen: To Geumeo#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22733#Geffen: To Byuri#SG_FEEL#QUE_NOIMAGE#
+The Jellopy and Fluff infused with magic by the Old Wizard have been absorbed.#
+N/A#
+
+22734#Geffen: Swamp Preservation#SG_FEEL#QUE_NOIMAGE#
+Swamp Fairy says she needs many Frog Egg to restore the fading swamp. Collect 6 [Spawn] and bring them to [Swamp Fairy].#
+6 Frog Egg#
+
+22735#Geffen: Swamp Preservation#SG_FEEL#QUE_NOIMAGE#
+Swamp Fairy asks you to scatter the collected Frog Egg at three locations: [Overgrown Swamp], [Drying Swamp], and [Fallen Old Tree Swamp]. After scattering them all, return to [Swamp Fairy].#
+N/A#
+
+22736#Geffen: Overgrown Swamp#SG_FEEL#QUE_NOIMAGE#
+You scattered Frog Egg at the overgrown swamp. Once finished, return to [Swamp Fairy].#
+N/A#
+
+22737#Geffen: Drying Swamp#SG_FEEL#QUE_NOIMAGE#
+You scattered Frog Egg at the Drying Swamp. Once finished, return to [Swamp Fairy].#
+N/A#
+
+22738#Geffen: Fallen Old Tree Swamp#SG_FEEL#QUE_NOIMAGE#
+You scattered Frog Egg at the Fallen Old Tree Swamp. Once finished, return to [Swamp Fairy].#
+N/A#
+
+22739#Geffen: Suspicious Treasure Hunt#SG_FEEL#QUE_NOIMAGE#
+You heard an interesting rumor from a Novice Adventurer. They say a treasure is hidden somewhere in [the field]. Search for the treasure.#
+Search for the treasure.#
+
+22740#Geffen: Northern Bridge Repairs#SG_FEEL#QUE_NOIMAGE#
+Bridge repair step 1: Crush [Jellopy] and pack it into the gaps. Step 2: Place [Shell] on top. Step 3: Shout 'O light of dawn~'. Keep repairing until it feels sufficient.#
+1 Jellopy, 1 Shell#
+
+22741#Geffen: Northern Bridge Repairs#SG_FEEL#QUE_NOIMAGE#
+Bridge repair step 1: Crush [Jellopy] and pack it into the gaps. Step 2: Place [Shell] on top. Step 3: Shout 'O light of dawn~'. Keep repairing until it feels sufficient.#
+1 Jellopy, 1 Shell#
+
+22742#Geffen: Northern Bridge Repairs#SG_FEEL#QUE_NOIMAGE#
+The bridge seems sufficiently repaired. Return to [Bridge Repairer Laon] to receive your reward.#
+N/A#
+
+22743#Geffen: Northern Bridge Repairs - Pending#SG_FEEL#QUE_NOIMAGE#
+The northern bridge repair work in Geffen can be done daily. Visit [Bridge Repairer Laon] again tomorrow.#
+N/A#
+
+22744#Geffen: I Want a Creamy Card Too#SG_FEEL#QUE_NOIMAGE#
+The wish of the [young Mage], who is diligently hunting Creamy, is to see a [Creamy Card] at least once. Defeat 2 [Creamy] and, if you obtain the card, show it to him.#
+Creamy Card#
+
+22745#Geffen: West Bridge Repairs#SG_FEEL#QUE_NOIMAGE#
+Bridge repair step 1: Place [Jellopy] into the Cracked Rift. Step 2: Set [Shell] on top. Step 3: Shout 'O sorrow of the wind~'. Keep repairing until no further repairs are needed.#
+1 Jellopy, 1 Shell#
+
+22746#Geffen: West Bridge Repairs#SG_FEEL#QUE_NOIMAGE#
+Bridge repair step 1: Place [Jellopy] into the Cracked Rift. Step 2: Set [Shell] on top. Step 3: Shout 'O sorrow of the wind~'. Keep repairing until no further repairs are needed.#
+1 Jellopy, 1 Shell#
+
+22747#Geffen: West Bridge Repairs#SG_FEEL#QUE_NOIMAGE#
+You finished repairing the bridge. Return to [Bridge Repairer Sion] to receive your reward.#
+N/A#
+
+22748#Geffen: West Bridge Repairs - Pending#SG_FEEL#QUE_NOIMAGE#
+West bridge repairs in Geffen can be done daily. Visit [Bridge Repairer Sion] again tomorrow.#
+N/A#
+
+22749#Geffen: Fishing Novice#SG_FEEL#QUE_NOIMAGE#
+A Novice sitting in the water says the Coco are too noisy to fish. Defeat 30 [Coco], then return to [Novice].#
+N/A#
+
+22750#Geffen: Fishing Novice#SG_FEEL#QUE_NOIMAGE#
+Defeating Coco didn’t help, so the Novice came up with a new plan. Go to [upstream] and bury 30 [Acorn].#
+30 Acorn#
+
+22751#Geffen: Fishing Novice#SG_FEEL#QUE_NOIMAGE#
+You buried the Acorn upstream. Return to the fishing [Novice] to receive your reward.#
+N/A#
+
+22901#Smokie, Nemesis of Cabbages#SG_FEEL#QUE_NOIMAGE#
+You met [Etila] while passing through what doesn’t seem to be private property. She asks you to hunt the [Smokie] that ruined her garden. Defeat 10 Smokie.#
+Defeat 10 Smokie#
+
+22902#Smokie, Nemesis of Cabbages - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. After the waiting time ends, you can accept it again from [Etila].#
+Reset at 04:00 UTC+0#
+
+22903#The Nemesis of Cabbages Returns#SG_FEEL#QUE_NOIMAGE#
+Still furious, [Etila] asks you to defeat 10 more Smokie.#
+Defeat 10 Smokie#
+
+22904#With Heartfelt Colorful Shell#SG_FEEL#QUE_NOIMAGE#
+[Swordman Iardis] has spent his youth chasing the [Rainbow Shell] he’s wanted since childhood. Handle this request quickly so he can come to his senses.#
+30 Rainbow Shell#
+
+22905#Fishing Bait (1)#SG_FEEL#QUE_NOIMAGE#
+[Harsi], fishing atop the cliff, uses [Yoyo Tail] as bait. Collect bait from [Yoyo].#
+10 Yoyo Tail#
+
+22906#Fishing Bait (2)#SG_FEEL#QUE_NOIMAGE#
+He also uses Banana, which Yoyo sometimes drop, as bait. Bring 10 Banana to [Harsi] on the cliff.#
+10 Banana#
+
+22907#Whisper, Whisper...#SG_FEEL#QUE_NOIMAGE#
+At Tarosan's request, you agreed to defeat 20 Ambernite. Their habitat lies west of where Tarosan is.#
+Defeat 20 Ambernite#
+
+22908#Snails Scare Me... - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. After the waiting time ends, you can accept it again from [Tarosan].#
+N/A#
+
+22909#Snails Scare Me#SG_FEEL#QUE_NOIMAGE#
+At Tarosan's request, you agreed to defeat 20 Ambernite. Their habitat lies west of where Tarosan is.#
+Defeat 20 Ambernite#
+
+22910#Things Mom Hates#SG_FEEL#QUE_NOIMAGE#
+[Mel] outside the west gate of Prontera says there are too many bugs around here, so her mom won’t let her play outside. Defeat [Thief Bug] and [Thief Bug Egg]—the ones Mel’s mom hates.#
+Defeat Thief Bug and Thief Bug Egg#
+
+22911#Things Mom Hates - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. After the waiting time ends, you can accept it again from [Mel].#
+Reset at 04:00 UTC+0#
+
+22912#Things Mom Really Hates#SG_FEEL#QUE_NOIMAGE#
+[Mel] outside the west gate of Prontera says there are too many bugs around here, so her mom won’t let her play outside. Defeat the Thief Bug and Thief Bug Egg her mom hates.#
+Defeat Thief Bug and Thief Bug Egg#
+
+22913#Defeat Sasquatch#SG_FEEL#QUE_NOIMAGE#
+Somewhere in the snowy field south of Lutie, an [Investigator] is wearing a snowman costume. To investigate Marin, he asks you to defeat the Sasquatch getting in the way.#
+Defeat 20 Sasquatch#
+
+22914#Muka Avoids Me#SG_FEEL#QUE_NOIMAGE#
+[Svalas] says the Muka keep avoiding him. To make them realize there are stronger foes than him, he asks you to defeat 20 Muka.#
+Defeat 20 Muka#
+
+22915#Tell No One#SG_FEEL#QUE_NOIMAGE#
+At [Sarka]'s request, defeat 20 [Roda Frog]. He says he can’t explain why, but you can expect a reward.#
+Defeat 20 Roda Frog#
+
+22916#An Open Secret - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. After the waiting time ends, you can accept it again from [Sarka].#
+Reset at 04:00 UTC+0#
+
+22917#An Open Secret#SG_FEEL#QUE_NOIMAGE#
+At [Sarka]'s request, defeat 20 Roda Frog. You’ll likely end up covered in slime.#
+Defeat 20 Roda Frog#
+
+22918#You I Cannot Approach#SG_FEEL#QUE_NOIMAGE#
+[Isilain] asks you to defeat 20 [Mandragora] that are blocking the path.#
+Defeat 20 Mandragora#
+
+22919#I Want to Get Closer - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a daily quest. After the waiting time ends, you can accept it again from [Isilain].#
+Reset at 04:00 UTC+0#
+
+22920#I Want to Get Closer#SG_FEEL#QUE_NOIMAGE#
+[Isilain] asks you to defeat 20 Mandragora blocking the path.#
+Defeat 20 Mandragora#
+
+22921#For Reconciliation#SG_FEEL#QUE_NOIMAGE#
+[Garim], discouraged by his own weakness, has given up hunting and waits here to buy Grasshopper Hind Leg. Defeat [Rocker] and collect the hind legs.#
+Collect 20 Grasshopper Hind Leg#
+
+22922#It Keeps Appearing in My Dreams#SG_FEEL#QUE_NOIMAGE#
+Magnolia appears in Dolin’s dreams, asking him to defeat adventurers and disturbing [Dolin]'s sleep. Unable to endure it any longer, Dolin asks you to wipe out Magnolia and bring back 20 Old Frying Pans.#
+Collect 20 Old Frying Pan#
+
+22923#Dad’s Carrot Cake#SG_FEEL#QUE_NOIMAGE#
+[Otina] gathers carrots right outside the south gate of Prontera. The carrots from the fields have all been taken by [Lunatic], so an adventurer father who finally returned home can’t make carrot cake.#
+Collect 10 Carrots#
+
+22924#The Tree Spirit of the Lush Forest#SG_FEEL#QUE_NOIMAGE#
+[Jadis], who was resting in the forest, seems to have been waiting for someone to defeat 30 [Elder Willow] in his place.#
+Defeat Elder Willow#
+
+22925#Dog Food Is Acorn#SG_FEEL#QUE_NOIMAGE#
+[Jadis] asks you to bring 20 [Acorn] for Whitey. Defeat [Coco] and gather Acorn.#
+Collect 20 Acorn#
+
+23101#Forest Keeper’s Roulette (1)#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Sena of Payon wants to check on the other forest keepers using the roulette. Deliver it to [Forest Keeper Duri].#
+Talk to Forest Keeper Duri#
+
+23102#Forest Keeper’s Roulette (2)#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Duri asks you to deliver the roulette to [Forest Keeper Hana].#
+Talk to Forest Keeper Hana#
+
+23103#Forest Keeper’s Roulette (3)#SG_FEEL#QUE_NOIMAGE#
+After checking the roulette, Forest Keeper Hana tells you to return to [Forest Keeper Sena].#
+Talk to Forest Keeper Sena#
+
+23104#Bear Hunt for the Forest#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Sena worries that the increasingly active Bigfoot may cross the forest boundary. With no choice, she asks you to control their numbers by defeating 20 Bigfoot.#
+Defeat 20 Bigfoot#
+
+23105#Still Hunting Bears#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Sena plans to continue controlling the Bigfoot population for a while. Join the hunt and defeat 20 Bigfoot.#
+Defeat 20 Bigfoot#
+
+23106#Still Hunting Bears - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a repeatable daily quest. After the waiting time ends, you can accept it again from [Forest Keeper Sena].#
+Reset at 04:00 UTC+0#
+
+23107#The Culprit Gnawing at the Trees#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Duri has identified Horn as the culprit gnawing at the trees and asks you to deal with them.#
+Defeat 20 Horn#
+
+23108#Hunting Horn#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Duri plans to continue hunting Horn for a while. Help Duri and defeat 20 Horn.#
+Defeat 20 Horn#
+
+23109#Hunting Horn - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a repeatable daily quest. After the waiting time ends, you can accept it again from [Forest Keeper Duri].#
+Reset at 04:00 UTC+0#
+
+23110#The Fallen Guardian#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Hana is troubled that the village’s former guardian totem has become a despised monster. Join Hana and defeat Greatest General.#
+Defeat 20 Greatest General#
+
+23111#Dealing with the Fallen Totem#SG_FEEL#QUE_NOIMAGE#
+Forest Keeper Hana plans to focus on handling the totems for a while. Help Hana and defeat Greatest General.#
+Defeat 20 Greatest General#
+
+23112#Dealing with the Fallen Totem - Pending#SG_FEEL#QUE_NOIMAGE#
+This is a repeatable daily quest. After the waiting time ends, you can accept it again from [Forest Keeper Hana].#
+Reset at 04:00 UTC+0#
+
+23442#Kumamon#SG_FEEL#QUE_NOIMAGE#
+Learned about Kumamoto!#
+N/A#
+
+23443#Kumamoto Farm Experience#SG_FEEL#QUE_NOIMAGE#
+Completed the Kumamoto Farm Experience.#
+N/A#
+
+23444#Kumamoto Farm Experience#SG_FEEL#QUE_NOIMAGE#
+The Kumamoto Farm Experience has begun. You can harvest tomatoes southwest of Kumamoto and watermelons southeast of Kumamoto. Harvest 1 Kumamoto Tomato and 1 Kumamoto Watermelon.#
+Harvest Tomatoes and Watermelons#
+
+23445#Kumamoto Farm Experience - Complete#SG_FEEL#QUE_NOIMAGE#
+You harvested both Kumamoto Watermelon and Kumamoto Tomato at the Kumamoto Farm. Return to Barmundt in Kumamoto and tell him you completed the farm experience.#
+N/A#
+
+23446#Kumamoto Farm Experience - Pending#SG_FEEL#QUE_NOIMAGE#
+You have completed the farm experience of harvesting Kumamoto's specialties, Kumamoto Watermelon and Kumamoto Tomato, at the Kumamoto Farm. If you want to participate again, visit Barmundt in Kumamoto tomorrow.#
+Reset at 04:00 UTC+0#
+
+23447#An Eye-Opening Taste#SG_FEEL#QUE_NOIMAGE#
+Helped Watermelon Poring.#
+N/A#
+
+23448#An Eye-Opening Taste#SG_FEEL#QUE_NOIMAGE#
+Watermelon Poring, who is staying in Kumamoto, dropped all the Kumamoto Watermelons and Kumamoto Tomatoes it was carrying. Collect 5 Kumamoto Watermelons and 5 Kumamoto Tomatoes scattered throughout Kumamoto.#
+N/A#
+
+23449#An Eye-Opening Taste - Pending#SG_FEEL#QUE_NOIMAGE#
+You helped Watermelon Poring in Kumamoto. If you want to help again, visit Watermelon Poring in Kumamoto tomorrow.#
+Reset at 04:00 UTC+0#
+
+23450#Kumamoto Watermelon Harvest - Complete#SG_FEEL#QUE_NOIMAGE#
+Harvested a Kumamoto Watermelon during the Kumamoto Farm Experience!#
+N/A#
+
+23451#Kumamoto Tomato Harvest - Complete#SG_FEEL#QUE_NOIMAGE#
+Harvested a Kumamoto Tomato during the Kumamoto Farm Experience!#
+N/A#
+
+23452#Collaboration Event Ended#SG_FEEL#QUE_NOIMAGE#
+Event ended.#
+N/A#
+
+24118#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+An investigation team has been formed to investigate the rift that suddenly appeared in Morroc. Talk to [Morroc Resident] to learn more about the rift.#
+Talk to Morroc Resident#
+
+24119#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+You heard what Morroc Resident saw at the rift. Talk to the [Villager], who works at a shop in southern Morroc, to hear their story as well.#
+Talk to the Villager#
+
+24120#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+You heard the Villager's story. Talk to [the Friend], who works near the weapon shop in southeastern Morroc.#
+Talk to Weapon Deliveryman#
+
+24121#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+It seems more people witnessed the rift than expected. Talk to [the Friend], who works near central Morroc.#
+Talk to Water Quality Inspector#
+
+24122#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+Water Quality Inspector says they saw [a suspiciously dressed person] near Morroc's north gate. They may not still be there, but let's go take a look.#
+Find the Suspiciously Dressed Person#
+
+24123#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+Jinpei seems very hungry. Head to [a place] where you can buy food and get him something to eat.#
+Find Some Food#
+
+24124#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+Ryu learned that someone wearing new white clothes was seen leaving through Morroc's south gate. Check [outside the south gate].#
+Beyond the South Gate#
+
+24125#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+Ryu and Jinpei found a suspicious monster outside Morroc's south gate. Investigate [the suspicious monster] with them.#
+Investigate the Suspicious Monster#
+
+24126#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+It seems Galactor Army's monsters have spread throughout the area around Morroc. Defeat about 3 Galarings and Squid Bombs nearby, then [return.]#
+Defeat Galaring and Squid Bomb#
+
+24127#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+After seeing Galactor's monster, Ken suggests returning to Morroc to assess the situation. Return to [Morroc].#
+Return to Morroc#
+
+24128#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+Ken wants information about the situation in Midgard. Go to [[Emergency] Anomalous Rift Investigation Team] and gather information.#
+Go to the Rift Receptionist#
+
+24129#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+[Emergency] Anomalous Rift Investigation Team says they are managing the rift that appeared. Check [the rift].#
+Talk to the Guard#
+
+24130#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+You learned nothing from the rift, but spotted one of Galactor Army's Soldiers spying on the area. Follow [Galactor Soldier], who disappeared somewhere.#
+Follow Galactor Soldier#
+
+24131#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+You found Berg Katse talking in front of a hidden rift. Once Berg Katse leaves, investigate [the rift].#
+Investigate the Rift#
+
+24132#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+According to Berg Katse, the rift cannot be left as it is. Stabilize the rift and investigate inside [the rift]. ※ Navigation may not work properly inside the Memorial Dungeons.#
+Investigate Inside the Rift#
+
+24133#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+You investigated the inside of the rift. Talk to [Ken] in Morroc. ※ Navigation may not work properly inside the Memorial Dungeons.#
+Talk to Ken#
+
+24134#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+Help the Gatchaman team build the Mid Missile [craft] so they can return to Earth. Defeat 5 Galering and Squid Bombs, and collect 5 Mid Powders to use as missile materials. ※ Navigation may not work properly inside the Memorial Dungeons.#
+Gather Materials#
+
+24135#Prepare Yourself, Berg Katse!#SG_FEEL#QUE_NOIMAGE#
+Berg Katse appears to be repairing [the rift] out of sight. Let's smash it again. ※ Navigation may not work properly inside Memorial Dungeons.#
+Check Inside the Rift#
+
+24136#Prepare Yourself, Berg Katse! - Pending#SG_FEEL#QUE_NOIMAGE#
+Galactor's gang has been driven off, and the rift has been cleared. It might be safe until they repair it again.#
+Resets at 04:00#
+
+24137#Launch! Mid Missile!#SG_FEEL#QUE_NOIMAGE#
+Collect about 10 Mid Powders needed to make the Mid Missile [gather them.] Mid Powder can be obtained by defeating Galering and Squid Bombs. ※ Navigation may not work properly inside Memorial Dungeons.#
+10 Mid Powder#
+
+24138#All right! I'll smash them all.#SG_FEEL#QUE_NOIMAGE#
+Defeat about 10 Galaring found in the fields near Morroc to stop Galactor Army, then [return.] ※ Navigation may not work properly inside Memorial Dungeons.#
+Defeat Galaring#
+
+24139#Galactor's monster won't make it back to base.#SG_FEEL#QUE_NOIMAGE#
+Defeat about 10 Squid Bomb found in the fields near Morroc to stop Galactor Army, then [return.] ※ Navigation may not work properly inside Memorial Dungeons.#
+Defeat Squid Bomb#
+
+24140#Launch! Mid Missile! - Pending#SG_FEEL#QUE_NOIMAGE#
+Collected Mid Powder. Come back tomorrow.#
+Resets at 04:00#
+
+24141#All right! I'll smash them all. - Pending#SG_FEEL#QUE_NOIMAGE#
+Defeated Galaring. Come back tomorrow.#
+Resets at 04:00#
+
+24142#Galactor's monster won't make it back to base. - Pending#SG_FEEL#QUE_NOIMAGE#
+Defeated Squid Bomb. Come back tomorrow.#
+Resets at 04:00#
+
+24143#Visitors from Another World#SG_FEEL#QUE_NOIMAGE#
+N/A#
+N/A#
+
+24144#Please, I'm Begging You!#SG_FEEL#QUE_NOIMAGE#
+Joe suddenly disappeared. It looks like he headed toward the [West Gate]. Let's find him. ※ Navigation may not work properly inside Memorial Dungeons.#
+Find Joe#
+
+24145#Please, I'm Begging You!#SG_FEEL#QUE_NOIMAGE#
+Joe suddenly disappeared. It looks like he headed toward the [West Gate]. Let's find him. ※ Navigation may not work properly inside Memorial Dungeons.#
+Find Joe#
+
+24146#Please, I'm Begging You!#SG_FEEL#QUE_NOIMAGE#
+Joe suddenly disappeared. It looks like he headed toward the [South Gate]. Let's find him. ※ Navigation may not work properly inside Memorial Dungeons.#
+Find Joe#
+
+24147#Please, I'm Begging You!#SG_FEEL#QUE_NOIMAGE#
+Joe suddenly disappeared. It looks like he headed toward the [South Gate]. Let's find him. ※ Navigation may not work properly inside Memorial Dungeons.#
+Find Joe#
+
+24148#Please, I'm Begging You! - Pending#SG_FEEL#QUE_NOIMAGE#
+Joe is fine.#
+Resets at 04:00#
+
+25000#Find Grandpa Shark!#SG_FEEL#QUE_NOIMAGE#
+You were about to play with Baby Shark, but suddenly it's hide-and-seek with Grandpa Shark. Find Grandpa Shark!#
+Find Grandpa Shark#
+
+100500#Critura Academy - 0#SG_FEEL#QUE_NOIMAGE#
+Talk again to [Spraki] at Critura Academy.#
+Talk to Spraki#
+
+100501#Critura Academy - 1#SG_FEEL#QUE_NOIMAGE#
+Go meet [Blade] in the supply room of Critura Academy.#
+Talk to Blade#
+
+100502#Critura Academy - 2#SG_FEEL#QUE_NOIMAGE#
+Listen to an explanation about items and equipment from [Blade] in the supply room.#
+Talk to Blade#
+
+100503#Critura Academy - 3#SG_FEEL#QUE_NOIMAGE#
+Equip the weapon you received, then talk to [Blade] again.#
+Talk to Blade after equipping a weapon#
+
+100504#Critura Academy - 4#SG_FEEL#QUE_NOIMAGE#
+Learn first aid from [Healer].#
+Talk to Healer#
+
+100505#Critura Academy - 5#SG_FEEL#QUE_NOIMAGE#
+You learned first aid. Return to [Blade].#
+Talk to Blade#
+
+100506#Practical Training - 1#SG_FEEL#QUE_NOIMAGE#
+It’s time for practical training. Go find [Urre].#
+Talk to Urre#
+
+100507#Practical Training - 2#SG_FEEL#QUE_NOIMAGE#
+Defeat 3 Baby Poring and return to [Urre].#
+Defeat the Baby Poring#
+
+100508#Try Changing Jobs 1#SG_FEEL#QUE_NOIMAGE#
+Ask [Spraki] about how to take your first job.#
+Talk to Spraki#
+
+100509#Try Changing Jobs 2#SG_FEEL#QUE_NOIMAGE#
+Talk to the first job instructor of your chosen class to change jobs. ▶ Swordman : [Swordsman Training] ▶ Acolyte : [Cathedral Priest] ▶ Thief : [Thief Guild Member] ▶ Merchant : [Merchant Guide] ▶ Archer : [Archer Guide] ▶ Mage : [Mage Guide]#
+First Job Change Completed#
+
+100510#First Request#SG_FEEL#QUE_NOIMAGE#
+Receive your first request from [Spraki].#
+Talk to Spraki#
+
+100511#To Payon#SG_FEEL#QUE_NOIMAGE#
+I received my first request from Spraki to find a person and an item. But if it's Iris Irene in Payon...#
+Talk to Iris Irene#
+
+100714#Second Job Change: Knight#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Knight, talk to [Prontera Knight Master]. Base Level 50 and First Job Level 50 are required. [JQ Knight Job Change]#
+Prontera Knight Master#
+
+100715#Second Job Change: Crusader#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Crusader, talk to [Crusader Leader]. Base Level 50 and First Job Level 50 are required. [JQ Crusader Job Change]#
+Crusader Leader#
+
+100716#Second Job Change: Blacksmith#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Blacksmith, talk to [Blacksmith Guildsman]. Base Level 50 and First Job Level 50 are required. [JQ Blacksmith Job Change]#
+Blacksmith Guildsman#
+
+100717#Second Job Change: Alchemist#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Alchemist, talk to [Master Alchemist]. Base Level 50 and First Job Level 50 are required. [JQ Alchemist Job Change]#
+Master Alchemist#
+
+100718#Second Job Change: Assassin#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Assassin, talk to [Guildsman of the Assassin Guild]. Base Level 50 and First Job Level 50 are required. [JQ Assassin Job Change]#
+Guildsman of the Assassin Guild#
+
+100719#Second Job Change: Rogue#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Rogue, talk to [Rogue Guild Member]. Base Level 50 and First Job Level 50 are required. [JQ Rogue Job Change]#
+Rogue Guild Member#
+
+100720#Second Job Change: Wizard#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Wizard, talk to [Magic Guild Official]. Base Level 50 and First Job Level 50 are required. [JQ Wizard Job Change]#
+Magic Guild Official#
+
+100721#Second Job Change: Sage#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Sage, talk to [President of Academy]. Base Level 50 and First Job Level 50 are required. [JQ Sage Job Change]#
+President of Academy#
+
+100722#Second Job Change: Priest#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Priest, talk to [High Priest]. Base Level 50 and First Job Level 50 are required. [JQ Priest Job Change]#
+High Priest#
+
+100723#Second Job Change: Monk#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Monk, talk to [Muhae]. Base Level 50 and First Job Level 50 are required. [JQ Monk Job Change]#
+Muhae#
+
+100724#Second Job Change: Hunter#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Hunter, talk to [Hunter Allan]. Base Level 50 and First Job Level 50 are required. [JQ Hunter Job Change]#
+Hunter Allan#
+
+100725#Second Job Change: Bard#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Bard, talk to [Wandering Bard Aiolo]. Base Level 50 and First Job Level 50 are required. [JQ Bard Job Change]#
+Aiolo#
+
+100726#Second Job Change: Dancer#SG_FEEL#QUE_NOIMAGE#
+To change jobs to Dancer, talk to [Borwaju]. Base Level 50 and First Job Level 50 are required. [JQ Dancer Job Change]#
+Borwaju#
+
+101001#Sea Dragon Blade Missing - 1#SG_FEEL#QUE_NOIMAGE#
+[Iris] lost the Sea Dragon Blade in Payon Forest while searching for her missing friend Heraes. She cannot leave town and asks you to recover it before the village elder finds out. Stop by the [Blacksmith] and receive the equipment prepared by [Chaos].#
+Talk to Chaos#
+
+101002#Sea Dragon Blade Missing - 2#SG_FEEL#QUE_NOIMAGE#
+Go to [Payon Forest] and talk to [Wanderer Hanul].#
+Talk to Wanderer Hanul in Payon Forest#
+
+101003#Sea Dragon Blade Missing - 3#SG_FEEL#QUE_NOIMAGE#
+Ask [Archeologist] in [Payon Forest] if they have seen the sword.#
+Talk to Archeologist#
+
+101004#Sea Dragon Blade Missing - 4#SG_FEEL#QUE_NOIMAGE#
+[Archeologist] asks you to recover an important research journal. Defeat 5 [Blade Poring], collect 5 [Archaeologist's Research Journal], and return to [Archeologist].#
+Defeat 5 Blade Poring#
+
+101005#Sea Dragon Blade Missing - 5#SG_FEEL#QUE_NOIMAGE#
+Search for the [Hidden Location] inside the cave pointed out by [Archeologist].#
+Find the Hidden Location.#
+
+101006#Sea Dragon Blade Missing - 6#SG_FEEL#QUE_NOIMAGE#
+After pulling out the sword, escort [Silver-Haired Girl] out of the cave.#
+Talk to Silver-Haired Girl#
+
+101007#Sea Dragon Blade Missing - 7#SG_FEEL#QUE_NOIMAGE#
+Talk to [Silver-Haired Girl].#
+Talk to Silver-Haired Girl#
+
+101008#Sea Dragon Blade Missing - 8#SG_FEEL#QUE_NOIMAGE#
+Talk to [Sigrun] after making it out of the cave.#
+Talk to Sigrun#
+
+101009#Sea Dragon Blade Missing - 9#SG_FEEL#QUE_NOIMAGE#
+Talk to [Archeologist], who asked to be informed once the sword was found.#
+Talk to Archeologist#
+
+101010#Sea Dragon Blade Missing - 10#SG_FEEL#QUE_NOIMAGE#
+Report everything you have learned to [Iris] in [Payon, the Mountain Village].#
+Talk to Iris#
+
+101011#Missing Persons - 1#SG_FEEL#QUE_NOIMAGE#
+After reaching Level 20, talk to [Berito] in [Izlude, the Satellite City].#
+Talk to Berito in Izlude.#
+
+101012#Missing Persons - 2#SG_FEEL#QUE_NOIMAGE#
+Ask [Schkern] about information regarding the missing person.#
+Talk to Schkern.#
+
+101013#Missing Persons - 3#SG_FEEL#QUE_NOIMAGE#
+Ask [Jaycee's Fiancée] for information about the missing Jaycee.#
+Talk to Jaycee's Fiancée#
+
+101014#Missing Persons - 4#SG_FEEL#QUE_NOIMAGE#
+Talk to [Lushak] in [Alberta, the Port City].#
+Talk to Lushak in Alberta.#
+
+101015#Missing Persons - 5#SG_FEEL#QUE_NOIMAGE#
+Talk to [Blacksmith Walter].#
+Talk to Blacksmith Walter.#
+
+101016#Missing Persons - 6#SG_FEEL#QUE_NOIMAGE#
+In [Payon Forest], defeat 5 [Willow] and 5 [Fabre], obtain 1 [Barren Trunk] and 1 [Shining Solid Ore], then bring them to [Blacksmith Walter].#
+Defeat Willow and Fabre.#
+
+101017#Missing Persons - 7#SG_FEEL#QUE_NOIMAGE#
+Deliver the completed [Shining Armor] to [Lushak].#
+Talk to Lushak.#
+
+101018#Missing Persons - 8#SG_FEEL#QUE_NOIMAGE#
+Search for the royal investigation team in [Prontera Castle]. Ask [Royal Guardian Knight] for information on their whereabouts.#
+Talk to the Royal Guardian Knight at Prontera Castle.#
+
+101019#Royal Investigation - 1#SG_FEEL#QUE_NOIMAGE#
+After reaching Level 30, talk to [Sahario].#
+Talk to Sahario, the investigation team leader.#
+
+101020#Royal Investigation - 2#SG_FEEL#QUE_NOIMAGE#
+Show the [Expedition Token] to [Culvert Maintenance Soldier] and enter [Culvert].#
+Talk to Culvert Maintenance Soldier#
+
+101021#Royal Investigation - 3#SG_FEEL#QUE_NOIMAGE#
+Defeat [Familiar] and [Thief Bug] in [Culvert Dungeon], collect 5 samples of each, and report to [Sahario].#
+Collect samples of Familiar and Thief Bug.#
+
+101022#Royal Investigation - 4#SG_FEEL#QUE_NOIMAGE#
+Defeat 10 [Stainer] in [Prontera Field] and report to [Sahario].#
+Defeat Stainer.#
+
+101023#Royal Investigation - 5#SG_FEEL#QUE_NOIMAGE#
+[Prontera Tavern] Let's talk to [Investigator].#
+Talk to the investigator.#
+
+101024#Royal Investigation - 6#SG_FEEL#QUE_NOIMAGE#
+Wait at the [designated location] until the Golden Mask Group appears.#
+Wait for the Golden Mask Group.#
+
+101025#Royal Investigation - 7#SG_FEEL#QUE_NOIMAGE#
+Return to [Sahario] and report that the Golden Mask Group has escaped.#
+Talk to Sahario.#
+
+101026#Enemies Who Invaded the Royal Palace - 1#SG_FEEL#QUE_NOIMAGE#
+After reaching Lv. 40, meet the Rune-Midgarts Kingdom Army’s [Grand General Spiegel] near the [Crusader Office] inside Prontera Castle.#
+Talk to Grand General Spiegel.#
+
+101027#Enemies Who Invaded the Royal Palace - 2#SG_FEEL#QUE_NOIMAGE#
+Head down to the [Prontera Castle Underground] and find the [Royal Guardian Knight].#
+Talk to Royal Guardian Knight.#
+
+101028#Enemies Who Invaded the Royal Palace - 3#SG_FEEL#QUE_NOIMAGE#
+Defeat 10 [Zombie] that invaded the underground of Prontera Castle, then report back to the [Royal Guardian Knight].#
+Defeat 10 Zombie.#
+
+101029#Enemies Who Invaded the Royal Palace - 4#SG_FEEL#QUE_NOIMAGE#
+Find 5 survivors, give them [Recovery Potion], then report to the [Royal Guardian Knight].#
+Rescue 5 survivors.#
+
+101030#Enemies Who Invaded the Royal Palace - 4-1#SG_FEEL#QUE_NOIMAGE#
+[Survivor Location 1]#
+Rescue a survivor.#
+
+101031#Enemies Who Invaded the Royal Palace - 4-2#SG_FEEL#QUE_NOIMAGE#
+[Survivor Location 2]#
+Rescue a survivor.#
+
+101032#Enemies Who Invaded the Royal Palace - 4-3#SG_FEEL#QUE_NOIMAGE#
+[Survivor Location 3]#
+Rescue a survivor.#
+
+101033#Enemies Who Invaded the Royal Palace - 4-4#SG_FEEL#QUE_NOIMAGE#
+[Survivor Location 4]#
+Rescue a survivor.#
+
+101034#Enemies Who Invaded the Royal Palace - 4-5#SG_FEEL#QUE_NOIMAGE#
+[Survivor Location 5]#
+Rescue a survivor.#
+
+101035#Enemies Who Invaded the Royal Palace - 5#SG_FEEL#QUE_NOIMAGE#
+Burn 5 corpses before the Dead Soldier rise again as Zombie, then report to the [Royal Guardian Knight].#
+Burn 5 corpses.#
+
+101036#Enemies Who Invaded the Royal Palace - 5-1#SG_FEEL#QUE_NOIMAGE#
+[Corpse Location 1]#
+Burn a corpse.#
+
+101037#Enemies Who Invaded the Royal Palace - 5-2#SG_FEEL#QUE_NOIMAGE#
+[Corpse Location 2]#
+Burn a corpse.#
+
+101038#Enemies Who Invaded the Royal Palace - 5-3#SG_FEEL#QUE_NOIMAGE#
+[Corpse Location 3]#
+Burn a corpse.#
+
+101039#Enemies Who Invaded the Royal Palace - 5-4#SG_FEEL#QUE_NOIMAGE#
+[Corpse Location 4]#
+Burn a corpse.#
+
+101040#Enemies Who Invaded the Royal Palace - 5-5#SG_FEEL#QUE_NOIMAGE#
+[Corpse Location 5]#
+Burn a corpse.#
+
+101041#Enemies Who Invaded the Royal Palace - 6#SG_FEEL#QUE_NOIMAGE#
+Defeat 10 [Mutant Ghoul] occupying the [Underground Floor 2], then talk to [General Spiegel].#
+Defeat 10 Mutant Ghoul.#
+
+101042#Enemies Who Invaded the Royal Palace - 7#SG_FEEL#QUE_NOIMAGE#
+It is unclear what Ymir’s Heart truly is, but losing even a fragment could cause disaster. Defeat the Golden Mask Gang’s minion [Furious Zombie], obtain 1 [Ymir Heart Fragment], and return to [General Spiegel].#
+Defeat Furious Zombie and collect Ymir Heart Fragment.#
+
+101043#Enemies Who Invaded the Royal Palace - 8#SG_FEEL#QUE_NOIMAGE#
+Talk to [Romanticist] who appeared on Underground Floor 2.#
+Talk to Romanticist who appeared on Underground Floor 2.#
+
+101044#Enemies Who Invaded the Royal Palace - 9#SG_FEEL#QUE_NOIMAGE#
+Talk to [General Spiegel].#
+Talk to General Spiegel.#
+
+101045#Enemies Who Invaded the Royal Palace - 10#SG_FEEL#QUE_NOIMAGE#
+Talk to the investigation captain [Sahario].#
+Talk to Investigation Captain Sahario.#
+
+101046#First Meeting with Tristan III - 1#SG_FEEL#QUE_NOIMAGE#
+Follow [General Spiegel] and have an audience with Tristan III, the King of the Rune-Midgarts Kingdom.#
+Talk to Tristan III.#
+
+101047#First Meeting with Tristan III - 2#SG_FEEL#QUE_NOIMAGE#
+The audience with Tristan III has concluded safely. Now return to Investigation Captain [Sahario].#
+Talk to Sahario.#
+
+101048#Mage Disappearance Case - 1#SG_FEEL#QUE_NOIMAGE#
+Investigation Captain Sahario commissioned the Mage Xavier to research a magic-amplifying necklace, but contact has been lost. Go to [Geffen Tower] and find out what happened.#
+Talk to the Mages on the 1st Floor of Geffen Tower.#
+
+101049#Mage Disappearance Case - 2#SG_FEEL#QUE_NOIMAGE#
+Mage Erita seems eager to share something. If you wish to hear her story, visit the tavern address written in her note at [Tavern].#
+Talk to Erita at the Geffen Tavern.#
+
+101050#Mage Disappearance Case - 3#SG_FEEL#QUE_NOIMAGE#
+From Erita, you learn that the Mages involved in the necklace research have gone missing, and she introduces Lucian, who participated in the study. As the only Mage who did not disappear, he may know something. Talk to [Lucian] to learn more.#
+Talk to Lucian.#
+
+101051#Mage Disappearance Case - 2#SG_FEEL#QUE_NOIMAGE#
+Although Erita asked you to come to the tavern, you decide to investigate on your own. Gather information from people at the [Fountain Plaza].#
+Talk to the Mages at the Fountain Plaza.#
+
+101052#Mage Disappearance Case - 3#SG_FEEL#QUE_NOIMAGE#
+From Erita, you learn that the Mages involved in the necklace research have gone missing, and she introduces Lucian, who participated in the study. As the only Mage who did not disappear, he may know something. Talk to [Lucian] to learn more.#
+Talk to Lucian.#
+
+101053#Mage Disappearance Case - 4#SG_FEEL#QUE_NOIMAGE#
+To obtain information about the missing Mages from Lucian, defeat 10 [Coco], collect 1 [Fluff] and 1 [Animal Skin], then bring them to [Lucian].#
+Defeat Coco x10 and collect Fluff x1 and Animal Skin x1.#
+
+101054#Mage Disappearance Case - 5#SG_FEEL#QUE_NOIMAGE#
+[Royal Palace Library]Borrow 3 books related to magic power, magical ability, and magic, then bring them to [Lucian]. [First Book Location] [Second Book Location] [Third Book Location]#
+Borrow 3 books.#
+
+101055#Mage Disappearance Case - 6#SG_FEEL#QUE_NOIMAGE#
+Lucian says more necklaces are required to continue the research. The Investigation Captain may know more, so return together with Lucian to [Sahario].#
+Talk to Sahario.#
+
+101056#Monster Subjugation Squad - 1#SG_FEEL#QUE_NOIMAGE#
+Follow General Spiegel, as Tristan III is looking for you.#
+Talk to Tristan III.#
+
+101057#Monster Subjugation Squad - 2#SG_FEEL#QUE_NOIMAGE#
+Orcs and Goblins living near Prontera are preparing a large-scale assault. Until reinforcements arrive from other territories, you are ordered by Tristan III to assist the Subjugation Master and stop the Orcs and Goblins. Head to Orc Village and meet [Subjugation Master].#
+Talk to Subjugation Master#
+
+101058#Monster Subjugation Squad - 3#SG_FEEL#QUE_NOIMAGE#
+Following Tristan III’s command, you joined the Orc subjugation. [Subjugation Master] shouted boldly, "Let’s wipe out the families of Orc Warrior, Orc Lady, and Orc Babies!" Meet those expectations and wipe them out!#
+Defeat Orc Warrior, Orc Lady, and Orc Baby.#
+
+101059#Monster Subjugation Squad - 4#SG_FEEL#QUE_NOIMAGE#
+It is not only Orcs that threaten Prontera. South of Orc Village, Goblins have formed a [Small Settlement]. [Subjugation Master] explains that, like the Orcs, they must be stopped from expanding their territory and asks for your help in subjugating the Goblins.#
+Defeat Dagger Goblin and Flail Goblin.#
+
+101060#Monster Subjugation Squad - 5#SG_FEEL#QUE_NOIMAGE#
+It is not only Orcs that threaten Prontera. South of Orc Village, Goblins have formed a [Small Settlement]. [Subjugation Master] explains that, like the Orcs, they must be stopped from expanding their territory and asks for your help in subjugating the Goblins.#
+Defeat Axe Goblin and Hammer Goblin.#
+
+101061#Monster Subjugation Squad - 6#SG_FEEL#QUE_NOIMAGE#
+With the help of the Subjugation Master, the Orc and Goblin subjugation was completed successfully. Report the results to Tristan III.#
+Talk to Tristan III.#
+
+101062#Monster Subjugation Squad - 7#SG_FEEL#QUE_NOIMAGE#
+You have safely completed the mission given by Tristan III. Now return to Investigation Captain [Sahario].#
+Talk to Sahario.#
+
+101063#Merchant Leader Rescue Operation - 1#SG_FEEL#QUE_NOIMAGE#
+It is said that the merchant leader Salih Hamid, who cooperates with Investigation Captain Sahario, has arrived at the Prontera [Inn]. Look for him at the inn.#
+Head to the Prontera Inn.#
+
+101064#Merchant Leader Rescue Operation - 2#SG_FEEL#QUE_NOIMAGE#
+You received a request from Kunya, a subordinate of merchant leader Salih Hamid, to find him. Search for [Salih Hamid] at Mt. Mjolnir South Side. [First Investigation Point] [Second Investigation Point] [Third Investigation Point] [Fourth Investigation Point] [Fifth Investigation Point]#
+Talk to Salih Hamid.#
+
+101065#Merchant Leader Rescue Operation - 3#SG_FEEL#QUE_NOIMAGE#
+I received a request from Salih Hamid to defeat the Argos that attacked him. Perhaps defeating around 20 Argos will help ease [Salih Hamid]'s anger toward Argos.#
+Defeat Argos x20.#
+
+101066#Merchant Leader Rescue Operation - 4#SG_FEEL#QUE_NOIMAGE#
+Salih Hamid says he has lost the necklace he must deliver to Investigation Captain Sahario. Search the area thoroughly, find the box containing the necklace, and return to [Salih Hamid].#
+Find the box containing the necklace.#
+
+101067#Merchant Leader Rescue Operation - 4-1#SG_FEEL#QUE_NOIMAGE#
+[First Investigation Point]#
+Move to the first investigation point.#
+
+101068#Merchant Leader Rescue Operation - 4-2#SG_FEEL#QUE_NOIMAGE#
+[Second Investigation Point]#
+Move to the second investigation point.#
+
+101069#Merchant Leader Rescue Operation - 4-3#SG_FEEL#QUE_NOIMAGE#
+[Third Investigation Point]#
+Move to the third investigation point.#
+
+101070#Merchant Leader Rescue Operation - 4-4#SG_FEEL#QUE_NOIMAGE#
+[Fourth Investigation Point]#
+Move to the fourth investigation point.#
+
+101071#Merchant Leader Rescue Operation - 4-4#SG_FEEL#QUE_NOIMAGE#
+The box containing the necklace you just found was stolen by the suddenly appearing Romanticist, who even summoned the Scorpion King. Defeat the Scorpion King. You can complete the quest even if you do not defeat the Scorpion King once the 1-minute time limit expires.#
+Defeat the Summoned Scorpion King#
+
+101072#Merchant Leader Rescue Operation - 5#SG_FEEL#QUE_NOIMAGE#
+The Golden Mask faction has discovered that Salih Hamid diverted the necklace. To ensure his safety, you must escort him to the Prontera Inn to receive the necklace. Talk to [Salih Hamid] at the Prontera [Inn].#
+Talk to Salih Hamid at the inn.#
+
+101073#Merchant Leader Rescue Operation - 6#SG_FEEL#QUE_NOIMAGE#
+Deliver the three boxes containing the necklace received from Salih Hamid to Investigation Captain [Sahario].#
+Talk to Sahario#
+
+101074#Mysterious Woman's Request - 1#SG_FEEL#QUE_NOIMAGE#
+Someone wishes to meet you after hearing of your recent exploits. Follow [Dietmar] to meet the mysterious individual.#
+Talk to NPC D.#
+
+101075#Mysterious Woman's Request - 2#SG_FEEL#QUE_NOIMAGE#
+I was asked by Mysterious Woman D to secretly deliver a sealed letter to Assassin Guild High Elder First, speak with [Dietmar] standing in the corridor outside the royal queen’s office to hear the details, then head to the Assassin Guild The Assassin Guild lies along the desert coast to the southeast of Morroc To meet the High Elder, you must speak with [Assassin] stationed in front of the shrine.#
+Talk to Assassin Guild High Elder#
+
+101076#Assassin Guild Assault Incident - 1#SG_FEEL#QUE_NOIMAGE#
+Upon arriving at the Assassin Guild to deliver the 'Letter from D' to the High Elder, you find the guild under attack. Defeat 20 Frilldora blocking the path to the shrine on behalf of the injured [Assassin] and clear the way forward.#
+Defeat 20 Frilldora#
+
+101077#Assassin Guild Assault Incident - 2#SG_FEEL#QUE_NOIMAGE#
+Even after defeating the Frilldora, the path to the shrine remains blocked. Defeat 20 Sandman to open the way, then talk to [Assassin].#
+Defeat 20 Sandman#
+
+101078#Assassin Guild Assault Incident - 3#SG_FEEL#QUE_NOIMAGE#
+It appears the attacker is targeting the High Elder. Stop the assault and protect [Assassin Guild High Elder].#
+Find Assassin Guild High Elder#
+
+101079#Assassin Guild Assault Incident - 4#SG_FEEL#QUE_NOIMAGE#
+The attacker is Sakray Defeat Sakray within 1 minute to protect Assassin Guild High Elder If the time limit expires, the quest will still be completed even if Sakray is not defeated.#
+Protect the High Elder.#
+
+101080#Mysterious Woman's Request - 3#SG_FEEL#QUE_NOIMAGE#
+Deliver the reply from Assassin Guild High Elder to [Mysterious Woman D].#
+Talk to NPC D.#
+
+101081#Mysterious Woman's Request - 4#SG_FEEL#QUE_NOIMAGE#
+Having completed all of Mysterious Woman D’s requests, return to Sahario, the expedition leader.#
+Talk to Sahario#
+
+101082#Comodo Plague - 1#SG_FEEL#QUE_NOIMAGE#
+Reports say a plague has spread through Comodo, the Beach Town Help the dispatched scholar [Lennox] uncover the cause and resolve the outbreak.#
+Talk to Lennox in Comodo, the Beach Town#
+
+101083#Comodo Plague - 2#SG_FEEL#QUE_NOIMAGE#
+Investigate the movements of the afflicted residents, then report back to [Lennox]. [Temporary Clinic Location]#
+Talk to Lennox#
+
+101084#Comodo Plague - 2-1#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101085#Comodo Plague - 2-2#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101086#Comodo Plague - 2-3#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101087#Comodo Plague - 2-4#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101088#Comodo Plague - 2-5#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101089#Comodo Plague - 3#SG_FEEL#QUE_NOIMAGE#
+Speaking with the Afflicted Residents reveals they all ate at the same restaurant. [Lennox] suspects the food ingredients may be the cause and asks you to gather samples. Defeat Hydra and Megalodon at [East Cave Mao], collect 2 Tentacle and 2 Stinky Scale, then deliver them to [Lennox].#
+Defeat 10 Hydra, 10 Megalodon, collect 2 Tentacles, and collect 2 Stinky Scale#
+
+101090#Comodo Plague - 4#SG_FEEL#QUE_NOIMAGE#
+Defeat Corrupted Crab and Corrupted Shellfish at [Comodo Beach], collect 5 Contaminated Claw Meat and 5 Contaminated Shell Meat, then deliver them to [Lennox].#
+Defeat 15 Corrupted Crab, 15 Corrupted Shellfish, collect 5 Contaminated Shell Meat, and collect 5 Contaminated Claw Meat#
+
+101091#Comodo Plague - 5#SG_FEEL#QUE_NOIMAGE#
+The plague is affecting not only people but also monsters living along [Comodo Beach]. Defeat 20 each of Corrupted Pengineer, Corrupted Furseal, and Corrupted Sea Otter, collect 5 cells from each species for research, and deliver them to [Lennox].#
+Defeat 20 Corrupted Pengineer, 20 Corrupted Furseal, 20 Corrupted Sea Otter, collect 5 Galapago Cell, 5 Furseal Cell, and 5 Sea Otter Cell#
+
+101092#Comodo Plague - 6#SG_FEEL#QUE_NOIMAGE#
+Through research, Lennox discovered that someone deliberately spread the disease in Comodo using contaminated ingredients. To obtain solid evidence, investigate the restaurant used by the Afflicted Residents at [Restaurant], then report back to [Lennox].#
+Investigate the restaurant.#
+
+101093#Comodo Plague - 7#SG_FEEL#QUE_NOIMAGE#
+While investigating the restaurant, you found a Half-Written Letter mentioning a meeting at East Cave Mao To meet the one who burned the letter, investigate [East Cave Mao] and seek out [The One Who Burned the Letter].#
+Talk to Lope in Comodo Eastern Cave Mao#
+
+101094#Comodo Plague - 8#SG_FEEL#QUE_NOIMAGE#
+Defeat the Stalactic Golem summoned by Lope If 1 minute passes, the quest will be completed even if Summoned Stalactic Golem is not defeated.#
+Defeat Summoned Stalactic Golem#
+
+101095#Comodo Plague - 9#SG_FEEL#QUE_NOIMAGE#
+You learn from Lennox that the priest Britia has found a clue to creating a cure. Go meet [Britia] at the temporary clinic.#
+Talk to Britia#
+
+101096#Comodo Plague - 10#SG_FEEL#QUE_NOIMAGE#
+Britia asks you to gather ingredients for the cure. Defeat Flora, collect 5 Man-Eater Blossom and 5 Dusky Herb, then deliver them to [Britia]. Flora can be found in Comodo Papuchicha Forest.#
+Defeat 20 Flora, collect 5 Man-Eater Blossom, and collect 5 Dusky Herb#
+
+101097#Comodo Plague - 11#SG_FEEL#QUE_NOIMAGE#
+Deliver the completed cure to 5 residents, then talk to [Britia].#
+Talk to Britia#
+
+101098#Comodo Plague - 11-1#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101099#Comodo Plague - 11-2#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101100#Comodo Plague - 11-3#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101101#Comodo Plague - 11-4#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101102#Comodo Plague - 11-5#SG_FEEL#QUE_NOIMAGE#
+[Afflicted Resident Location]#
+Talk to an Afflicted Resident#
+
+101103#Comodo Plague - 12#SG_FEEL#QUE_NOIMAGE#
+Having completed all of Britia’s requests, return to [Lennox].#
+Talk to Lennox#
+
+101104#Comodo Plague - 13#SG_FEEL#QUE_NOIMAGE#
+With the plague in Comodo resolved, return to [Sahario] and report to the expedition leader.#
+Talk to Sahario#
+
+101500#Enemy Infiltration at the Royal Palace - 11#SG_FEEL#QUE_NOIMAGE#
+After reaching Lv. 50, talk to the expedition leader [Sahario].#
+Talk to Investigation Captain Sahario#
+
+101501#Mage Disappearance Case - 7#SG_FEEL#QUE_NOIMAGE#
+After reaching Lv. 61, talk to the expedition leader [Sahario].#
+Talk to Investigation Captain Sahario#
+
+101502#Monster Suppression Squad - 8#SG_FEEL#QUE_NOIMAGE#
+After reaching Lv. 71, talk to the expedition leader [Sahario].#
+Talk to Investigation Captain Sahario#
+
+101503#Merchant Guild Rescue Operation - 7#SG_FEEL#QUE_NOIMAGE#
+Please look forward to the next update.#
+Talk to Investigation Captain Sahario#
+
+101504#Mysterious Woman's Request - 5#SG_FEEL#QUE_NOIMAGE#
+Please look forward to the next update.#
+Talk to Investigation Captain Sahario#
+
+101505#Comodo Plague - 14#SG_FEEL#QUE_NOIMAGE#
+Please look forward to the next part, In Search of the Truth Behind the Disaster.#
+Talk to Investigation Captain Sahario#
+
+101600#Prontera Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Prontera for available missions.#
+Check the Mission Board#
+
+101601#Geffen Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Geffen for available missions.#
+Check the Mission Board#
+
+101602#Morroc Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Morroc for available missions.#
+Check the Mission Board#
+
+101603#Payon Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Payon for available missions.#
+Check the Mission Board.#
+
+101604#Izlude Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Izlude for available missions.#
+Check the Mission Board.#
+
+101605#Prontera Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Prontera for available missions.#
+Check the Mission Board.#
+
+101606#Geffen Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Geffen for available missions.#
+Check the Mission Board.#
+
+101607#Comodo Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Comodo for available missions.#
+Check the Mission Board.#
+
+101608#Payon Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Payon for available missions.#
+Check the Mission Board.#
+
+101609#Izlude Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Izlude for available missions.#
+Check the Mission Board.#
+
+101610#Alberta Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Alberta for available missions.#
+Check the Mission Board.#
+
+101611#Morroc Exploration#SG_FEEL#QUE_NOIMAGE#
+Check the Mission Board at [Mission Board] in Morroc for available missions.#
+Check the Mission Board.#
+
+200011#[Battle Pass] Rideword Quest - Pending#SG_FEEL#QUE_NOIMAGE#
+Today's quest has ended. Please come back tomorrow. Let's go back to [Rideword] tomorrow.#
+Resets at 04:00#
+
+200012#[Battle Pass] Rideword Quest - 1#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Earth-property monsters.#
+
+200013#[Battle Pass] Rideword Quest - 2#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Water-property monsters.#
+
+200014#[Battle Pass] Rideword Quest - 3#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Neutral-property monsters.#
+
+200015#[Battle Pass] Rideword Quest - 4#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 50 monsters.#
+
+200016#[Battle Pass] Rideword Quest - 5#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Insect monsters.#
+
+200017#[Battle Pass] Rideword Quest - 6#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Brute monsters.#
+
+200018#[Battle Pass] Rideword Quest - 7#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Plant monsters.#
+
+200019#[Battle Pass] Rideword Quest - 8#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Small monsters.#
+
+200020#[Battle Pass] Rideword Quest - 9#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Rideword].#
+Defeat 30 Medium monsters.#
+
+200021#[Battle Pass] Rideword Quest - In Progress#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters.#
+Battle Pass quest in progress.#
+
+200022#[Battle Pass] Read Quest - Pending#SG_FEEL#QUE_NOIMAGE#
+Today's quest is over. Please come back tomorrow. Return to [Readword] tomorrow.#
+Resets at 04:00#
+
+200023#[Battle Pass] Read Quest - 1#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Earth-property monsters.#
+
+200024#[Battle Pass] Read Quest - 2#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Water-property monsters.#
+
+200025#[Battle Pass] Read Quest - 3#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Neutral-property monsters.#
+
+200026#[Battle Pass] Read Quest - 4#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 50 monsters.#
+
+200027#[Battle Pass] Read Quest - 5#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Insect monsters.#
+
+200028#[Battle Pass] Read Quest - 6#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Brute monsters.#
+
+200029#[Battle Pass] Read Quest - 7#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Plant monsters.#
+
+200030#[Battle Pass] Read Quest - 8#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Small monsters.#
+
+200031#[Battle Pass] Read Quest - 9#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters. After completing the quest, go to [Readword].#
+Defeat 30 Medium monsters.#
+
+200032#[Battle Pass] Read Quest - In Progress#SG_FEEL#QUE_NOIMAGE#
+Defeat the designated monsters.#
+Battle Pass quest in progress.#
+
+200033#[Battle Pass] Rideword Start Quest#SG_FEEL#QUE_NOIMAGE#
+Quest started.#
+Battle Pass quest in progress.#
+
+200034#[Battle Pass] Read Start Quest#SG_FEEL#QUE_NOIMAGE#
+Quest started.#
+Quest started.#
+
+200100#[Guild] Daily Quest - Complete#SG_FEEL#QUE_NOIMAGE#
+You have completed the daily Guild quest.#
+Today's quest has been completed.#
+
+200101#[Guild] Daily Quest - Small#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Small size monsters of Lv. 1 or higher.#
+Defeat 50 Small size monsters#
+
+200102#[Guild] Daily Quest - Medium#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Medium size monsters of Lv. 1 or higher.#
+Defeat 50 Medium size monsters#
+
+200103#[Guild] Daily Quest - Large#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Large size monsters of Lv. 1 or higher.#
+Defeat 50 Large size monsters#
+
+200111#[Guild] Daily Quest - Small#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Small size monsters of Lv. 30 or higher.#
+Defeat 50 Small size monsters#
+
+200112#[Guild] Daily Quest - Medium#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Medium size monsters of Lv. 30 or higher.#
+Defeat 50 Medium size monsters#
+
+200113#[Guild] Daily Quest - Large#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Large size monsters of Lv. 30 or higher.#
+Defeat 50 Large size monsters#
+
+200121#[Guild] Daily Quest - Small#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Small size monsters of Lv. 50 or higher.#
+Defeat 50 Small size monsters#
+
+200122#[Guild] Daily Quest - Medium#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Medium size monsters of Lv. 50 or higher.#
+Defeat 50 Medium size monsters#
+
+200123#[Guild] Daily Quest - Large#SG_FEEL#QUE_NOIMAGE#
+Defeat 50 Large size monsters of Lv. 50 or higher.#
+Defeat 50 Large size monsters#
+
+200124#[Guild] Daily Quest - In Progress#SG_FEEL#QUE_NOIMAGE#
+You currently have a quest in progress.#
+Guild Quest in Progress#
+
+700000#Contract with Emily#SG_FEEL#QUE_NOIMAGE#
+You discussed appropriate compensation with Emily.#
+Contract with Emily#
+
+700001#Visit Poring Village#SG_FEEL#QUE_NOIMAGE#
+Visit Poring Village to reconnect with the locals and strengthen neighborhood bonds.#
+Devastated.#
+
+700002#[MD]Poring Village - Pending#SG_FEEL#QUE_NOIMAGE#
+It seems rewards in Poring Village can be claimed again starting at 4:00 a.m. the next day.#
+Reset at 04:00 UTC+0#
+
+1000001#Prontera Search 1#SG_FEEL#QUE_NOIMAGE#
+Arrived in Prontera. Talk to [Chaos].#
+Talk to Chaos#
+
+1000002#Prontera Search 2#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Shy Poring], talk to [Chaos].#
+Defeat Shy Poring#
+
+1000003#Prontera Search 3#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Young Lunatic], talk to [Chaos].#
+Defeat Young Lunatic#
+
+1000004#Prontera Search 4#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Honey Hornet], talk to [Chaos].#
+Defeat Honey Hornet#
+
+1000011#Payon Search 1#SG_FEEL#QUE_NOIMAGE#
+Talk to [Chaos].#
+Talk to Chaos#
+
+1000012#Payon Search 2#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Ugly Willow], talk to [Chaos].#
+Defeat Ugly Willow#
+
+1000013#Payon Search 3#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Baby Snake], talk to [Chaos].#
+Defeat Baby Snake#
+
+1000014#Payon Search 4#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Walking Spore] , talk to [Chaos] .#
+Defeat Walking Spore#
+
+1000021#Geffen Search 1#SG_FEEL#QUE_NOIMAGE#
+Arrived in Geffen. Talk to [Chaos] .#
+Talk to Chaos#
+
+1000022#Geffen Search 2#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Handsome Fabre], talk to [Chaos].#
+Defeat Handsome Fabre#
+
+1000023#Geffen Search 3#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Noisy Chonchon], talk to [Chaos].#
+Defeat Noisy Chonchon#
+
+1000024#Geffen Search 4#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Quiet Lunatic], talk to [Chaos].#
+Defeat Quiet Lunatic#
+
+1000031#Morroc Search 1#SG_FEEL#QUE_NOIMAGE#
+Arrived in Morroc. Talk to [Chaos].#
+Talk to Chaos#
+
+1000032#Morroc Search 2#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Cinnamon Drops], talk to [Chaos].#
+Defeat Cinnamon Drops#
+
+1000033#Morroc Search 3#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Grumpy Picky], talk to [Chaos].#
+Defeat Grumpy Picky#
+
+1000034#Morroc Search 4#SG_FEEL#QUE_NOIMAGE#
+After defeating 20 [Bald Condor], talk to [Chaos].#
+Defeat Bald Condor#
+
+1000100#The New Continent, Nordfeld#SG_FEEL#QUE_NOIMAGE#
+Adventurers are being recruited for the new continent of Nordfeld. Speak with the [Nordfeld Recruitment Ambassador] in Alberta.#
+Nordfeld Recruitment Ambassador#
+
+1000101#The Lonely King#SG_FEEL#QUE_NOIMAGE#
+Travel to Nordfeld through [Nordfeld Recruitment Ambassador]. Then seek an audience with King [Vilien Defranz].#
+N/A#
+
+1000102#Proof of Valor#SG_FEEL#QUE_NOIMAGE#
+Defeat 20 enemies roaming around [Outside the Gates of Nordfeld], then report back to King [Vilien Defranz].#
+Battle on the Nordfeld Plains#
+
+1000103#Mysterious Figure#SG_FEEL#QUE_NOIMAGE#
+You heard someone calling you from inside the royal castle. Go to [Mysterious Figure].#
+Archaeologist Leofan#
+
+1000104#The Legend of Nordfeld#SG_FEEL#QUE_NOIMAGE#
+Archaeologist Leofan asks you to read [The Legend of Nordfeld].#
+The Legend of Nordfeld#
+
+1000105#The Missing Part of the Legend#SG_FEEL#QUE_NOIMAGE#
+You have read The Legend of Nordfeld. Return to [Archaeologist Leofan].#
+Archaeologist Leofan#
+
+1000106#Inscription Copy Operation#SG_FEEL#QUE_NOIMAGE#
+[Archaeologist Leofan] has asked you to find the four inscriptions carved on the Nordium Pillars outside the castle.#
+Four Inscription Copies#
+
+1000107#Inscription Copy 1#SG_FEEL#QUE_NOIMAGE#
+Make a copy of [First Inscription].#
+First Inscription Copy#
+
+1000108#Inscription Copy 2#SG_FEEL#QUE_NOIMAGE#
+Make a copy of [Second Inscription].#
+Second Inscription Copy#
+
+1000109#Inscription Copy 3#SG_FEEL#QUE_NOIMAGE#
+Make a copy of [Third Inscription].#
+Third Inscription Copy#
+
+1000110#Inscription Copy 4#SG_FEEL#QUE_NOIMAGE#
+Make a copy of [Fourth Inscription].#
+Fourth Inscription Copy#
+
+1000111#To the Boulder Dwarf Nest#SG_FEEL#QUE_NOIMAGE#
+To assist Leofan's investigation, head to the [Boulder Dwarf Nest].#
+Nordfeld Hills#
+
+1000112#Safety First#SG_FEEL#QUE_NOIMAGE#
+Clear out the enemies around the area so that [Archaeologist Leopan] can focus on his investigation.#
+Defeat Nearby Monsters#
+
+1000113#Ancient Script of Nordfeld#SG_FEEL#QUE_NOIMAGE#
+Obtain 20 [Boulder Dwarf Token] and bring them to [Archaeologist Leofan].#
+Boulder Dwarf Token#
+
+1000114#In Search of the Seven Dwarves#SG_FEEL#QUE_NOIMAGE#
+An unnamed goddess revealed the location of [One of the Seven Dwarves], who once served Valkyrie Sharvinets. Go and investigate.#
+Find One of the Seven Dwarves#
+
+1000115#Gleaming Pebble#SG_FEEL#QUE_NOIMAGE#
+Obtain 3 [Gleaming Pebble] and bring them to [Himtraf].#
+Gleaming Pebble#
+
+1000116#Shifshin#SG_FEEL#QUE_NOIMAGE#
+Break the seal of [Shifshin], one of the other Seven Dwarves.#
+Shifshin#
+
+1000117#Hmibep#SG_FEEL#QUE_NOIMAGE#
+Break the seal of [Hmibep], one of the other Seven Dwarves.#
+Hmibep#
+
+1000118#Beunremeb#SG_FEEL#QUE_NOIMAGE#
+Break the seal of [Beunremeb], one of the other Seven Dwarves.#
+Beunremeb#
+
+1000119#Olif#SG_FEEL#QUE_NOIMAGE#
+Break the seal of [Olif], one of the other Seven Dwarves.#
+Olif#
+
+1000120#Ipitui#SG_FEEL#QUE_NOIMAGE#
+Break the seal of [Ipitui], one of the other Seven Dwarves.#
+Ipitui#
+
+1000121#Neumborol#SG_FEEL#QUE_NOIMAGE#
+Break the seal of [Neumborol], one of the other Seven Dwarves.#
+Neumborol#
+
+1000122#Valkyrie Sharvinets#SG_FEEL#QUE_NOIMAGE#
+The Seven Dwarves have finally reunited. Now, go rescue [Valkyrie Sharvinets].#
+Valkyrie Sharvinets#
+
+1000123#Escape from the Cave#SG_FEEL#QUE_NOIMAGE#
+Defeat enemies while escorting [Sharvinets] out of the cave.#
+Escape the Cave#
+
+1000124#Return to Nordfeld#SG_FEEL#QUE_NOIMAGE#
+Return to [Nordfeld].#
+Nordfeld#
+
+1000125#Nordfeld Defense Battle#SG_FEEL#QUE_NOIMAGE#
+Fight the final battle alongside [Sharvinets].#
+Nordfeld Defense Battle#
+
+1000126#Vilien and Sharvinets#SG_FEEL#QUE_NOIMAGE#
+Speak with [Vilien Defranz].#
+Vilien Defranz#
+
+1000127#Nordium Golem#SG_FEEL#QUE_NOIMAGE#
+[Blacksmith Erisa] has asked you to defeat Nordium Golem and collect 1 [Nordium Fragment].#
+Nordium Fragment#
+
+1000200#Helping Nordfeld#SG_FEEL#QUE_NOIMAGE#
+Help [Captain Kalden].#
+Captain Kalden#
+
+1000201#Nordfeld: Gatefront Subjugation#SG_FEEL#QUE_NOIMAGE#
+[Captain Kalden] has asked you to defeat 30 monsters in [Nordfeld Plains].#
+Nordfeld Plains Subjugation#
+
+1000202#Nordfeld: Gatefront Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+You have helped [Captain Kalden] clear out the monsters in front of the Nordfeld gate. Come back again tomorrow.#
+N/A#
+
+1000203#Nordfeld: Distant Hills Subjugation#SG_FEEL#QUE_NOIMAGE#
+[Captain Kalden] has asked you to defeat 30 monsters in [Nordfeld Hills].#
+Nordfeld Hills Subjugation#
+
+1000204#Nordfeld: Distant Hills Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+You have helped [Captain Kalden] clear out the monsters in the Distant Hills. Come back again tomorrow.#
+N/A#
+
+1000205#Nordfeld: Cave Subjugation#SG_FEEL#QUE_NOIMAGE#
+[Captain Kalden] has asked you to defeat 30 monsters in [Nordfeld Cave 1F].#
+Nordfeld Cave Subjugation#
+
+1000206#Nordfeld: Cave Subjugation - Waiting#SG_FEEL#QUE_NOIMAGE#
+You have helped [Captain Kalden] clear out the monsters in Nordfeld Cave 1F. Come back again tomorrow.#
+N/A#
+
+1000207#Nordfeld: Nordium Fragment Collection#SG_FEEL#QUE_NOIMAGE#
+[Blacksmith Erisa] has requested 10 [Nordium Fragment] to support Nordfeld's supplies.#
+Nordium Fragment#
+
+1000208#Nordfeld: Nordium Fragment Collection - Pending#SG_FEEL#QUE_NOIMAGE#
+You have helped [Blacksmith Erisa] collect Nordium Fragments. Come back again tomorrow.#
+N/A#
+
+1000209#Nordfeld: Gleaming Pebble Collection#SG_FEEL#QUE_NOIMAGE#
+[Blacksmith Erisa] has requested 10 [Gleaming Pebble] to support Nordfeld's supplies.#
+Gleaming Pebble#
+
+1000210#Nordfeld: Gleaming Pebble Collection - Pending#SG_FEEL#QUE_NOIMAGE#
+You have helped [Blacksmith Erisa] collect Gleaming Pebbles. Come back again tomorrow.#
+N/A#
+
+1000211#Nordfeld: Boulder Dwarf Token Collection#SG_FEEL#QUE_NOIMAGE#
+[Blacksmith Erisa] has requested 10 [Boulder Dwarf Token] to support Nordfeld's supplies.#
+Boulder Dwarf Token#
+
+1000212#Nordfeld: Boulder Dwarf Token Collection - Pending#SG_FEEL#QUE_NOIMAGE#
+You have helped [Blacksmith Erisa] collect Boulder Dwarf Tokens. Come back again tomorrow.#
+N/A#
+
+1000213#Nordfeld: Special Beer!#SG_FEEL#QUE_NOIMAGE#
+Bring 5 [Red Herb], 5 [Apple], 2 [Gleaming Pebble], and 2 [Nordium Fragment] to [Brewer Burkel] to receive [Nordfeld Special Beer].#
+Gather Beer Ingredients#
+
+1000214#Nordfeld: Special Beer! - Pending#SG_FEEL#QUE_NOIMAGE#
+You received [Nordfeld Special Beer] from [Brewer Burkel]. Come back again tomorrow.#
+N/A#
+
+1000215#[Event] 1-Hour Attendance Event#SG_FEEL#QUE_NOIMAGE#
+Return to [Ribello] in 1 hour!#
+Come back in 1 hour.#
+
+1000216#[Event] 1-Hour Attendance Event - Pending#SG_FEEL#QUE_NOIMAGE#
+Visit [Ribello] again the next day! Drop by often and Ribello will give you a nice gift, yo~ -Ribello-#
+Resets at 04:00#
+
+1100000#Attendance Check Event#SG_FEEL#QUE_NOIMAGE#
+This is the Attendance Check Event.#
+Attendance Check!#
+
+1100001#Attendance Check Event#SG_FEEL#QUE_NOIMAGE#
+Attendance checked yo, come back again tomorrow yo!#
+Reset at 04:00 UTC+0#
+
+1100002#Battle Doll Reward - Pending#SG_FEEL#QUE_NOIMAGE#
+Could you come back again tomorrow?#
+Reset at 04:00 UTC+0#
+
+1110000#[Raid] Golden Thief Bug Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Golden Thief Bug] and eliminate the target.#
+Golden Thief Bug Subjugation#
+
+1110001#[Raid] Golden Thief Bug Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Golden Thief Bug Subjugation - Pending#
+Reset at 04:00 UTC+0#
+
+1110002#[Raid] Moonlight Flower Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Moonlight Flower] and defeat it.#
+Moonlight Flower Subjugation#
+
+1110003#[Raid] Moonlight Flower Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Moonlight Flower Subjugation - Pending#
+Reset at 04:00 UTC+0#
+
+1110004#[Raid] Orc Hero Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Orc Hero] and defeat it.#
+Orc Hero Subjugation#
+
+1110005#[Raid] Orc Hero Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Orc Hero Subjugation - Pending#
+Reset at 04:00 UTC+0#
+
+1110006#[Raid] Orc Lord Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Orc Lord] and defeat it.#
+Orc Lord Subjugation#
+
+1110007#[Raid] Orc Lord Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Orc Lord Subjugation - Pending#
+Resets at 04:00#
+
+1110008#[Raid] Doppelganger Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Doppelganger] and defeat it.#
+Doppelganger Subjugation#
+
+1110009#[Raid] Doppelganger Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Doppelganger Subjugation - Pending#
+Resets at 04:00#
+
+1110010#[Raid] Osiris Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Osiris] and defeat it.#
+Osiris Subjugation#
+
+1110011#[Raid] Osiris Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Osiris Subjugation - Pending#
+Resets at 04:00#
+
+1110012#[Raid] Dracula Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Dracula] and defeat it.#
+Dracula Subjugation#
+
+1110013#[Raid] Dracula Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Dracula Subjugation - Pending#
+Resets at 04:00#
+
+1110014#[Raid] Amon Ra Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Amon Ra] and defeat it.#
+Amon Ra Subjugation#
+
+1110015#[Raid] Amon Ra Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Amon Ra Subjugation - Pending#
+Resets at 04:00#
+
+1110016#[Raid] Baphomet Subjugation#SG_FEEL#QUE_NOIMAGE#
+Go to [Baphomet] and defeat it.#
+Baphomet Subjugation#
+
+1110017#[Raid] Baphomet Subjugation - Pending#SG_FEEL#QUE_NOIMAGE#
+Baphomet Subjugation - Pending#
+Resets at 04:00#
+
+1200000#Prove Your Worth#SG_FEEL#QUE_NOIMAGE#
+Jonhut told me to prove my worth. As a guild member striving to be the strongest, prove your worth. Defeat monsters, collect Guild Flames, and bring them to Jonhut. Deliver 1 each of Guild Flame (Red), Guild Flame (Blue), Guild Flame (Green), and Guild Flame (Yellow).#
+Collect and Deliver Guild Flames#
+
+1200001#Prove Yourself Again#SG_FEEL#QUE_NOIMAGE#
+Jonhut says I still need to prove myself further. It seems I'm still not quite ready. Let's collect more and bring them to Jonhut. Collect 10 Guild Flames of any type and bring them to him.#
+Collect and Deliver Guild Flames#
+
+1200002#Keep Proving Yourself#SG_FEEL#QUE_NOIMAGE#
+It seems he wants me to keep proving myself. Collect 10 Guild Flames of any type and bring them to him.#
+Collect and Deliver Guild Flames#
+
+1200003#Prove Yourself to Jonhut - Waiting#SG_FEEL#QUE_NOIMAGE#
+Find Jonhut again the next day and talk to him.#
+Resets at 04:00#
+
+1200004#Keep Proving Yourself - Waiting#SG_FEEL#QUE_NOIMAGE#
+Find Jonhut again the next day and talk to him.#
+Resets at 04:00#
+
+1200005#For the Guild#SG_FEEL#QUE_NOIMAGE#
+Complete all the tasks listed below, then return to Liechtenauer. _ Defeat 10 Poporing Knights Defeat 10 Pouring Knights Collect 10 Guild Flame (Blue) Collect 10 Guild Flame (Green)#
+Hunt Monsters and Collect Guild Flames#
+
+1200006#The Most Important Virtue - Passion#SG_FEEL#QUE_NOIMAGE#
+Defeat 30 Poring Knights as requested by Liechtenauer. _ Defeat 30 Poring Knights#
+Defeat 30 Poring Knights#
+
+1200007#The Most Important Virtue - Calm#SG_FEEL#QUE_NOIMAGE#
+Defeat 30 Pouring Knights as requested by Liechtenauer. _ Defeat 30 Pouring Knights#
+Defeat 30 Pouring Knights#
+
+1200008#The Most Important Virtue - Embrace#SG_FEEL#QUE_NOIMAGE#
+Defeat 30 Poporing Knights as requested by Liechtenauer. _ Defeat 30 Poporing Knights#
+Defeat 30 Poporing Knights#
+
+1200009#The Most Important Virtue - Wisdom#SG_FEEL#QUE_NOIMAGE#
+Defeat 30 Drops Knights as requested by Liechtenauer. _ Defeat 30 Drops Knights#
+Defeat 30 Drops Knights#
+
+1200010#The Pinnacle of All Knights#SG_FEEL#QUE_NOIMAGE#
+Defeat Golden Knight, the pinnacle of the Poring Knights. _ Defeat 1 Golden Knight#
+Defeat 1 Golden Knight#
+
+1200011#For the Guild!#SG_FEEL#QUE_NOIMAGE#
+Liechtenauer asks you to bring Guild Flames to support your guild. Give him 10 Guild Flames of a single type.#
+Submit 10 Guild Flames of One Type#
+
+1200012#For the Guild! - Pending#SG_FEEL#QUE_NOIMAGE#
+You've completed all of today's tasks. Return tomorrow.#
+Resets at 04:00#
+
+1200013#Clash of the Ultimate Guilds!#SG_FEEL#QUE_NOIMAGE#
+You've signed up and officially joined the Clash of the Ultimate Guilds.#
+Let the Clash Begin!#
+
+1200014#For the Guild#SG_FEEL#QUE_NOIMAGE#
+Complete all the tasks listed below, then return to Liechtenauer. _ Defeat 10 Poring Knights Defeat 10 Drops Knights Collect 10 Guild Flame (Red) Collect 10 Guild Flame (Yellow)#
+Hunt Monsters and Collect Guild Flames#
+
+1300001#Amon Ra's Legend - 1#SG_FEEL#QUE_NOIMAGE#
+Obtain one each of [Silver Ring], [Armlet of Obedience], and [Matyr's Leash] and bring them to [Al Noma] in the Sograt Desert, who promised to tell you the legend of Amon Ra.#
+Bring the relic to Al Noma.#
+
+1300002#Amon Ra's Legend - 2#SG_FEEL#QUE_NOIMAGE#
+Al Noma says the relic may be cursed. Take Al Noma's pouch to [Apep] at the Morroc Ruins and ask them to purify the relic.#
+Bring the relic to Apep.#
+
+1300003#Amon Ra's Legend - 3#SG_FEEL#QUE_NOIMAGE#
+Apep has finished purifying the relic. Bring Purified Relic Box to [Al Noma] in the Sograt Desert and hear the legend of Amon Ra.#
+Bring the purified relic to Al Noma.#
+
+1300004#Amon Ra's Legend - Effect#SG_FEEL#QUE_NOIMAGE#
+Notes#
+Notes#
+
+1300005#(Daily) Amon Ra's Reawakening#SG_FEEL#QUE_NOIMAGE#
+Defeat 30 Ancient Mummies, collect 10 each of [Rotten Bandage], [Round Shell], and [Immortal Heart], and bring them to [Apep].#
+Help Apep and receive Amon Ra's blessing.#
+
+1300006#(Daily) Amon Ra's Reawakening - Pending#SG_FEEL#QUE_NOIMAGE#
+When the waiting period expires, you can accept it again from [Apep].#
+Reset at 04:00 UTC+0#
+
+1300011#Strange Sound#SG_FEEL#QUE_NOIMAGE#
+Go to [Shepherd Girl Yen] and check whether the sound Raymond heard was Yen's sheep bleating.#
+Shepherd Girl Yen#
+
+1300012#The Source of the Sound#SG_FEEL#QUE_NOIMAGE#
+Return to [Priest Raymond] and tell him about the legend Shepherd Girl Yen told you.#
+Priest Raymond#
+
+1300013#The Legend of the Goat's Cry#SG_FEEL#QUE_NOIMAGE#
+Visit [High Priest Anselm] and ask for help.#
+High Priest Anselm#
+
+1300014#Exorcism Ritual#SG_FEEL#QUE_NOIMAGE#
+Collect 60 each of [Zargon], [Evil Horn], and [Mane], then bring them to [High Priest Anselm].#
+Exorcism Ritual Materials#
+
+1300015#Cursed Heirloom#SG_FEEL#QUE_NOIMAGE#
+Speak with [Priest Raymond] again outside the cathedral.#
+Priest Raymond#
+
+1300016#Hunt Baphomet Cult#SG_FEEL#QUE_NOIMAGE#
+Defeat 66 Baphomet Jr., collect 6 each of [Shell], [Mantis Scythe], and [Venom Canine], then return to [Priest Raymond].#
+Exorcism Ritual Materials#
+
+1300017#Hunt Baphomet Cult - Pending#SG_FEEL#QUE_NOIMAGE#
+When the waiting period expires, you can accept the quest again from [Priest Raymond].#
+Reset at 04:00 UTC+0#
+
+1300020#Curse of the Clock Tower - Start#SG_FEEL#QUE_NOIMAGE#
+N/A#
+N/A#
+
+1300021#Clock Tower's Curse - Ritual Site#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you must find a place where the gentle sound of waves can be heard.#
+Magic Circle#
+
+1300022#Clock Tower's Curse - Ritual Site#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you must find a place bathed in an ominous sunset glow.#
+Magic Circle#
+
+1300023#Clock Tower's Curse - Ritual Site#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you must find a place filled with a faint grassy scent.#
+Magic Circle#
+
+1300024#Clock Tower's Curse - Ritual Site#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you must find a place where the energy of the dark night can be felt.#
+Magic Circle#
+
+1300025#Clock Tower's Curse - Ritual Materials#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you need 10 round, green crystals.#
+Ritual Materials#
+
+1300026#Clock Tower's Curse - Ritual Materials#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you need 10 white plants that heal wounds.#
+Ritual Materials#
+
+1300027#Clock Tower's Curse - Ritual Materials#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you need 10 Book pages inscribed with ancient characters.#
+Ritual Materials#
+
+1300028#Clock Tower's Curse - Ritual Materials#SG_FEEL#QUE_NOIMAGE#
+Romero Speciale's Book says you need 10 hands that tell time.#
+Ritual Materials#
+
+1300029#Curse of the Clock Tower - Pending#SG_FEEL#QUE_NOIMAGE#
+When the wait time expires, you can take the quest from [Clock Tower Clerk Molden] again.#
+Resets at 04:00#
+
